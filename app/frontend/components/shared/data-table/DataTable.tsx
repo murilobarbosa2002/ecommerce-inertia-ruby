@@ -11,15 +11,6 @@ import { type DataTableProps } from "./DataTable.types";
 import { dataTable } from "./DataTable.variants";
 import useRowDrawer from "./useRowDrawer";
 
-// Genérica de propósito: qualquer tela de listagem (Admins, Papéis, e
-// depois a auditoria) declara só as colunas — o corpo (tabela no desktop,
-// cards + Drawer de detalhe no mobile, skeleton de carregamento, estado
-// vazio, ordenação) é sempre o mesmo daqui em diante.
-//
-// Mobile não tenta encaixar a tabela inteira numa tela estreita: cada
-// linha vira um cartão resumido (primeira e segunda coluna declaradas),
-// que abre um Drawer com todas as colunas (rótulo + valor) e as ações da
-// linha — em vez de rolagem horizontal ou colunas cortadas.
 export default function DataTable<Row>({
   columns,
   rows,
@@ -46,16 +37,10 @@ export default function DataTable<Row>({
   }
 
   const primaryColumn = columns[0];
-  // DataTable com uma coluna só é um caso real (sem segunda a mostrar no
-  // cartão mobile) — o length check deixa isso tipado como possivelmente
-  // undefined sem depender de noUncheckedIndexedAccess.
   const secondaryColumn = columns.length > 1 ? columns[1] : undefined;
   const skeletonKeys = Array.from({ length: skeletonRows }, (_, index) =>
     String(index),
   );
-  // Força o StaggerGroup a reanimar quando o conjunto de linhas muda de
-  // verdade (paginação, ordenação, busca) — mesmo racional de key em
-  // ActivityFeed.tsx, não um id estável de render qualquer.
   const rowsKey = rows.map((row) => getRowKey(row)).join(",");
 
   return (

@@ -10,9 +10,6 @@ import {
   confirmDialogOverlay,
 } from "./ConfirmDialog.variants";
 
-// Distinto do Dialog (RadixDialog): AlertDialog é modal e sempre tem
-// Cancel/Action — pra confirmação de ação irreversível, não pra conteúdo
-// arbitrário. Nunca use pra substituir o Dialog comum.
 export default function ConfirmDialog({
   open,
   onOpenChange,

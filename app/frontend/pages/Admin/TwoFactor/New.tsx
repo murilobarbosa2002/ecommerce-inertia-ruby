@@ -29,9 +29,6 @@ export default function TwoFactorNew({
         <div className="grid gap-8 md:grid-cols-2">
           <Reveal direction="left" duration={0.4}>
             <div className="flex h-full flex-col items-center gap-4 rounded-control border border-line bg-canvas p-6 text-center">
-              {/* qr_code_svg vem de RQRCode (RQRCode::QRCode#as_svg), gerado
-              no servidor a partir de provisioning_uri — nunca conteúdo de
-              usuário. */}
               <div
                 className="w-fit rounded-lg bg-white p-4"
                 dangerouslySetInnerHTML={{ __html: qr_code_svg }}

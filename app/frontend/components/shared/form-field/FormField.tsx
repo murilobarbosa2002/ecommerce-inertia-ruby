@@ -8,10 +8,6 @@ import Label from "@/components/shared/label/Label";
 
 import { type FormFieldProps } from "./FormField.types";
 
-// Sem FormField.variants.ts — o componente só compõe Label/Input/FieldError
-// (cada um já com a própria variante tv()), nenhuma estilização própria
-// (docs/adr/0026). O botão de mostrar/ocultar senha é a única exceção
-// (posicionamento absoluto dentro do campo), só ativo quando type="password".
 export default function FormField({
   id,
   label,

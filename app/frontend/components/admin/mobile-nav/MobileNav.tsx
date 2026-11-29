@@ -10,9 +10,6 @@ import Button from "@/components/shared/button/Button";
 import { type MobileNavProps } from "./MobileNav.types";
 import { mobileNav } from "./MobileNav.variants";
 
-// Navegação do painel no mobile: botão de menu + drawer lateral com o mesmo
-// conteúdo da sidebar. Fecha ao navegar (o layout persiste entre páginas do
-// Inertia, então sem isso o drawer ficaria aberto sobre a página nova).
 export default function MobileNav({
   sections,
   activeItemKey,

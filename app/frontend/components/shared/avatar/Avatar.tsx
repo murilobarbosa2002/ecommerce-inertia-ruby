@@ -5,9 +5,6 @@ import getInitials from "@/lib/getInitials";
 import { type AvatarProps } from "./Avatar.types";
 import { avatarRoot } from "./Avatar.variants";
 
-// O contêiner é a imagem acessível (role="img" + nome), então a foto e as
-// iniciais viram conteúdo decorativo dentro dele — o leitor de tela anuncia
-// o nome uma vez só, haja ou não foto carregada.
 export default function Avatar({ name, src, size, className }: AvatarProps) {
   return (
     <RadixAvatar.Root

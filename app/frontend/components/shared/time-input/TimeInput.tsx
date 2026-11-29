@@ -7,9 +7,6 @@ import { type TimeInputProps } from "./TimeInput.types";
 const HOURS = Array.from({ length: 24 }, (_, hour) =>
   String(hour).padStart(2, "0"),
 );
-// Passo de 5 minutos: granularidade suficiente pra filtrar um evento de
-// segurança por horário aproximado, mantendo a lista curta o bastante
-// pra caber numa coluna sem precisar buscar.
 const MINUTES = Array.from({ length: 12 }, (_, index) =>
   String(index * 5).padStart(2, "0"),
 );

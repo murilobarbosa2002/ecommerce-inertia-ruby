@@ -15,8 +15,6 @@ export default function SidebarBrand({
     <div className={slots.root()}>
       <span className={slots.mark()}>
         {logoUrl ? (
-          // O nome da loja já aparece ao lado (ou no título da página) — o
-          // logo é decorativo, então não repete o nome pro leitor de tela.
           <img src={logoUrl} alt="" className="size-full object-cover" />
         ) : (
           <Store className="size-5" aria-hidden="true" />

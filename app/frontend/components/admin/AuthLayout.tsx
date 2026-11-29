@@ -8,12 +8,6 @@ import Reveal from "@/components/motion/Reveal";
 import Banner from "@/components/shared/banner/Banner";
 import { type FlashData, type SharedProps } from "@/types";
 
-// `flash` é campo próprio do objeto de página do Inertia (`usePage().flash`),
-// não um prop (`usePage().props.flash` sempre undefined). Só existe quando
-// há notice/alert — `as` corrige o tipo de @inertiajs/core, que o declara
-// como sempre presente. `props.store` já é compartilhado nas páginas
-// pré-autenticação (AdminPanel::BaseController#store_json), mesmo sem
-// Current.admin — só current_admin/permissões é que ficam vazios aqui.
 export default function AuthLayout({
   title,
   description,
@@ -33,9 +27,6 @@ export default function AuthLayout({
 
   return (
     <div className="flex min-h-screen bg-canvas">
-      {/* Painel de marca: só em telas largas — no celular não há espaço
-          pra duas colunas sem apertar o formulário, que é o que importa
-          de verdade nessas páginas. */}
       <div className="relative hidden w-1/2 items-center justify-center overflow-hidden bg-surface lg:flex">
         <GradientBackdrop />
         <div className="relative flex flex-col items-center gap-4 text-center select-none">

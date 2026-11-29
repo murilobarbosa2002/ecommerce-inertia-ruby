@@ -17,4 +17,6 @@ Segurança é baseline obrigatório, não aspiração, guiado pelo [OWASP Top 10
 - **Segredo nunca commitado** — Rails credentials (`master.key` fora do git) ou variável de ambiente, nunca hardcoded.
 - **Log nunca expõe dado sensível** — estenda `config.filter_parameters` sempre que um novo campo sensível entrar no domínio (já cobre senha/e-mail/token/etc. por padrão).
 
+- **`dangerouslySetInnerHTML` só é aceitável pra conteúdo gerado inteiramente no servidor, nunca alcançável por dado de usuário** (ex. o SVG do QR code do 2FA, gerado por `RQRCode::QRCode#as_svg` a partir de `provisioning_uri`, nunca texto digitado por ninguém). Antes de usar, confirme que a fonte do HTML é exatamente essa — nunca um campo de formulário, nome de arquivo, ou qualquer valor que um usuário influencie, direta ou indiretamente.
+
 `brakeman` e `bundler-audit` (CI) pegam sintomas automaticamente (SQLi, XSS, dependência vulnerável) — essas regras evitam a causa, não substituem a ferramenta.
