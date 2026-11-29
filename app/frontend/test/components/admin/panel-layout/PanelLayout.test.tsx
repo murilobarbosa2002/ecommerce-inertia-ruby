@@ -82,6 +82,30 @@ describe("PanelLayout", () => {
     expect(screen.getByText("conteúdo da página")).toBeInTheDocument();
   });
 
+  describe("navegação por teclado", () => {
+    it("o primeiro item focável é o link de pular pro conteúdo", async () => {
+      const user = userEvent.setup();
+      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+
+      await user.tab();
+
+      expect(
+        screen.getByRole("link", { name: "Pular para o conteúdo" }),
+      ).toHaveFocus();
+    });
+
+    it("o link de pular leva o foco ao conteúdo principal", async () => {
+      const user = userEvent.setup();
+      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+
+      await user.click(
+        screen.getByRole("link", { name: "Pular para o conteúdo" }),
+      );
+
+      expect(screen.getByRole("main")).toHaveFocus();
+    });
+  });
+
   describe("marca da loja", () => {
     it("usa o nome padrão quando a loja não tem nome", () => {
       render(<PanelLayout title="Painel">{null}</PanelLayout>);

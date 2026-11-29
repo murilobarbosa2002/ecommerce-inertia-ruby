@@ -525,3 +525,33 @@ Os dois wrappers (`primaryColumn`/`secondaryColumn`, cartão mobile) passaram de
 ### Verificação
 
 Teste novo e específico pra esse bug (revisão de 2026-11-25 encontrou que a verificação original só reexecutava a suíte existente, que não tinha nenhuma asserção de estrutura de nó — não cobria a regressão de fato): coluna de teste cujo `render()` devolve um `<div>` aninhado, confirmando via `parentElement?.tagName` que o wrapper do cartão mobile nunca é `<p>`. Confirmado vermelho trocando a tag de volta pra `<p>`, verde restaurando o `<div>`.
+
+## Convenção afirmava que `PanelLayout`/`AuthLayout` persistem entre navegações, mas eles remontam a cada página
+
+- **Data:** 2026-11-29
+- **Severidade:** média
+- **PR:** #107
+
+### O que aconteceu
+
+`docs/contributing/frontend-conventions.md` afirmava que `PanelLayout`/`AuthLayout` "persistem entre navegações do Inertia (não remontam a cada página)". O hook de foco pós-navegação (`useFocusOnPageChange`), escrito sobre essa premissa, guardava o último componente de página num `useRef` do layout e escutava `router.on("navigate")`: passou em todos os testes de unidade, mas no app real o foco continuava caindo no `body` depois de navegar — nunca ia ao `<main>`.
+
+### Causa raiz
+
+Cada página renderiza o próprio `<PanelLayout>` (não há layout persistente via `Page.layout`). Trocar o componente de página faz o React desmontar a árvore inteira, layout incluído, e montar uma nova: a instância nova do hook já nascia com o componente novo no `useRef` e ignorava o evento, e a instância antiga, que veria a diferença, já tinha sido desmontada. A convenção descrevia um comportamento que o código nunca teve.
+
+### Como foi encontrado
+
+Validando no navegador real (Capybara + Chromium) o foco depois de clicar num item da sidebar, durante a sub-etapa de teclado e foco da Fase F. Confirmado marcando os nós do DOM de `<aside>`/`<main>` antes de navegar: depois, os dois eram nós novos.
+
+### Impacto
+
+Sem a correção, o recurso de acessibilidade seria entregue sem funcionar, com testes verdes. A convenção errada também já tinha gerado lógica desnecessária no layout (ex. reset explícito do aviso de 2FA a cada troca de página, que o remount já faz sozinho) e pode ter induzido outras decisões baseadas em estado "que sobrevive" à navegação.
+
+### Correção
+
+`useFocusOnPageChange` guarda o último componente visto em estado de módulo (sobrevive à remontagem) e, ao montar com um componente diferente, foca o `<main>` — sem depender de evento do router. A convenção foi corrigida em `frontend-conventions.md`, e a lição de teste registrada em `testing.md`.
+
+### Verificação
+
+`spec/system/admin_keyboard_navigation_spec.rb` (Chromium real) cobre troca de página, voltar no histórico, link de pular e a busca mantendo o foco. Com a versão antiga do hook de volta, 2 dos 4 exemplos falham (troca de página e histórico); com a correção, os 4 passam.

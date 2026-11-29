@@ -4,6 +4,8 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 
 ## Adicionado
 
+- Link "Pular para o conteúdo" no painel admin: primeiro item ao navegar por teclado, leva direto ao conteúdo da página sem passar pelo menu lateral e pela barra superior.
+- Ao trocar de página no painel, o foco vai para o conteúdo da nova página, pra quem navega por teclado ou leitor de tela perceber a mudança (busca, filtros e paginação na mesma página não tiram o foco do campo).
 - Conta de admin login-only, sem rota de autocadastro público: criada via CLI (`bin/rails admin:create`, senha digitada por prompt mascarado, nunca como argumento de linha de comando) ou por um admin já autenticado.
 - Senha de admin armazenada com hash (`has_secure_password`/bcrypt), nunca em texto puro.
 - Sessão de admin nativa do Rails, com login e logout.
