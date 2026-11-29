@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_seeds_spec",
+      "label": "seeds_spec",
+      "file_type": "code",
+      "source_file": "spec/db/seeds_spec.rb",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

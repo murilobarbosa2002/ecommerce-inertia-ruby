@@ -1,0 +1,134 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0028",
+      "label": "ADR 0028 - Acessibilidade como baseline obrigat\u00f3rio",
+      "file_type": "document",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_eslint.config",
+      "label": "eslint.config",
+      "file_type": "code",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_Dialog",
+      "label": "Dialog",
+      "file_type": "code",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_PanelLayout",
+      "label": "PanelLayout",
+      "file_type": "code",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_Input",
+      "label": "Input",
+      "file_type": "code",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0028",
+      "target": "adr_0004",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "adr_0010",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "adr_0014",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "code_eslint.config",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "code_Dialog",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "code_PanelLayout",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "code_Input",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0028",
+      "target": "doc_bugs_accessibility",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0028-accessibility-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_change_reason_required",
+      "label": "change_reason_required",
+      "file_type": "code",
+      "source_file": "app/models/concerns/change_reason_required.rb",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

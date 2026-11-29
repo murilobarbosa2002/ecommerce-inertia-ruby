@@ -1,0 +1,575 @@
+{
+  "nodes": [
+    {
+      "id": "bugs_testing",
+      "label": "docs/bugs/testing-and-tooling.md",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "doc_testing-and-tooling",
+      "label": "testing-and-tooling",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_1",
+      "label": "`Rails.application.routes.append` num spec causava 404 inconsistente s\u00f3 em CI, nunca localmente",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_2",
+      "label": "`@testing-library/react` n\u00e3o limpava o DOM entre exemplos (`afterEach(cleanup)` ausente)",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_3",
+      "label": "`vi.mock` quebrava com `ReferenceError` ao referenciar vari\u00e1vel externa direto no factory",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_referenceerror",
+      "label": "ReferenceError",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_4",
+      "label": "`markdownlint` sinalizava falso positivo de heading duplicado no template de `docs/bugs/`",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_5",
+      "label": "Rake task com `exit`/`abort` derrubava todo o processo RSpec",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_raketaskexited",
+      "label": "RakeTaskExited",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_systemexit",
+      "label": "SystemExit",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_standarderror",
+      "label": "StandardError",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_6",
+      "label": "`*.test.tsx` dentro de `app/frontend/pages/` vazava pro build de produ\u00e7\u00e3o",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_7",
+      "label": "`rack-attack` \u00e9 no-op silencioso em teste por causa de `:null_store`",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_memorystore",
+      "label": "MemoryStore",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_8",
+      "label": "Todo Tree sem o bin\u00e1rio `ripgrep` instalado",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_9",
+      "label": "Todo Tree configurado com chave errada (`todo-tree.ripgrep` em vez de `todo-tree.ripgrep.ripgrep`)",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_10",
+      "label": "`userEvent.setup()` substitui `navigator.clipboard` por um stub pr\u00f3prio, escondendo o mock de `writeText`",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_11",
+      "label": "`react/prop-types` aponta falso positivo quando `usePage().props` \u00e9 desestruturado como `props`",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_12",
+      "label": "`params: { chave: [] }` chega no controller como `[\"\"]`, n\u00e3o `[]`",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_13",
+      "label": "Array vazio enviado via `router.reload` (Inertia, GET) nunca chegava nos params do Rails",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_testing-and-tooling_14",
+      "label": "`window.matchMedia` ausente no jsdom quebrava qualquer teste que monta `Popover`",
+      "file_type": "document",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_resizeobserver",
+      "label": "ResizeObserver",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_daterangepicker",
+      "label": "DateRangePicker",
+      "file_type": "code",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_1",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_1",
+      "target": "code_authorization_test_controller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_1",
+      "target": "code_authorization_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_1",
+      "target": "code_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_2",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_2",
+      "target": "code_setup",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_3",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_3",
+      "target": "code_referenceerror",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_4",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_4",
+      "target": "doc_authentication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_5",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_5",
+      "target": "code_rake",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_5",
+      "target": "code_raketaskexited",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_5",
+      "target": "code_systemexit",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_5",
+      "target": "code_standarderror",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_6",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_7",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_7",
+      "target": "code_memorystore",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_7",
+      "target": "code_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_7",
+      "target": "code_rack_attack",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_8",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_8",
+      "target": "doc_environment-setup",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_9",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_10",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_10",
+      "target": "code_passwordgenerator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_10",
+      "target": "doc_testing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_11",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_11",
+      "target": "code_panellayout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_11",
+      "target": "doc_testing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_12",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_13",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_testing-and-tooling",
+      "target": "bug_testing-and-tooling_14",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_14",
+      "target": "code_multiselect",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_14",
+      "target": "code_resizeobserver",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_testing-and-tooling_14",
+      "target": "code_daterangepicker",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/testing-and-tooling.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

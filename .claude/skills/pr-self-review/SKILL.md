@@ -27,6 +27,7 @@ Releia o diff completo (`git diff`/`git diff --cached`) contra cada item. Quando
 10. **Nada pela metade**: nenhum arquivo de teste/debug temporário sobrou no diff; nenhum `console.log`/`binding.pry`/comentário de TODO esquecido sem contexto.
 11. **Bugs e changelog** (`CLAUDE.md`): se o diff corrige um bug real, há uma entrada nova em `docs/bugs/<categoria>.md` (template completo, não só a lição no arquivo relevante de `docs/contributing/`); se o diff altera comportamento visível (feature nova, fix, mudança de comportamento), há uma entrada nova em `docs/changelog/unreleased.md`. PR puramente de tooling/CI/docs interno, sem efeito de produto, não precisa de entrada de changelog — mas justifique essa omissão em vez de simplesmente esquecer.
 12. **Git/PR**: nome de branch no padrão `<tipo>/<descricao-em-ingles>`; commit em português, tipo em inglês (Commitizen), mensagem detalhada o suficiente pra revisão real (não genérica); zero linha de atribuição de IA (o hook/CI já bloqueiam, mas vale confirmar antes de depender só deles); se a mudança formaliza uma decisão de arquitetura, o ADR correspondente está no mesmo PR.
+13. **Grafo de conhecimento** (`docs/contributing/knowledge-graph.md`): o grafo foi consultado antes da mudança (impacto mapeado, não só os arquivos óbvios); `graphify-out/graph.json`/`GRAPH_REPORT.md` estão no diff quando código mudou (o `pre-commit` adiciona sozinho — confirme que não avisou falha); se doc/imagem mudou, `/graphify --update` rodou e o `cache/semantic/` novo também está no diff.
 
 ## Depois do checklist
 

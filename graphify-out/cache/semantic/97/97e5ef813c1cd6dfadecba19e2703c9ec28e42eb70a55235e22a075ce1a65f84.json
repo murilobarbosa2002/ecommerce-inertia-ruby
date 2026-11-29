@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0037",
+      "label": "ADR 0037 - DataTable responsiva: tabela no desktop, cart\u00f5es + Drawer no mobile",
+      "file_type": "document",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_DataTable",
+      "label": "DataTable",
+      "file_type": "code",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0037",
+      "target": "adr_0020",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0037",
+      "target": "adr_0029",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0037",
+      "target": "adr_0033",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0037",
+      "target": "code_DataTable",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0037",
+      "target": "doc_bugs_code-structure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0037-data-table-responsive-as-cards-and-drawer-on-mobile.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

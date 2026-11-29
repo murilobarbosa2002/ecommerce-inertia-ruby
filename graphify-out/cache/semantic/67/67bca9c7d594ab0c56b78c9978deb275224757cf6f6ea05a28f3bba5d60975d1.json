@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0036",
+      "label": "ADR 0036 - Nome, sobrenome e celular na conta de admin",
+      "file_type": "document",
+      "source_file": "docs/adr/0036-admin-first-name-last-name-and-phone-fields.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0036",
+      "target": "adr_0010",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0036-admin-first-name-last-name-and-phone-fields.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0036",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0036-admin-first-name-last-name-and-phone-fields.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

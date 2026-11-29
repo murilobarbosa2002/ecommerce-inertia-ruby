@@ -1,0 +1,324 @@
+{
+  "nodes": [
+    {
+      "id": "doc_two-factor-authentication",
+      "label": "two-factor-authentication",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_1",
+      "label": "Verifica\u00e7\u00e3o de 2FA n\u00e3o checava bloqueio de conta",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_verifytwofactorcode",
+      "label": "VerifyTwoFactorCode",
+      "file_type": "code",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_2",
+      "label": "Desativar 2FA com senha errada n\u00e3o tinha limite de tentativas",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_3",
+      "label": "Revisitar a tela de setup do 2FA sobrescrevia o secret ativo",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_4",
+      "label": "C\u00f3digo TOTP id\u00eantico durante a mesma janela de 30s rejeitado como replay no teste",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_5",
+      "label": "QR code de configura\u00e7\u00e3o do 2FA n\u00e3o aparecia na tela",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_6",
+      "label": "Resetar o 2FA de outro admin n\u00e3o validava se o alvo j\u00e1 estava sem 2FA ativo",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_two-factor-authentication_7",
+      "label": "Obrigatoriedade do 2FA n\u00e3o bloqueava visualiza\u00e7\u00e3o, s\u00f3 muta\u00e7\u00e3o",
+      "file_type": "document",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_dashboardscontroller",
+      "label": "DashboardsController",
+      "file_type": "code",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_1",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_1",
+      "target": "code_verifytwofactorcode",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_2",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_2",
+      "target": "code_twofactorscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_3",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_4",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_5",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_5",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_5",
+      "target": "code_two_factors_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_5",
+      "target": "code_twofactorscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_6",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_6",
+      "target": "code_admins_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_6",
+      "target": "code_auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_two-factor-authentication",
+      "target": "bug_two-factor-authentication_7",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "adr_0010",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "adr_0023",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "adr_0040",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "code_dashboardscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "code_twofactorscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "code_require_two_factor_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "code_datatable",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "code_panellayout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_two-factor-authentication_7",
+      "target": "code_profilescontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/two-factor-authentication.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

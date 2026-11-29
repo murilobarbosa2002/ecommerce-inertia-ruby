@@ -245,6 +245,41 @@ O segundo comando cria `config/credentials/test.key` (comitado, exceção em `.g
 
 Verificação: `RAILS_ENV=test bin/rails runner 'puts Rails.application.credentials.active_record_encryption.primary_key'` imprime a chave sem precisar de `RAILS_MASTER_KEY` no ambiente; `env -u RAILS_MASTER_KEY bundle exec rspec` passa limpo, simulando a condição real de um PR do Dependabot.
 
+### graphify (grafo de conhecimento do repositório)
+
+Status: feito. Decisão e o que é versionado em `docs/adr/0043-graphify-knowledge-graph-versioned-in-repo.md`; fluxo de uso em `docs/contributing/knowledge-graph.md`.
+
+```bash
+sudo apt install -y python3-pip
+python3 -m pip install --user --break-system-packages graphifyy
+graphify --help   # binário em ~/.local/bin/graphify
+```
+
+Instalado no Python do sistema, só pro usuário (`--user`), porque a skill do graphify no Claude Code chama `python3` direto e espera o pacote importável ali — um venv separado não seria enxergado por ela. O Python 3 já vem no Ubuntu; o que faltava era o `pip` (`python3 -m pip` dava `No module named pip`). O `.husky/pre-commit` procura o binário também em `~/.local/bin`, pra funcionar mesmo quando o commit é feito por um processo (ex. o Git do VS Code) cujo `PATH` não inclui essa pasta.
+
+**Gotcha real de rede no WSL, encontrado ao instalar o `pip`** — o `apt` travava em `0% [Connecting to archive.ubuntu.com]` e depois falhava com `Temporary failure resolving 'archive.ubuntu.com'`, enquanto `github.com` resolvia normalmente. Eram dois problemas em sequência:
+
+1. **DNS do WSL** (`nameserver 10.255.255.254`, repassado ao Windows) não resolvia os domínios do Ubuntu. Diagnóstico: `getent hosts archive.ubuntu.com` falhava, mas `curl` direto no IP do servidor respondia `200`. Correção: DNS público fixo, sem o WSL regenerar o arquivo a cada boot:
+
+   ```bash
+   sudo tee -a /etc/wsl.conf >/dev/null <<'EOF'
+
+   [network]
+   generateResolvConf = false
+   EOF
+   sudo rm -f /etc/resolv.conf
+   printf "nameserver 1.1.1.1\nnameserver 8.8.8.8\n" | sudo tee /etc/resolv.conf
+   ```
+
+   Depois, `wsl --shutdown` no PowerShell do Windows e reabrir o WSL. Atenção: com VPN corporativa, esse DNS fixo não resolve nome interno da VPN.
+2. **IPv6 sem rota** — com o DNS resolvendo, os servidores do Ubuntu respondem primeiro com endereço IPv6, que o WSL não alcança (`curl -6` falha, `curl -4` responde `200`). Correção, só pro `apt`:
+
+   ```bash
+   echo 'Acquire::ForceIPv4 "true";' | sudo tee /etc/apt/apt.conf.d/99force-ipv4
+   ```
+
+Um `apt install` travado nesse estado também segura a trava do dpkg (`Could not get lock /var/lib/dpkg/lock-frontend`) e faz qualquer `apt` seguinte esperar indefinidamente — cancelar o processo travado antes de tentar de novo.
+
 ## Pendente (Fase 2 — ambiente da aplicação)
 
 Esta seção é atualizada com os comandos reais conforme cada item é de fato feito, não antes:

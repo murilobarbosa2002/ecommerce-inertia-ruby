@@ -1,0 +1,72 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0024",
+      "label": "ADR 0024 AuditEvent actor distinct from subject",
+      "file_type": "document",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0024",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0024",
+      "target": "adr_0021",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0024",
+      "target": "AuditEvent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0024",
+      "target": "RecordAuditEvent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0024",
+      "target": "CurrentAttributes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "RecordAuditEvent",
+      "target": "AuditEvent",
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0024-audit-event-actor-distinct-from-subject.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_rake",
+      "label": "rake",
+      "file_type": "code",
+      "source_file": "spec/support/rake.rb",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

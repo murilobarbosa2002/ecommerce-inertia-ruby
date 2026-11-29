@@ -1,0 +1,375 @@
+{
+  "nodes": [
+    {
+      "id": "doc_infrastructure",
+      "label": "infrastructure",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_1",
+      "label": "Dado de bootstrap do RBAC s\u00f3 existia dentro de uma migration, nunca em `db/seeds.rb`",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_addroletoadmins",
+      "label": "AddRoleToAdmins",
+      "file_type": "code",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_2",
+      "label": "Job `test` do CI n\u00e3o gerava `app/frontend/routes.js`, quebrando toda p\u00e1gina que o importa",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_3",
+      "label": "Gem de ambiente `:development` quebrava `bundle exec rspec` inteiro em `RAILS_ENV=test`",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_jsroutes",
+      "label": "JsRoutes",
+      "file_type": "code",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_4",
+      "label": "Fonte do sistema ausente quebrava visualmente o espa\u00e7amento entre palavras",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_5",
+      "label": "CI sem `RAILS_MASTER_KEY` pro job de teste",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_6",
+      "label": "CVEs do Rails 8.1.4 (um cr\u00edtico) sinalizados pelo bundler-audit",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_7",
+      "label": "PR do Dependabot sempre falhava no job `test` por falta de `RAILS_MASTER_KEY`",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_8",
+      "label": "Job `test` travava indefinidamente instalando o Chromium, sem nenhum erro no log",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_9",
+      "label": "CVE cr\u00edtico de execu\u00e7\u00e3o remota de c\u00f3digo no Ruby 4.0.9 (CVE-2026-132825)",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_infrastructure_10",
+      "label": "Duas vulnerabilidades no `net-ssh` (depend\u00eancia do Kamal) sinalizadas pelo `bundler-audit`",
+      "file_type": "document",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_1",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_1",
+      "target": "code_schema",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_1",
+      "target": "code_seeds_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_1",
+      "target": "code_addroletoadmins",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_1",
+      "target": "code_admin_rake_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_1",
+      "target": "code_seeds",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_2",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_2",
+      "target": "adr_0018",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_2",
+      "target": "code_two_factors_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_2",
+      "target": "code_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_3",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_3",
+      "target": "code_jsroutes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_3",
+      "target": "code_js_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_3",
+      "target": "code_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_3",
+      "target": "code_environment",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_4",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_5",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_6",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_7",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_7",
+      "target": "adr_0022",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_8",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_9",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_9",
+      "target": "code_deploy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_infrastructure_9",
+      "target": "doc_environment-setup",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_infrastructure",
+      "target": "bug_infrastructure_10",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/infrastructure.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

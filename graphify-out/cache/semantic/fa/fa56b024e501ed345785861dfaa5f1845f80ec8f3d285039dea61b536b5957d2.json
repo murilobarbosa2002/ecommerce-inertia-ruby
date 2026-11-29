@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "code_filedropzone",
+      "label": "FileDropzone",
+      "file_type": "code",
+      "source_file": "docs/contributing/accessibility.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_accessibility",
+      "target": "adr_0028",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/accessibility.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_accessibility",
+      "target": "code_multiselect",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/accessibility.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_accessibility",
+      "target": "code_filedropzone",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/accessibility.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_accessibility",
+      "target": "code_application_html",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/accessibility.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0014",
+      "label": "ADR 0014 pt-BR default locale and I18n content separation",
+      "file_type": "document",
+      "source_file": "docs/adr/0014-i18n-default-locale-and-content-separation.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0014",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0014-i18n-default-locale-and-content-separation.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0014",
+      "target": "c_i18n",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0014-i18n-default-locale-and-content-separation.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

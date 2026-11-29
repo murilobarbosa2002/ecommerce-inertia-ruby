@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0039",
+      "label": "ADR 0039 - Expira\u00e7\u00e3o de sess\u00e3o do admin e \"lembrar de mim\"",
+      "file_type": "document",
+      "source_file": "docs/adr/0039-admin-session-expiration-and-remember-me.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_remember_me",
+      "label": "Admin session expiration and remember me",
+      "file_type": "document",
+      "source_file": "docs/adr/0039-admin-session-expiration-and-remember-me.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0039",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0039-admin-session-expiration-and-remember-me.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0039",
+      "target": "adr_0023",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0039-admin-session-expiration-and-remember-me.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0039",
+      "target": "concept_remember_me",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0039-admin-session-expiration-and-remember-me.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

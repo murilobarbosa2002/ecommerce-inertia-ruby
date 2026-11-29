@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "adr0015",
+      "label": "ADR 0015: Bug tracking and changelog organization",
+      "file_type": "document",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "adr_0015",
+      "label": "ADR 0015 Bug tracking and changelog organization",
+      "file_type": "document",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0015",
+      "target": "adr_0016",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0015",
+      "target": "c_changelog_unreleased",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0015",
+      "target": "c_bugs_readme",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0015",
+      "target": "c_changelog_index",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0015",
+      "target": "c_changelog_readme",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0015-bug-tracking-and-changelog-organization.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

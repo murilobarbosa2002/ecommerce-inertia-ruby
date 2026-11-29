@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "id": "adr0016",
+      "label": "ADR 0016: Changelog root index with release files",
+      "file_type": "document",
+      "source_file": "docs/adr/0016-changelog-root-index-with-release-files.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "adr_0016",
+      "label": "ADR 0016 Changelog root index with release files",
+      "file_type": "document",
+      "source_file": "docs/adr/0016-changelog-root-index-with-release-files.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0016",
+      "target": "adr_0015",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0016-changelog-root-index-with-release-files.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0016",
+      "target": "c_changelog_index",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0016-changelog-root-index-with-release-files.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0016",
+      "target": "c_changelog_readme",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0016-changelog-root-index-with-release-files.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0016",
+      "target": "c_changelog_unreleased",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0016-changelog-root-index-with-release-files.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

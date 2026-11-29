@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0017",
+      "label": "ADR 0017 Motion for component animations",
+      "file_type": "document",
+      "source_file": "docs/adr/0017-motion-for-component-animations.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0017",
+      "target": "AuthLayout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0017-motion-for-component-animations.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0017",
+      "target": "Reveal",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0017-motion-for-component-animations.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0017",
+      "target": "motion_components",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0017-motion-for-component-animations.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0017",
+      "target": "application_css",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0017-motion-for-component-animations.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0017",
+      "target": "c_motion",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0017-motion-for-component-animations.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

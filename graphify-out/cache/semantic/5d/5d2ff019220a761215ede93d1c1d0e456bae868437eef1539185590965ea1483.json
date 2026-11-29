@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0042",
+      "label": "ADR 0042",
+      "file_type": "document",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "doc_0042-owner-role-always-has-every-permission",
+      "label": "ADR 0042 Owner role always has every permission",
+      "file_type": "document",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_0042-owner-role-always-has-every-permission",
+      "target": "adr_0021",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_0042-owner-role-always-has-every-permission",
+      "target": "adr_0041",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_0042-owner-role-always-has-every-permission",
+      "target": "adr_0030",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_0042-owner-role-always-has-every-permission",
+      "target": "code_seeds_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_0042-owner-role-always-has-every-permission",
+      "target": "code_seeds",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0042-owner-role-always-has-every-permission.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

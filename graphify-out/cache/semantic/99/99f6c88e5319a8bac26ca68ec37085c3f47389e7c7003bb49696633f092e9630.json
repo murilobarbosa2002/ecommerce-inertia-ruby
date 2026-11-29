@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "logo_test_fixture_png",
+      "label": "Logo test fixture (1x1 grayscale PNG)",
+      "file_type": "image",
+      "source_file": "spec/fixtures/files/logo.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}
