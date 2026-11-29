@@ -1,6 +1,6 @@
 # Estilo de código e arquitetura
 
-Convenções gerais de código, válidas pro projeto inteiro (backend e frontend) — ver [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o processo de contribuição e o índice completo de convenções.
+Convenções gerais de código, válidas pro projeto inteiro (backend e frontend) — ver [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o processo de contribuição e [`README.md`](README.md) para o índice completo de convenções.
 
 Este projeto segue **Clean Code**, **Clean Architecture** e **SOLID** como baseline obrigatório, não como aspiração (ver `docs/adr/0004-clean-architecture-solid-as-baseline.md`):
 

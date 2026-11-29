@@ -1,6 +1,6 @@
 # Testes
 
-Ver [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o índice completo de convenções.
+Ver [`README.md`](README.md) para o índice completo de convenções.
 
 Todos os tipos de teste são esperados: unitário, integração, system/feature e, eventualmente, e2e. **Teste verde não é o critério de sucesso** — a asserção precisa de fato verificar o comportamento certo (edge cases incluídos), não só "passar". PRs com testes que não falhariam numa regressão real podem ser solicitados a melhorar a cobertura antes do merge.
 

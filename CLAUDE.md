@@ -29,8 +29,8 @@ Instruções para agentes de IA (Claude Code e similares) atuando neste reposit�
 ## Onde encontrar o quê
 
 - O que é o projeto, escopo, stack, decisões fixadas, como rodar: `README.md`.
-- Processo de contribuição (fluxo de PR, git hooks, nome de branch, atribuição de IA): `CONTRIBUTING.md`. Convenções de código por área (Clean Code/Clean Architecture/SOLID, backend, frontend, I18n, acessibilidade, testes, segurança/OWASP) — `docs/contributing/` (índice em `CONTRIBUTING.md`, seção "Convenções de código"); leia o(s) arquivo(s) da área que a mudança toca antes de implementar, e, se uma convenção nova ou um gotcha generalizável surgir no caminho, registre ali (nunca direto num comentário de código de página/componente — `docs/contributing/frontend-conventions.md`).
-- Decisões de arquitetura e o porquê de cada uma: `docs/adr/`.
+- Processo de contribuição (fluxo de PR, git hooks, nome de branch, atribuição de IA): `CONTRIBUTING.md`. Convenções de código por área (Clean Code/Clean Architecture/SOLID, backend, frontend, I18n, acessibilidade, testes, segurança/OWASP) — `docs/contributing/` (índice em `docs/contributing/README.md`; arquivo novo ali entra no índice no mesmo commit); leia o(s) arquivo(s) da área que a mudança toca antes de implementar, e, se uma convenção nova ou um gotcha generalizável surgir no caminho, registre ali (nunca direto num comentário de código de página/componente — `docs/contributing/frontend-conventions.md`).
+- Decisões de arquitetura e o porquê de cada uma: `docs/adr/` — índice com status de cada ADR (vigente ou substituído, e por qual) em `docs/adr/README.md`.
 - Mapa de como código, ADRs, bugs e convenções se conectam: `graphify-out/GRAPH_REPORT.md` (resumo) e `graphify-out/graph.json` (consultável via `graphify query`/`affected`/`explain`/`path`) — ver `docs/contributing/knowledge-graph.md`.
 - Registro detalhado de bugs reais já encontrados (causa raiz, impacto, correção): `docs/bugs/`.
 - O que mudou de versão pra versão, em termos de produto/comportamento: `CHANGELOG.md` (índice) + `docs/changelog/` (detalhe por versão).

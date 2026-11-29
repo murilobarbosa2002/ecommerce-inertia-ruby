@@ -1,6 +1,6 @@
 # Convenções de backend (Ruby/Rails)
 
-Ver [`code-style-and-architecture.md`](code-style-and-architecture.md) para convenções gerais (nomes, valor mágico, comentários) e [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o índice completo.
+Ver [`code-style-and-architecture.md`](code-style-and-architecture.md) para convenções gerais (nomes, valor mágico, comentários) e [`README.md`](README.md) para o índice completo.
 
 - Siga as regras do Rubocop configuradas no projeto (`bundle exec rubocop`).
 - **URL pública de ação de "entrada" (login, verificação de código) nunca usa o `/new` que `resource`/`resources` gera por padrão** — não faz sentido pro usuário final (`/admin/login/new` em vez de `/admin/login`). Use rotas customizadas (`get "login", to: "sessions#new", as: :new_admin_session`) em vez de `resource :session, only: %i[new create destroy]`. **Dentro de `namespace`, `as:` explícito prefixa "admin_" antes do nome dado** (`as: :new_session` vira `admin_new_session`, não `new_admin_session` como o `resource` original gerava) — bug real já encontrado. Pra manter o nome de helper exato que um `resource` geraria, use `scope path: "admin", module: "admin_panel" do ... end` em vez de `namespace`, escrevendo o nome final direto em `as:`.

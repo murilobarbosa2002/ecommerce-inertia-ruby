@@ -15,16 +15,7 @@ Abra uma issue com: passos para reproduzir, comportamento esperado vs. observado
 
 ## Convenções de código
 
-Organizadas por área, pra ficar fácil de achar a regra certa sem precisar ler um documento só gigante — leia a(s) relevante(s) pro que você está mudando antes de abrir o PR:
-
-- [Estilo de código e arquitetura](docs/contributing/code-style-and-architecture.md) — Clean Code/SOLID, nomes, valor mágico, namespace, comentários, tags de pendência (TODO/FIXME).
-- [Backend (Ruby/Rails)](docs/contributing/backend-conventions.md) — roteamento, PaperTrail/auditoria, `db/seeds.rb`, limites de coluna, gotcha de ERB.
-- [Frontend (React/TypeScript)](docs/contributing/frontend-conventions.md) — hierarquia de componente/arquivo, formulário/Radix, TypeScript, tema escuro, React 19/hooks, `js-routes`, flash/Toast.
-- [Internacionalização (I18n)](docs/contributing/i18n.md) — convenção de chave de tradução, backend e frontend.
-- [Acessibilidade](docs/contributing/accessibility.md) — checklist além do que o lint já cobre.
-- [Testes](docs/contributing/testing.md) — convenção por tipo de teste, comandos de verificação local.
-- [Segurança](docs/contributing/security.md) — prática de desenvolvimento (ver [`SECURITY.md`](SECURITY.md) para reportar uma vulnerabilidade).
-- [Grafo de conhecimento (graphify)](docs/contributing/knowledge-graph.md) — consultar o grafo antes de uma mudança não trivial, mantê-lo atualizado depois (automático pra código, `/graphify --update` pra docs).
+Organizadas por área, em [`docs/contributing/`](docs/contributing/) — o índice com o que cada arquivo cobre está em [`docs/contributing/README.md`](docs/contributing/README.md). Leia o(s) relevante(s) pro que você está mudando antes de implementar.
 
 ## Processo de PR
 

@@ -1,6 +1,6 @@
 # Segurança
 
-Ver [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o índice completo de convenções, e [`../../SECURITY.md`](../../SECURITY.md) para como reportar uma vulnerabilidade (este arquivo é sobre prática de desenvolvimento, não sobre o processo de disclosure).
+Ver [`README.md`](README.md) para o índice completo de convenções, e [`../../SECURITY.md`](../../SECURITY.md) para como reportar uma vulnerabilidade (este arquivo é sobre prática de desenvolvimento, não sobre o processo de disclosure).
 
 Segurança é baseline obrigatório, não aspiração, guiado pelo [OWASP Top 10](https://owasp.org/Top10/) (ver `docs/adr/0010-security-practices-as-baseline.md` para o racional completo):
 
