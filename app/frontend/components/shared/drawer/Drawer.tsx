@@ -9,27 +9,13 @@ import SlideFade from "@/components/motion/SlideFade";
 import { type DrawerProps } from "./Drawer.types";
 import { drawerContent, drawerOverlay } from "./Drawer.variants";
 
-// Arrasta pra fechar: offset vertical além de 120px ou um arrasto rápido o
-// suficiente (velocidade > 500px/s), mesmo sem passar dos 120px, fecha —
-// cobre tanto o gesto lento (arrastou bastante) quanto o "flick" rápido
-// (arrastou pouco, mas com intenção clara). Nos dois casos abaixo do
-// limite, dragSnapToOrigin devolve o painel pro lugar sozinho.
 const DISMISS_OFFSET = 120;
 const DISMISS_VELOCITY = 500;
 
-// Extraída e exportada só pra ser testável: simular um gesto de arrastar
-// de verdade (ponteiro + velocidade) via Motion não é algo que jsdom
-// consiga reproduzir de forma confiável — testar a decisão em si,
-// isolada, é o jeito real de cobrir esse comportamento.
 export function shouldDismissOnDrag(offsetY: number, velocityY: number) {
   return offsetY > DISMISS_OFFSET || velocityY > DISMISS_VELOCITY;
 }
 
-// Bottom sheet: painel ancorado na borda inferior, pro caso de detalhe de
-// linha no mobile (DataTable) — sempre fechável (Esc, clique fora, botão,
-// ou arrastando pra baixo, affordance real de bottom sheet no mobile).
-// Mesmo padrão de composição do Dialog (ScaleFade no overlay, aqui
-// SlideFade no conteúdo, entrando de baixo pra cima).
 export default function Drawer({
   open,
   onOpenChange,

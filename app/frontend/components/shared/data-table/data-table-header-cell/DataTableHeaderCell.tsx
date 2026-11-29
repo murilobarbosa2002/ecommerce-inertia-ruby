@@ -3,9 +3,6 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { type DataTableHeaderCellProps } from "./DataTableHeaderCell.types";
 import { dataTableHeaderCell } from "./DataTableHeaderCell.variants";
 
-// aria-sort só faz sentido numa coluna ordenável — "none" sinaliza "dá pra
-// ordenar por aqui, mas não é o critério atual", distinto de omitir o
-// atributo inteiro (coluna que nunca ordena nada).
 export default function DataTableHeaderCell({
   label,
   sortable,

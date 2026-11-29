@@ -8,9 +8,6 @@ import ScaleFade from "@/components/motion/ScaleFade";
 import { type DialogProps } from "./Dialog.types";
 import { dialogContent, dialogOverlay } from "./Dialog.variants";
 
-// Sem onOpenChange: Esc/clique fora ficam bloqueados e não há botão de
-// fechar — pro aviso obrigatório de 2FA, que não pode ser descartado sem
-// resolver o motivo do aviso. Com onOpenChange, vira fechável nos três.
 export default function Dialog({
   open,
   title,

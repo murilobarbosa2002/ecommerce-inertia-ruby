@@ -34,7 +34,6 @@ export default function MultiSelect({
     );
   };
 
-  // Texto visual, não um <label for> de verdade — ver MultiSelectProps.
   return (
     <div>
       <p className="mb-1.5 text-xs font-medium text-fg-muted select-none">

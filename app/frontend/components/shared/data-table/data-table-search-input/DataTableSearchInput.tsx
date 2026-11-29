@@ -4,8 +4,6 @@ import Input from "@/components/shared/input/Input";
 
 import { type DataTableSearchInputProps } from "./DataTableSearchInput.types";
 
-// Parte da DataTable (ADR 0033, sem uso legítimo fora dela) — toda tela com
-// DataTable busca do mesmo jeito, só o placeholder muda por tela.
 export default function DataTableSearchInput({
   value,
   onChange,

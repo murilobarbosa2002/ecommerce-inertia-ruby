@@ -38,8 +38,6 @@ export default function DateRangePicker({
         }}
         classNames={{
           months: "flex",
-          // relative: sem isso os botões de navegação (absolute) não têm
-          // ancestral posicionado por perto e flutuam soltos na viewport.
           month: "relative space-y-2",
           month_caption: "flex h-9 items-center justify-center px-8",
           caption_label: "text-sm font-medium text-fg",
