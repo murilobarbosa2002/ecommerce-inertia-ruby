@@ -4,6 +4,7 @@ import Button from "@/components/shared/button/Button";
 import Checkbox from "@/components/shared/checkbox/Checkbox";
 import Input from "@/components/shared/input/Input";
 import Label from "@/components/shared/label/Label";
+import { label } from "@/components/shared/label/Label.variants";
 
 import { type PasswordGeneratorProps } from "./PasswordGenerator.types";
 import usePasswordGenerator, {
@@ -31,9 +32,9 @@ export default function PasswordGenerator({
   } = usePasswordGenerator(onGenerate);
 
   return (
-    <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-800">
+    <div className="rounded-control border border-line p-4">
       <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-gray-700 select-none dark:text-gray-300">
+        <legend className={label()}>
           {t("shared.passwordGenerator.optionsLabel")}
         </legend>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -109,7 +110,7 @@ export default function PasswordGenerator({
 
       {generatedPassword && (
         <div className="mt-3 flex items-center gap-2">
-          <code className="flex-1 rounded-sm bg-gray-100 px-3 py-2 text-sm break-all text-gray-900 dark:bg-gray-800 dark:text-gray-100">
+          <code className="flex-1 rounded-sm bg-surface-muted px-3 py-2 text-sm break-all text-fg">
             {generatedPassword}
           </code>
           <Button type="button" intent="ghost" onClick={handleCopy}>

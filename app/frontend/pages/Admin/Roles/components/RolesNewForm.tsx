@@ -5,6 +5,7 @@ import Button from "@/components/shared/button/Button";
 import Checkbox from "@/components/shared/checkbox/Checkbox";
 import FormField from "@/components/shared/form-field/FormField";
 import Label from "@/components/shared/label/Label";
+import { label } from "@/components/shared/label/Label.variants";
 
 import { type RolesNewProps } from "../New.types";
 import useRolesNewForm from "../useRolesNewForm";
@@ -31,7 +32,7 @@ export default function RolesNewForm({ permissions }: RolesNewProps) {
       />
 
       <fieldset>
-        <legend className="mb-1.5 text-sm font-medium text-gray-700 select-none dark:text-gray-300">
+        <legend className={label()}>
           {t("admin.roles.new.permissionsLabel")}
         </legend>
         <Controller
