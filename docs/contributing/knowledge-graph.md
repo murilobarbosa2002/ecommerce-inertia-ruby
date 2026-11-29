@@ -1,6 +1,6 @@
 # Grafo de conhecimento (graphify)
 
-Ver [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o índice completo e [`../adr/0043-graphify-knowledge-graph-versioned-in-repo.md`](../adr/0043-graphify-knowledge-graph-versioned-in-repo.md) para o porquê da ferramenta e do que é versionado. Instalação em [`../environment-setup.md`](../environment-setup.md), seção "graphify".
+Ver [`README.md`](README.md) para o índice completo e [`../adr/0043-graphify-knowledge-graph-versioned-in-repo.md`](../adr/0043-graphify-knowledge-graph-versioned-in-repo.md) para o porquê da ferramenta e do que é versionado. Instalação em [`../environment-setup.md`](../environment-setup.md), seção "graphify".
 
 O repositório tem um grafo de conhecimento versionado em `graphify-out/`: `graph.json` (o grafo consultável) e `GRAPH_REPORT.md` (resumo legível — nós mais conectados, conexões entre áreas, pontos frágeis). Código, ADRs, bugs e convenções aparecem como nós ligados entre si.
 

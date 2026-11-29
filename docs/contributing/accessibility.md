@@ -1,6 +1,6 @@
 # Acessibilidade
 
-Ver [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) para o índice completo de convenções.
+Ver [`README.md`](README.md) para o índice completo de convenções.
 
 **HTML sempre semântico.** Use o elemento certo pro que ele representa (`header`, `nav`, `main`, `section`, `article`, `footer`, `button`, `label`, etc.) em vez de `div`/`span` genérico quando existe elemento semântico apropriado — acessibilidade e SEO dependem disso, e SEO é uma feature explícita do painel admin deste projeto.
 

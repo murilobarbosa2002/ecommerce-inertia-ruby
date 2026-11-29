@@ -15,7 +15,7 @@ Um Architecture Decision Record registra uma decisão de arquitetura/produto rel
 
 Isso não é opcional. Antes de criar um novo ADR:
 
-1. Liste `docs/adr/` para ver os números já usados.
+1. Leia `docs/adr/README.md` (índice com número, título e status de todo ADR) e liste `docs/adr/` para ver os números já usados.
 2. Leia o conteúdo completo de cada ADR existente (não só o título) — isso ensina:
    - qual é o próximo número sequencial disponível;
    - decisões já tomadas, para não contradizer ou duplicar uma sem perceber;
@@ -65,4 +65,5 @@ Uma mudança de direção vira um **novo ADR** que referencia o anterior (ex. "I
 
 1. Verifique que o novo ADR está livre de avisos do markdownlint (`.markdownlint.json` do repo — rodar `pnpm dlx markdownlint-cli2 "docs/adr/**/*.md"` ou checar via a extensão do VS Code). Erros comuns já vistos neste projeto: bloco de código sem linguagem (` ```text `/` ```bash `), URL solta sem colchetes, tabela com separador `|---|---|` em vez de `| --- | --- |`.
 2. Se o ADR documentar algo que muda uma afirmação em `README.md` ou `CONTRIBUTING.md` (ex. uma nova decisão fixada), atualize esses arquivos também — não deixe-os divergentes do ADR mais recente.
-3. Não commite/abra PR sozinho — devolva o arquivo criado para revisão, seguindo o fluxo normal de git descrito em `CONTRIBUTING.md` (branch próprio, commit em português no padrão Commitizen, PR).
+3. **Adicione a linha do ADR novo na tabela de `docs/adr/README.md` no mesmo commit** — e, se ele substitui (todo ou em parte) um ADR antigo, atualize também o Status desse ADR antigo no arquivo dele e na linha dele da tabela. `spec/docs/indexes_spec.rb` falha se um ADR existir sem linha no índice. Antes de marcar um ADR antigo como substituído, confirme no texto dele que ele de fato decidiu o que está sendo revertido — uma prática informal que nunca esteve num ADR não é substituição de ADR.
+4. Não commite/abra PR sozinho — devolva o arquivo criado para revisão, seguindo o fluxo normal de git descrito em `CONTRIBUTING.md` (branch próprio, commit em português no padrão Commitizen, PR).
