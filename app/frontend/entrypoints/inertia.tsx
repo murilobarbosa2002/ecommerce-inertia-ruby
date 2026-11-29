@@ -1,5 +1,6 @@
 import { createInertiaApp } from "@inertiajs/react";
 
+import MotionProvider from "@/components/motion/MotionProvider";
 import "@/i18n";
 
 void createInertiaApp({
@@ -10,6 +11,10 @@ void createInertiaApp({
   title: (title) => title || "Ecommerce Inertia Ruby",
 
   strictMode: true,
+
+  withApp(app) {
+    return <MotionProvider>{app}</MotionProvider>;
+  },
 
   defaults: {
     form: {
