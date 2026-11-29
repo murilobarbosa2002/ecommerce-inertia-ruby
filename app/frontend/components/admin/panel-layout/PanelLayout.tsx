@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { Head, router, usePage } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
@@ -7,9 +7,11 @@ import Sidebar from "@/components/admin/sidebar/Sidebar";
 import Topbar from "@/components/admin/topbar/Topbar";
 import UserMenu from "@/components/admin/user-menu/UserMenu";
 import Link from "@/components/shared/link/Link";
+import SkipLink from "@/components/shared/skip-link/SkipLink";
 import ThemeToggle from "@/components/shared/theme-toggle/ThemeToggle";
 import Toast, { ToastProvider } from "@/components/shared/toast/Toast";
 import adminNavigation from "@/config/adminNavigation";
+import useFocusOnPageChange from "@/hooks/useFocusOnPageChange";
 import useSidebarState from "@/hooks/useSidebarState";
 import filterNavigation from "@/lib/navigation/filterNavigation";
 import findActiveNavItem from "@/lib/navigation/findActiveNavItem";
@@ -19,6 +21,8 @@ import {
   new_admin_two_factor_path,
 } from "@/routes";
 import { type FlashData, type SharedProps } from "@/types";
+
+const MAIN_CONTENT_ID = "main-content";
 
 const TWO_FACTOR_SETUP_PAGES = [
   "Admin/TwoFactor/New",
@@ -51,6 +55,8 @@ export default function PanelLayout({
     store,
   } = pageProps;
   const { collapsed, toggleCollapsed } = useSidebarState();
+  const mainRef = useRef<HTMLElement>(null);
+  useFocusOnPageChange(mainRef);
 
   const [noticeToast, setNoticeToast] = useState<string | null>(null);
   const [alertToast, setAlertToast] = useState<string | null>(null);
@@ -97,6 +103,7 @@ export default function PanelLayout({
     <ToastProvider>
       <div className="min-h-screen bg-canvas text-fg lg:flex">
         <Head title={title} />
+        <SkipLink targetId={MAIN_CONTENT_ID} />
 
         <Sidebar
           sections={sections}
@@ -133,7 +140,12 @@ export default function PanelLayout({
             />
           </Topbar>
 
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+          <main
+            id={MAIN_CONTENT_ID}
+            ref={mainRef}
+            tabIndex={-1}
+            className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 lg:px-8"
+          >
             {children}
           </main>
         </div>

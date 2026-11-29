@@ -54,6 +54,9 @@ export const ptBR = {
     toast: {
       close: "Fechar",
     },
+    skipLink: {
+      label: "Pular para o conteúdo",
+    },
     pagination: {
       previous: "Anterior",
       next: "Próxima",
