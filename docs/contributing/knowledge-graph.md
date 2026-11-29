@@ -6,7 +6,7 @@ O repositório tem um grafo de conhecimento versionado em `graphify-out/`: `grap
 
 ## Antes de uma mudança não trivial: consulte o grafo
 
-Use o grafo para descobrir o que a mudança atinge antes de ler arquivo por arquivo:
+Use o grafo para descobrir o que a mudança atinge antes de ler arquivo por arquivo. **Agente de IA usa as ferramentas do MCP server `graphify`** (`docs/adr/0044`: `affected`, `query_graph`, `get_neighbors`, `shortest_path`, `get_node`, `god_nodes`) — mesmas consultas abaixo, sem montar comando de shell. No terminal (uso humano, ou se o MCP não estiver conectado):
 
 ```bash
 graphify affected "app/frontend/components/shared/data-table/DataTable.tsx"  # o que depende desse arquivo (impacto)
@@ -27,6 +27,13 @@ O grafo aponta onde olhar; a confirmação é sempre no código/ADR em si. Em di
 - **Editar um doc deixa a versão antiga dele no cache** (a chave é o hash do conteúdo). Entradas que não batem com nenhum arquivo atual são removidas com `prune_semantic_cache` do pacote `graphify.cache`, passando os hashes (`file_hash`) de todos os arquivos detectados — nunca só dos docs, porque nós semânticos atribuídos a um arquivo de código (ex. um bug que cita um spec) ficam guardados na chave desse arquivo.
 - **`graphify-out/` fica fora de todo formatador/linter** (`.prettierignore`, `.markdownlint-cli2.jsonc`) — é saída gerada, nunca editada à mão, e o formato dela é o da ferramenta. Gotcha real: o `pre-commit` adiciona o grafo depois do lint-staged, então o lint local nunca o via, e só o CI reprovava (`prettier --check` no `graph.json`, markdownlint no `GRAPH_REPORT.md`).
 - **Sem graphify instalado**: o `pre-commit` avisa e segue. O próximo commit feito numa máquina com a ferramenta atualiza o grafo.
+
+## O que o grafo não cobre
+
+O grafo tem todos os ADRs, todas as docs e todo o código Ruby e TypeScript, mas tem duas lacunas conhecidas, por limitação da própria ferramenta. Não assuma que uma resposta do grafo inclui o que está abaixo — nesses casos, leia o arquivo direto.
+
+- **Arquivos que o graphify não lê** (formato fora das listas fixas da ferramenta, sem opção de incluir extensões extras): as views `.erb` (`app/views/layouts/application.html.erb`, incluindo o script inline de tema, os templates de e-mail e `app/views/pwa/manifest.json.erb`), `Gemfile`, `Rakefile`, `Dockerfile`, `config.ru` e os hooks em `.husky/`. Vazios (`.keep`), exemplos (`.sample`) e credenciais ficam de fora de propósito.
+- **Código entra só pela estrutura** (classes, métodos, imports, chamadas) — nenhum arquivo de código passa por extração semântica, só os docs e imagens. Por isso, **DSL do Rails não vira conexão**: associações (`has_many`, `belongs_to`), `validates`, `before_action` e o mapeamento de `config/routes.rb` para os controllers não aparecem no grafo. Ex.: `Role` tem `has_many :permissions`, mas no grafo não se liga a `Permission`. Chamada de método comum, sim (`RolesController#create` → `Role`).
 
 ## Conflito em `graph.json`
 

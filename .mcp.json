@@ -35,6 +35,10 @@
     "tidewave": {
       "type": "http",
       "url": "http://localhost:3000/tidewave/mcp"
+    },
+    "graphify": {
+      "command": "python3",
+      "args": ["-m", "graphify.serve", "graphify-out/graph.json"]
     }
   }
 }
