@@ -24,6 +24,7 @@ Organizadas por área, pra ficar fácil de achar a regra certa sem precisar ler 
 - [Acessibilidade](docs/contributing/accessibility.md) — checklist além do que o lint já cobre.
 - [Testes](docs/contributing/testing.md) — convenção por tipo de teste, comandos de verificação local.
 - [Segurança](docs/contributing/security.md) — prática de desenvolvimento (ver [`SECURITY.md`](SECURITY.md) para reportar uma vulnerabilidade).
+- [Grafo de conhecimento (graphify)](docs/contributing/knowledge-graph.md) — consultar o grafo antes de uma mudança não trivial, mantê-lo atualizado depois (automático pra código, `/graphify --update` pra docs).
 
 ## Processo de PR
 
@@ -41,7 +42,7 @@ Organizadas por área, pra ficar fácil de achar a regra certa sem precisar ler 
 
 Husky gerencia os hooks de git, ativados automaticamente por `pnpm install` (script `prepare` do `package.json`) — sem passo manual.
 
-- **`pre-commit`** (`.husky/pre-commit`): roda [lint-staged](https://github.com/lint-staged/lint-staged) (`lint-staged.config.mjs`) — ESLint + Prettier nos arquivos `.ts`/`.tsx`/`.js`/`.jsx` staged, Prettier em `.json`/`.css`/`.yml`/`.yaml`, Rubocop (`-a`, autocorreção segura) em `.rb`. Só toca o que está staged, rápido por natureza.
+- **`pre-commit`** (`.husky/pre-commit`): roda [lint-staged](https://github.com/lint-staged/lint-staged) (`lint-staged.config.mjs`) — ESLint + Prettier nos arquivos `.ts`/`.tsx`/`.js`/`.jsx` staged, Prettier em `.json`/`.css`/`.yml`/`.yaml`, Rubocop (`-a`, autocorreção segura) em `.rb`. Só toca o que está staged, rápido por natureza. Em seguida, se o graphify estiver instalado, atualiza o grafo de conhecimento e adiciona `graphify-out/graph.json`/`GRAPH_REPORT.md` ao commit (uns 6 s; sem graphify, só avisa e segue — ver [`docs/contributing/knowledge-graph.md`](docs/contributing/knowledge-graph.md)).
 - **`commit-msg`** (`.husky/commit-msg`): roda [commitlint](https://commitlint.js.org/) (`commitlint.config.mjs`, estende `@commitlint/config-conventional`) validando o padrão Conventional Commits do passo 2 acima, e em seguida o bloqueio de atribuição de IA (ver "Sem atribuição de IA" abaixo).
 - **`pre-push`** (`.husky/pre-push`): roda a suíte completa (`bundle exec rspec` e `pnpm test`) — intencionalmente mais pesado que o pre-commit, só roda ao empurrar pra um remoto, não a cada commit local.
 

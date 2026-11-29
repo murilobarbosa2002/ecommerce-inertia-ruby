@@ -1,0 +1,587 @@
+{
+  "nodes": [
+    {
+      "id": "doc_audit-logging",
+      "label": "audit-logging",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_1",
+      "label": "Exigir `change_reason` em todo update do `Admin` quebrava ~35 specs de servi\u00e7os internos",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_changereasonrequired",
+      "label": "ChangeReasonRequired",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_2",
+      "label": "PaperTrail falhava com `Psych::DisallowedClass` ao reverter uma vers\u00e3o",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_bigdecimal",
+      "label": "BigDecimal",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_3",
+      "label": "Logout do admin n\u00e3o gerava evento de auditoria",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_adminsession",
+      "label": "AdminSession",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_sessionscontroller",
+      "label": "SessionsController",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_4",
+      "label": "`login_failed` reusado entre login normal e reautentica\u00e7\u00e3o pra desativar 2FA",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_twofactorscontroller",
+      "label": "TwoFactorsController",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_recordfailedloginattempt",
+      "label": "RecordFailedLoginAttempt",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_5",
+      "label": "`login_succeeded` disparado antes da conclus\u00e3o real do login com 2FA pendente",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_twofactorauthenticationscontroller",
+      "label": "TwoFactorAuthenticationsController",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_6",
+      "label": "Trocar o papel de um admin n\u00e3o gerava nenhum registro de auditoria",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_adminscontroller",
+      "label": "AdminsController",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_7",
+      "label": "Revogar permiss\u00e3o de um papel n\u00e3o deixava rastro, e conceder perdia o motivo",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_rolepermission",
+      "label": "RolePermission",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "bug_audit-logging_8",
+      "label": "`performed_by_admin` ficava sempre nulo em `password_verified`/`account_unlocked`",
+      "file_type": "document",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_authenticatewithpassword",
+      "label": "AuthenticateWithPassword",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_recordauditevent",
+      "label": "RecordAuditEvent",
+      "file_type": "code",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_1",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_1",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_1",
+      "target": "code_changereasonrequired",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_1",
+      "target": "code_auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_1",
+      "target": "code_admin_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_2",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_2",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_2",
+      "target": "code_bigdecimal",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_2",
+      "target": "code_paper_trail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_3",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_3",
+      "target": "code_auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_3",
+      "target": "code_adminsession",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_3",
+      "target": "code_sessionscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_4",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_4",
+      "target": "code_twofactorscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_4",
+      "target": "code_recordfailedloginattempt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_4",
+      "target": "code_auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_4",
+      "target": "doc_two-factor-authentication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_5",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_5",
+      "target": "code_twofactorauthenticationscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_5",
+      "target": "code_adminsession",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_5",
+      "target": "code_sessionscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_6",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_6",
+      "target": "adr_0021",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_6",
+      "target": "code_adminscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_6",
+      "target": "code_admins_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_6",
+      "target": "code_change_reason_required",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_6",
+      "target": "code_auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_7",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_7",
+      "target": "code_role_permission",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_7",
+      "target": "code_rolepermission",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_7",
+      "target": "code_roles_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_7",
+      "target": "code_role",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_audit-logging",
+      "target": "bug_audit-logging_8",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_8",
+      "target": "code_authenticatewithpassword",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_8",
+      "target": "code_sessionscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_8",
+      "target": "code_recordauditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_8",
+      "target": "code_authenticate_with_password_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_8",
+      "target": "code_auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "bug_audit-logging_8",
+      "target": "code_adminsession",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/bugs/audit-logging.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {
+      "id": "adr0010",
+      "label": "ADR 0010: Security practices as baseline",
+      "file_type": "document",
+      "source_file": "docs/adr/0010-security-practices-as-baseline.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr0010",
+      "target": "contributing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0010-security-practices-as-baseline.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

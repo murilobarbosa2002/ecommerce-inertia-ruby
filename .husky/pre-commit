@@ -1,1 +1,15 @@
 pnpm exec lint-staged
+
+graphify_bin=$(command -v graphify || true)
+[ -z "$graphify_bin" ] && [ -x "$HOME/.local/bin/graphify" ] && graphify_bin="$HOME/.local/bin/graphify"
+
+if [ -z "$graphify_bin" ]; then
+  echo "graphify não instalado: grafo de conhecimento não atualizado (docs/contributing/knowledge-graph.md)"
+  exit 0
+fi
+
+if "$graphify_bin" update . --force >/dev/null 2>&1; then
+  git add graphify-out/graph.json graphify-out/GRAPH_REPORT.md
+else
+  echo "graphify update falhou: commit segue, mas rode 'graphify update .' manualmente"
+fi

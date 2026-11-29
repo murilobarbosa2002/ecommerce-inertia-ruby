@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_paper_trail",
+      "label": "paper_trail",
+      "file_type": "code",
+      "source_file": "config/initializers/paper_trail.rb",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "adr0009",
+      "label": "ADR 0009: pnpm as Node package manager",
+      "file_type": "document",
+      "source_file": "docs/adr/0009-pnpm-as-node-package-manager.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr0009",
+      "target": "contributing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0009-pnpm-as-node-package-manager.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr0009",
+      "target": "readme",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0009-pnpm-as-node-package-manager.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr0009",
+      "target": "environment_setup",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0009-pnpm-as-node-package-manager.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr0009",
+      "target": "pnpm",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0009-pnpm-as-node-package-manager.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

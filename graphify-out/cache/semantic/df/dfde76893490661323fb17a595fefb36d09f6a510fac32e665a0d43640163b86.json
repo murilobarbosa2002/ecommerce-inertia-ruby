@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "file_not_an_image",
+      "label": "not_an_image fixture",
+      "file_type": "code",
+      "source_file": "spec/fixtures/files/not_an_image.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

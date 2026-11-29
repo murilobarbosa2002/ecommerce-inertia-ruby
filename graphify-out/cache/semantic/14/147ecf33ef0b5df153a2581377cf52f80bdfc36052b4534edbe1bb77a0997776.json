@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "no_ai_wf",
+      "label": "no-ai-attribution.yml",
+      "file_type": "document",
+      "source_file": ".github/workflows/no-ai-attribution.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

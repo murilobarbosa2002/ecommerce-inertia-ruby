@@ -8,6 +8,9 @@ db/
 pnpm-lock.yaml
 Gemfile.lock
 
+# Saída gerada pelo graphify (docs/adr/0043), nunca editada à mão.
+graphify-out/
+
 # Markdown é formatado/lintado pelo markdownlint (.markdownlint.json), não pelo Prettier.
 *.md
 

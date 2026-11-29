@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {
+      "id": "adr0005",
+      "label": "ADR 0005: Native WSL dev environment (no Docker)",
+      "file_type": "document",
+      "source_file": "docs/adr/0005-native-wsl-dev-environment.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr0005",
+      "target": "docker",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0005-native-wsl-dev-environment.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

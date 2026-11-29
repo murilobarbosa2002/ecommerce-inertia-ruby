@@ -1,0 +1,128 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0021",
+      "label": "ADR 0021 RBAC role and permission model",
+      "file_type": "document",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "adr_0021",
+      "label": "ADR 0021",
+      "file_type": "document",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0021",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "AdminPanel_Authentication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "AdminPanel_Authorization",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "AdminPanel_BaseController",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "Admin",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "Role",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "Permission",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "authorization",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "c_bugs_infra",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0021",
+      "target": "c_rbac",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "Role",
+      "target": "Permission",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0021-rbac-role-and-permission-model.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

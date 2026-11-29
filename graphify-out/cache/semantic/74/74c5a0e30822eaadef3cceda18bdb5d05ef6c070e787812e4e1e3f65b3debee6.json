@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_deploy",
+      "label": "deploy",
+      "file_type": "code",
+      "source_file": "config/deploy.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_authenticate_with_password_spec",
+      "label": "authenticate_with_password_spec",
+      "file_type": "code",
+      "source_file": "spec/services/admin_authentication/authenticate_with_password_spec.rb",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

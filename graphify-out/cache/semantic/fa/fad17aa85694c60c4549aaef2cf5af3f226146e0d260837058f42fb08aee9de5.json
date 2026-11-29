@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0038",
+      "label": "ADR 0038 - Tela de auditoria completa e m\u00f3dulo compartilhado de tipo de evento",
+      "file_type": "document",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_auditEventTypes",
+      "label": "auditEventTypes",
+      "file_type": "code",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_getAuditEventDescription",
+      "label": "getAuditEventDescription",
+      "file_type": "code",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_useAuditEventFilters",
+      "label": "useAuditEventFilters",
+      "file_type": "code",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0038",
+      "target": "adr_0029",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0038",
+      "target": "code_auditEventTypes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0038",
+      "target": "code_getAuditEventDescription",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0038",
+      "target": "code_useAuditEventFilters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0038-audit-events-screen-shared-event-type-module.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "code_i18next_d",
+      "label": "i18next.d",
+      "file_type": "code",
+      "source_file": "app/frontend/types/i18next.d.ts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

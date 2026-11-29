@@ -1,0 +1,137 @@
+{
+  "nodes": [
+    {
+      "id": "adr_0023",
+      "label": "ADR 0023 Require two-factor enforcement",
+      "file_type": "document",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "adr_0023",
+      "label": "ADR 0023",
+      "file_type": "document",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "adr_0023",
+      "target": "adr_0010",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "adr_0013",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "adr_0040",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "AdminPanel_Authentication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "AdminPanel_Authorization",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "AdminPanel_BaseController",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "AdminPanel_RequireTwoFactor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "AdminPanel_TwoFactorsController",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "Admin",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "PanelLayout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "adr_0023",
+      "target": "Dialog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "AdminPanel_RequireTwoFactor",
+      "target": "AdminPanel_BaseController",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "source_file": "docs/adr/0023-require-two-factor-enforcement.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

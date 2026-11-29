@@ -1,0 +1,510 @@
+{
+  "nodes": [
+    {
+      "id": "frontend_conv",
+      "label": "frontend-conventions",
+      "file_type": "document",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "doc_frontend-conventions",
+      "label": "frontend-conventions",
+      "file_type": "document",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_radixalertdialog",
+      "label": "RadixAlertDialog",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_cardfooter",
+      "label": "CardFooter",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_animatepresence",
+      "label": "AnimatePresence",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_formfield",
+      "label": "FormField",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_staggeritem",
+      "label": "StaggerItem",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_cardbody",
+      "label": "CardBody",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_confirmdialog",
+      "label": "ConfirmDialog",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_staggergroup",
+      "label": "StaggerGroup",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_cardheader",
+      "label": "CardHeader",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_radixdialog",
+      "label": "RadixDialog",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "code_filelist",
+      "label": "FileList",
+      "file_type": "code",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0018",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0026",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0035",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0027",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0012",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0032",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0020",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0034",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0025",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0031",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0019",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0029",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0017",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "adr_0033",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_adminnavigation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_radixalertdialog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_cardfooter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_animatepresence",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_formfield",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_usetheme",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_staggeritem",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_cardbody",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_passwordgenerator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_quickactions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_application_html",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_confirmdialog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_adminscontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_staggergroup",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_authlayout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_sidebaritem",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_tokens_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_cardheader",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_radixdialog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_filedropzone",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_fielderror",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_panellayout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "code_filelist",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "doc_code-structure",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "doc_frontend-conventions",
+      "target": "doc_testing-and-tooling",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/contributing/frontend-conventions.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}
