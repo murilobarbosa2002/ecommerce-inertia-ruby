@@ -585,3 +585,33 @@ O parágrafo da descrição ganhou `wrap-anywhere` (`overflow-wrap: anywhere`), 
 ### Verificação
 
 `spec/system/admin_responsive_layout_spec.rb` percorre 10 telas a 320px com dados longos e falha se alguma tiver rolagem horizontal — vermelho com o código antigo, verde com a correção. O levantamento completo depois da correção: 0 ocorrências em 78 combinações de tela e largura.
+
+## Busca da DataTable fazia uma requisição e empilhava uma entrada de histórico por tecla
+
+- **Data:** 2026-11-29
+- **Severidade:** média
+- **PR:** #116
+
+### O que aconteceu
+
+Na busca das listas de Admins, Papéis e Auditoria, cada tecla digitada disparava uma requisição ao servidor e criava uma entrada nova no histórico do navegador. Digitar "maria" gerava 5 requisições e 5 entradas; o "voltar" desfazia a busca letra por letra (`?search=mari`, `?search=mar`, ...) em vez de sair dela.
+
+### Causa raiz
+
+`useDataTable#changeSearch` chamava `router.reload` direto a cada mudança do campo, sem nenhum intervalo de espera, e com o comportamento padrão de visita do Inertia, que empilha uma entrada de histórico por visita.
+
+### Como foi encontrado
+
+Testando foco e histórico no navegador real durante a Fase F (o "voltar" depois de uma busca não saía da página), e confirmado no levantamento de responsividade lendo o `useDataTable`.
+
+### Impacto
+
+Uma requisição ao servidor por tecla nas três listas do painel (carga desnecessária, e respostas fora de ordem possíveis em conexão lenta), e o botão "voltar" do navegador praticamente inútil depois de qualquer busca.
+
+### Correção
+
+`useDataTable` espera 300ms sem digitação antes de buscar (`SEARCH_DEBOUNCE_MS`) — o campo continua atualizando na hora — e a requisição de busca usa `replace: true` (opção de visita do Inertia v3), substituindo a entrada atual do histórico. Ordenação, página e filtros continuam empilhando. Qualquer recarga cancela uma busca ainda pendente, pra uma troca de página logo depois de digitar não ser desfeita pela busca atrasada; desmontar também cancela.
+
+### Verificação
+
+Testes de unidade com relógio simulado (uma requisição com o texto final; `replace` só na busca; troca de página com busca pendente; desmontar), vermelhos com o código antigo. No navegador real, digitando "maria" na lista de Admins: antes, 5 requisições e 5 entradas no histórico, e o "voltar" ia pra `?search=mari`; depois, 1 requisição, 0 entradas novas, e o "voltar" sai da busca.
