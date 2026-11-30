@@ -31,7 +31,7 @@ O desenho foi validado num protótipo navegável, mantido fora do repositório. 
 | Movimento | `components/motion/*` (`Reveal`, `ScaleFade`, `SlideFade`, `StaggerGroup`, `GradientBackdrop`, `MotionProvider`) sobre a biblioteca Motion (`docs/adr/0017`). |
 | Shell | `components/admin/*`: sidebar recolhível, topbar, menu do usuário, breadcrumbs, `PageHeader`, `StatCard`, `ActivityFeed`, `QuickActions`; navegação como dado (`docs/adr/0034`). |
 | Tema | `useTheme` e `ThemeToggle` por classe `.dark`, com script inline anti-flash (`docs/adr/0020`). |
-| Fonte | Inter hospedada via `@fontsource-variable/inter`. |
+| Fonte | Geist e Geist Mono hospedadas via `@fontsource-variable` (PR-01). |
 | Rolagem | Utilitário `themed-scrollbar` com regras mortas no Chromium moderno e página sem barra temática. |
 
 ## 3. Visão geral das fases
@@ -49,6 +49,13 @@ Fase 7  Verificação e encerramento  ── PR-27
 
 Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primitivos da fase 1; a fase 3 usa a fase 2; as telas (fase 5) usam as fases 2 e 3; o fundo (fase 4) pode andar em paralelo a partir do fim da fase 1, mas só entra no `PanelLayout` depois da fase 3. Os PRs 15 a 18 não bloqueiam as telas.
 
+### Progresso
+
+| PR | Estado |
+| --- | --- |
+| PR-00 | Concluído (#120) |
+| PR-01 | Em revisão (#126) |
+
 ## 4. Fases e PRs
 
 Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (mais de um dia e meio, ou mexe em backend).
@@ -63,7 +70,7 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 
 | PR | Branch | Escopo e arquivos principais | Testes | Tam. |
 | --- | --- | --- | --- | --- |
-| PR-01 | `feat/geist-fonts` | Hospedar Geist e Geist Mono, definir `--font-sans` e `--font-mono` e o utilitário de números tabulares, remover a Inter, atualizar a convenção de fonte em `frontend-conventions.md`. | Teste de CSS (família de fonte e carregamento); verificação no navegador de que as fontes carregam e do fallback. | P |
+| PR-01 | `feat/geist-fonts` | Hospedar Geist e Geist Mono, definir `--font-sans` e `--font-mono`, remover a Inter, atualizar a convenção de fonte em `frontend-conventions.md`. Os números tabulares usam o utilitário `tabular-nums` do próprio Tailwind, sem criar utilitário novo. | Teste de CSS (família de fonte e carregamento); verificação no navegador de que as fontes carregam e do fallback. | P |
 | PR-01B | `feat/design-system-gallery` | **Galeria de design**: tela viva dentro do painel, só em desenvolvimento e teste, com tokens (cores dos dois temas com a razão de contraste calculada, tipografia, raios, sombras), componentes e efeitos com todas as variantes e estados, controles de tema e de movimento reduzido e o registro por onde cada PR seguinte adiciona a sua entrada. Rota própria, só em desenvolvimento e teste, sem Storybook (`docs/adr/0049`). | Teste de fumaça que renderiza cada entrada do registro sem erro, rota inexistente em produção, acessibilidade básica da própria tela. | M |
 | PR-02 | `fix/global-themed-scrollbar` | Barra de rolagem temática global por `@supports` (`DESIGN.md`, seção 11); remover as regras mortas de `themed-scrollbar`; entrada em `docs/bugs/code-structure.md` e na convenção. | Teste de CSS (nenhuma regra mistura `scrollbar-width` com `::-webkit-scrollbar`); captura nos dois temas. | P |
 | PR-03A | `feat/motion-surface-primitives` | Primitivos em `components/motion/`: superfície com brilho e borda que seguem o cursor, inclinação 3D, botão magnético e brilho varrendo. | Movimento reduzido (sem transformação), cleanup de listeners, snapshot do DOM. | M |

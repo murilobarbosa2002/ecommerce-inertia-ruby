@@ -90,3 +90,4 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Números gerais e atalhos do dashboard, e a barra de busca/filtros da tela de auditoria completa, ganham entrada animada.
 - Tela de perfil (abas de 2FA/trocar senha) e tela de configurações da loja ganham entrada animada.
 - Paleta do painel admin renovada: tema escuro quase preto e tema claro neutro, com um único acento violeta; contraste de texto e de bordas de campo conferido por teste nos dois temas. Raios e sombras dos cartões e das janelas foram atualizados e as cores de sucesso, alerta e perigo do tema claro ficaram mais escuras para manter a legibilidade.
+- Tipografia do painel trocada para Geist (interface) e Geist Mono (identificadores, números e rótulos técnicos), hospedadas pelo próprio projeto, sem depender de fonte do sistema nem de serviço externo.

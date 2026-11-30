@@ -220,7 +220,7 @@ Superfícies de vidro (seção 6) mudam o fundo real atrás do texto. A conta ac
 ## 4. Tipografia
 
 - **Geist** para interface e **Geist Mono** para tudo que é técnico: identificadores, chaves de permissão, IPs, horários, números, rótulos de coluna, atalhos de teclado.
-- As fontes são **hospedadas pelo projeto** (nunca carregadas de CDN), conforme `docs/contributing/frontend-conventions.md`. Trocar Inter por Geist exige ADR.
+- As fontes são **hospedadas pelo projeto** (nunca carregadas de CDN), conforme `docs/contributing/frontend-conventions.md`. A troca da Inter pela Geist está registrada em `docs/adr/0046` e feita (PR-01 do plano).
 - Números em métricas, tabelas e contadores usam algarismos tabulares (`font-feature-settings: "tnum"`) para alinhar.
 
 | Papel | Tamanho / linha | Peso | Observação |
@@ -451,7 +451,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 | Peça do desenho | Onde vive / vai viver |
 | --- | --- |
 | Tokens de cor, raio, sombra | `app/frontend/styles/tokens.css` (paleta e escala deste documento, `surface-strong` e `field` novos) e `app/frontend/test/styles/tokens.test.ts` |
-| Fontes Geist | Hospedadas localmente em `app/frontend/entrypoints/application.css` (registrar em ADR) |
+| Fontes Geist | Hospedadas localmente via `@fontsource-variable/geist` e `geist-mono`, em `app/frontend/entrypoints/application.css` (`docs/adr/0046`) |
 | Shell, sidebar, barra superior | `components/admin/panel-layout`, `sidebar`, `topbar`, `user-menu`, `breadcrumbs` (dados de navegação em `config/adminNavigation.ts`, `docs/adr/0034`) |
 | PageHeader (3 variantes) | `components/admin/page-header` |
 | Componentes compartilhados | `components/shared/*` (botão, campo, tag, tabela, drawer, diálogo, popover, abas...) |
