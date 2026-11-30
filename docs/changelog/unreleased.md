@@ -54,6 +54,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Tooltips (ex. os da sidebar recolhida) passam a ter animação de entrada/saída, igual a popover e modal.
 - Confirmar a senha ou desbloquear a própria conta (etapas intermediárias do login) passam a registrar o próprio admin como quem realizou a ação no log de auditoria (antes ficava sempre em branco, mesmo sendo sempre auto-serviço).
 - Um admin sem a autenticação de dois fatores ativa deixa de conseguir ver qualquer tela do painel além do dashboard e do próprio perfil (antes, só não conseguia fazer ações — a visualização de outras telas, com dado real, não era bloqueada).
+- Borda dos campos de formulário (texto, seleção, caixa de seleção, horário, múltipla escolha e envio de arquivo) agora atinge o contraste mínimo de 3:1 nos temas claro e escuro, ficando visível para quem tem baixa visão.
 
 ## Alterado
 
@@ -88,3 +89,4 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Telas de criar/editar admin e criar/editar papel ganham o mesmo cabeçalho de destaque, visual de cartão e entrada animada do resto do painel.
 - Números gerais e atalhos do dashboard, e a barra de busca/filtros da tela de auditoria completa, ganham entrada animada.
 - Tela de perfil (abas de 2FA/trocar senha) e tela de configurações da loja ganham entrada animada.
+- Paleta do painel admin renovada: tema escuro quase preto e tema claro neutro, com um único acento violeta; contraste de texto e de bordas de campo conferido por teste nos dois temas. Raios e sombras dos cartões e das janelas foram atualizados e as cores de sucesso, alerta e perigo do tema claro ficaram mais escuras para manter a legibilidade.

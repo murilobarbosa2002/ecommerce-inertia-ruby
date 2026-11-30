@@ -46,7 +46,7 @@ export default function MultiSelect({
             id={id}
             type="button"
             aria-label={`${label}: ${summaryText}`}
-            className="flex w-full items-center justify-between gap-2 rounded-control border border-line-strong bg-surface px-3 py-2 text-sm text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="flex w-full items-center justify-between gap-2 rounded-control border border-field bg-surface px-3 py-2 text-sm text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <span className="truncate" aria-hidden="true">
               {summaryText}
@@ -70,7 +70,7 @@ export default function MultiSelect({
             onChange={(event) => {
               setSearch(event.target.value);
             }}
-            className="w-full rounded-control border border-line-strong bg-surface py-1.5 pr-2 pl-8 text-sm text-fg outline-none placeholder:text-fg-subtle focus:ring-2 focus:ring-focus-ring"
+            className="w-full rounded-control border border-field bg-surface py-1.5 pr-2 pl-8 text-sm text-fg outline-none placeholder:text-fg-subtle focus:ring-2 focus:ring-focus-ring"
           />
         </div>
 

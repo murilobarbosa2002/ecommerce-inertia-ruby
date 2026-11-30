@@ -37,7 +37,7 @@ export default function TimeInput({
         <button
           id={id}
           type="button"
-          className="flex w-full items-center justify-between gap-2 rounded-control border border-line-strong bg-surface px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+          className="flex w-full items-center justify-between gap-2 rounded-control border border-field bg-surface px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <span className={value ? "text-fg" : "text-fg-subtle"}>
             {value || placeholder}

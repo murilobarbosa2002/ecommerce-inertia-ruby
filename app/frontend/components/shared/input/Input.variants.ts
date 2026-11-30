@@ -8,7 +8,7 @@ export const input = tv({
   // dark: repetido. focus-visible:ring-2 ring-focus-ring é o mesmo
   // tratamento de foco já usado em MultiSelect/Button, não o glow de
   // ring-4/10 do design antigo.
-  base: "block w-full rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-fg shadow-sm transition-colors placeholder:text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring [&::-webkit-search-cancel-button]:appearance-none",
+  base: "block w-full rounded-control border border-field bg-surface px-3.5 py-2.5 text-sm text-fg shadow-sm transition-colors placeholder:text-fg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring [&::-webkit-search-cancel-button]:appearance-none",
   variants: {
     // border-danger-solid, não danger-text: é a borda em si (indicador de
     // estado de UI, WCAG 1.4.11, mínimo 3:1), não texto — danger-solid é o

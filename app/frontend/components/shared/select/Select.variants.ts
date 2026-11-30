@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const selectTrigger = tv({
-  base: "flex w-full items-center justify-between gap-2 rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-fg shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
+  base: "flex w-full items-center justify-between gap-2 rounded-control border border-field bg-surface px-3.5 py-2.5 text-sm text-fg shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
 });
 
 export const selectValue = tv({

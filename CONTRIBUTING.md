@@ -5,7 +5,7 @@ Obrigado pelo interesse em contribuir com este template open source de e-commerc
 ## Antes de abrir um PR
 
 1. Leia o [`README.md`](README.md) para entender o que é o projeto, e os ADRs em [`docs/adr/`](docs/adr/) para as decisões de arquitetura já fixadas e seus porquês.
-2. Leia as convenções de código em [`docs/contributing/`](docs/contributing/) (índice abaixo) — todo código novo precisa seguir Clean Code, Clean Architecture e SOLID como baseline, não como aspiração (ver `docs/adr/0004-clean-architecture-solid-as-baseline.md`).
+2. Leia as convenções de código em [`docs/contributing/`](docs/contributing/) (índice abaixo) — todo código novo precisa seguir Clean Code, Clean Architecture e SOLID como baseline, não como aspiração (ver `docs/adr/0004-clean-architecture-solid-as-baseline.md`). Para qualquer mudança visual no painel admin, leia também [`DESIGN.md`](DESIGN.md), a especificação oficial do visual e da interação (`docs/adr/0046`).
 3. Para mudanças com impacto arquitetural (nova dependência estrutural, mudança de como camadas se relacionam, etc.), proponha ou já inclua um ADR em `docs/adr/` explicando o porquê — veja `docs/adr/0001-record-architecture-decisions.md`.
 4. Abra uma issue descrevendo o problema/proposta antes de começar um trabalho grande, para alinhar escopo e abordagem.
 

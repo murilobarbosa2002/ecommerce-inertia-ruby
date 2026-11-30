@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito
+Aceito; a paleta, a escala e a lista de tokens foram substituídas por [0046](0046-admin-design-system-and-design-md.md). A arquitetura em duas camadas (escalas cruas e tokens semânticos), o teste de contraste e a regra de usar token em vez de cor fixa continuam valendo.
 
 ## Contexto
 
