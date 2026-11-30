@@ -615,3 +615,33 @@ Uma requisição ao servidor por tecla nas três listas do painel (carga desnece
 ### Verificação
 
 Testes de unidade com relógio simulado (uma requisição com o texto final; `replace` só na busca; troca de página com busca pendente; desmontar), vermelhos com o código antigo. No navegador real, digitando "maria" na lista de Admins: antes, 5 requisições e 5 entradas no histórico, e o "voltar" ia pra `?search=mari`; depois, 1 requisição, 0 entradas novas, e o "voltar" sai da busca.
+
+## Barra de rolagem temática só valia em quatro contêineres e tinha regras mortas no Chromium
+
+- **Data:** 2026-11-30
+- **Severidade:** baixa
+- **PR:** #128
+
+### O que aconteceu
+
+A página e a maioria das áreas roláveis do painel mostravam a barra de rolagem padrão do sistema operacional, clara e grossa no tema escuro. Só o popover, o campo de hora e a seleção múltipla tinham a barra temática, e nem nesses ela tinha o desenho previsto: a espessura e o formato do `::-webkit-scrollbar` não apareciam.
+
+### Causa raiz
+
+O utilitário `themed-scrollbar` (em `tokens.css`) declarava `scrollbar-width` e `scrollbar-color` junto com `::-webkit-scrollbar` no mesmo elemento. No Chromium atual (a partir da versão 121), declarar `scrollbar-width` ou `scrollbar-color` desliga o estilo `::-webkit-scrollbar`, então metade das regras era morta. Além disso, o utilitário era uma classe opcional: cada contêiner com `overflow` precisava lembrar de usá-la, e a página (o `html`) nunca usou.
+
+### Como foi encontrado
+
+Na revisão visual do protótipo do redesenho, medindo a largura da barra no navegador: com só `::-webkit-scrollbar { width: 12px }` a barra tinha 12px; somando `scrollbar-width: thin`, caía para 10px e o estilo do WebKit era ignorado.
+
+### Impacto
+
+Barra nativa destoando do tema escuro na página e na maior parte das áreas com rolagem, e uma barra temática inconsistente nos quatro lugares em que a classe estava aplicada.
+
+### Correção
+
+`styles/scrollbar.css` aplica a barra à árvore inteira: `::-webkit-scrollbar` (12px, polegar arredondado com 3px de respiro, sem trilho nem botões) dentro de `@supports selector(::-webkit-scrollbar)`, e `scrollbar-width: thin` com `scrollbar-color` apenas em `@supports not selector(::-webkit-scrollbar)` (Firefox). As cores vêm dos tokens `--scrollbar-thumb`, `--scrollbar-thumb-hover` e `--scrollbar-thumb-active` nos dois temas. O utilitário `themed-scrollbar` e as quatro classes que o usavam foram removidos.
+
+### Verificação
+
+Teste de CSS (`test/styles/scrollbar.test.ts`): as duas formas ficam em ramos de `@supports` excludentes, nenhum outro arquivo do frontend declara `scrollbar-width`, `scrollbar-color`, `::-webkit-scrollbar` ou `themed-scrollbar`, e o polegar tem contraste de 3:1 contra o fundo nos dois temas. Vermelho ao misturar `scrollbar-width` no ramo do WebKit e ao reduzir a opacidade do polegar escuro; verde depois de restaurar. No navegador real, a barra da página mede 12px nos dois temas, com o polegar arredondado e o respiro de 3px.

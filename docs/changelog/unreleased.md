@@ -56,6 +56,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Confirmar a senha ou desbloquear a própria conta (etapas intermediárias do login) passam a registrar o próprio admin como quem realizou a ação no log de auditoria (antes ficava sempre em branco, mesmo sendo sempre auto-serviço).
 - Um admin sem a autenticação de dois fatores ativa deixa de conseguir ver qualquer tela do painel além do dashboard e do próprio perfil (antes, só não conseguia fazer ações — a visualização de outras telas, com dado real, não era bloqueada).
 - Borda dos campos de formulário (texto, seleção, caixa de seleção, horário, múltipla escolha e envio de arquivo) agora atinge o contraste mínimo de 3:1 nos temas claro e escuro, ficando visível para quem tem baixa visão.
+- Barra de rolagem do painel unificada: fina, arredondada e sem trilho, nos dois temas, em toda área rolável (página, popovers, listas e seletores), com o acento ao passar o mouse e ao arrastar. Antes, só alguns contêineres tinham a barra temática, e a página usava a do sistema.
 
 ## Alterado
 

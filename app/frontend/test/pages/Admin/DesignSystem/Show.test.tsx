@@ -18,30 +18,42 @@ vi.mock("@inertiajs/react", () => ({
   }),
 }));
 
+// O primeiro import da galeria transforma as 17 entradas; sob a suíte inteira
+// isso passa do limite padrão de 5s do Vitest.
+const GALLERY_LOAD_TIMEOUT = 20000;
+
 describe("Admin/DesignSystem/Show", () => {
-  it("mostra uma entrada na galeria para cada item do registro", async () => {
-    render(<DesignSystemShow />);
+  it(
+    "mostra uma entrada na galeria para cada item do registro",
+    async () => {
+      render(<DesignSystemShow />);
 
-    const headings = await screen.findAllByRole(
-      "heading",
-      { level: 3 },
-      { timeout: 10000 },
-    );
+      const headings = await screen.findAllByRole(
+        "heading",
+        { level: 3 },
+        { timeout: GALLERY_LOAD_TIMEOUT },
+      );
 
-    expect(headings).toHaveLength(designSystemEntries.length);
-  });
+      expect(headings).toHaveLength(designSystemEntries.length);
+    },
+    GALLERY_LOAD_TIMEOUT,
+  );
 
-  it("alterna a opção de reduzir movimento", async () => {
-    const user = userEvent.setup();
-    render(<DesignSystemShow />);
+  it(
+    "alterna a opção de reduzir movimento",
+    async () => {
+      const user = userEvent.setup();
+      render(<DesignSystemShow />);
 
-    const checkbox = await screen.findByRole(
-      "checkbox",
-      { name: /simular movimento reduzido/i },
-      { timeout: 10000 },
-    );
-    await user.click(checkbox);
+      const checkbox = await screen.findByRole(
+        "checkbox",
+        { name: /simular movimento reduzido/i },
+        { timeout: GALLERY_LOAD_TIMEOUT },
+      );
+      await user.click(checkbox);
 
-    expect(checkbox).toBeChecked();
-  });
+      expect(checkbox).toBeChecked();
+    },
+    GALLERY_LOAD_TIMEOUT,
+  );
 });

@@ -15,6 +15,7 @@ export default defineConfig({
     // fonts.test.ts, o de application.css e dos pacotes de fonte.
     css: {
       include: [
+        /styles\/scrollbar\.css/,
         /styles\/tokens\.css/,
         /entrypoints\/application\.css/,
         /@fontsource-variable\/geist(-mono)?\/index\.css/,

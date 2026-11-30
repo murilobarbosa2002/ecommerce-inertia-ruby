@@ -47,7 +47,7 @@ export default function TimeInput({
       }
     >
       <div className="flex max-h-48 gap-2">
-        <div className="themed-scrollbar flex-1 overflow-y-auto pr-1.5 pb-1.5">
+        <div className="flex-1 overflow-y-auto pr-1.5 pb-1.5">
           {HOURS.map((option) => (
             <button
               key={option}
@@ -65,7 +65,7 @@ export default function TimeInput({
             </button>
           ))}
         </div>
-        <div className="themed-scrollbar flex-1 overflow-y-auto pr-1.5 pb-1.5">
+        <div className="flex-1 overflow-y-auto pr-1.5 pb-1.5">
           {MINUTES.map((option) => (
             <button
               key={option}

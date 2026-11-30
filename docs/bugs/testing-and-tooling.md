@@ -451,3 +451,33 @@ Só testes, sem efeito no app. Mas qualquer system spec novo com login poderia q
 ### Verificação
 
 Reproduzido com o suporte antigo rodando um request spec antes dos system specs (`rspec spec/requests/admin/sessions_spec.rb spec/system --order defined`): 23 exemplos, 3 falhas. Com a correção: 23 exemplos, 0 falhas; suíte completa verde.
+
+## Teste da galeria de design estourava o limite de 5s só na suíte completa
+
+- **Data:** 2026-11-30
+- **Severidade:** baixa
+- **PR:** #128
+
+### O que aconteceu
+
+O teste da página da galeria de design passava sozinho e no CI do PR que o criou, mas falhava de forma intermitente (cerca de duas em três execuções) ao rodar a suíte inteira do Vitest localmente, com `Test timed out in 5000ms`.
+
+### Causa raiz
+
+A galeria é carregada com `lazy()`. O primeiro import transforma as 17 entradas, e com todos os arquivos de teste rodando em paralelo isso passou dos 5s padrão do Vitest. O `findAllByRole` já tinha `timeout: 10000`, mas esse timeout é da busca; o limite do teste em si continuava 5s e matava o teste antes.
+
+### Como foi encontrado
+
+Ao rodar `pnpm test` completo durante o PR da barra de rolagem global: o mesmo teste, sem nenhuma mudança relacionada, falhou em duas de três execuções seguidas.
+
+### Impacto
+
+Teste intermitente, que bloquearia o `pre-push` e o CI de forma imprevisível.
+
+### Correção
+
+Os dois testes que esperam a galeria passam o timeout também como último argumento do `it` (`GALLERY_LOAD_TIMEOUT`, 20s), igual ao do `findBy`. A pegadinha ficou registrada em `docs/contributing/testing.md`.
+
+### Verificação
+
+Quatro execuções seguidas de `pnpm test` completo, todas com 615 testes passando (antes: duas falhas em três). O teste sozinho nunca reproduziu o problema.
