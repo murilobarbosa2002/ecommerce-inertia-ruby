@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import ThemeToggle from "@/components/shared/theme-toggle/ThemeToggle";
 
@@ -35,5 +35,41 @@ describe("ThemeToggle", () => {
     expect(
       screen.getByRole("button", { name: "Ativar tema claro" }),
     ).toBeInTheDocument();
+  });
+
+  it("marca o botão para a troca de tema achar a origem do efeito", () => {
+    render(<ThemeToggle />);
+
+    expect(screen.getByRole("button")).toHaveAttribute("data-theme-toggle");
+  });
+
+  it("passa o centro do botão como origem da revelação circular", async () => {
+    const start = vi.fn((callback: () => void) => {
+      callback();
+      return { ready: Promise.resolve(), finished: Promise.resolve() };
+    });
+    Object.assign(document, { startViewTransition: start });
+    const animate = vi.fn();
+    Element.prototype.animate = animate as never;
+    const user = userEvent.setup();
+    render(<ThemeToggle />);
+    const button = screen.getByRole("button");
+    button.getBoundingClientRect = () =>
+      ({ left: 100, top: 20, width: 40, height: 40 }) as DOMRect;
+
+    await user.click(button);
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(animate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        clipPath: expect.arrayContaining([
+          "circle(0px at 120px 40px)",
+        ]) as unknown,
+      }),
+      expect.anything(),
+    );
+
+    Reflect.deleteProperty(document, "startViewTransition");
   });
 });

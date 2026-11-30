@@ -2,6 +2,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import useTheme from "@/hooks/useTheme";
+import { centerOf } from "@/lib/theme/themeTransition";
 
 import { themeToggle } from "./ThemeToggle.variants";
 
@@ -12,7 +13,10 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      data-theme-toggle=""
+      onClick={(event) => {
+        toggleTheme(centerOf(event.currentTarget));
+      }}
       aria-label={
         theme === "dark"
           ? t("shared.themeToggle.switchToLight")

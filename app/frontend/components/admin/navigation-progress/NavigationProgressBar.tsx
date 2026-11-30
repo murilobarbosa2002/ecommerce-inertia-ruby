@@ -13,7 +13,7 @@ export default function NavigationProgressBar({
     <div
       aria-hidden="true"
       data-progress={visible ? "visible" : "hidden"}
-      className={`pointer-events-none inset-x-0 top-0 z-60 h-[3px] transition-opacity duration-200 ${placement === "viewport" ? "fixed" : "absolute"} ${visible ? "opacity-100" : "opacity-0"}`}
+      className={`pointer-events-none inset-x-0 top-0 z-60 h-0.75 transition-opacity duration-200 ${placement === "viewport" ? "fixed" : "absolute"} ${visible ? "opacity-100" : "opacity-0"}`}
     >
       <div
         data-progress-fill=""

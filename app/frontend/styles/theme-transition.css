@@ -1,0 +1,50 @@
+/* Regras de ::view-transition-* da troca de tema (DESIGN.md, seção 9), todas
+   num lugar só. O círculo e o anel são animados em JavaScript
+   (lib/theme/themeTransition.ts); aqui só se desliga o fundido padrão do
+   navegador para o tema novo aparecer inteiro dentro do círculo. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@property --theme-ring-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Anel de luz do acento que acompanha a borda do círculo: um elemento de tela
+   inteira, com nome de transição próprio, desenhado em torno de --theme-ring-r
+   e posicionado por --theme-ring-x/y (escritas por themeTransition.ts). */
+.theme-ring {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  view-transition-name: theme-ring;
+  background: radial-gradient(
+    circle at var(--theme-ring-x, 50%) var(--theme-ring-y, 50%),
+    transparent calc(var(--theme-ring-r) - 28px),
+    color-mix(in srgb, var(--accent) 35%, transparent)
+      calc(var(--theme-ring-r) - 3px),
+    var(--accent) calc(var(--theme-ring-r) - 2px),
+    var(--accent) var(--theme-ring-r),
+    transparent calc(var(--theme-ring-r) + 1px)
+  );
+}
+
+::view-transition-old(theme-ring) {
+  display: none;
+}
+
+::view-transition-new(theme-ring) {
+  animation: none;
+}
