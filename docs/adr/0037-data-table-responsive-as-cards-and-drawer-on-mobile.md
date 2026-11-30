@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito
+Aceito. A parte que mantinha o desktop como tabela simples foi substituída por `docs/adr/0051`. O restante (cartões e Drawer de baixo no mobile, `rowActions` por contexto, as duas representações no DOM) continua vigente.
 
 ## Contexto
 

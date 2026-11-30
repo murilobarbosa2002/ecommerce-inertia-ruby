@@ -211,3 +211,33 @@ Novo token `field` (borda de campo e de controle) em `tokens.css`, com 3,94:1 no
 ### Verificação
 
 `tokens.test.ts` exige 3:1 para `field` sobre `canvas`, `surface` e `surface-muted` e confirma que `line-strong` não atinge esse mínimo; `fieldBorder.test.ts` lê o código dos seis controles e falha se algum voltar a usar `border-line-strong`. Os dois foram confirmados vermelhos quebrando a implementação de propósito (`field` escurecido e `Input` de volta a `line-strong`) e verdes depois de restaurar.
+
+## Drawer de detalhe da tabela não devolvia o foco a quem o abriu
+
+- **Data:** 2026-11-30
+- **Severidade:** média
+- **PR:** #139
+
+### O que aconteceu
+
+Ao fechar o Drawer de detalhe de uma linha da `DataTable` (Esc, botão de fechar ou clique fora), o foco ia para o `<body>` em vez de voltar ao cartão ou à linha que o abriu. Quem navega por teclado ou leitor de tela perdia a posição na lista e tinha de percorrer a página de novo desde o início.
+
+### Causa raiz
+
+O Radix `Dialog` devolve o foco ao `Dialog.Trigger` ao fechar, e só a ele. O `Drawer` da `DataTable` é aberto por um estado (`useRowDrawer`) a partir de um clique no cartão ou na linha, sem nenhum `Dialog.Trigger`, então não havia para onde o Radix devolver o foco.
+
+### Como foi encontrado
+
+Escrevendo o teste do detalhe ao clicar na linha (ADR 0051): o teste "Esc fecha o detalhe e devolve o foco à linha" falhou com o foco no `<body>`, e o mesmo valia para o cartão do celular, que existia desde o ADR 0037.
+
+### Impacto
+
+Todas as listas que usam `DataTable` (Admins, Papéis, Auditoria), no celular desde o ADR 0037, falhavam no critério WCAG 2.4.3 (ordem do foco) ao fechar o detalhe.
+
+### Correção
+
+`useRowDrawer` guarda o elemento que abriu o Drawer (a linha ou o cartão) e `restoreFocus` o devolve em `onCloseAutoFocus`, nova prop do `Drawer` repassada ao `Dialog.Content`. Se o elemento saiu do DOM (a lista recarregou), o foco fica onde o Radix o deixar.
+
+### Verificação
+
+Testes de `DataTable` para a linha do desktop e para o cartão do mobile, vermelhos sem o `onCloseAutoFocus` e verdes com ele; system spec `spec/system/admin_data_table_detail_spec.rb` no Chromium real (Esc devolve o foco à linha de Admins).

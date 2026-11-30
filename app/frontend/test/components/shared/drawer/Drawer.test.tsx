@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import Drawer, { shouldDismissOnDrag } from "@/components/shared/drawer/Drawer";
 
@@ -72,6 +72,99 @@ describe("Drawer", () => {
 
     it("não fecha exatamente nos limites (> estrito, não >=)", () => {
       expect(shouldDismissOnDrag(120, 500)).toBe(false);
+    });
+  });
+
+  describe("posicionamento", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    function mockViewport(desktop: boolean) {
+      // eslint-disable-next-line @typescript-eslint/no-empty-function -- stub
+      const noop = (): void => {};
+      vi.spyOn(window, "matchMedia").mockImplementation(
+        (query: string): MediaQueryList => ({
+          matches: desktop && query === "(min-width: 1024px)",
+          media: query,
+          onchange: null,
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- MediaQueryList exige, mesmo deprecated
+          addListener: noop,
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- MediaQueryList exige, mesmo deprecated
+          removeListener: noop,
+          addEventListener: noop,
+          removeEventListener: noop,
+          dispatchEvent: () => false,
+        }),
+      );
+    }
+
+    it("no desktop é um painel lateral de 400px, à direita, sem a alça de arrasto", () => {
+      mockViewport(true);
+      render(
+        <Drawer open title="Ana" onOpenChange={vi.fn()}>
+          <p>Detalhe</p>
+        </Drawer>,
+      );
+
+      const panel = screen.getByRole("dialog");
+      expect(panel).toHaveAttribute("data-drawer-placement", "side");
+      expect(panel).toHaveClass("w-[400px]", "right-0", "inset-y-0");
+      expect(panel.querySelector(".bg-line-strong")).toBeNull();
+    });
+
+    it("no celular é a folha de baixo, com a alça de arrasto", () => {
+      mockViewport(false);
+      render(
+        <Drawer open title="Ana" onOpenChange={vi.fn()}>
+          <p>Detalhe</p>
+        </Drawer>,
+      );
+
+      const panel = screen.getByRole("dialog");
+      expect(panel).toHaveAttribute("data-drawer-placement", "bottom");
+      expect(panel).toHaveClass("bottom-0", "inset-x-0");
+      expect(panel.querySelector(".bg-line-strong")).not.toBeNull();
+    });
+
+    it("usa vidro nos dois posicionamentos", () => {
+      mockViewport(true);
+      render(
+        <Drawer open title="Ana" onOpenChange={vi.fn()}>
+          <p>Detalhe</p>
+        </Drawer>,
+      );
+
+      expect(screen.getByRole("dialog")).toHaveClass("glass-surface");
+    });
+  });
+
+  it("chama onCloseAutoFocus ao fechar, para quem abriu devolver o foco", async () => {
+    const onCloseAutoFocus = vi.fn();
+    const { rerender } = render(
+      <Drawer
+        open
+        title="Ana"
+        onOpenChange={vi.fn()}
+        onCloseAutoFocus={onCloseAutoFocus}
+      >
+        <p>Detalhe</p>
+      </Drawer>,
+    );
+
+    rerender(
+      <Drawer
+        open={false}
+        title="Ana"
+        onOpenChange={vi.fn()}
+        onCloseAutoFocus={onCloseAutoFocus}
+      >
+        <p>Detalhe</p>
+      </Drawer>,
+    );
+
+    await vi.waitFor(() => {
+      expect(onCloseAutoFocus).toHaveBeenCalled();
     });
   });
 });

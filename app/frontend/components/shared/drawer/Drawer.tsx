@@ -5,10 +5,13 @@ import { useTranslation } from "react-i18next";
 
 import ScaleFade from "@/components/motion/ScaleFade";
 import SlideFade from "@/components/motion/SlideFade";
+import useMediaQuery from "@/hooks/useMediaQuery";
 
 import { type DrawerProps } from "./Drawer.types";
 import { drawerContent, drawerOverlay } from "./Drawer.variants";
 
+const SIDE_DRAWER_QUERY = "(min-width: 1024px)";
+const SIDE_TRAVEL = 400;
 const DISMISS_OFFSET = 120;
 const DISMISS_VELOCITY = 500;
 
@@ -21,8 +24,10 @@ export default function Drawer({
   onOpenChange,
   title,
   children,
+  onCloseAutoFocus,
 }: DrawerProps) {
   const { t } = useTranslation();
+  const side = useMediaQuery(SIDE_DRAWER_QUERY);
 
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -36,25 +41,44 @@ export default function Drawer({
               asChild
               forceMount
               aria-describedby={undefined}
+              onCloseAutoFocus={onCloseAutoFocus}
             >
               <SlideFade
-                direction="up"
-                duration={0.2}
-                className={drawerContent()}
-                drag="y"
-                dragConstraints={{ top: 0 }}
-                dragElastic={{ top: 0, bottom: 0.5 }}
-                dragSnapToOrigin
-                onDragEnd={(_event, info) => {
-                  if (shouldDismissOnDrag(info.offset.y, info.velocity.y)) {
-                    onOpenChange(false);
-                  }
-                }}
+                direction={side ? "left" : "up"}
+                duration={side ? 0.5 : 0.2}
+                distance={side ? SIDE_TRAVEL : undefined}
+                data-drawer-placement={side ? "side" : "bottom"}
+                className={drawerContent({
+                  placement: side ? "side" : "bottom",
+                })}
+                {...(side
+                  ? {}
+                  : {
+                      drag: "y" as const,
+                      dragConstraints: { top: 0 },
+                      dragElastic: { top: 0, bottom: 0.5 },
+                      dragSnapToOrigin: true,
+                      onDragEnd: (
+                        _event: unknown,
+                        info: {
+                          offset: { y: number };
+                          velocity: { y: number };
+                        },
+                      ) => {
+                        if (
+                          shouldDismissOnDrag(info.offset.y, info.velocity.y)
+                        ) {
+                          onOpenChange(false);
+                        }
+                      },
+                    })}
               >
-                <div
-                  className="mx-auto mb-4 h-1.5 w-10 shrink-0 rounded-full bg-line-strong"
-                  aria-hidden="true"
-                />
+                {!side && (
+                  <div
+                    className="mx-auto mb-4 h-1.5 w-10 shrink-0 rounded-full bg-line-strong"
+                    aria-hidden="true"
+                  />
+                )}
                 <div className="mb-4 flex items-center justify-between gap-4">
                   <RadixDialog.Title className="truncate text-base font-semibold text-fg">
                     {title}

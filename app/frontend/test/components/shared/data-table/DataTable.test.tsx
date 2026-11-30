@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -212,6 +212,28 @@ describe("DataTable", () => {
     expect(within(drawer).queryByText("E-mail")).not.toBeInTheDocument();
   });
 
+  it("fechar o Drawer aberto por um cartão do mobile devolve o foco ao cartão", async () => {
+    const user = userEvent.setup();
+    render(
+      <DataTable
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.id}
+        emptyTitle="Nenhum admin"
+      />,
+    );
+    const card = screen.getByRole("button", { name: "ana@example.com owner" });
+
+    await user.click(card);
+    await screen.findByRole("dialog");
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+    expect(card).toHaveFocus();
+  });
+
   it("mostra rowActions na tabela (desktop) e dentro do Drawer (mobile), avisando o context de cada um", async () => {
     const user = userEvent.setup();
     render(
@@ -242,5 +264,114 @@ describe("DataTable", () => {
         name: "Editar ana@example.com (drawer)",
       }),
     ).toBeInTheDocument();
+  });
+
+  describe("detalhe ao clicar na linha (desktop)", () => {
+    function renderTable(
+      extra: Partial<Parameters<typeof DataTable<Row>>[0]> = {},
+    ) {
+      return render(
+        <DataTable
+          columns={columns}
+          rows={rows}
+          getRowKey={(row) => row.id}
+          emptyTitle="Nenhum admin"
+          {...extra}
+        />,
+      );
+    }
+
+    function firstRow() {
+      return within(desktopTable()).getAllByRole("row")[1];
+    }
+
+    it("a linha é focável e anuncia que abre um diálogo", () => {
+      renderTable();
+
+      expect(firstRow()).toHaveAttribute("tabindex", "0");
+      expect(firstRow()).toHaveAttribute("aria-haspopup", "dialog");
+    });
+
+    it("clicar na linha abre o detalhe com as colunas que não são o título", async () => {
+      const user = userEvent.setup();
+      renderTable();
+
+      await user.click(within(firstRow()).getByText("ana@example.com"));
+
+      const drawer = await screen.findByRole("dialog");
+      expect(
+        within(drawer).getByRole("heading", { name: "ana@example.com" }),
+      ).toBeInTheDocument();
+      expect(within(drawer).getByText("Papel")).toBeInTheDocument();
+    });
+
+    it("Enter e espaço na linha focada abrem o detalhe", async () => {
+      const user = userEvent.setup();
+      renderTable();
+
+      firstRow().focus();
+      await user.keyboard("{Enter}");
+      expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    });
+
+    it("a linha aberta fica marcada como selecionada enquanto o detalhe está aberto", async () => {
+      const user = userEvent.setup();
+      const { container } = renderTable();
+      expect(firstRow()).toHaveAttribute("data-selected", "false");
+
+      await user.click(within(firstRow()).getByText("ana@example.com"));
+      await screen.findByRole("dialog");
+
+      const bodyRows = container.querySelectorAll("tbody tr");
+      expect(bodyRows[0]).toHaveAttribute("data-selected", "true");
+      expect(bodyRows[1]).toHaveAttribute("data-selected", "false");
+    });
+
+    it("clicar numa ação da linha não abre o detalhe", async () => {
+      const user = userEvent.setup();
+      const onEdit = vi.fn();
+      renderTable({
+        rowActions: (_row, context) =>
+          context === "table" ? (
+            <button type="button" onClick={onEdit}>
+              Editar
+            </button>
+          ) : null,
+      });
+
+      await user.click(
+        within(firstRow()).getByRole("button", { name: "Editar" }),
+      );
+
+      expect(onEdit).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    it("Esc fecha o detalhe e devolve o foco à linha", async () => {
+      const user = userEvent.setup();
+      renderTable();
+      await user.click(within(firstRow()).getByText("ana@example.com"));
+      await screen.findByRole("dialog");
+
+      await user.keyboard("{Escape}");
+
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).toBeNull();
+      });
+      expect(firstRow()).toHaveFocus();
+    });
+
+    it("o cabeçalho é mono em maiúsculas e a linha tem 48px, com a seta que avança", () => {
+      const { container } = renderTable();
+
+      expect(
+        within(desktopTable()).getAllByRole("columnheader")[0],
+      ).toHaveClass("font-mono", "uppercase");
+      expect(firstRow()).toHaveClass("h-12", "cursor-pointer");
+      expect(container.querySelector("tbody svg")).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+    });
   });
 });

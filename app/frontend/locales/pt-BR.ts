@@ -47,6 +47,9 @@ export const ptBR = {
         "Por segurança, toda conta admin precisa ter a autenticação de dois fatores ativa. Configure agora pra continuar usando o painel.",
       twoFactorRequiredButton: "Configurar agora",
     },
+    dataTable: {
+      detailColumn: "Abrir detalhes",
+    },
     dialog: {
       close: "Fechar",
     },

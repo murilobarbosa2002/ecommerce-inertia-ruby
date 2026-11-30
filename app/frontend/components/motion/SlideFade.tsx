@@ -4,13 +4,21 @@ export type SlideFadeDirection = "up" | "down" | "left" | "right";
 
 const DISTANCE = 24;
 
-const directionOffset: Record<SlideFadeDirection, { x?: number; y?: number }> =
-  {
-    up: { y: DISTANCE },
-    down: { y: -DISTANCE },
-    left: { x: DISTANCE },
-    right: { x: -DISTANCE },
-  };
+function offsetFor(
+  direction: SlideFadeDirection,
+  distance: number,
+): { x?: number; y?: number } {
+  switch (direction) {
+    case "up":
+      return { y: distance };
+    case "down":
+      return { y: -distance };
+    case "left":
+      return { x: distance };
+    case "right":
+      return { x: -distance };
+  }
+}
 
 // Irmão do ScaleFade (fade+escala) — aqui é fade+deslocamento, pro caso de
 // painel ancorado numa borda da tela (ex. o Drawer de detalhe no mobile,
@@ -20,14 +28,16 @@ const directionOffset: Record<SlideFadeDirection, { x?: number; y?: number }> =
 export default function SlideFade({
   direction = "up",
   duration = 0.2,
+  distance = DISTANCE,
   ref,
   ...props
 }: HTMLMotionProps<"div"> & {
   direction?: SlideFadeDirection;
   duration?: number;
+  distance?: number;
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const offset = shouldReduceMotion ? {} : directionOffset[direction];
+  const offset = shouldReduceMotion ? {} : offsetFor(direction, distance);
 
   return (
     <motion.div

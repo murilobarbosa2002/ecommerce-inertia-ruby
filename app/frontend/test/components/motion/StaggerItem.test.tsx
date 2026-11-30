@@ -143,4 +143,26 @@ describe("StaggerItem", () => {
     expect(variants.hidden).toEqual({ opacity: 0, y: 0 });
     expect(variants.show.transition.duration).toBe(0);
   });
+
+  it("repassa tabIndex, handlers e atributos aria/data ao elemento", () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <StaggerItem
+        as="li"
+        tabIndex={0}
+        onClick={onClick}
+        attributes={{ "aria-haspopup": "dialog", "data-selected": true }}
+      >
+        item
+      </StaggerItem>,
+    );
+    const item = container.querySelector("li");
+
+    item?.click();
+
+    expect(item).toHaveAttribute("tabindex", "0");
+    expect(item).toHaveAttribute("aria-haspopup", "dialog");
+    expect(item).toHaveAttribute("data-selected", "true");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
 });

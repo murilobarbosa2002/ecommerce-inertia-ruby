@@ -65,7 +65,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-06B | Concluído (#135) |
 | PR-07 | Concluído (#136) |
 | PR-08 | Concluído (#137) |
-| PR-09 | Em revisão |
+| PR-09 | Concluído (#138) |
+| PR-10 | Em revisão |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
@@ -176,7 +177,7 @@ Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-featu
 | Fundo 3D nas telas de acesso (primeira carga, página pública) | PR-19 e PR-15 | Pode começar com fundo estático nessas telas. |
 | Onde guardar a preferência de desativar atalhos (navegador ou conta) | PR-17 | Conta exige coluna e endpoint; navegador é mais simples. |
 | Fixar qualquer tela como atalho do dashboard | PR-21 | Hoje o catálogo só tem ações de criação. |
-| Drawer de detalhe no desktop altera o contrato da `DataTable` | PR-10 | Decidir se vira ADR novo ou aditivo ao 0037. |
+| Drawer de detalhe no desktop altera o contrato da `DataTable` | PR-10 | Decidido: toda `DataTable` abre o drawer lateral no desktop, como no protótipo; ADR 0051 substitui a parte do 0037 sobre o desktop. |
 
 ## 7. Riscos e mitigação
 

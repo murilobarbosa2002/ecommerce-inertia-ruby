@@ -42,6 +42,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Cartões, popovers, menus, diálogos e a gaveta com superfície de vidro: translúcida, com desfoque do que está atrás e a cor sólida de antes onde o navegador não suporta o efeito. O fundo desfocado também aparece atrás de diálogos e da gaveta.
 - Chip de filtro para as listas: tracejado quando não há filtro, sólido com ponto e contagem quando há; abre um popover de opções marcáveis com "Limpar", que fecha com Esc ou clique fora, devolve o foco ao chip e vira uma gaveta no celular. Ainda disponível só na galeria de design; as listas passam a usá-lo nas próximas etapas.
 - Seções de formulário em cartão de vidro (título e explicação à esquerda, campos à direita) e uma barra de salvar no fim do formulário que mostra "Alterações não salvas" ou "Tudo salvo", oferece Descartar e nunca cobre o último campo. O diálogo de confirmação também ganhou o vidro, e o aviso (toast) some em 2,8 s enquanto o erro fica 6 s na tela.
+- Nas listas do painel, clicar numa linha (ou focar e apertar Enter) abre o detalhe num painel lateral de 400 px, com o fundo desfocado e o conteúdo entrando em etapas; no celular continua a folha de baixo. A linha aberta fica destacada, o cabeçalho da tabela virou mono em maiúsculas e a linha ganha uma barra de acento e uma seta ao passar o mouse.
 
 ## Corrigido
 
@@ -66,6 +67,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Um admin sem a autenticação de dois fatores ativa deixa de conseguir ver qualquer tela do painel além do dashboard e do próprio perfil (antes, só não conseguia fazer ações — a visualização de outras telas, com dado real, não era bloqueada).
 - Borda dos campos de formulário (texto, seleção, caixa de seleção, horário, múltipla escolha e envio de arquivo) agora atinge o contraste mínimo de 3:1 nos temas claro e escuro, ficando visível para quem tem baixa visão.
 - Barra de rolagem do painel unificada: fina, arredondada e sem trilho, nos dois temas, em toda área rolável (página, popovers, listas e seletores), com o acento ao passar o mouse e ao arrastar. Antes, só alguns contêineres tinham a barra temática, e a página usava a do sistema.
+- Ao fechar o detalhe de uma linha, o foco volta à linha (ou ao cartão, no celular) que o abriu, em vez de ir para o início da página.
 
 ## Alterado
 
