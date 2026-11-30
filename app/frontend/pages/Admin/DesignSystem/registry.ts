@@ -6,6 +6,7 @@ import CardEntry from "./entries/components/CardEntry";
 import CheckboxEntry from "./entries/components/CheckboxEntry";
 import EmptyStateEntry from "./entries/components/EmptyStateEntry";
 import FieldEntry from "./entries/components/FieldEntry";
+import FilterPopoverEntry from "./entries/components/FilterPopoverEntry";
 import FormFieldEntry from "./entries/components/FormFieldEntry";
 import LinkEntry from "./entries/components/LinkEntry";
 import SegmentedControlEntry from "./entries/components/SegmentedControlEntry";
@@ -150,6 +151,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.field.title",
     descriptionKey: "admin.designSystem.entries.field.description",
     component: FieldEntry,
+  },
+  {
+    id: "filter-popover",
+    group: "components",
+    titleKey: "admin.designSystem.entries.filterPopover.title",
+    descriptionKey: "admin.designSystem.entries.filterPopover.description",
+    component: FilterPopoverEntry,
   },
   {
     id: "form-field",
