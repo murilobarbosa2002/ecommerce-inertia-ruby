@@ -6,7 +6,8 @@ nós semânticos que já estão no graph.json, mas nunca incorpora extração
 semântica nova, nem poda o cache. Este script cobre essa parte do fluxo
 descrito em docs/contributing/knowledge-graph.md:
 
-  pending              lista docs/imagens sem extração em cache (mudaram)
+  pending              lista docs/imagens sem extração em cache (mudaram);
+                       sai com erro se houver algum (usado pelo CI)
   reuse ARQUIVO...     reaproveita a extração da versão do HEAD pra um doc
                        cuja mudança não altera o conteúdo semântico (ex. só
                        um link trocado) — evita uma nova extração por IA
@@ -121,6 +122,8 @@ def command_pending(_args):
     for path in pending:
         print(path)
     print(f"{len(pending)} doc(s)/imagem(ns) sem extração em cache", file=sys.stderr)
+    if pending:
+        sys.exit(1)
 
 
 def command_reuse(paths):
