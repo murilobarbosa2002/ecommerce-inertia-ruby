@@ -1,0 +1,37 @@
+/* Efeitos decorativos dos primitivos de components/motion/ (DESIGN.md,
+   seção 9), declarados como @utility para o Tailwind (e o
+   better-tailwindcss) reconhecerem a classe como válida. As posições vêm das variáveis --mx/--my, escritas pelo
+   GlowSurface a cada movimento do ponteiro. */
+
+@utility glow-fill {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow),
+    transparent 70%
+  );
+}
+
+/* Borda acesa de 1px: o gradiente é recortado por máscara para sobrar só o
+   anel entre a caixa de conteúdo e a de borda. */
+@utility glow-edge {
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent),
+    var(--glow-edge) 45%,
+    transparent 75%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@utility shine-sweep {
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.45) 50%,
+    transparent 70%
+  );
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

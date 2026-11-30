@@ -412,6 +412,7 @@ export const ptBR = {
       groups: {
         tokens: "Tokens",
         components: "Componentes",
+        motion: "Movimento",
       },
       sections: {
         variants: "Variantes",
@@ -459,6 +460,8 @@ export const ptBR = {
         separatorAbove: "Acima",
         separatorBelow: "Abaixo",
         avatarName: "Maria Souza",
+        glowHint: "Passe o mouse: o brilho e a borda acesa seguem o cursor.",
+        tiltHint: "Passe o mouse: o cartão inclina na direção do cursor.",
         open: "Abrir",
         close: "Concluir",
         show: "Mostrar",
@@ -650,6 +653,25 @@ export const ptBR = {
         dataTable: {
           title: "Tabela de dados",
           description: "Ordenação, estado de carregamento e estado vazio.",
+        },
+        glowSurface: {
+          title: "Brilho que segue o cursor",
+          description:
+            "Preenchimento e borda acesa que acompanham o ponteiro sobre a superfície.",
+        },
+        tiltSurface: {
+          title: "Inclinação 3D",
+          description:
+            "A superfície inclina na direção do ponteiro e volta com uma mola leve.",
+        },
+        magnetic: {
+          title: "Botão magnético",
+          description: "O conteúdo é puxado levemente na direção do ponteiro.",
+        },
+        shineSweep: {
+          title: "Brilho varrendo",
+          description:
+            "Faixa de luz que atravessa o botão ao passar o mouse ou focar.",
         },
       },
     },

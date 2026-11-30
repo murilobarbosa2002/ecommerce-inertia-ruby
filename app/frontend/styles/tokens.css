@@ -93,6 +93,9 @@
   --info-soft: #eff8ff;
   --info-text: #175cd3;
 
+  --glow: rgb(91 75 213 / 0.1);
+  --glow-edge: rgb(56 189 248);
+
   --scrollbar-thumb: rgb(17 17 19 / 0.45);
   --scrollbar-thumb-hover: var(--accent);
   --scrollbar-thumb-active: var(--accent-hover);
@@ -133,6 +136,9 @@
 
   --info-soft: #102a4c;
   --info-text: #84caff;
+
+  --glow: rgb(124 108 240 / 0.16);
+  --glow-edge: rgb(56 189 248);
 
   --scrollbar-thumb: rgb(255 255 255 / 0.35);
   --scrollbar-thumb-hover: var(--accent);
