@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -108,14 +108,17 @@ describe("Admin/Admins/Index", () => {
       "ana",
     );
 
-    expect(routerReloadMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        only: ["admins"],
-        data: expect.objectContaining({ admins_search: "ana" }) as Record<
-          string,
-          unknown
-        >,
-      }),
-    );
+    await waitFor(() => {
+      expect(routerReloadMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          only: ["admins"],
+          data: expect.objectContaining({ admins_search: "ana" }) as Record<
+            string,
+            unknown
+          >,
+        }),
+      );
+    });
+    expect(routerReloadMock).toHaveBeenCalledTimes(1);
   });
 });

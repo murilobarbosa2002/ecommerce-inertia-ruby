@@ -56,6 +56,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 
 ## Alterado
 
+- Busca das listas do painel (Admins, Papéis, Auditoria) espera você parar de digitar antes de buscar, e o botão "voltar" do navegador sai da busca de uma vez, em vez de desfazer letra por letra.
 - Ações com texto no painel (gerar e copiar senha, desativar 2FA, resetar 2FA de outro admin) agora aparecem como botões com contorno, em vez de parecerem texto solto.
 - No celular, o caminho no topo do painel mostra só a página atual, e o campo de seleção (ex. papel) mostra nomes longos numa linha só, com reticências.
 - Gerador de senha e formulários de papéis passam a seguir as cores do tema (claro e escuro) como o resto do painel, em vez de tons de cinza fixos.
