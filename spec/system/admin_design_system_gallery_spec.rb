@@ -21,4 +21,17 @@ RSpec.describe "Galeria de design do painel", type: :system do
     expect(page).to have_css("caption", text: "Tema escuro")
     expect(page).to have_text(/\d+,\d{2}:1/)
   end
+
+  it "abre o diálogo e o menu suspenso das entradas interativas" do
+    visit admin_design_system_path
+    expect(page).to have_css("h3", text: "Diálogo", exact_text: true, wait: 10)
+
+    within("#dialog") { click_button "Abrir" }
+    expect(page).to have_css("[role=dialog]", text: "Título do diálogo")
+    within("[role=dialog]") { click_button "Concluir" }
+    expect(page).to have_no_css("[role=dialog]")
+
+    find("#dropdown-menu button[aria-label='Ações do item']").click
+    expect(page).to have_css("[role=menuitem]", text: "Editar")
+  end
 end

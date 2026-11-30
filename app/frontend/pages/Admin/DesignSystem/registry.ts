@@ -12,6 +12,19 @@ import SelectEntry from "./entries/components/SelectEntry";
 import SeparatorEntry from "./entries/components/SeparatorEntry";
 import SkeletonEntry from "./entries/components/SkeletonEntry";
 import TabsEntry from "./entries/components/TabsEntry";
+import DialogEntry from "./entries/components/DialogEntry";
+import ConfirmDialogEntry from "./entries/components/ConfirmDialogEntry";
+import DrawerEntry from "./entries/components/DrawerEntry";
+import DropdownMenuEntry from "./entries/components/DropdownMenuEntry";
+import PopoverEntry from "./entries/components/PopoverEntry";
+import TooltipEntry from "./entries/components/TooltipEntry";
+import ToastEntry from "./entries/components/ToastEntry";
+import MultiSelectEntry from "./entries/components/MultiSelectEntry";
+import TimeInputEntry from "./entries/components/TimeInputEntry";
+import DateRangePickerEntry from "./entries/components/DateRangePickerEntry";
+import PasswordGeneratorEntry from "./entries/components/PasswordGeneratorEntry";
+import FileDropzoneEntry from "./entries/components/FileDropzoneEntry";
+import DataTableEntry from "./entries/components/DataTableEntry";
 import ColorTokensEntry from "./entries/tokens/ColorTokensEntry";
 import RadiiShadowsEntry from "./entries/tokens/RadiiShadowsEntry";
 import TypographyEntry from "./entries/tokens/TypographyEntry";
@@ -138,5 +151,96 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.tabs.title",
     descriptionKey: "admin.designSystem.entries.tabs.description",
     component: TabsEntry,
+  },
+  {
+    id: "dialog",
+    group: "components",
+    titleKey: "admin.designSystem.entries.dialog.title",
+    descriptionKey: "admin.designSystem.entries.dialog.description",
+    component: DialogEntry,
+  },
+  {
+    id: "confirm-dialog",
+    group: "components",
+    titleKey: "admin.designSystem.entries.confirmDialog.title",
+    descriptionKey: "admin.designSystem.entries.confirmDialog.description",
+    component: ConfirmDialogEntry,
+  },
+  {
+    id: "drawer",
+    group: "components",
+    titleKey: "admin.designSystem.entries.drawer.title",
+    descriptionKey: "admin.designSystem.entries.drawer.description",
+    component: DrawerEntry,
+  },
+  {
+    id: "dropdown-menu",
+    group: "components",
+    titleKey: "admin.designSystem.entries.dropdownMenu.title",
+    descriptionKey: "admin.designSystem.entries.dropdownMenu.description",
+    component: DropdownMenuEntry,
+  },
+  {
+    id: "popover",
+    group: "components",
+    titleKey: "admin.designSystem.entries.popover.title",
+    descriptionKey: "admin.designSystem.entries.popover.description",
+    component: PopoverEntry,
+  },
+  {
+    id: "tooltip",
+    group: "components",
+    titleKey: "admin.designSystem.entries.tooltip.title",
+    descriptionKey: "admin.designSystem.entries.tooltip.description",
+    component: TooltipEntry,
+  },
+  {
+    id: "toast",
+    group: "components",
+    titleKey: "admin.designSystem.entries.toast.title",
+    descriptionKey: "admin.designSystem.entries.toast.description",
+    component: ToastEntry,
+  },
+  {
+    id: "multi-select",
+    group: "components",
+    titleKey: "admin.designSystem.entries.multiSelect.title",
+    descriptionKey: "admin.designSystem.entries.multiSelect.description",
+    component: MultiSelectEntry,
+  },
+  {
+    id: "time-input",
+    group: "components",
+    titleKey: "admin.designSystem.entries.timeInput.title",
+    descriptionKey: "admin.designSystem.entries.timeInput.description",
+    component: TimeInputEntry,
+  },
+  {
+    id: "date-range-picker",
+    group: "components",
+    titleKey: "admin.designSystem.entries.dateRangePicker.title",
+    descriptionKey: "admin.designSystem.entries.dateRangePicker.description",
+    component: DateRangePickerEntry,
+  },
+  {
+    id: "password-generator",
+    group: "components",
+    titleKey: "admin.designSystem.entries.passwordGenerator.title",
+    descriptionKey: "admin.designSystem.entries.passwordGenerator.description",
+    component: PasswordGeneratorEntry,
+  },
+  {
+    id: "file-dropzone",
+    group: "components",
+    titleKey: "admin.designSystem.entries.fileDropzone.title",
+    descriptionKey: "admin.designSystem.entries.fileDropzone.description",
+    component: FileDropzoneEntry,
+  },
+  {
+    id: "data-table",
+    group: "components",
+    titleKey: "admin.designSystem.entries.dataTable.title",
+    descriptionKey: "admin.designSystem.entries.dataTable.description",
+    component: DataTableEntry,
   },
 ];
