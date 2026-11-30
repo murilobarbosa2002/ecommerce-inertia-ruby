@@ -1,3 +1,4 @@
+import { Copy, KeyRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Button from "@/components/shared/button/Button";
@@ -101,10 +102,11 @@ export default function PasswordGenerator({
 
       <Button
         type="button"
-        intent="ghost"
+        intent="outline"
         onClick={handleGenerate}
         className="mt-3"
       >
+        <KeyRound className="size-4" aria-hidden="true" />
         {t("shared.passwordGenerator.generate")}
       </Button>
 
@@ -113,7 +115,8 @@ export default function PasswordGenerator({
           <code className="flex-1 rounded-sm bg-surface-muted px-3 py-2 text-sm break-all text-fg">
             {generatedPassword}
           </code>
-          <Button type="button" intent="ghost" onClick={handleCopy}>
+          <Button type="button" intent="outline" onClick={handleCopy}>
+            <Copy className="size-4" aria-hidden="true" />
             {copied
               ? t("shared.passwordGenerator.copied")
               : t("shared.passwordGenerator.copy")}

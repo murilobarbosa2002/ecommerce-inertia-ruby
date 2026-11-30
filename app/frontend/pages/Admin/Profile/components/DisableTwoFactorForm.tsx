@@ -33,7 +33,7 @@ export default function DisableTwoFactorForm() {
         />
       </div>
 
-      <Button type="submit" intent="ghost" disabled={isSubmitting}>
+      <Button type="submit" intent="outline" disabled={isSubmitting}>
         {isSubmitting
           ? t("admin.profile.disableTwoFactorSubmitting")
           : t("admin.profile.disableTwoFactorSubmit")}

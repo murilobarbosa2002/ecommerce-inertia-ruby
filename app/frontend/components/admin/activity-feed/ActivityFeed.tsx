@@ -209,7 +209,7 @@ export default function ActivityFeed({ activity }: ActivityFeedProps) {
                     <Icon className="size-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm text-fg">
+                    <p className="text-sm wrap-anywhere text-fg">
                       {getAuditEventDescription(event, t)}
                     </p>
                     <time

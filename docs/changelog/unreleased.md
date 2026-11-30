@@ -35,6 +35,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 
 ## Corrigido
 
+- Painel no celular não ganha mais rolagem horizontal quando um evento recente traz um e-mail longo: o texto quebra dentro do cartão.
 - Atualização do servidor de aplicação Puma para `8.0.4`, corrigindo duas vulnerabilidades da `8.0.3` (esgotamento de memória em conexões SSL e parser que permitia alterar o caminho e a query string da requisição, contornando regras de proxy).
 - Atualização do Ruby para `4.0.10`, corrigindo uma vulnerabilidade crítica de execução remota de código (CVE-2026-132825) presente na `4.0.9`, do `net-ssh` (dependência do Kamal) para `7.3.10`, corrigindo duas vulnerabilidades (validação de host key revogada e verificação de certificado TLS desligada em proxy HTTPS), e do Brakeman para `8.1.1` (o scan de segurança do CI exige sempre a versão mais recente).
 - Um comentário mal-formado no layout fazia texto interno de documentação vazar pra página renderizada e impedia o tema escuro de ser aplicado antes do primeiro paint (causava um flash do tema claro).
@@ -55,6 +56,8 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 
 ## Alterado
 
+- Ações com texto no painel (gerar e copiar senha, desativar 2FA, resetar 2FA de outro admin) agora aparecem como botões com contorno, em vez de parecerem texto solto.
+- No celular, o caminho no topo do painel mostra só a página atual, e o campo de seleção (ex. papel) mostra nomes longos numa linha só, com reticências.
 - Gerador de senha e formulários de papéis passam a seguir as cores do tema (claro e escuro) como o resto do painel, em vez de tons de cinza fixos.
 - Painel admin com novo layout: menu lateral (recolhível pra só ícones, preferência lembrada no navegador) agrupado por seção, com o item da página atual destacado e só os itens que o papel do admin permite; barra superior com breadcrumb, alternância de tema e menu da conta (e-mail, papel, perfil e sair); no celular o menu abre como gaveta lateral. O nome e o logo da loja aparecem na marca do menu. A navegação entre telas deixou de recarregar a página inteira.
 - Botões do painel admin ganharam novo visual (cor de marca violeta-índigo, cantos e altura revisados, anel de foco mais visível) e novas variantes (secundário, contorno, perigo), tamanhos e estado de carregamento. Botões de envio de formulário continuam ocupando a largura toda.

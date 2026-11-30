@@ -15,11 +15,15 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
           return (
             <li
               key={`${String(index)}-${item}`}
-              className="flex min-w-0 items-center gap-1.5"
+              className={
+                isCurrent
+                  ? "flex min-w-0 items-center gap-1.5"
+                  : "hidden min-w-0 items-center gap-1.5 sm:flex"
+              }
             >
               {index > 0 && (
                 <ChevronRight
-                  className="size-4 shrink-0 text-fg-subtle"
+                  className="hidden size-4 shrink-0 text-fg-subtle sm:block"
                   aria-hidden="true"
                 />
               )}

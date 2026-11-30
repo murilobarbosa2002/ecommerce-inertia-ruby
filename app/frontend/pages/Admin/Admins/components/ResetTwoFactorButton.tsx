@@ -28,7 +28,7 @@ export default function ResetTwoFactorButton({
     <p className="mt-6">
       <Button
         type="button"
-        intent="ghost"
+        intent="outline"
         onClick={() => {
           setConfirmOpen(true);
         }}
