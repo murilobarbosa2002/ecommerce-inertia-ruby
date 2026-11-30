@@ -482,7 +482,7 @@ Os dois testes que esperam a galeria passam o timeout também como último argum
 
 Quatro execuções seguidas de `pnpm test` completo, todas com 615 testes passando (antes: duas falhas em três). O teste sozinho nunca reproduziu o problema.
 
-## Chromium frio do CI estourava o `process_timeout` padrão de 10s do Ferrum
+## Opções do Cuprite nunca valiam: `driven_by` re-registra o driver, e o Chromium frio do CI estourava os 10s do Ferrum
 
 - **Data:** 2026-11-30
 - **Severidade:** média
@@ -490,24 +490,27 @@ Quatro execuções seguidas de `pnpm test` completo, todas com 615 testes passan
 
 ### O que aconteceu
 
-O job `test` do CI falhou duas vezes seguidas, na mesma execução da suíte, no primeiro system spec (`admin_design_system_gallery_spec`), com `Ferrum::ProcessTimeoutError: Browser did not produce websocket url within 10 seconds`. Nenhuma asserção chegou a rodar: a falha era no `visit` do login, dentro do helper `sign_in_as_admin`. Localmente o mesmo spec passava em todas as execuções.
+O job `test` do CI falhou três vezes seguidas, na mesma execução da suíte, no primeiro system spec (`admin_design_system_gallery_spec`), com `Ferrum::ProcessTimeoutError: Browser did not produce websocket url within 10 seconds`. Nenhuma asserção chegou a rodar: a falha era no `visit` do login, dentro de `sign_in_as_admin`. Localmente o mesmo spec passava em todas as execuções. A primeira tentativa de correção (`process_timeout: 30` no `Capybara.register_driver`) não mudou nada: o erro continuou dizendo "10 seconds".
 
 ### Causa raiz
 
-O Cuprite sobe o Chromium sob demanda e o Ferrum espera, por padrão, 10 segundos para o navegador publicar a URL do websocket. O primeiro system spec da suíte paga a partida a frio do Chromium (e, no CI, o do build dos assets em paralelo), que num runner do GitHub pode passar desse limite. Os specs seguintes reaproveitam o navegador, por isso só o primeiro falhava.
+Duas causas empilhadas:
+
+1. O Cuprite sobe o Chromium sob demanda e o Ferrum espera 10 segundos por padrão pela URL do websocket; a partida a frio num runner do GitHub pode passar disso. Os specs seguintes reaproveitam o navegador, por isso só o primeiro falhava.
+2. O `Capybara.register_driver(:cuprite)` de `spec/rails_helper.rb` era código morto: o `driven_by :cuprite` do Rails (`ActionDispatch::SystemTesting::Driver#register_cuprite`) registra o driver `:cuprite` de novo a cada exemplo, com as opções do próprio `driven_by`, e descarta qualquer registro anterior. Por isso nenhuma opção daquele bloco (`browser_path`, `window_size`, `process_timeout`) chegava ao Ferrum.
 
 ### Como foi encontrado
 
-Lendo o log do job com falha (`gh run view --log-failed`) depois de duas execuções vermelhas; reexecutar só o job não resolveu, o que descartou falha aleatória.
+Lendo o log do job com falha (`gh run view --log-failed`) e, depois que o `process_timeout: 30` não mudou a mensagem, lendo o `driver.rb` do Rails. Localmente, forçar `process_timeout: 0.01` no bloco antigo não quebrava o spec, o que provou que a opção era ignorada.
 
 ### Impacto
 
-PR bloqueado pelo CI sem nenhuma falha de comportamento, e qualquer PR poderia cair no mesmo limite dependendo da carga do runner.
+PR bloqueado pelo CI sem nenhuma falha de comportamento, e qualquer PR poderia cair no mesmo limite dependendo da carga do runner. O bloco morto também enganava quem lesse o arquivo achando que o navegador e a janela eram configurados ali.
 
 ### Correção
 
-O driver Cuprite registrado em `spec/rails_helper.rb` passa `process_timeout: 30`.
+As opções passam pelo próprio `driven_by`: `driven_by :cuprite, options: { process_timeout: 30 }` no `before(:each, type: :system)`. O bloco `Capybara.register_driver` e o `Capybara.javascript_driver` (sem uso) saíram. O `browser_path` fixo de `/usr/bin/chromium-browser` também saiu: nunca valeu, e o Ferrum acha o Chromium sozinho (inclusive no runner, onde esse caminho pode não existir). O tamanho da janela continua o padrão do Rails.
 
 ### Verificação
 
-Os system specs passam localmente com a opção. O efeito sobre o CI só se confirma na execução seguinte do job `test` (registrado no PR).
+Com `process_timeout: 0.01` no `driven_by`, o spec falha com "within 0.01 seconds" (a opção chega ao Ferrum); com 30, os 21 system specs passam localmente. O efeito sobre o CI se confirma na execução seguinte do job `test`.
