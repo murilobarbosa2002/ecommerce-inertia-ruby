@@ -165,3 +165,29 @@ jobs:
         uses: DavidAnson/markdownlint-cli2-action@v25
         with:
           globs: "**/*.md"
+
+  knowledge_graph:
+    # Todo doc/imagem alterado precisa da extração semântica no cache
+    # versionado (graphify-out/cache/semantic/) — docs/adr/0043 e a skill
+    # graphify-docs-update. Só confere o cache: não chama IA.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install graphify
+        # Mesma versão da máquina de desenvolvimento (docs/environment-setup.md):
+        # o formato do cache pode mudar entre versões.
+        run: pip install --quiet "graphifyy==0.9.123"
+
+      - name: Check knowledge graph is up to date
+        run: |
+          if ! bin/graphify-sync-docs pending; then
+            echo "::error::Docs/imagens sem extração no grafo. Rode a skill graphify-docs-update (bin/graphify-sync-docs) e commite graphify-out/."
+            exit 1
+          fi

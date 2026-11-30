@@ -13,7 +13,7 @@ O `pre-commit` atualiza o grafo do **código** sozinho. A parte de **docs e imag
 bin/graphify-sync-docs pending
 ```
 
-Lista os docs/imagens sem extração em cache (os que mudaram). Lista vazia: nada a fazer, pule pro passo 4.
+Lista os docs/imagens sem extração em cache (os que mudaram) e sai com erro se houver algum — é o mesmo comando que o job `knowledge_graph` do CI roda pra bloquear o PR. Lista vazia: nada a fazer, pule pro passo 5.
 
 ## Passo 2 — reaproveitar o que não mudou de conteúdo
 
