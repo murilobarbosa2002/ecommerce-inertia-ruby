@@ -1,5 +1,6 @@
-// Apoio de teste: lê tokens de cor de um bloco CSS e calcula contraste WCAG.
-// Fica em test/ (não em lib/) porque nenhum código de produção usa isso.
+// Lê tokens de cor de um bloco CSS e calcula contraste WCAG. Usado pelo teste
+// de tokens e pela galeria de design (docs/adr/0049), que mostra a razão de
+// contraste de cada token a partir do próprio tokens.css.
 
 export type TokenMap = Record<string, string>;
 

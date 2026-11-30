@@ -443,7 +443,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 
 - **Conteúdo:** tokens (cores dos dois temas com a razão de contraste calculada a partir do `tokens.css`, tipografia, raios, sombras, espaçamento e medidas); componentes compartilhados com todas as variantes e estados (padrão, hover, foco, desabilitado, erro, carregando, vazio); componentes do painel (cabeçalho nas três variantes, cartão de métrica, linha do tempo, tabela, drawer, filtros); efeitos e movimento (brilho e borda viva, inclinação, botão magnético, odômetro, mini-gráfico, fitas de luz, entrada escalonada, troca de tema, cursor, barra de rolagem); estados de carregamento; telas de erro; e o fundo 3D com controle de intensidade.
 - **Controles da própria tela:** alternar o tema claro e escuro, simular movimento reduzido, disparar cada efeito e estado de carregamento sob demanda.
-- **Regras:** renderiza os componentes **reais**, nunca cópias; existe só em desenvolvimento e teste, nunca em produção; toda mudança visual atualiza a galeria no mesmo PR; é a base das capturas de verificação visual e de um teste de fumaça que renderiza cada entrada sem erro.
+- **Regras:** renderiza os componentes **reais**, nunca cópias; existe em todos os ambientes, inclusive produção, atrás do login e do 2FA do painel (`docs/adr/0050`); toda mudança visual atualiza a galeria no mesmo PR; é a base das capturas de verificação visual e de um teste de fumaça que renderiza cada entrada sem erro.
 - **Formato:** rota própria do painel, construída com os componentes reais e alimentada por um registro tipado de entradas; sem Storybook e sem dependência nova (`docs/adr/0049`).
 
 ## 18. Mapa para o código
@@ -461,7 +461,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 | Telas de erro | Página de erro do Inertia + tratamento de exceção no backend |
 | Troca de tema | `app/frontend/hooks/useTheme.ts` e `components/shared/theme-toggle` (transição por View Transitions, `docs/adr/0020` continua valendo) |
 | Carregamento | `components/shared/skeleton` (ganha a varredura), spinner e barra de progresso novos, tela de carregamento inicial no layout do Rails (HTML e CSS puros) e `progress` do `createInertiaApp` desligado em favor do componente próprio |
-| Galeria de design | Rota própria no painel, só em desenvolvimento e teste, com o registro de entradas (`docs/adr/0049`) |
+| Galeria de design | Rota própria no painel, em todos os ambientes, com o registro de entradas (`docs/adr/0049`, `docs/adr/0050`) |
 | Plano de implementação | [`docs/roadmap/admin-redesign-implementation-plan.md`](docs/roadmap/admin-redesign-implementation-plan.md) |
 | Pendências de implementação | [`docs/roadmap/admin-redesign-pending-features.md`](docs/roadmap/admin-redesign-pending-features.md) |
 

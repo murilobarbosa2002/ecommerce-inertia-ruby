@@ -54,7 +54,9 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR | Estado |
 | --- | --- |
 | PR-00 | Concluído (#120) |
-| PR-01 | Em revisão (#126) |
+| PR-01 | Concluído (#126) |
+| PR-01B | Em revisão |
+| PR-01C | Pendente |
 
 ## 4. Fases e PRs
 
@@ -71,7 +73,8 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 | PR | Branch | Escopo e arquivos principais | Testes | Tam. |
 | --- | --- | --- | --- | --- |
 | PR-01 | `feat/geist-fonts` | Hospedar Geist e Geist Mono, definir `--font-sans` e `--font-mono`, remover a Inter, atualizar a convenção de fonte em `frontend-conventions.md`. Os números tabulares usam o utilitário `tabular-nums` do próprio Tailwind, sem criar utilitário novo. | Teste de CSS (família de fonte e carregamento); verificação no navegador de que as fontes carregam e do fallback. | P |
-| PR-01B | `feat/design-system-gallery` | **Galeria de design**: tela viva dentro do painel, só em desenvolvimento e teste, com tokens (cores dos dois temas com a razão de contraste calculada, tipografia, raios, sombras), componentes e efeitos com todas as variantes e estados, controles de tema e de movimento reduzido e o registro por onde cada PR seguinte adiciona a sua entrada. Rota própria, só em desenvolvimento e teste, sem Storybook (`docs/adr/0049`). | Teste de fumaça que renderiza cada entrada do registro sem erro, rota inexistente em produção, acessibilidade básica da própria tela. | M |
+| PR-01B | `feat/design-system-gallery` | **Galeria de design**: tela viva dentro do painel, em todos os ambientes (`docs/adr/0050`), com tokens (cores dos dois temas com a razão de contraste calculada, tipografia, raios, sombras), componentes e efeitos com todas as variantes e estados, controles de tema e de movimento reduzido e o registro por onde cada PR seguinte adiciona a sua entrada. Rota própria, sem Storybook (`docs/adr/0049`). | Teste de fumaça que renderiza cada entrada do registro sem erro, rota protegida por login e 2FA, acessibilidade básica da própria tela. | M |
+| PR-01C | `feat/design-system-gallery-interactive` | **Entradas da galeria para os componentes interativos** que o PR-01B não cobre: tabela de dados, seletor de intervalo de datas, diálogo, diálogo de confirmação, gaveta, menu suspenso, popover, seleção múltipla, gerador de senha, área de arquivo, campo de hora, toast e dica. O PR-01B cobre a infraestrutura, os tokens e os componentes simples. | Teste de fumaça do registro cobre as entradas novas. | M |
 | PR-02 | `fix/global-themed-scrollbar` | Barra de rolagem temática global por `@supports` (`DESIGN.md`, seção 11); remover as regras mortas de `themed-scrollbar`; entrada em `docs/bugs/code-structure.md` e na convenção. | Teste de CSS (nenhuma regra mistura `scrollbar-width` com `::-webkit-scrollbar`); captura nos dois temas. | P |
 | PR-03A | `feat/motion-surface-primitives` | Primitivos em `components/motion/`: superfície com brilho e borda que seguem o cursor, inclinação 3D, botão magnético e brilho varrendo. | Movimento reduzido (sem transformação), cleanup de listeners, snapshot do DOM. | M |
 | PR-03B | `feat/motion-data-primitives` | Primitivos: odômetro, mini-gráfico que se revela, fitas de luz do cabeçalho, entrada escalonada com desfoque. | Valor final acessível ao leitor de tela, movimento reduzido, pausa fora da tela. | M |
@@ -150,7 +153,7 @@ Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-featu
 | Componentes | Variantes, estados, teclado, movimento reduzido, fallback sem WebGL2 | Vitest + Testing Library |
 | Fluxos | Acesso, 2FA, criar e editar admin, papéis, filtros, páginas de erro | System specs (Capybara + Cuprite, `docs/adr/0045`) |
 | Layout | Sem rolagem horizontal a 320px com dado longo | `spec/system/admin_responsive_layout_spec.rb` |
-| Galeria de design | Todo componente e efeito renderiza todas as variantes e estados sem erro; rota ausente em produção | Vitest (fumaça do registro) + system spec da rota |
+| Galeria de design | Todo componente e efeito renderiza todas as variantes e estados sem erro; rota protegida pelo login e 2FA | Vitest (fumaça do registro) + system spec da rota |
 | Visual e interação | Capturas dos dois temas, foco, `prefers-reduced-motion`, perda de contexto WebGL | Playwright MCP (skill `browser-verification`), usando a galeria como base |
 | Desempenho | Custo do fundo 3D, tamanho do bundle, Lighthouse | Medição manual em hardware real (PR-15 e PR-27) |
 

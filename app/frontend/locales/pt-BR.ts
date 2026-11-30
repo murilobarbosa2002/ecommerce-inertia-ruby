@@ -19,6 +19,7 @@ export const ptBR = {
       sections: {
         general: "Geral",
         administration: "Administração",
+        development: "Referência",
       },
       nav: {
         dashboard: "Painel",
@@ -26,6 +27,7 @@ export const ptBR = {
         roles: "Papéis",
         storeSettings: "Configurações da loja",
         auditEvents: "Auditoria",
+        designSystem: "Design system",
       },
       sidebar: {
         navLabel: "Navegação principal",
@@ -393,6 +395,171 @@ export const ptBR = {
       disableTwoFactorPasswordRequired: "Informe a senha atual",
       disableTwoFactorSubmit: "Desativar",
       disableTwoFactorSubmitting: "Desativando...",
+    },
+    designSystem: {
+      title: "Galeria de design",
+      description:
+        "Tokens, componentes e estados reais do painel, para ver e testar nos dois temas.",
+      loading: "Carregando a galeria…",
+      nav: "Seções da galeria",
+      controls: {
+        title: "Controles",
+        theme: "Tema",
+        reducedMotion: "Simular movimento reduzido",
+        reducedMotionHint:
+          "Desliga as animações de transformação do Motion dentro da galeria. Os efeitos que seguem a preferência do sistema dependem da configuração do sistema operacional.",
+      },
+      groups: {
+        tokens: "Tokens",
+        components: "Componentes",
+      },
+      sections: {
+        variants: "Variantes",
+        sizes: "Tamanhos",
+        states: "Estados",
+      },
+      states: {
+        default: "Padrão",
+        disabled: "Desabilitado",
+        loading: "Carregando",
+        invalid: "Com erro",
+        checked: "Marcado",
+        unchecked: "Desmarcado",
+      },
+      demo: {
+        save: "Salvar",
+        saving: "Salvando…",
+        cancel: "Cancelar",
+        remove: "Excluir",
+        add: "Adicionar",
+        name: "Nome",
+        email: "E-mail",
+        emailRequired: "Informe o e-mail",
+        sample: "Texto de exemplo",
+        numbers: "0123456789",
+        longSample:
+          "A rápida raposa marrom salta sobre o cão preguiçoso, e o vento leva cada palavra para longe.",
+        placeholder: "Escolha uma opção",
+        optionA: "Opção A",
+        optionB: "Opção B",
+        optionC: "Opção C",
+        noticeMessage: "Alterações salvas com sucesso.",
+        alertMessage: "Não foi possível salvar. Tente de novo.",
+        cardTitle: "Título do cartão",
+        cardBody: "Conteúdo do cartão com o texto de apoio.",
+        emptyTitle: "Nada por aqui ainda",
+        emptyDescription: "Quando houver itens, eles aparecem nesta lista.",
+        linkLabel: "Link de exemplo",
+        tabOne: "Geral",
+        tabTwo: "Segurança",
+        tabThree: "Avisos",
+        tabOneContent: "Conteúdo da aba Geral.",
+        tabTwoContent: "Conteúdo da aba Segurança.",
+        tabThreeContent: "Conteúdo da aba Avisos.",
+        separatorAbove: "Acima",
+        separatorBelow: "Abaixo",
+        avatarName: "Maria Souza",
+      },
+      colors: {
+        light: "Tema claro",
+        dark: "Tema escuro",
+        token: "Token",
+        value: "Valor",
+        contrast: "Contraste sobre superfície",
+        textLevel: "Texto (4,5:1)",
+        interfaceLevel: "Interface (3:1)",
+        decorative: "Decorativo",
+        swatch: "Amostra",
+      },
+      typography: {
+        families: "Famílias",
+        scale: "Escala atual",
+        weights: "Pesos",
+        tabular: "Números tabulares",
+        proportional: "Sem tabular",
+        sans: "Geist (interface)",
+        mono: "Geist Mono (técnico)",
+      },
+      radiiShadows: {
+        radii: "Raios",
+        shadows: "Sombras",
+      },
+      entries: {
+        colors: {
+          title: "Cores",
+          description:
+            "Tokens de cor dos dois temas, lidos do tokens.css, com a razão de contraste de cada um sobre a superfície.",
+        },
+        typography: {
+          title: "Tipografia",
+          description:
+            "Geist para a interface e Geist Mono para o que é técnico, com a escala e os pesos em uso.",
+        },
+        radiiShadows: {
+          title: "Raios e sombras",
+          description: "Raios e sombras definidos em tokens.",
+        },
+        button: {
+          title: "Botão",
+          description:
+            "Intenções, tamanhos e estados. O estado de carregamento mantém a largura do botão.",
+        },
+        badge: {
+          title: "Selo",
+          description: "Tons e tamanhos para estado e categoria.",
+        },
+        banner: {
+          title: "Aviso",
+          description:
+            "Mensagem de confirmação ou de erro, anunciada por leitor de tela.",
+        },
+        card: {
+          title: "Cartão",
+          description: "Contêiner de superfície para agrupar conteúdo.",
+        },
+        avatar: {
+          title: "Avatar",
+          description: "Iniciais como alternativa quando não há imagem.",
+        },
+        skeleton: {
+          title: "Esqueleto",
+          description: "Marcador de carregamento com a forma do conteúdo.",
+        },
+        separator: {
+          title: "Separador",
+          description: "Linha divisória horizontal ou vertical.",
+        },
+        emptyState: {
+          title: "Estado vazio",
+          description: "Título, orientação e a ação que resolve.",
+        },
+        link: {
+          title: "Link",
+          description: "Link de texto com o estilo padrão do painel.",
+        },
+        field: {
+          title: "Campo",
+          description:
+            "Rótulo, campo e mensagem de erro, com a borda de controle do token field.",
+        },
+        formField: {
+          title: "Campo de formulário",
+          description:
+            "O conjunto rótulo, campo e erro ligado ao React Hook Form.",
+        },
+        checkbox: {
+          title: "Caixa de seleção",
+          description: "Marcada, desmarcada e desabilitada.",
+        },
+        select: {
+          title: "Seleção",
+          description: "Lista de opções com valor controlado.",
+        },
+        tabs: {
+          title: "Abas",
+          description: "Navegação entre painéis, com teclado por setas.",
+        },
+      },
     },
     storeSettings: {
       edit: {

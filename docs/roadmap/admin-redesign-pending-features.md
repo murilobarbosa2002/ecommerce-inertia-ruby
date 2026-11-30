@@ -141,7 +141,7 @@ As telas de login, verificação em duas etapas, esqueci minha senha e nova senh
 
 | Item | Hoje | O que falta |
 | --- | --- | --- |
-| Tela de galeria com tokens, componentes, efeitos e estados reais | Não existe | Criar a rota própria (só em desenvolvimento e teste, `docs/adr/0049`), o registro tipado de entradas e a tela, garantir que o código fique fora do bundle de produção e fazer cada PR de componente ou efeito adicionar a sua entrada. |
+| Tela de galeria com tokens, componentes, efeitos e estados reais | Não existe | Criar a rota própria (`docs/adr/0049`, disponível em produção por `docs/adr/0050`), o registro tipado de entradas e a tela, e fazer cada PR de componente ou efeito adicionar a sua entrada. |
 | Contraste dos tokens calculado e exibido na própria galeria | Não existe | Ler o `tokens.css` e calcular a razão de cada par, reaproveitando o helper de contraste dos testes. |
 | Teste de fumaça do registro e rota ausente em produção | Não existe | Vitest renderizando cada entrada e system spec da rota nos ambientes. |
 

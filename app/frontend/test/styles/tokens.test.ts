@@ -6,7 +6,7 @@ import {
   contrastRatio,
   readColorTokens,
   relativeLuminance,
-} from "../helpers/contrast";
+} from "@/lib/color/contrast";
 
 const TEXT = 4.5; // WCAG 1.4.3 — texto normal
 const UI = 3; // WCAG 1.4.11 — indicador de estado de UI
