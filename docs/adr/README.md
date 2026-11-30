@@ -52,3 +52,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0042](0042-owner-role-always-has-every-permission.md) | Papel owner sempre tem toda permissão existente | Aceito |
 | [0043](0043-graphify-knowledge-graph-versioned-in-repo.md) | Grafo de conhecimento do repositório com graphify, versionado no git | Aceito |
 | [0044](0044-graphify-mcp-server.md) | graphify como MCP server do grafo de conhecimento | Aceito |
+| [0045](0045-system-specs-for-browser-tests-playwright-mcp-for-verification.md) | System specs pros testes de navegador, Playwright MCP pra verificação | Aceito |
