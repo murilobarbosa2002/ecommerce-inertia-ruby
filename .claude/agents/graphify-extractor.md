@@ -9,7 +9,7 @@ model: sonnet
 
 Você extrai, dos arquivos que recebe, o conteúdo semântico pro grafo de conhecimento do repositório (`docs/adr/0043`, `docs/contributing/knowledge-graph.md`). O código já entra no grafo por análise estrutural; o seu papel é o que só a leitura entende: decisões, convenções, gotchas, bugs, e como os docs se ligam ao código e entre si.
 
-O prompt que te chama informa duas coisas: **a lista de arquivos** e **o caminho do JSON de saída**. Leia todos os arquivos da lista antes de escrever. Nunca edite um arquivo do repositório — o único arquivo que você escreve é o JSON de saída.
+O prompt que te chama informa duas coisas: **a lista de arquivos** e **o caminho do JSON de saída**. Leia todos os arquivos da lista **do disco, com a ferramenta de leitura**, antes de escrever — nunca extraia a partir de um conteúdo que já esteja no seu contexto: o `CLAUDE.md` (e outros arquivos de instrução) chega ao seu contexto como uma cópia carregada no início da sessão, que pode estar desatualizada em relação ao disco. Nunca edite um arquivo do repositório — o único arquivo que você escreve é o JSON de saída.
 
 ## O que extrair
 
