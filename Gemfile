@@ -105,6 +105,6 @@ gem "rqrcode", "~> 3.2"
 # [https://github.com/paper-trail-gem/paper_trail]
 gem "paper_trail", "~> 17.0"
 
-gem "inertia_rails", "~> 3.23"
+gem "inertia_rails", "~> 3.24"
 
 gem "vite_rails", "~> 3.11"
