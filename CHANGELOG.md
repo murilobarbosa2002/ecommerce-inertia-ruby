@@ -6,4 +6,4 @@
 
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
-| [Não lançado](docs/changelog/unreleased.md) | — | #24–#36 | Autenticação de admin, audit log, 2FA, reset de senha |
+| [Não lançado](docs/changelog/unreleased.md) | — | #24–#117 | Painel de administração completo: autenticação com 2FA, papéis e permissões, admins, auditoria, dashboard, configurações da loja, acessibilidade e responsividade |

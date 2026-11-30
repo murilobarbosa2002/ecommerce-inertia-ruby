@@ -2,7 +2,7 @@
 
 Template open source e **white-label de e-commerce de produtos digitais**, construído com [Inertia Rails](https://inertia-rails.dev/) (Ruby on Rails + React). Licenciado sob [MIT](LICENSE) — qualquer pessoa pode usar, modificar, redistribuir ou vender soluções baseadas neste código, sem precisar de permissão.
 
-> Status: esqueleto da aplicação (Rails + Inertia + React + Tailwind) rodando. Ainda sem funcionalidades de produto/CMS — ver `docs/adr/` para o que já foi decidido.
+> Status: **painel de administração completo** — login com 2FA obrigatório, papéis e permissões configuráveis (RBAC), gestão de admins, log de auditoria, dashboard, configurações da loja, tema claro/escuro, acessível por teclado e leitor de tela, responsivo de 320px a telas largas. **A parte de produto (catálogo, carrinho, checkout, pedidos) ainda não começou.** Decisões já tomadas: [`docs/adr/`](docs/adr/README.md); o que mudou: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## O que é
 
