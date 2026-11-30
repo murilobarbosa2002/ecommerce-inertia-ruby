@@ -1,0 +1,179 @@
+# Reformulação do painel admin: plano de implementação
+
+Plano para levar o painel admin do visual atual ao sistema descrito em [`DESIGN.md`](../../DESIGN.md), decidido nos ADRs [0046](../adr/0046-admin-design-system-and-design-md.md), [0047](../adr/0047-webgl-scene-background-with-custom-shader.md) e [0048](../adr/0048-admin-access-and-error-screens-scoped-to-admin-panel.md). O que ainda não tem backend ou decisão está em [`admin-redesign-pending-features.md`](admin-redesign-pending-features.md).
+
+O desenho foi validado num protótipo navegável, mantido fora do repositório. Ele é referência visual e de interação, não código a copiar: tudo é reescrito dentro das convenções do projeto (Radix, `tv()`, Zod, React Hook Form, I18n, hierarquia de arquivos, Motion).
+
+## 1. Como executar
+
+- **Uma etapa por PR, na ordem do plano.** A cada PR concluído, para e confirma antes de abrir o próximo.
+- **Fluxo de cada PR:** branch `<tipo>/<descricao-em-ingles>` a partir de `main` → plano e alinhamento → implementação → lint e testes → revisão do diff → entrada em `docs/changelog/unreleased.md` → docs de `docs/contributing/` e do grafo → PR (skills `pr-self-review` e `close-step`).
+- **Nunca deixar o painel pela metade.** Cada PR termina com o painel coerente nos dois temas: o visual novo entra por camadas compatíveis (tokens primeiro, depois componentes, depois telas).
+- **Dado real ou nada.** Nenhuma tela mostra o que ainda não tem backend; esses itens esperam o plano próprio de cada um (fase 6).
+
+### Critérios de pronto (valem para todo PR)
+
+1. Todo comportamento novo ou alterado tem teste automatizado; bug achado no caminho tem teste de regressão confirmado vermelho e depois verde, e entrada em `docs/bugs/`.
+2. `pnpm lint`, `pnpm check`, `pnpm test` e o conjunto de `rspec` relevante passam; o `tokens.test.ts` continua verde.
+3. Verificação no navegador real (skill `browser-verification`): capturas nos temas claro e escuro, em 320px, 768px e 1440px, ordem de foco por teclado e `prefers-reduced-motion`.
+4. Contraste calculado, nunca estimado, também sobre o vidro quando houver (`DESIGN.md`, seção 3).
+5. Texto pelo I18n, sem string solta; nome acessível em todo controle.
+6. Efeito de movimento como primitivo de `components/motion/`, nunca escrito direto numa página.
+7. Todo componente, efeito ou estado novo ou alterado tem entrada na galeria de design (a partir do PR-01B), com todas as variantes e estados.
+8. Docs atualizados no mesmo PR: `docs/contributing/` (convenção nova ou gotcha), `DESIGN.md` se o sistema mudar, changelog, e o grafo (`graphify-docs-update`).
+
+## 2. Ponto de partida
+
+| Área | O que já existe |
+| --- | --- |
+| Tokens | `app/frontend/styles/tokens.css` com paleta, `surface-strong`, `field`, raios e sombras do `DESIGN.md` e teste de contraste (fase 0). Controles de formulário já usam `border-field`. |
+| Componentes | `components/shared/*` (botão, campo, select, checkbox, tabs, drawer, diálogo, popover, skeleton, `DataTable` responsiva, `Pagination`, etc.). |
+| Movimento | `components/motion/*` (`Reveal`, `ScaleFade`, `SlideFade`, `StaggerGroup`, `GradientBackdrop`, `MotionProvider`) sobre a biblioteca Motion (`docs/adr/0017`). |
+| Shell | `components/admin/*`: sidebar recolhível, topbar, menu do usuário, breadcrumbs, `PageHeader`, `StatCard`, `ActivityFeed`, `QuickActions`; navegação como dado (`docs/adr/0034`). |
+| Tema | `useTheme` e `ThemeToggle` por classe `.dark`, com script inline anti-flash (`docs/adr/0020`). |
+| Fonte | Inter hospedada via `@fontsource-variable/inter`. |
+| Rolagem | Utilitário `themed-scrollbar` com regras mortas no Chromium moderno e página sem barra temática. |
+
+## 3. Visão geral das fases
+
+```text
+Fase 0  Especificação e tokens      ── concluída neste PR (PR-00)
+Fase 1  Fundação                    ── PR-01 a PR-05 e PR-01B  (fonte, galeria de design, rolagem, movimento, carregamento, tema)
+Fase 2  Componentes compartilhados  ── PR-06 a PR-11
+Fase 3  Shell                       ── PR-12 a PR-14
+Fase 4  Fundo e interação global    ── PR-15 a PR-18
+Fase 5  Telas                       ── PR-19 a PR-26
+Fase 6  Funcionalidades pendentes   ── backlog, um plano por item
+Fase 7  Verificação e encerramento  ── PR-27
+```
+
+Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primitivos da fase 1; a fase 3 usa a fase 2; as telas (fase 5) usam as fases 2 e 3; o fundo (fase 4) pode andar em paralelo a partir do fim da fase 1, mas só entra no `PanelLayout` depois da fase 3. Os PRs 15 a 18 não bloqueiam as telas.
+
+## 4. Fases e PRs
+
+Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (mais de um dia e meio, ou mexe em backend).
+
+### Fase 0: especificação e tokens
+
+| PR | Branch | Escopo | Estado |
+| --- | --- | --- | --- |
+| PR-00 | `feat/admin-design-system-spec` | `DESIGN.md`, ADRs 0046 a 0048, `tokens.css` e teste de contraste com a paleta nova, `border-field` nos controles (com teste), documentos de pendências e de plano, ponteiros em README, `CLAUDE.md` e `docs/contributing/`, grafo. | Este PR |
+
+### Fase 1: fundação
+
+| PR | Branch | Escopo e arquivos principais | Testes | Tam. |
+| --- | --- | --- | --- | --- |
+| PR-01 | `feat/geist-fonts` | Hospedar Geist e Geist Mono, definir `--font-sans` e `--font-mono` e o utilitário de números tabulares, remover a Inter, atualizar a convenção de fonte em `frontend-conventions.md`. | Teste de CSS (família de fonte e carregamento); verificação no navegador de que as fontes carregam e do fallback. | P |
+| PR-01B | `feat/design-system-gallery` | **Galeria de design**: tela viva dentro do painel, só em desenvolvimento e teste, com tokens (cores dos dois temas com a razão de contraste calculada, tipografia, raios, sombras), componentes e efeitos com todas as variantes e estados, controles de tema e de movimento reduzido e o registro por onde cada PR seguinte adiciona a sua entrada. Rota própria, só em desenvolvimento e teste, sem Storybook (`docs/adr/0049`). | Teste de fumaça que renderiza cada entrada do registro sem erro, rota inexistente em produção, acessibilidade básica da própria tela. | M |
+| PR-02 | `fix/global-themed-scrollbar` | Barra de rolagem temática global por `@supports` (`DESIGN.md`, seção 11); remover as regras mortas de `themed-scrollbar`; entrada em `docs/bugs/code-structure.md` e na convenção. | Teste de CSS (nenhuma regra mistura `scrollbar-width` com `::-webkit-scrollbar`); captura nos dois temas. | P |
+| PR-03A | `feat/motion-surface-primitives` | Primitivos em `components/motion/`: superfície com brilho e borda que seguem o cursor, inclinação 3D, botão magnético e brilho varrendo. | Movimento reduzido (sem transformação), cleanup de listeners, snapshot do DOM. | M |
+| PR-03B | `feat/motion-data-primitives` | Primitivos: odômetro, mini-gráfico que se revela, fitas de luz do cabeçalho, entrada escalonada com desfoque. | Valor final acessível ao leitor de tela, movimento reduzido, pausa fora da tela. | M |
+| PR-04 | `feat/loading-states` | Spinner, varredura de luz no `Skeleton`, barra de progresso ligada aos eventos do roteador do Inertia (desligando a barra padrão), botão em carregamento (largura fixa, spinner, `aria-busy`), tela de carregamento inicial em HTML e CSS puros. | Atraso mínimo da barra, `aria-busy`, estados do botão, movimento reduzido. | M |
+| PR-05 | `feat/theme-transition` | `useTheme.toggleTheme(origem)` com View Transitions e fallback; `ThemeToggle` passa a origem; regras de `::view-transition-*` em um lugar. | Fallback sem a API e em movimento reduzido, ignorar clique durante a transição, estado final e `localStorage`. | P |
+
+### Fase 2: componentes compartilhados
+
+| PR | Branch | Escopo | Testes | Tam. |
+| --- | --- | --- | --- | --- |
+| PR-06A | `feat/shared-controls-restyle` | Botão (primário sólido, secundário, destrutivo), campo, select, checkbox, interruptor, tag, anel de foco, alturas de 32 e 34px, raios novos. | Testes de variante atualizados, foco visível, estados de erro com `aria-describedby`. | M |
+| PR-06B | `feat/tabs-and-segmented-control` | `Tabs` com indicador deslizante e contagem; controle segmentado novo. | Teclado (setas), `aria-selected`, indicador acompanha a aba. | M |
+| PR-07 | `feat/glass-surfaces` | Cartão, popover, diálogo, drawer e menu em vidro com cor sólida de fallback (`@supports not (backdrop-filter)`) e tokens `--glass`. | Teste de contraste sobre o pior caso do fundo (superfície translúcida sobre as cores extremas da cena); fallback sólido. | M |
+| PR-08 | `feat/filter-chip-and-popover` | `FilterChip` e `FilterPopover` (opções marcáveis, contagem, "Limpar", fecha com Esc e clique fora, devolve o foco). Filtros continuam no servidor. | Seleção, contagem, foco, vazio com "Limpar filtros". | M |
+| PR-09 | `feat/form-sections-and-save-bar` | `FormSection` (título e explicação à esquerda) e `SaveBar` fixa que não cobre o último campo; `Dialog`, `ConfirmDialog` e `Toast` no visual novo. | Espaço reservado ao fim da página, estado "alterações não salvas", `role` correto. | M |
+| PR-10 | `feat/data-table-restyle-and-detail-drawer` | `DataTable` com cabeçalho mono, hover com barra de acento e entrada escalonada; **drawer de detalhe também no desktop** (estende `docs/adr/0037`; criar ADR se o contrato do componente mudar). | Foco preso, Esc, retorno de foco, responsivo a 320px. | G |
+| PR-11 | `feat/stat-card-and-timeline` | `StatCard` com odômetro e mini-gráfico, e `Timeline` (auditoria e atividade). Só com dado real. | Valor acessível, vazio e erro. | M |
+
+### Fase 3: shell
+
+| PR | Branch | Escopo | Testes | Tam. |
+| --- | --- | --- | --- | --- |
+| PR-12 | `feat/sidebar-redesign` | Marca, busca com `⌘K` (inerte até a paleta existir), contadores reais, pílula deslizante, menu do usuário em popover; navegação continua como dado. | Testes de navegação existentes, permissões, recolhida e expandida. | M |
+| PR-13 | `feat/topbar-and-page-header` | Barra superior (breadcrumb, ação condensada ao rolar) e `PageHeader` nas três variantes, com tile, eyebrow, faixa de métricas, abas, aurora, grão e fitas. API compatível com as páginas atuais. | Variantes, condensação, `PageHeader` sem métricas (dado ausente). | G |
+| PR-14 | `feat/panel-layout-glass-shell` | `PanelLayout` com a camada de fundo (por ora o fallback em CSS), vidro e espaçamentos do `DESIGN.md`. | `spec/system/admin_responsive_layout_spec.rb` continua verde a 320px. | M |
+
+### Fase 4: fundo e interação global
+
+| PR | Branch | Escopo | Testes | Tam. |
+| --- | --- | --- | --- | --- |
+| PR-15 | `feat/scene-background` | `SceneBackground` em WebGL2 com o shader em arquivo próprio, intensidade por token, fallbacks (sem WebGL2, movimento reduzido, **perda de contexto**), pausa com a aba oculta, orçamento de desempenho. | Fallback no jsdom, perda e restauração de contexto com `WEBGL_lose_context`, medição em GPU real. | G |
+| PR-16 | `feat/custom-cursor` | Cursor de ponto e anel, só com ponteiro fino, desligado em `forced-colors`, cursor nativo sobre campo de texto. | Estados (normal, clicável, pressionado, texto), movimento reduzido. | P |
+| PR-17 | `feat/keyboard-shortcuts` | Registro de atalhos em sequência (`G` navega, `N` cria), dica na tela, **opção de desativar** (WCAG 2.1.4). | Não dispara em campo, expiração da sequência, desativação persistida. | M |
+| PR-18 | `feat/command-palette` | Paleta `⌘K` com busca filtrada por permissão. **Bloqueado por decisão** (seção 6). | Combobox acessível, navegação por teclado, resultado sem vazar registro sem permissão. | G |
+
+### Fase 5: telas
+
+Cada tela entra completa (cabeçalho, listas, formulários, estados vazios e de erro) e só com dado real.
+
+| PR | Branch | Escopo | Testes | Tam. |
+| --- | --- | --- | --- | --- |
+| PR-19 | `feat/admin-auth-screens` | `AuthLayout` e as páginas de login, verificação em duas etapas, esqueci minha senha e nova senha, mantendo hooks, schemas, limites de tentativa e mensagens genéricas. | System specs de acesso existentes atualizados; botão de mostrar senha. | M |
+| PR-20 | `feat/admin-error-pages` | Backend (`rescue_from` por tipo, `request_id` como código do erro, CSRF expirado) e as páginas 404, 403, 500 e sessão expirada do painel. | System spec que provoca cada erro; foco no título; nenhum detalhe técnico em produção. | G |
+| PR-21 | `feat/dashboard-redesign` | Cabeçalho hero, cartões de métrica e atividade recente com os dados que existem, diálogo de atalhos no visual novo. | Specs do dashboard; permissão por atalho. | M |
+| PR-22A | `feat/admins-list-redesign` | Lista de admins com busca, filtros, abas e drawer de detalhe. | Filtros no servidor, vazio, 320px. | G |
+| PR-22B | `feat/admins-forms-redesign` | Novo admin e editar admin, redefinir 2FA e excluir no visual novo. | Validação, guardas (própria conta, último `owner`), motivo obrigatório. | M |
+| PR-23 | `feat/roles-redesign` | Papéis em mestre-detalhe e tela de novo papel; `owner` imutável. | Permissões agrupadas, `owner` somente leitura. | M |
+| PR-24 | `feat/audit-redesign` | Auditoria em linha do tempo com filtros e drawer de detalhe. | Filtros, tratamento de evento sem `admin` (`docs/adr/0041`). | M |
+| PR-25 | `feat/store-settings-redesign` | Configurações da loja em seções, com a barra de salvar. | Upload de logo, motivo da alteração. | P |
+| PR-26 | `feat/profile-and-two-factor-redesign` | Perfil (abas), configurar 2FA (QR code, chave manual, confirmação) e códigos de recuperação. | Ativar e desativar 2FA, códigos copiar, baixar e salvar como imagem. | M |
+
+### Fase 6: funcionalidades pendentes
+
+Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-features.md) marcado como "Manter, pendente" ganha plano próprio e PR próprio, na ordem de menor custo e maior valor (backend simples e dado que já existe primeiro):
+
+1. Dados já no banco: coluna "Último acesso", status de 2FA e de bloqueio na lista, contagem de admins por papel, contadores do menu.
+2. Filtros e abas no servidor (admins, auditoria).
+3. Card "Logins com falha", variações e mini-gráficos (séries temporais).
+4. "Atualizado há X" com recarregar, saudação por horário.
+5. Seletor de período do dashboard.
+6. Exportar (com permissão, auditoria da exportação e limite).
+7. Sessões ativas, disponibilidade e "Sistema saudável" (dependem de definir a fonte do dado).
+8. Passos do formulário, selo de rascunho, menu de ações, rótulo de ambiente.
+
+### Fase 7: verificação e encerramento
+
+| PR | Branch | Escopo | Tam. |
+| --- | --- | --- | --- |
+| PR-27 | `chore/admin-redesign-verification` | Auditoria de acessibilidade (automatizada e manual), Lighthouse, medição do `SceneBackground` em GPU real, tamanho do bundle antes e depois, capturas de todas as telas e, pela galeria, de todos os componentes nos dois temas e em três larguras, consolidação do changelog, revisão do `DESIGN.md` contra o que foi construído. | M |
+
+## 5. Estratégia de testes
+
+| Camada | O que cobre | Ferramenta |
+| --- | --- | --- |
+| Tokens | Contraste de cada par nos dois temas; borda de campo; nenhum controle com `line-strong` | Vitest (`tokens.test.ts`, `fieldBorder.test.ts`) |
+| Componentes | Variantes, estados, teclado, movimento reduzido, fallback sem WebGL2 | Vitest + Testing Library |
+| Fluxos | Acesso, 2FA, criar e editar admin, papéis, filtros, páginas de erro | System specs (Capybara + Cuprite, `docs/adr/0045`) |
+| Layout | Sem rolagem horizontal a 320px com dado longo | `spec/system/admin_responsive_layout_spec.rb` |
+| Galeria de design | Todo componente e efeito renderiza todas as variantes e estados sem erro; rota ausente em produção | Vitest (fumaça do registro) + system spec da rota |
+| Visual e interação | Capturas dos dois temas, foco, `prefers-reduced-motion`, perda de contexto WebGL | Playwright MCP (skill `browser-verification`), usando a galeria como base |
+| Desempenho | Custo do fundo 3D, tamanho do bundle, Lighthouse | Medição manual em hardware real (PR-15 e PR-27) |
+
+## 6. Decisões em aberto que bloqueiam partes
+
+| Decisão | Bloqueia | Observação |
+| --- | --- | --- |
+| Biblioteca da paleta de comandos (o Radix não tem primitivo equivalente) | PR-18 | Exige exceção documentada em ADR, como a de `docs/adr/0035`. |
+| Marca da loja na tela de login (dado público de `StoreSetting`) | PR-19 | Avaliar expor nome e logo antes de autenticar. |
+| Fundo 3D nas telas de acesso (primeira carga, página pública) | PR-19 e PR-15 | Pode começar com fundo estático nessas telas. |
+| Onde guardar a preferência de desativar atalhos (navegador ou conta) | PR-17 | Conta exige coluna e endpoint; navegador é mais simples. |
+| Fixar qualquer tela como atalho do dashboard | PR-21 | Hoje o catálogo só tem ações de criação. |
+| Drawer de detalhe no desktop altera o contrato da `DataTable` | PR-10 | Decidir se vira ADR novo ou aditivo ao 0037. |
+
+## 7. Riscos e mitigação
+
+| Risco | Mitigação |
+| --- | --- |
+| Custo do fundo 3D em GPU fraca ou bateria | Orçamento no ADR 0047, medição em hardware real, padrão estático configurável, pausa com a aba oculta. |
+| Contraste sobre vidro mudar com o fundo animado | Teste sobre o pior caso e cor sólida de fallback (PR-07). |
+| `backdrop-filter` pesado em muitos cartões | Vidro só nos contêineres principais, nunca por item de lista. |
+| Perda de contexto WebGL congelar o fundo | Tratamento obrigatório de `webglcontextlost` e `webglcontextrestored` (PR-15). |
+| Migração visual deixar telas inconsistentes no meio do caminho | Tokens primeiro, depois componentes compartilhados e só então telas; cada PR deixa o painel coerente. |
+| Testes existentes acoplados a classes de estilo | Atualizar junto de cada PR e preferir consultas por papel e nome acessível. |
+| Peso do bundle (Motion, fontes) | Medir no PR-01 e no PR-27; importar só o que for usado. |
+| Atalhos de teclado conflitarem com leitor de tela e violarem a WCAG 2.1.4 | Opção de desativar antes de liberar (PR-17). |
+| Escopo crescer com itens de produto sem backend | Fase 6 separada, com a regra de dado real. |
+
+## 8. Ordem sugerida
+
+Caminho crítico: PR-00 → PR-01 → PR-01B → PR-02 → PR-03A e PR-03B → PR-04 → PR-05 → PR-06A e PR-06B → PR-07 → PR-08 e PR-09 → PR-10 → PR-11 → PR-12 → PR-13 → PR-14 → telas (PR-19 a PR-26) → PR-27.
+
+O fundo 3D (PR-15) e o cursor (PR-16) podem entrar em qualquer ponto depois do PR-05, mas só aparecem para o usuário depois do PR-14. A paleta de comandos (PR-18) e os atalhos (PR-17) entram por último entre os itens de interação, porque dependem das decisões da seção 6.

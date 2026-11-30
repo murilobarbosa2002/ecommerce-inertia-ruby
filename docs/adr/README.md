@@ -38,7 +38,7 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0028](0028-accessibility-as-baseline.md) | Acessibilidade como baseline obrigatório | Aceito |
 | [0029](0029-component-local-state-extracted-to-sibling-hook.md) | Estado local de componente com lógica não-trivial vai pra hook próprio | Aceito |
 | [0030](0030-store-setting-singleton-with-active-storage-logo.md) | `StoreSetting` como singleton garantido no banco, com Active Storage pro logo | Aceito |
-| [0031](0031-semantic-design-tokens-for-admin-panel.md) | Tokens de design semânticos para o painel admin | Aceito |
+| [0031](0031-semantic-design-tokens-for-admin-panel.md) | Tokens de design semânticos para o painel admin | Aceito; a paleta, a escala e a lista de tokens foram substituídas por [0046](0046-admin-design-system-and-design-md.md); a arquitetura em duas camadas continua |
 | [0032](0032-lucide-react-as-icon-source.md) | lucide-react como fonte de ícones da interface | Aceito |
 | [0033](0033-compound-component-parts-nested-in-parent-folder.md) | Partes de componente composto ficam na pasta do componente pai | Aceito |
 | [0034](0034-admin-shell-navigation-as-data-with-collapsible-sidebar.md) | Shell do painel admin: navegação como dado e sidebar recolhível | Aceito |
@@ -53,3 +53,7 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0043](0043-graphify-knowledge-graph-versioned-in-repo.md) | Grafo de conhecimento do repositório com graphify, versionado no git | Aceito |
 | [0044](0044-graphify-mcp-server.md) | graphify como MCP server do grafo de conhecimento | Aceito |
 | [0045](0045-system-specs-for-browser-tests-playwright-mcp-for-verification.md) | System specs pros testes de navegador, Playwright MCP pra verificação | Aceito |
+| [0046](0046-admin-design-system-and-design-md.md) | Sistema de design do painel admin e `DESIGN.md` como especificação | Aceito |
+| [0047](0047-webgl-scene-background-with-custom-shader.md) | Fundo 3D do painel em WebGL2 com shader próprio | Aceito |
+| [0048](0048-admin-access-and-error-screens-scoped-to-admin-panel.md) | Telas de acesso e de erro do painel são exclusivas do admin | Aceito |
+| [0049](0049-design-system-gallery-as-dev-only-admin-route.md) | Galeria de design como rota própria do painel, só em desenvolvimento e teste | Aceito |

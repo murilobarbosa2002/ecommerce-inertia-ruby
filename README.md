@@ -75,6 +75,8 @@ Veja [`CONTRIBUTING.md`](CONTRIBUTING.md). Reportar vulnerabilidade de seguranç
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — processo de contribuição; linka pra [`docs/contributing/`](docs/contributing/) (convenção de código por área: estilo/arquitetura, backend, frontend, I18n, acessibilidade, testes, segurança).
 - [`docs/adr/`](docs/adr/) — Architecture Decision Records (decisões de arquitetura e seus porquês).
+- [`DESIGN.md`](DESIGN.md) — especificação oficial do visual e da interação do painel admin (tokens, componentes, movimento, fundo, telas de acesso e de erro).
+- [`docs/roadmap/`](docs/roadmap/) — plano de implementação da reformulação visual do painel e lista do que ainda depende de backend ou de decisão.
 - [`CHANGELOG.md`](CHANGELOG.md) — o que mudou, versão a versão.
 - [`docs/bugs/`](docs/bugs/) — registro detalhado de bugs reais já encontrados (causa raiz, impacto, correção).
 - [`docs/adapting-to-a-new-niche.md`](docs/adapting-to-a-new-niche.md) — guia de fork/adaptação.

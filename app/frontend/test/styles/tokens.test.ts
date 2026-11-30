@@ -16,12 +16,15 @@ const REQUIRED_PAIRS: [string, string, number][] = [
   ["fg", "canvas", TEXT],
   ["fg", "surface", TEXT],
   ["fg", "surface-muted", TEXT],
+  ["fg", "surface-strong", TEXT],
   ["fg-muted", "canvas", TEXT],
   ["fg-muted", "surface", TEXT],
   ["fg-muted", "surface-muted", TEXT],
+  ["fg-muted", "surface-strong", TEXT],
   ["fg-subtle", "canvas", TEXT],
   ["fg-subtle", "surface", TEXT],
   ["fg-subtle", "surface-muted", TEXT],
+  ["fg-subtle", "surface-strong", TEXT],
   ["accent-fg", "accent", TEXT],
   ["accent-fg", "accent-hover", TEXT],
   ["accent-fg", "danger-solid", TEXT],
@@ -29,7 +32,9 @@ const REQUIRED_PAIRS: [string, string, number][] = [
   ["accent-text", "canvas", TEXT],
   ["accent-text", "surface", TEXT],
   ["accent-text", "accent-soft", TEXT],
+  ["success-text", "surface", TEXT],
   ["success-text", "success-soft", TEXT],
+  ["warning-text", "surface", TEXT],
   ["warning-text", "warning-soft", TEXT],
   ["danger-text", "danger-soft", TEXT],
   // FieldError (mensagem de validação) fica direto sobre o fundo da
@@ -40,11 +45,17 @@ const REQUIRED_PAIRS: [string, string, number][] = [
   ["info-text", "info-soft", TEXT],
   ["focus-ring", "canvas", UI],
   ["focus-ring", "surface", UI],
+  ["focus-ring", "surface-strong", UI],
   ["danger-solid", "surface", UI],
   // Borda da aba ativa em Tabs (shared/tabs) — indicador de estado de UI,
   // mesmo a aba ativa também mudando a cor do texto.
   ["accent", "canvas", UI],
   ["accent", "surface", UI],
+  // Borda de campo e de controle (WCAG 1.4.11): o token `field` é o único
+  // com contraste de UI; `line` e `line-strong` são decorativos.
+  ["field", "canvas", UI],
+  ["field", "surface", UI],
+  ["field", "surface-muted", UI],
 ];
 
 const themes = {
@@ -70,7 +81,7 @@ describe("contraste matemático (helper)", () => {
   });
 });
 
-describe("tokens de cor do painel (docs/adr/0031)", () => {
+describe("tokens de cor do painel (docs/adr/0031 e docs/adr/0046)", () => {
   it("o tema escuro redefine exatamente os mesmos tokens do tema claro", () => {
     expect(Object.keys(themes.escuro).sort()).toEqual(
       Object.keys(themes.claro).sort(),
@@ -94,6 +105,19 @@ describe("tokens de cor do painel (docs/adr/0031)", () => {
             contrastRatio(tokens[foreground], tokens[background]),
           ).toBeGreaterThanOrEqual(minimum);
         },
+      );
+    });
+  }
+});
+
+describe("borda de campo (docs/adr/0046)", () => {
+  for (const [themeName, tokens] of Object.entries(themes)) {
+    it(`tema ${themeName}: o token field passa 3:1 e line-strong, decorativo, não`, () => {
+      expect(
+        contrastRatio(tokens.field, tokens.surface),
+      ).toBeGreaterThanOrEqual(UI);
+      expect(contrastRatio(tokens["line-strong"], tokens.surface)).toBeLessThan(
+        UI,
       );
     });
   }

@@ -181,3 +181,33 @@ Quem configurou o sistema operacional pra reduzir movimento continuava recebendo
 ### Verificação
 
 Suíte de testes de `Reveal.test.tsx`/`ScaleFade.test.tsx` cobre renderização e forwarding de props; o comportamento de `as`/`scale` foi confirmado vermelho quebrando a implementação de propósito (`motion[as]` → `motion["div"]` fixo) e verde depois de restaurado.
+
+## Borda de campo de formulário abaixo do contraste mínimo de 3:1
+
+- **Data:** 2026-11-30
+- **Severidade:** média
+- **PR:** #120
+
+### O que aconteceu
+
+Os controles de formulário (`Input`, `Select`, `TimeInput`, `MultiSelect`, `Checkbox` e a área do `FileDropzone`) desenhavam a borda com o token `line-strong`, que sempre foi um tom decorativo de divisor de cartão.
+
+### Causa raiz
+
+O teste de contraste dos tokens (`docs/adr/0031`) cobria texto e o indicador de foco, mas nenhum par para a borda que identifica um controle. Sem um token de borda de controle, `line-strong` acabou usado para os dois papéis.
+
+### Como foi encontrado
+
+Ao medir o contraste da paleta do protótipo da reformulação do painel, a borda de campo reprovou; a mesma conta aplicada ao `tokens.css` em vigor mostrou o mesmo defeito no produto.
+
+### Impacto
+
+A borda tinha 1,63:1 no tema claro e 1,83:1 no tema escuro, contra o mínimo de 3:1 para identificar um componente de interface (WCAG 1.4.11). Quem tem baixa visão tinha dificuldade de ver onde começava e terminava cada campo.
+
+### Correção
+
+Novo token `field` (borda de campo e de controle) em `tokens.css`, com 3,94:1 no claro e 3,65:1 no escuro sobre a superfície, e os seis controles passaram a usar `border-field`. `line` e `line-strong` ficam como tons decorativos.
+
+### Verificação
+
+`tokens.test.ts` exige 3:1 para `field` sobre `canvas`, `surface` e `surface-muted` e confirma que `line-strong` não atinge esse mínimo; `fieldBorder.test.ts` lê o código dos seis controles e falha se algum voltar a usar `border-line-strong`. Os dois foram confirmados vermelhos quebrando a implementação de propósito (`field` escurecido e `Input` de volta a `line-strong`) e verdes depois de restaurar.
