@@ -68,6 +68,13 @@ export default tseslint.config(
       "better-tailwindcss/enforce-consistent-class-order": "off",
       "better-tailwindcss/enforce-consistent-line-wrapping": "off",
       "better-tailwindcss/no-unnecessary-whitespace": "off",
+      // As classes boot-* são CSS puro de app/frontend/styles/boot.css, que
+      // também serve a tela de carregamento inicial do layout do Rails (HTML
+      // sem Tailwind); a prévia da galeria reusa as mesmas classes.
+      "better-tailwindcss/no-unknown-classes": [
+        "error",
+        { ignore: ["^boot-"] },
+      ],
     },
   },
   eslintConfigPrettier,

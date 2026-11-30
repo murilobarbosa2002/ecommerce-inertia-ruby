@@ -45,7 +45,10 @@ export default function DataTable<Row>({
 
   return (
     <>
-      <div className={`hidden lg:block ${slots.root()}`}>
+      <div
+        aria-busy={isLoading || undefined}
+        className={`hidden lg:block ${slots.root()}`}
+      >
         <table className={slots.table()}>
           <thead className={slots.thead()}>
             <tr>
@@ -103,7 +106,10 @@ export default function DataTable<Row>({
       </div>
 
       {isLoading ? (
-        <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface shadow-card lg:hidden">
+        <ul
+          aria-busy="true"
+          className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface shadow-card lg:hidden"
+        >
           {skeletonKeys.map((key) => (
             <li key={`skeleton-${key}`} className="p-4">
               <Skeleton className="mb-2 h-4 w-2/3" />

@@ -33,6 +33,10 @@ import ShineSweepEntry from "./entries/motion/ShineSweepEntry";
 import SparklineEntry from "./entries/motion/SparklineEntry";
 import StaggerBlurEntry from "./entries/motion/StaggerBlurEntry";
 import TiltSurfaceEntry from "./entries/motion/TiltSurfaceEntry";
+import BootScreenEntry from "./entries/loading/BootScreenEntry";
+import ProgressBarEntry from "./entries/loading/ProgressBarEntry";
+import SkeletonLayoutEntry from "./entries/loading/SkeletonLayoutEntry";
+import SpinnerEntry from "./entries/loading/SpinnerEntry";
 import ColorTokensEntry from "./entries/tokens/ColorTokensEntry";
 import RadiiShadowsEntry from "./entries/tokens/RadiiShadowsEntry";
 import TypographyEntry from "./entries/tokens/TypographyEntry";
@@ -42,6 +46,7 @@ export const designSystemGroups: DesignSystemGroup[] = [
   "tokens",
   "components",
   "motion",
+  "loading",
 ];
 
 export const designSystemEntries: DesignSystemEntry[] = [
@@ -310,5 +315,33 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.staggerBlur.title",
     descriptionKey: "admin.designSystem.entries.staggerBlur.description",
     component: StaggerBlurEntry,
+  },
+  {
+    id: "spinner",
+    group: "loading",
+    titleKey: "admin.designSystem.entries.spinner.title",
+    descriptionKey: "admin.designSystem.entries.spinner.description",
+    component: SpinnerEntry,
+  },
+  {
+    id: "skeleton-layout",
+    group: "loading",
+    titleKey: "admin.designSystem.entries.skeletonLayout.title",
+    descriptionKey: "admin.designSystem.entries.skeletonLayout.description",
+    component: SkeletonLayoutEntry,
+  },
+  {
+    id: "progress-bar",
+    group: "loading",
+    titleKey: "admin.designSystem.entries.progressBar.title",
+    descriptionKey: "admin.designSystem.entries.progressBar.description",
+    component: ProgressBarEntry,
+  },
+  {
+    id: "boot-screen",
+    group: "loading",
+    titleKey: "admin.designSystem.entries.bootScreen.title",
+    descriptionKey: "admin.designSystem.entries.bootScreen.description",
+    component: BootScreenEntry,
   },
 ];

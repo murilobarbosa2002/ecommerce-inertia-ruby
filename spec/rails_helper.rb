@@ -79,18 +79,13 @@ RSpec.configure do |config|
 
   config.include FactoryBot::Syntax::Methods
 
+  # As opções do Cuprite vão aqui, não num Capybara.register_driver: o
+  # driven_by do Rails registra o driver :cuprite de novo a cada exemplo e
+  # descartaria qualquer registro feito antes (docs/bugs/testing-and-tooling.md).
+  # process_timeout: o Chromium frio do CI passa dos 10s padrão do Ferrum.
   config.before(:each, type: :system) do
-    driven_by :cuprite
+    driven_by :cuprite, options: { process_timeout: 30 }
   end
-end
-
-Capybara.javascript_driver = :cuprite
-Capybara.register_driver(:cuprite) do |app|
-  Capybara::Cuprite::Driver.new(
-    app,
-    browser_path: "/usr/bin/chromium-browser",
-    window_size: [ 1200, 800 ],
-  )
 end
 
 Shoulda::Matchers.configure do |config|

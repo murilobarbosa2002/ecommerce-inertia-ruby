@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const skeleton = tv({
-  base: "animate-pulse rounded-control bg-surface-muted motion-reduce:animate-none",
+  base: "skeleton-sweep relative overflow-hidden rounded-control bg-surface-strong",
   variants: {
     shape: {
       block: "",

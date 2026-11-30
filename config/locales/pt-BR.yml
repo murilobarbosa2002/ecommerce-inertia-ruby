@@ -2,6 +2,9 @@
 # texto de ferramentas de linha de comando (config/locales/cli.pt-BR.yml) de
 # propósito. Ver docs/adr/0014-i18n-default-locale-and-content-separation.md.
 pt-BR:
+  layouts:
+    boot:
+      loading: "Carregando painel…"
   activerecord:
     attributes:
       admin:

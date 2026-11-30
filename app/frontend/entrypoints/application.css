@@ -8,6 +8,7 @@
 @import "../styles/tokens.css";
 @import "../styles/scrollbar.css";
 @import "../styles/motion.css";
+@import "../styles/boot.css";
 
 /* dark: passa a responder à classe .dark na árvore (aplicada via script
    inline em application.html.erb + hook useTheme), não só à preferência
