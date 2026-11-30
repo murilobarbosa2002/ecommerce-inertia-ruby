@@ -11,7 +11,14 @@ export default defineConfig({
     setupFiles: ["./test/setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
     // Por padrão o Vitest devolve string vazia pra qualquer .css (inclusive
-    // com ?raw). tokens.test.ts precisa do texto real pra validar o contraste.
-    css: { include: [/styles\/tokens\.css/] },
+    // com ?raw). tokens.test.ts precisa do texto real pra validar o contraste e
+    // fonts.test.ts, o de application.css e dos pacotes de fonte.
+    css: {
+      include: [
+        /styles\/tokens\.css/,
+        /entrypoints\/application\.css/,
+        /@fontsource-variable\/geist(-mono)?\/index\.css/,
+      ],
+    },
   },
 });
