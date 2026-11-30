@@ -7,4 +7,7 @@ export interface DrawerProps {
   // uma coluna da DataTable, que pode compor mais que texto puro.
   title: ReactNode;
   children: ReactNode;
+  // Chamado quando o foco volta ao fechar: quem abriu o Drawer sem um
+  // Dialog.Trigger (o Radix só devolve o foco a ele) devolve o foco por aqui.
+  onCloseAutoFocus?: (event: Event) => void;
 }

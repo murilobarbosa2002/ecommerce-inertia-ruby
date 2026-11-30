@@ -96,6 +96,7 @@ describe("onde o vidro é aplicado", () => {
   const ALLOWED = [
     "components/admin/save-bar/SaveBar.tsx",
     "components/shared/card/Card.variants.ts",
+    "components/shared/data-table/DataTable.variants.ts",
     "components/shared/confirm-dialog/ConfirmDialog.variants.ts",
     "components/shared/popover/Popover.variants.ts",
     "components/shared/dialog/Dialog.variants.ts",

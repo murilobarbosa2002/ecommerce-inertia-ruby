@@ -5,5 +5,14 @@ export const drawerOverlay = tv({
 });
 
 export const drawerContent = tv({
-  base: "fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto glass-surface rounded-t-card border-t border-line p-6 shadow-popover focus:outline-none",
+  base: "glass-surface fixed z-50 overflow-y-auto border-line p-6 shadow-popover focus:outline-none",
+  variants: {
+    placement: {
+      bottom: "inset-x-0 bottom-0 max-h-[80vh] rounded-t-card border-t",
+      side: "inset-y-0 right-0 w-[400px] max-w-full border-l",
+    },
+  },
+  defaultVariants: {
+    placement: "bottom",
+  },
 });

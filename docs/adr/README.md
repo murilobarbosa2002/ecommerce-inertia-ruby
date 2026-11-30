@@ -44,7 +44,7 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0034](0034-admin-shell-navigation-as-data-with-collapsible-sidebar.md) | Shell do painel admin: navegação como dado e sidebar recolhível | Aceito |
 | [0035](0035-react-day-picker-exception-for-calendar.md) | react-day-picker como exceção ao primitivo-sempre-radix-ui pro calendário | Aceito |
 | [0036](0036-admin-first-name-last-name-and-phone-fields.md) | Nome, sobrenome e celular na conta de admin | Aceito |
-| [0037](0037-data-table-responsive-as-cards-and-drawer-on-mobile.md) | DataTable responsiva: tabela no desktop, cartões + Drawer no mobile | Aceito |
+| [0037](0037-data-table-responsive-as-cards-and-drawer-on-mobile.md) | DataTable responsiva: tabela no desktop, cartões + Drawer no mobile | Aceito; a parte do desktop foi substituída pelo 0051 |
 | [0038](0038-audit-events-screen-shared-event-type-module.md) | Tela de auditoria completa e módulo compartilhado de tipo de evento | Aceito |
 | [0039](0039-admin-session-expiration-and-remember-me.md) | Expiração de sessão do admin e "lembrar de mim" | Aceito |
 | [0040](0040-require-two-factor-blocks-viewing-not-just-mutation.md) | Obrigatoriedade do 2FA passa a bloquear também visualização | Aceito; substitui parte do 0023 |
@@ -58,3 +58,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0048](0048-admin-access-and-error-screens-scoped-to-admin-panel.md) | Telas de acesso e de erro do painel são exclusivas do admin | Aceito |
 | [0049](0049-design-system-gallery-as-dev-only-admin-route.md) | Galeria de design como rota própria do painel, só em desenvolvimento e teste | Aceito; a parte de ambiente foi substituída pelo 0050 |
 | [0050](0050-design-system-gallery-available-in-production.md) | Galeria de design disponível também em produção | Aceito |
+| [0051](0051-detail-drawer-on-desktop-in-data-table.md) | Drawer de detalhe também no desktop, em toda DataTable | Aceito |

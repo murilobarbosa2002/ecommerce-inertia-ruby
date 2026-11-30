@@ -113,4 +113,29 @@ describe("SlideFade", () => {
     expect(initial).toEqual({ opacity: 0 });
     expect(transition.duration).toBe(0);
   });
+
+  it("o deslocamento padrão é de 24px e distance o troca", () => {
+    const { container, rerender } = render(<SlideFade direction="left" />);
+    const read = () =>
+      JSON.parse(
+        container.firstElementChild?.getAttribute("data-initial") ?? "{}",
+      ) as { x: number };
+
+    expect(read().x).toBe(24);
+
+    rerender(<SlideFade direction="left" distance={400} />);
+    expect(read().x).toBe(400);
+  });
+
+  it("com direction=right o painel entra da esquerda (deslocamento negativo)", () => {
+    const { container } = render(
+      <SlideFade direction="right" distance={100} />,
+    );
+
+    expect(
+      JSON.parse(
+        container.firstElementChild?.getAttribute("data-initial") ?? "{}",
+      ),
+    ).toMatchObject({ x: -100 });
+  });
 });

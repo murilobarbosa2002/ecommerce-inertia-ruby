@@ -1,7 +1,9 @@
+import { useTranslation } from "react-i18next";
 import { ChevronRight } from "lucide-react";
 
 import StaggerGroup from "@/components/motion/StaggerGroup";
 import StaggerItem from "@/components/motion/StaggerItem";
+import { isRowActivation, isRowKeyActivation } from "@/lib/dataTableRow";
 import Drawer from "@/components/shared/drawer/Drawer";
 import EmptyState from "@/components/shared/empty-state/EmptyState";
 import Skeleton from "@/components/shared/skeleton/Skeleton";
@@ -24,7 +26,11 @@ export default function DataTable<Row>({
   rowActions,
 }: DataTableProps<Row>) {
   const slots = dataTable();
-  const { openRow, openDrawer, closeDrawer } = useRowDrawer(rows, getRowKey);
+  const { t } = useTranslation();
+  const { openRow, openDrawer, closeDrawer, restoreFocus } = useRowDrawer(
+    rows,
+    getRowKey,
+  );
 
   if (!isLoading && rows.length === 0) {
     return (
@@ -66,6 +72,11 @@ export default function DataTable<Row>({
                 />
               ))}
               {rowActions && <th scope="col" className={slots.td()} />}
+              <th scope="col" className="w-10">
+                <span className="sr-only">
+                  {t("shared.dataTable.detailColumn")}
+                </span>
+              </th>
             </tr>
           </thead>
           {isLoading ? (
@@ -78,17 +89,39 @@ export default function DataTable<Row>({
                     </td>
                   ))}
                   {rowActions && <td className={slots.td()} />}
+                  <td className="w-10" />
                 </tr>
               ))}
             </tbody>
           ) : (
             <StaggerGroup as="tbody" key={rowsKey} className={slots.tbody()}>
               {rows.map((row) => (
-                <StaggerItem as="tr" key={getRowKey(row)}>
-                  {columns.map((column) => (
+                <StaggerItem
+                  as="tr"
+                  key={getRowKey(row)}
+                  className={slots.row()}
+                  tabIndex={0}
+                  attributes={{
+                    "aria-haspopup": "dialog",
+                    "data-selected":
+                      openRow !== null && getRowKey(openRow) === getRowKey(row),
+                  }}
+                  onClick={(event) => {
+                    if (isRowActivation(event)) {
+                      openDrawer(row, event.currentTarget);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (isRowKeyActivation(event)) {
+                      event.preventDefault();
+                      openDrawer(row, event.currentTarget);
+                    }
+                  }}
+                >
+                  {columns.map((column, index) => (
                     <td
                       key={column.key}
-                      className={`${slots.td()} ${column.align === "end" ? "text-right" : ""}`}
+                      className={`${slots.td()} ${index === 0 ? slots.firstCell() : ""} ${column.align === "end" ? "text-right" : ""}`}
                     >
                       {column.render(row)}
                     </td>
@@ -98,6 +131,12 @@ export default function DataTable<Row>({
                       {rowActions(row, "table")}
                     </td>
                   )}
+                  <td className="w-10 pr-3 text-right">
+                    <ChevronRight
+                      className={slots.arrow()}
+                      aria-hidden="true"
+                    />
+                  </td>
                 </StaggerItem>
               ))}
             </StaggerGroup>
@@ -127,8 +166,8 @@ export default function DataTable<Row>({
             <StaggerItem as="li" key={getRowKey(row)}>
               <button
                 type="button"
-                onClick={() => {
-                  openDrawer(row);
+                onClick={(event) => {
+                  openDrawer(row, event.currentTarget);
                 }}
                 className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-surface-muted"
               >
@@ -158,23 +197,34 @@ export default function DataTable<Row>({
           if (!next) closeDrawer();
         }}
         title={openRow ? primaryColumn.render(openRow) : ""}
+        onCloseAutoFocus={restoreFocus}
       >
         {openRow && (
           <>
-            <dl className="divide-y divide-line">
+            <StaggerGroup
+              as="div"
+              staggerDelay={0.07}
+              className="divide-y divide-line"
+            >
               {columns
                 .filter((column) => column.key !== primaryColumn.key)
                 .map((column) => (
-                  <div key={column.key} className="py-3 first:pt-0">
-                    <dt className="mb-1.5 text-xs font-medium tracking-wide text-fg-subtle uppercase">
-                      {column.header}
-                    </dt>
-                    <dd className="text-sm text-fg">
-                      {column.render(openRow)}
-                    </dd>
-                  </div>
+                  <StaggerItem
+                    key={column.key}
+                    effect="blur"
+                    className="py-3 first:pt-0"
+                  >
+                    <dl>
+                      <dt className="mb-1.5 text-xs font-medium tracking-wide text-fg-subtle uppercase">
+                        {column.header}
+                      </dt>
+                      <dd className="text-sm text-fg">
+                        {column.render(openRow)}
+                      </dd>
+                    </dl>
+                  </StaggerItem>
                 ))}
-            </dl>
+            </StaggerGroup>
             {rowActions && (
               <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4">
                 {rowActions(openRow, "drawer")}

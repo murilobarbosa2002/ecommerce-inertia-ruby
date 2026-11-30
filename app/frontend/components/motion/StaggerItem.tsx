@@ -1,5 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
-import { type ReactNode } from "react";
+import {
+  type KeyboardEventHandler,
+  type MouseEventHandler,
+  type ReactNode,
+} from "react";
 
 type StaggerItemElement = "div" | "li" | "tr";
 
@@ -19,12 +23,23 @@ export default function StaggerItem({
   effect = "rise",
   className,
   children,
+  tabIndex,
+  onClick,
+  onKeyDown,
+  attributes,
 }: {
   as?: StaggerItemElement;
   duration?: number;
   effect?: StaggerItemEffect;
   className?: string;
   children?: ReactNode;
+  tabIndex?: number;
+  onClick?: MouseEventHandler<HTMLElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLElement>;
+  attributes?: Record<
+    `aria-${string}` | `data-${string}`,
+    string | boolean | undefined
+  >;
 }) {
   const shouldReduceMotion = useReducedMotion();
   const Component = motion[as];
@@ -46,6 +61,10 @@ export default function StaggerItem({
   return (
     <Component
       className={className}
+      tabIndex={tabIndex}
+      onClick={onClick}
+      onKeyDown={onKeyDown}
+      {...attributes}
       variants={{
         hidden,
         show: {
