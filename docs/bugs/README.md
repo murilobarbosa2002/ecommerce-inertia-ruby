@@ -80,6 +80,7 @@ Registro completo e detalhado de todo bug real encontrado neste projeto, organiz
 | 2026-11-25 | Testes e ferramentas | `window.matchMedia` ausente no jsdom quebrava qualquer teste que monta `Popover` | Alta | #82 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-11-25 | 2FA | Obrigatoriedade do 2FA não bloqueava visualização, só mutação | Alta | #94 | [two-factor-authentication.md](two-factor-authentication.md) |
 | 2026-11-26 | I18n e validação | Novo `AuditEvent#event_type` ganhou ícone/tom/descrição mas não o rótulo do badge "Tipo" | Baixa | #97 | [i18n-and-data-validation.md](i18n-and-data-validation.md) |
+| 2026-11-29 | I18n e validação | Descrições das rake tasks de admin apareciam como "Translation missing" no `bin/rails -T` | Baixa | #117 | [i18n-and-data-validation.md](i18n-and-data-validation.md) |
 | 2026-11-29 | Estrutura de código | Busca da DataTable fazia uma requisição e empilhava uma entrada de histórico por tecla | Média | #116 | [code-structure.md](code-structure.md) |
 | 2026-11-29 | Estrutura de código | E-mail longo no feed de atividade estourava a largura do Painel no celular | Média | #115 | [code-structure.md](code-structure.md) |
 | 2026-11-29 | Testes e ferramentas | Throttle de login do Rack::Attack acumulava entre system specs e derrubava a suíte com "Retry later" | Média | #111 | [testing-and-tooling.md](testing-and-tooling.md) |

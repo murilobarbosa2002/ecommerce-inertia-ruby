@@ -1,5 +1,12 @@
+# `desc` é avaliado quando as tasks carregam (ex. bin/rails -T), antes de o
+# app inicializar: o locale ainda é `en` e config/locales/ nem está no I18n,
+# então I18n.t devolvia "Translation missing". A descrição é lida direto do
+# arquivo de tradução da CLI (docs/adr/0014), sem depender da inicialização
+# (docs/bugs/i18n-and-data-validation.md).
+cli_descriptions = YAML.load_file(Rails.root.join("config/locales/cli.pt-BR.yml")).dig("pt-BR", "cli", "admin")
+
 namespace :admin do
-  desc I18n.t("cli.admin.create.description")
+  desc cli_descriptions.dig("create", "description")
   task create: :environment do
     require "io/console"
 
@@ -48,7 +55,7 @@ namespace :admin do
     end
   end
 
-  desc I18n.t("cli.admin.disable_two_factor.description")
+  desc cli_descriptions.dig("disable_two_factor", "description")
   task :disable_two_factor, [ :email_address ] => :environment do |_task, args|
     # Último recurso: nem o próprio admin, nem nenhum outro com a permissão
     # reset_two_factor (tela de gerenciar admins) consegue mais logar — mesmo

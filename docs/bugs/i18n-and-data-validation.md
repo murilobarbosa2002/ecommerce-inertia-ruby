@@ -241,3 +241,33 @@ Chave `admin.auditEvents.types.admin_deleted: "Admin excluído"` adicionada em `
 ### Verificação
 
 Teste novo em `app/frontend/test/lib/audit-events/auditEventTypes.test.ts` ("tem rótulo traduzido (não a chave crua) pra todos os 18 tipos reais") — itera `AUDIT_EVENT_TYPES` e confirma que `i18n.t(\`admin.auditEvents.types.${tipo}\`)` nunca devolve a própria chave (comportamento padrão do i18next pra chave ausente). Confirmado vermelho removendo a chave de propósito, verde com ela restaurada — essa cobertura evita que o mesmo gap se repita no próximo `event_type` novo.
+
+## Descrições das rake tasks de admin apareciam como "Translation missing" no `bin/rails -T`
+
+- **Data:** 2026-11-29
+- **Severidade:** baixa
+- **PR:** #117
+
+### O que aconteceu
+
+`bin/rails -T` (e `-D`) listava `admin:create` e `admin:disable_two_factor` com a descrição "Translation missing: en.cli.admin.create.description" em vez do texto em português — justo as tasks documentadas no README pra criar o primeiro admin e recuperar o acesso.
+
+### Causa raiz
+
+`lib/tasks/admin.rake` usava `desc I18n.t("cli.admin....description")`. `desc` é avaliado quando as tasks são carregadas, antes de o app inicializar: nesse momento o locale ainda é `en` (o `default_locale` pt-BR de `config/application.rb` não foi aplicado) e os arquivos de `config/locales/` nem estão no `I18n.load_path`. Quando a task executa, o app já inicializou — por isso o texto dos prompts e mensagens da própria task sempre funcionou, e só a listagem quebrava.
+
+### Como foi encontrado
+
+Listando as tasks (`bin/rails -T admin`) pra conferir o caminho de recuperação de 2FA, durante a Fase F. Diagnóstico confirmado imprimindo o estado do I18n no momento em que o arquivo de tasks carrega: locale `en`, `cli.pt-BR.yml` fora do load path.
+
+### Impacto
+
+Só a listagem das tasks: quem procurava como criar um admin ou desativar 2FA via `bin/rails -T` via uma mensagem de erro em vez da explicação da task. Nenhum efeito na execução.
+
+### Correção
+
+As descrições são lidas direto de `config/locales/cli.pt-BR.yml` com `YAML.load_file` no topo do `admin.rake`, sem depender da inicialização do app e sem mexer na configuração global do I18n — o texto continua no arquivo de tradução da CLI (`docs/adr/0014`).
+
+### Verificação
+
+`spec/tasks/admin_rake_descriptions_spec.rb` roda `bin/rails -T admin` e `-D admin` como processo separado (dentro do RSpec o app já está inicializado e o bug não aparece): vermelho com o código antigo nas duas verificações, verde com a correção.
