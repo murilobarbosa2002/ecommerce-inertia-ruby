@@ -7,12 +7,12 @@ import CardFooter from "@/components/shared/card/card-footer/CardFooter";
 import CardHeader from "@/components/shared/card/card-header/CardHeader";
 
 describe("Card", () => {
-  it("renderiza o conteúdo com superfície, borda e sombra do tema", () => {
+  it("renderiza o conteúdo com vidro, borda e sombra do tema", () => {
     render(<Card data-testid="card">Conteúdo</Card>);
 
     const card = screen.getByTestId("card");
     expect(card).toHaveTextContent("Conteúdo");
-    expect(card).toHaveClass("bg-surface", "border-line", "shadow-card");
+    expect(card).toHaveClass("glass-surface", "border-line", "shadow-card");
   });
 
   it("aplica a className passada e repassa props nativas", () => {

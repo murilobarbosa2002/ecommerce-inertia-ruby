@@ -39,6 +39,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Troca entre tema claro e escuro com uma revelação circular a partir do botão de tema, acompanhada de um anel de luz do acento. Com movimento reduzido ou num navegador sem a API de transições, a troca é direta; um clique durante a transição é ignorado.
 - Controles do painel com o visual novo: botão primário com filete claro, sombra de acento e brilho que varre ao passar o mouse (botão pressionado encolhe um pouco), alturas de 32 px nos botões e 34 px nos campos (40 px no botão das telas de acesso), campo com foco em borda de acento, tag em pílula de 20 px sempre com ponto ou ícone, caixa de seleção de 16 px e um interruptor novo. Erros de campo agora têm ícone e são lidos por leitor de tela junto do campo.
 - Abas com um traço que desliza até a aba ativa e contagem em pílula, e um controle segmentado novo (para períodos e modos) com um polegar que desliza até a opção marcada; os dois se movem por setas do teclado e não animam com movimento reduzido.
+- Cartões, popovers, menus, diálogos e a gaveta com superfície de vidro: translúcida, com desfoque do que está atrás e a cor sólida de antes onde o navegador não suporta o efeito. O fundo desfocado também aparece atrás de diálogos e da gaveta.
 
 ## Corrigido
 

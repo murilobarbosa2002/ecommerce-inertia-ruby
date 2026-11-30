@@ -39,6 +39,7 @@ import BootScreenEntry from "./entries/loading/BootScreenEntry";
 import ProgressBarEntry from "./entries/loading/ProgressBarEntry";
 import SkeletonLayoutEntry from "./entries/loading/SkeletonLayoutEntry";
 import SpinnerEntry from "./entries/loading/SpinnerEntry";
+import GlassEntry from "./entries/tokens/GlassEntry";
 import ColorTokensEntry from "./entries/tokens/ColorTokensEntry";
 import RadiiShadowsEntry from "./entries/tokens/RadiiShadowsEntry";
 import TypographyEntry from "./entries/tokens/TypographyEntry";
@@ -58,6 +59,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.colors.title",
     descriptionKey: "admin.designSystem.entries.colors.description",
     component: ColorTokensEntry,
+  },
+  {
+    id: "glass",
+    group: "tokens",
+    titleKey: "admin.designSystem.entries.glass.title",
+    descriptionKey: "admin.designSystem.entries.glass.description",
+    component: GlassEntry,
   },
   {
     id: "typography",
