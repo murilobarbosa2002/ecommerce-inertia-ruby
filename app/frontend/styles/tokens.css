@@ -93,6 +93,7 @@
   --info-soft: #eff8ff;
   --info-text: #175cd3;
 
+  --glass-opacity: 0.72;
   --glow: rgb(91 75 213 / 0.1);
   --glow-edge: rgb(56 189 248);
   --progress-end: rgb(244 114 182);
@@ -138,6 +139,7 @@
   --info-soft: #102a4c;
   --info-text: #84caff;
 
+  --glass-opacity: 0.68;
   --glow: rgb(124 108 240 / 0.16);
   --glow-edge: rgb(56 189 248);
   --progress-end: rgb(244 114 182);

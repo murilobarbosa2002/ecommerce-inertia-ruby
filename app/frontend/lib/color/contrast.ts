@@ -42,3 +42,24 @@ export function contrastRatio(a: string, b: string): number {
   );
   return (lighter + 0.05) / (darker + 0.05);
 }
+
+function toHex(value: number): string {
+  return Math.round(value).toString(16).padStart(2, "0");
+}
+
+// Cor resultante de `foreground` com opacidade `alpha` (0 a 1) sobre
+// `background`: é a cor real atrás do texto numa superfície de vidro
+// (DESIGN.md, seção 6), onde o contraste precisa ser medido.
+export function compositeOver(
+  foreground: string,
+  alpha: number,
+  background: string,
+): string {
+  const mixed = [1, 3, 5].map((start) => {
+    const top = parseInt(foreground.slice(start, start + 2), 16);
+    const bottom = parseInt(background.slice(start, start + 2), 16);
+    return top * alpha + bottom * (1 - alpha);
+  });
+
+  return `#${mixed.map(toHex).join("")}`;
+}

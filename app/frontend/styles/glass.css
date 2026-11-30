@@ -1,0 +1,20 @@
+/* Superfícies de vidro (DESIGN.md, seção 6): `surface` a --glass-opacity (72%
+   no claro, 68% no escuro) com blur de 18px e saturação de 150% sobre o fundo.
+   Sem backdrop-filter, a superfície fica na cor sólida do token: o contraste
+   do texto é validado sobre essa cor e, para o vidro, sobre o pior caso do
+   fundo (styles/tokens.css e test/styles/glass.test.ts). Só nos contêineres
+   principais (cartão, popover, modal, drawer, menu); nunca em item de lista,
+   pelo custo de desempenho. */
+@utility glass-surface {
+  background-color: var(--surface);
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background-color: color-mix(
+      in srgb,
+      var(--surface) calc(var(--glass-opacity) * 100%),
+      transparent
+    );
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+}

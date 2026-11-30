@@ -18,6 +18,7 @@ export default defineConfig({
         /styles\/scrollbar\.css/,
         /styles\/motion\.css/,
         /styles\/boot\.css/,
+        /styles\/glass\.css/,
         /styles\/theme-transition\.css/,
         /styles\/tokens\.css/,
         /entrypoints\/application\.css/,

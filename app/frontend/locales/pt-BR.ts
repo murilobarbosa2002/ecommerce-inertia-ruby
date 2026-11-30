@@ -537,6 +537,15 @@ export const ptBR = {
         sans: "Geist (interface)",
         mono: "Geist Mono (técnico)",
       },
+      glass: {
+        over: "Cartão de vidro sobre um fundo colorido",
+        title: "Texto principal sobre o vidro",
+        muted: "Texto secundário, lido através do desfoque.",
+        subtle: "Texto terciário, o de menor contraste.",
+        worstCase: "pior caso do fundo",
+        onGlass: "Sobre o vidro",
+        onSolid: "Sobre a cor sólida",
+      },
       radiiShadows: {
         radii: "Raios",
         shadows: "Sombras",
@@ -546,6 +555,11 @@ export const ptBR = {
           title: "Cores",
           description:
             "Tokens de cor dos dois temas, lidos do tokens.css, com a razão de contraste de cada um sobre a superfície.",
+        },
+        glass: {
+          title: "Vidro",
+          description:
+            "Superfície translúcida com desfoque, com o contraste do texto medido sobre o pior caso do fundo e a cor sólida de fallback.",
         },
         typography: {
           title: "Tipografia",

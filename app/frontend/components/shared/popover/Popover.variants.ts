@@ -6,7 +6,7 @@ export const popoverContent = tv({
   // (position: fixed) simplesmente extrapolava o fim da tela sem nenhum
   // jeito de rolar até o resto do conteúdo. A rolagem em si (overflow-y)
   // vive no wrapper interno (popoverScrollArea), não aqui.
-  base: "z-50 max-h-[min(32rem,85vh)] w-80 rounded-card border border-line bg-surface shadow-popover focus:outline-none",
+  base: "z-50 max-h-[min(32rem,85vh)] w-80 glass-surface rounded-popover border border-line shadow-popover focus:outline-none",
 });
 
 export const popoverScrollArea = tv({
