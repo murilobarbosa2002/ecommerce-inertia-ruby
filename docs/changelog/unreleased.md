@@ -36,6 +36,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Efeitos de movimento do painel na galeria de design: brilho e borda acesa que seguem o cursor, inclinação 3D da superfície, botão magnético e brilho varrendo o botão. Todos somem com a preferência de movimento reduzido do sistema, mantendo o conteúdo completo.
 - Mais efeitos de movimento do painel na galeria de design: odômetro (número que rola dígito a dígito), mini-gráfico que se revela com o ponto final pulsando, fitas de luz do cabeçalho que se curvam na direção do cursor e entrada escalonada com desfoque. Com movimento reduzido, o número e o gráfico aparecem prontos e os efeitos decorativos somem; o valor continua legível por leitor de tela.
 - Estados de carregamento do painel com o mesmo visual do resto da interface: barra de progresso no topo durante a troca de página (só aparece se a navegação demorar), skeleton com varredura de luz, spinner em anel, botão em carregamento que mantém a largura e a tela de carregamento inicial, exibida antes de o painel carregar. Com movimento reduzido, o spinner gira mais devagar e as demais animações param.
+- Troca entre tema claro e escuro com uma revelação circular a partir do botão de tema, acompanhada de um anel de luz do acento. Com movimento reduzido ou num navegador sem a API de transições, a troca é direta; um clique durante a transição é ignorado.
 
 ## Corrigido
 
