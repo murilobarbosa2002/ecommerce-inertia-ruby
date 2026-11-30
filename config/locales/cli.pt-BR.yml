@@ -20,3 +20,15 @@ pt-BR:
         not_found: "Nenhum admin encontrado com o e-mail %{email_address}"
         not_enabled: "O admin %{email_address} já está sem 2FA ativo"
         success: "2FA desativado: %{email_address}"
+    dev:
+      verification_admin:
+        description: "Só em development: cria/atualiza a conta de verificação no navegador (verificacao@example.com, papel owner, 2FA) com senha nova e mostra o código 2FA atual"
+        not_development: "dev:verification_admin só roda em development (ambiente atual: %{env})"
+        change_reason: "Conta de verificação no navegador (bin/rails dev:verification_admin)"
+        ready: "Conta de verificação pronta"
+        email: "E-mail: %{email_address}"
+        password: "Senha: %{password}"
+        otp: "Código 2FA agora: %{code} (muda a cada 30s — rode de novo pra outro)"
+      verification_otp:
+        description: "Só em development: mostra o código 2FA atual da conta de verificação, sem trocar a senha"
+        not_found: "Conta de verificação não existe — rode bin/rails dev:verification_admin antes"

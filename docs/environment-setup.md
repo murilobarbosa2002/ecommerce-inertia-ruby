@@ -312,11 +312,22 @@ Verificação: `pnpm run check` (TypeScript) limpo, `pnpm exec vite build` compi
 
 **Outro resquício encontrado no caminho:** `app/views/layouts/application.html.erb` tinha `stylesheet_link_tag "application"` (tag do asset pipeline padrão do Rails), mas o scaffold foi gerado com `--skip-asset-pipeline` — sem Propshaft/Sprockets, essa tag sempre 404ava (`GET /stylesheets/application.css` → 404), confirmado como erro de console real ao navegar pela página via Playwright MCP. Removida a tag e o arquivo vazio `app/assets/stylesheets/application.css` que ela referenciava — o CSS real da aplicação já vem 100% do Vite (`vite_stylesheet_tag "application"`, linha seguinte, inalterada).
 
+### Conta de verificação no navegador (Playwright MCP)
+
+Status: feito. Decisão em `docs/adr/0045`.
+
+```bash
+bin/rails dev:verification_admin   # cria/atualiza verificacao@example.com (owner, 2FA), imprime senha nova + código 2FA
+bin/rails dev:verification_otp     # só o código 2FA atual, sem trocar a senha
+```
+
+Conta separada da do mantenedor, pra o agente de IA entrar no app de dev pelo Playwright MCP (login real: senha, depois o código 2FA, que vale 30s). Só roda em development. As capturas do MCP ficam em `.playwright-mcp/`, ignorada pelo git.
+
 ## Pendente
 
 Esta seção é atualizada com os comandos reais conforme cada item é de fato feito, não antes:
 
-- [ ] Playwright instalado como dependência de dev e usado em testes reais (entra quando houver fluxo de UI real pra testar, ver `docs/contributing/testing.md` — o Playwright MCP já conecta, ver seção "MCP servers" acima, mas isso é só a ferramenta de automação, não os testes em si)
+Nada pendente no momento. (Playwright como framework de testes foi descartado em `docs/adr/0045`: testes de navegador são system specs; o Playwright MCP fica como ferramenta de verificação.)
 
 ## Pra replicar esse ambiente do zero
 

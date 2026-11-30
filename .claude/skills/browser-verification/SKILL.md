@@ -13,6 +13,11 @@ Teste de unidade com Inertia/Motion/Radix simulados codifica uma suposição sob
 - Toda mudança visível de UI: captura nos temas claro e escuro antes de reportar.
 - Comportamento que depende do ciclo de vida real (troca de página do Inertia, foco, animação, preferência do sistema).
 
+## Dois caminhos
+
+- **App de dev rodando, com os dados reais do banco de dev → Playwright MCP** (`docs/adr/0045`). Rode `bin/rails dev:verification_admin` (senha nova + código 2FA), entre em `http://localhost:3000/admin/login` com `verificacao@example.com` pelo MCP; código 2FA expirado (30s): `bin/rails dev:verification_otp`. Capturas do MCP só podem ser gravadas dentro do projeto, em `.playwright-mcp/` (ignorada pelo git).
+- **Dados controlados (nomes longos, estados específicos, admin sem 2FA), sem tocar no banco de dev → spec descartável com os helpers do Capybara**, nos passos abaixo. Foi o caminho que achou os bugs de layout com dado longo no F4.
+
 ## Passo 1 — spec descartável, fora do repositório
 
 Escreva o spec na pasta temporária da sessão (nunca em `spec/`), usando os helpers de `spec/support/browser_helpers.rb`:
