@@ -308,7 +308,7 @@ Todo componente com comportamento parte de um primitivo do pacote `radix-ui` (`d
 | Controle segmentado | Polegar que desliza, para períodos e modos. |
 | Drawer | 400px, vidro; entra com mola e o conteúdo revela em etapas; foco preso, Esc, retorno de foco. |
 | Modal | Vidro 14px, entra com leve escala e mola; backdrop com blur; `Dialog` só fecha se `onOpenChange` for passado (`docs/contributing/frontend-conventions.md`). |
-| Toast | Canto inferior direito, ponto de estado, some em ~2,8s. |
+| Toast | Canto inferior direito, ícone de estado; o aviso some em ~2,8s e o erro fica 6s (um erro que some rápido demais não dá tempo de ler, WCAG 2.2.1). |
 | Cartão de métrica | Rótulo, valor mono com odômetro, variação, mini-gráfico com área em gradiente e ponto pulsante no valor atual. |
 | Estado vazio | Título curto, uma frase de orientação e a ação que resolve. |
 | Menu de usuário / ações | Popover de itens de 36px; item destrutivo avermelha no hover; separador de 1px. |
@@ -455,6 +455,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 | Shell, sidebar, barra superior | `components/admin/panel-layout`, `sidebar`, `topbar`, `user-menu`, `breadcrumbs` (dados de navegação em `config/adminNavigation.ts`, `docs/adr/0034`) |
 | PageHeader (3 variantes) | `components/admin/page-header` |
 | Vidro | `styles/glass.css` (`@utility glass-surface`, cor sólida de fallback e `backdrop-filter` só onde existe) e o token `--glass-opacity` (72% claro, 68% escuro) em `tokens.css`; aplicado em cartão, popover, diálogo, drawer, menu suspenso e lista do select; contraste sobre o pior caso do fundo em `test/styles/glass.test.ts` |
+| Formulário | `components/admin/form-section` (seção em cartão de vidro, 240px + 1fr) e `components/admin/save-bar` (barra `sticky` no fim do formulário, com o estado das alterações; nunca cobre o último campo); `ConfirmDialog` em vidro com raio de modal |
 | Filtros de lista | `components/admin/filter-chip` e `components/admin/filter-popover` (chip tracejado/sólido com contagem e popover de opções marcáveis com "Limpar"; o filtro em si continua no servidor, o componente só edita a lista de valores) |
 | Componentes compartilhados | `components/shared/*` (botão, campo, tag, tabela, drawer, diálogo, popover, abas...); já reestilizados: botão, campo, select, caixa de seleção, tag, erro de campo, abas (traço deslizante e contagem) e os novos `switch` (interruptor) e `segmented-control`; o traço e o polegar usam `hooks/useSlidingIndicator` |
 | Efeitos e movimento | `components/motion/*`: já existem `GlowSurface` (brilho e borda acesa), `TiltSurface` (inclinação 3D), `Magnetic` e `ShineSweep` (brilho varrendo), `Odometer`, `Sparkline` (mini-gráfico que se revela), `LightRibbons` (fitas de luz) e `StaggerItem effect="blur"` (entrada escalonada com desfoque), com o CSS em `styles/motion.css` e os tokens `--glow`/`--glow-edge`; previsto o cursor |

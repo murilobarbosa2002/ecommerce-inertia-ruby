@@ -510,6 +510,18 @@ export const ptBR = {
         person3: "Ana Costa",
         role1: "Proprietário",
         role2: "Suporte",
+        sectionIdentity: "Identidade",
+        sectionIdentityHint: "Como o item aparece nas listas e nos registros.",
+        sectionAccess: "Acesso",
+        sectionAccessBody: "Seção sem explicação lateral: só os campos.",
+        field_one: "Primeiro campo",
+        field_two: "Segundo campo",
+        field_three: "Terceiro campo",
+        field_four: "Quarto campo",
+        saveBarLabel: "Salvar alterações",
+        unsavedChanges: "Alterações não salvas",
+        allSaved: "Tudo salvo",
+        discard: "Descartar",
         role3: "Financeiro",
         status: "Situação",
         clear: "Limpar",
@@ -628,6 +640,16 @@ export const ptBR = {
           title: "Campo de formulário",
           description:
             "O conjunto rótulo, campo e erro ligado ao React Hook Form.",
+        },
+        formSection: {
+          title: "Seção de formulário",
+          description:
+            "Cartão de vidro com título e explicação à esquerda e os campos à direita; uma coluna no celular.",
+        },
+        saveBar: {
+          title: "Barra de salvar",
+          description:
+            "Barra no fim do formulário, grudada na base da área rolável, com o estado das alterações; nunca cobre o último campo.",
         },
         checkbox: {
           title: "Caixa de seleção",

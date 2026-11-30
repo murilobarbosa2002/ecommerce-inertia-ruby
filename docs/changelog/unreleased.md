@@ -41,6 +41,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Abas com um traço que desliza até a aba ativa e contagem em pílula, e um controle segmentado novo (para períodos e modos) com um polegar que desliza até a opção marcada; os dois se movem por setas do teclado e não animam com movimento reduzido.
 - Cartões, popovers, menus, diálogos e a gaveta com superfície de vidro: translúcida, com desfoque do que está atrás e a cor sólida de antes onde o navegador não suporta o efeito. O fundo desfocado também aparece atrás de diálogos e da gaveta.
 - Chip de filtro para as listas: tracejado quando não há filtro, sólido com ponto e contagem quando há; abre um popover de opções marcáveis com "Limpar", que fecha com Esc ou clique fora, devolve o foco ao chip e vira uma gaveta no celular. Ainda disponível só na galeria de design; as listas passam a usá-lo nas próximas etapas.
+- Seções de formulário em cartão de vidro (título e explicação à esquerda, campos à direita) e uma barra de salvar no fim do formulário que mostra "Alterações não salvas" ou "Tudo salvo", oferece Descartar e nunca cobre o último campo. O diálogo de confirmação também ganhou o vidro, e o aviso (toast) some em 2,8 s enquanto o erro fica 6 s na tela.
 
 ## Corrigido
 

@@ -8,10 +8,6 @@ import Popover from "@/components/shared/popover/Popover";
 
 import { type FilterPopoverProps } from "./FilterPopover.types";
 
-// Chip de filtro que abre um popover de opções marcáveis, com a contagem no
-// chip e "Limpar" no cabeçalho. Fecha com Esc e clique fora e devolve o foco
-// ao chip (Radix Popover); no celular vira uma gaveta. O filtro em si continua
-// no servidor: este componente só edita a lista de valores escolhidos.
 export default function FilterPopover({
   label,
   options,

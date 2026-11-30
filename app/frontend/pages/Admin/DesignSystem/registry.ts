@@ -7,8 +7,10 @@ import CheckboxEntry from "./entries/components/CheckboxEntry";
 import EmptyStateEntry from "./entries/components/EmptyStateEntry";
 import FieldEntry from "./entries/components/FieldEntry";
 import FilterPopoverEntry from "./entries/components/FilterPopoverEntry";
+import FormSectionEntry from "./entries/components/FormSectionEntry";
 import FormFieldEntry from "./entries/components/FormFieldEntry";
 import LinkEntry from "./entries/components/LinkEntry";
+import SaveBarEntry from "./entries/components/SaveBarEntry";
 import SegmentedControlEntry from "./entries/components/SegmentedControlEntry";
 import SelectEntry from "./entries/components/SelectEntry";
 import SeparatorEntry from "./entries/components/SeparatorEntry";
@@ -165,6 +167,20 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.formField.title",
     descriptionKey: "admin.designSystem.entries.formField.description",
     component: FormFieldEntry,
+  },
+  {
+    id: "form-section",
+    group: "components",
+    titleKey: "admin.designSystem.entries.formSection.title",
+    descriptionKey: "admin.designSystem.entries.formSection.description",
+    component: FormSectionEntry,
+  },
+  {
+    id: "save-bar",
+    group: "components",
+    titleKey: "admin.designSystem.entries.saveBar.title",
+    descriptionKey: "admin.designSystem.entries.saveBar.description",
+    component: SaveBarEntry,
   },
   {
     id: "checkbox",
