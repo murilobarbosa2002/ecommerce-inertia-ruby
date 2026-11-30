@@ -510,6 +510,12 @@ export const ptBR = {
         person3: "Ana Costa",
         role1: "Proprietário",
         role2: "Suporte",
+        role3: "Financeiro",
+        status: "Situação",
+        clear: "Limpar",
+        noOptions: "Nenhuma opção disponível",
+        chipInactive: "inativo",
+        chipActive: "ativo",
       },
       switchStates: {
         unchecked: "Desligado",
@@ -612,6 +618,11 @@ export const ptBR = {
           title: "Campo",
           description:
             "Rótulo, campo e mensagem de erro, com a borda de controle do token field.",
+        },
+        filterPopover: {
+          title: "Chip e popover de filtro",
+          description:
+            "Chip tracejado que, com opções marcadas, fica sólido com a contagem; abre um popover de opções marcáveis com Limpar, que vira gaveta no celular.",
         },
         formField: {
           title: "Campo de formulário",
