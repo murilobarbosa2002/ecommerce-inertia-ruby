@@ -10,9 +10,6 @@ import {
   segmentedThumb,
 } from "./SegmentedControl.variants";
 
-// Controle segmentado para períodos e modos: um RadioGroup do radix-ui (setas
-// movem e marcam a opção, um só item na ordem de Tab) com um polegar que
-// desliza até a opção marcada.
 export default function SegmentedControl({
   label,
   options,

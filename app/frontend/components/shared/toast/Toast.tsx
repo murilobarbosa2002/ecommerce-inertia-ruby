@@ -9,6 +9,9 @@ import SlideFade from "@/components/motion/SlideFade";
 import { type ToastProps } from "./Toast.types";
 import { toast } from "./Toast.variants";
 
+const NOTICE_DURATION_MS = 2800;
+const ALERT_DURATION_MS = 6000;
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <RadixToast.Provider swipeDirection="right">
@@ -22,6 +25,7 @@ export default function Toast({
   open,
   onOpenChange,
   tone,
+  duration = tone === "notice" ? NOTICE_DURATION_MS : ALERT_DURATION_MS,
   children,
 }: ToastProps) {
   const { t } = useTranslation();
@@ -33,6 +37,7 @@ export default function Toast({
           asChild
           forceMount
           open={open}
+          duration={duration}
           onOpenChange={onOpenChange}
         >
           <SlideFade

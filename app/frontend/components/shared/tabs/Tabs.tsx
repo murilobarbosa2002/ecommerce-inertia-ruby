@@ -15,7 +15,6 @@ export const Tabs = RadixTabs.Root;
 
 type TabsListProps = Omit<ComponentProps<typeof RadixTabs.List>, "ref">;
 
-// O traço de 2px desliza (mola) até a aba ativa; useSlidingIndicator o mede.
 export function TabsList({ children, ...props }: TabsListProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -39,7 +38,6 @@ export function TabsList({ children, ...props }: TabsListProps) {
 }
 
 type TabsTriggerProps = ComponentProps<typeof RadixTabs.Trigger> & {
-  // Contagem em pílula depois do rótulo (ex. itens na aba).
   count?: number;
 };
 
