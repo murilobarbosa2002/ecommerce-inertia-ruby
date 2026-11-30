@@ -13,10 +13,10 @@ export default function TabsEntry() {
   return (
     <Tabs defaultValue="one" className="max-w-md">
       <TabsList>
-        <TabsTrigger value="one">
+        <TabsTrigger value="one" count={12}>
           {t("admin.designSystem.demo.tabOne")}
         </TabsTrigger>
-        <TabsTrigger value="two">
+        <TabsTrigger value="two" count={0}>
           {t("admin.designSystem.demo.tabTwo")}
         </TabsTrigger>
         <TabsTrigger value="three">

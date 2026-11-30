@@ -8,6 +8,7 @@ import EmptyStateEntry from "./entries/components/EmptyStateEntry";
 import FieldEntry from "./entries/components/FieldEntry";
 import FormFieldEntry from "./entries/components/FormFieldEntry";
 import LinkEntry from "./entries/components/LinkEntry";
+import SegmentedControlEntry from "./entries/components/SegmentedControlEntry";
 import SelectEntry from "./entries/components/SelectEntry";
 import SeparatorEntry from "./entries/components/SeparatorEntry";
 import SkeletonEntry from "./entries/components/SkeletonEntry";
@@ -169,6 +170,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.select.title",
     descriptionKey: "admin.designSystem.entries.select.description",
     component: SelectEntry,
+  },
+  {
+    id: "segmented-control",
+    group: "components",
+    titleKey: "admin.designSystem.entries.segmentedControl.title",
+    descriptionKey: "admin.designSystem.entries.segmentedControl.description",
+    component: SegmentedControlEntry,
   },
   {
     id: "tabs",

@@ -1,0 +1,57 @@
+require "rails_helper"
+
+# Abas com traço deslizante e controle segmentado num Chromium real
+# (docs/adr/0046, DESIGN.md seções 7 e 9). Medidas de layout e navegação por
+# setas não existem no jsdom (offsetLeft/offsetWidth são sempre 0), então só
+# um navegador de verdade prova que o indicador acompanha o item ativo.
+RSpec.describe "Abas e controle segmentado", type: :system do
+  before do
+    sign_in_as_admin
+    visit admin_design_system_path
+    expect(page).to have_css("#gallery-tabs", wait: 10)
+  end
+
+  # O Radix só marca a opção se a seta ainda estiver pressionada quando o foco
+  # chega (a mudança de foco é assíncrona); press_key solta a tecla na hora.
+  def hold_key(key)
+    keyboard = page.driver.browser.keyboard
+    keyboard.down(key)
+    sleep 0.1
+    keyboard.up(key)
+  end
+
+  def box(selector)
+    page.evaluate_script(<<~JS)
+      (() => {
+        const rect = document.querySelector(#{selector.to_json}).getBoundingClientRect();
+        return { left: Math.round(rect.left), width: Math.round(rect.width), height: Math.round(rect.height) };
+      })()
+    JS
+  end
+
+  it "o traço da aba tem 2px e fica sobre a aba ativa, também depois de trocar" do
+    find("#gallery-tabs [role=tab]", text: "Segurança").click
+
+    expect(page).to have_css("#gallery-tabs [role=tab][aria-selected=true]", text: "Segurança")
+    sleep 0.7
+    indicator = box("#gallery-tabs [data-tabs-indicator]")
+    active = box("#gallery-tabs [role=tab][data-state=active]")
+
+    expect(indicator["height"]).to eq(2)
+    expect(indicator["left"]).to eq(active["left"])
+    expect(indicator["width"]).to eq(active["width"])
+  end
+
+  it "as setas movem o foco e marcam a opção do controle segmentado" do
+    find("#gallery-segmented-control [role=radio]", text: "7d").click
+    hold_key(:right)
+
+    expect(page).to have_css("#gallery-segmented-control [role=radio][data-state=checked]", text: "30d")
+    sleep 0.7
+    thumb = box("#gallery-segmented-control [data-segmented-thumb]")
+    checked = box("#gallery-segmented-control [role=radio][data-state=checked]")
+
+    expect(thumb["left"]).to eq(checked["left"])
+    expect(thumb["width"]).to eq(checked["width"])
+  end
+end
