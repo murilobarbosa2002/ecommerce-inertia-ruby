@@ -32,6 +32,8 @@ end
 
 Rode com `bundle exec rspec <caminho do spec descartável>`. Helpers disponíveis: `sign_in_as_admin(permissions:)`, `use_theme`, `resize_viewport`, `capture_screens(name, dir:, themes:, widths:)` (larguras padrão do projeto em `BrowserHelpers::WIDTHS`), `emulate_media(reduced_motion:, color_scheme:)`, `press_key`, `focused_element_id`, `describe_focused_element`.
 
+Botão só de ícone (fechar, menu da conta, tema) tem o nome no `aria-label`, que o `click_button` do Capybara não enxerga por padrão — use `find('button[aria-label="..."]').click`.
+
 ## Passo 2 — olhar de verdade
 
 - Abra cada captura com a ferramenta de leitura de imagem e compare os dois temas: contraste, elemento sobreposto, espaçamento quebrado, texto cortado.

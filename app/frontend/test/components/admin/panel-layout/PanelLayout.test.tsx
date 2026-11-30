@@ -390,7 +390,7 @@ describe("PanelLayout", () => {
       const user = userEvent.setup();
       usePageMock.mockReturnValue(withoutTwoFactor("Admin/Dashboard/Show"));
 
-      const { rerender } = render(
+      const { unmount } = render(
         <PanelLayout title="Painel">{null}</PanelLayout>,
       );
 
@@ -405,8 +405,12 @@ describe("PanelLayout", () => {
         ).not.toBeInTheDocument();
       });
 
+      // Navegar troca o componente de página, e cada página renderiza o
+      // próprio PanelLayout: o layout da página anterior desmonta e um novo
+      // monta (nunca é o mesmo layout recebendo props novas via rerender).
+      unmount();
       usePageMock.mockReturnValue(withoutTwoFactor("Admin/Profile/Show"));
-      rerender(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(<PanelLayout title="Painel">{null}</PanelLayout>);
 
       expect(
         screen.getByText("Autenticação de dois fatores obrigatória"),
