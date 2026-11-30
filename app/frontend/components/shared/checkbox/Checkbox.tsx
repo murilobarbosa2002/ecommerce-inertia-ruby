@@ -15,7 +15,7 @@ export default function Checkbox({ className, ...props }: CheckboxProps) {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="size-3.5"
+          className="size-3"
         >
           <path d="M3 8.5l3 3 7-7" />
         </svg>

@@ -60,7 +60,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-03A | Concluído (#130) |
 | PR-03B | Concluído (#131) |
 | PR-04 | Concluído (#132) |
-| PR-05 | Em revisão |
+| PR-05 | Concluído (#133) |
+| PR-06A | Em revisão |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
@@ -90,7 +91,7 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 
 | PR | Branch | Escopo | Testes | Tam. |
 | --- | --- | --- | --- | --- |
-| PR-06A | `feat/shared-controls-restyle` | Botão (primário sólido, secundário, destrutivo), campo, select, checkbox, interruptor, tag, anel de foco, alturas de 32 e 34px, raios novos. | Testes de variante atualizados, foco visível, estados de erro com `aria-describedby`. | M |
+| PR-06A | `feat/shared-controls-restyle` | Botão (primário sólido, secundário, destrutivo), campo, select, checkbox, interruptor, tag, anel de foco, alturas de 32 e 34px, raios novos. O efeito magnético do botão primário fica como opt-in pelo primitivo `Magnetic` (sem envolver todo botão), a aplicar nas telas. | Testes de variante atualizados, foco visível, estados de erro com `aria-describedby`. | M |
 | PR-06B | `feat/tabs-and-segmented-control` | `Tabs` com indicador deslizante e contagem; controle segmentado novo. | Teclado (setas), `aria-selected`, indicador acompanha a aba. | M |
 | PR-07 | `feat/glass-surfaces` | Cartão, popover, diálogo, drawer e menu em vidro com cor sólida de fallback (`@supports not (backdrop-filter)`) e tokens `--glass`. | Teste de contraste sobre o pior caso do fundo (superfície translúcida sobre as cores extremas da cena); fallback sólido. | M |
 | PR-08 | `feat/filter-chip-and-popover` | `FilterChip` e `FilterPopover` (opções marcáveis, contagem, "Limpar", fecha com Esc e clique fora, devolve o foco). Filtros continuam no servidor. | Seleção, contagem, foco, vazio com "Limpar filtros". | M |

@@ -28,6 +28,8 @@ export default function FormField({
           id={id}
           type={isPassword && passwordVisible ? "text" : type}
           invalid={!!error}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
           className={isPassword ? "pr-10" : undefined}
           {...inputProps}
           {...register}
@@ -53,7 +55,7 @@ export default function FormField({
           </button>
         )}
       </div>
-      {error && <FieldError>{error}</FieldError>}
+      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </div>
   );
 }

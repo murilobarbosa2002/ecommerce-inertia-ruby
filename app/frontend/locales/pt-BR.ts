@@ -509,6 +509,12 @@ export const ptBR = {
         role1: "Proprietário",
         role2: "Suporte",
       },
+      switchStates: {
+        unchecked: "Desligado",
+        checked: "Ligado",
+        disabled: "Desabilitado",
+        disabledChecked: "Desabilitado ligado",
+      },
       colors: {
         light: "Tema claro",
         dark: "Tema escuro",
@@ -599,6 +605,11 @@ export const ptBR = {
         checkbox: {
           title: "Caixa de seleção",
           description: "Marcada, desmarcada e desabilitada.",
+        },
+        switch: {
+          title: "Interruptor",
+          description:
+            "Liga e desliga uma opção; o trilho tem borda de campo e, ligado, o acento.",
         },
         select: {
           title: "Seleção",

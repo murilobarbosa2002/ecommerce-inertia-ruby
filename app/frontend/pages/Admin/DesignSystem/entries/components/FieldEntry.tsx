@@ -27,8 +27,15 @@ export default function FieldEntry() {
         <Label htmlFor="gallery-field-invalid">
           {t("admin.designSystem.states.invalid")}
         </Label>
-        <Input id="gallery-field-invalid" invalid />
-        <FieldError>{t("admin.designSystem.demo.emailRequired")}</FieldError>
+        <Input
+          id="gallery-field-invalid"
+          invalid
+          aria-invalid
+          aria-describedby="gallery-field-invalid-error"
+        />
+        <FieldError id="gallery-field-invalid-error">
+          {t("admin.designSystem.demo.emailRequired")}
+        </FieldError>
       </div>
     </GalleryExample>
   );

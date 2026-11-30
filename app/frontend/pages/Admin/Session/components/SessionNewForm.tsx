@@ -71,7 +71,7 @@ export default function SessionNewForm() {
         </p>
       </div>
 
-      <Button type="submit" fullWidth disabled={isSubmitting}>
+      <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
         {isSubmitting
           ? t("admin.session.new.submitting")
           : t("admin.session.new.submit")}
