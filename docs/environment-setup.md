@@ -281,12 +281,6 @@ Instalado no Python do sistema, só pro usuário (`--user`), porque a skill do g
 
 Um `apt install` travado nesse estado também segura a trava do dpkg (`Could not get lock /var/lib/dpkg/lock-frontend`) e faz qualquer `apt` seguinte esperar indefinidamente — cancelar o processo travado antes de tentar de novo.
 
-## Pendente (Fase 2 — ambiente da aplicação)
-
-Esta seção é atualizada com os comandos reais conforme cada item é de fato feito, não antes:
-
-- [ ] Playwright instalado como dependência de dev e usado em testes reais (entra quando houver fluxo de UI real pra testar, ver `docs/contributing/testing.md` — o Playwright MCP já conecta, ver seção "MCP servers" acima, mas isso é só a ferramenta de automação, não os testes em si)
-
 ### Scaffold da aplicação (Rails + Inertia + React + pnpm)
 
 Status: feito.
@@ -318,8 +312,14 @@ Verificação: `pnpm run check` (TypeScript) limpo, `pnpm exec vite build` compi
 
 **Outro resquício encontrado no caminho:** `app/views/layouts/application.html.erb` tinha `stylesheet_link_tag "application"` (tag do asset pipeline padrão do Rails), mas o scaffold foi gerado com `--skip-asset-pipeline` — sem Propshaft/Sprockets, essa tag sempre 404ava (`GET /stylesheets/application.css` → 404), confirmado como erro de console real ao navegar pela página via Playwright MCP. Removida a tag e o arquivo vazio `app/assets/stylesheets/application.css` que ela referenciava — o CSS real da aplicação já vem 100% do Vite (`vite_stylesheet_tag "application"`, linha seguinte, inalterada).
 
+## Pendente
+
+Esta seção é atualizada com os comandos reais conforme cada item é de fato feito, não antes:
+
+- [ ] Playwright instalado como dependência de dev e usado em testes reais (entra quando houver fluxo de UI real pra testar, ver `docs/contributing/testing.md` — o Playwright MCP já conecta, ver seção "MCP servers" acima, mas isso é só a ferramenta de automação, não os testes em si)
+
 ## Pra replicar esse ambiente do zero
 
 1. Leia este arquivo inteiro antes de começar.
 2. Siga a seção "O que já foi feito" na ordem.
-3. A seção "Pendente" ainda não tem passo a passo aqui — ela vira instrução real conforme a Etapa 2 acontece, para não documentar um plano hipotético como se já tivesse sido executado.
+3. A seção "Pendente" não tem passo a passo de propósito — cada item vira instrução real (e sai de lá pra "O que já foi feito") quando de fato é executado, para não documentar um plano hipotético como se já tivesse sido executado.
