@@ -4,6 +4,9 @@ import { type ReactNode } from "react";
 type StaggerItemElement = "div" | "li" | "tr";
 
 const DISTANCE = 12;
+const BLUR_DISTANCE = 14;
+
+export type StaggerItemEffect = "rise" | "blur";
 
 // Filho de StaggerGroup — cada item precisa das próprias `variants`
 // ("hidden"/"show") pra herdar o estágio do pai via Framer Motion
@@ -12,30 +15,44 @@ const DISTANCE = 12;
 // HTMLMotionProps), mesmo racional do StaggerGroup.
 export default function StaggerItem({
   as = "div",
-  duration = 0.3,
+  duration,
+  effect = "rise",
   className,
   children,
 }: {
   as?: StaggerItemElement;
   duration?: number;
+  effect?: StaggerItemEffect;
   className?: string;
   children?: ReactNode;
 }) {
   const shouldReduceMotion = useReducedMotion();
   const Component = motion[as];
-  const offset = shouldReduceMotion ? 0 : DISTANCE;
+  const blur = effect === "blur";
+  const offset = shouldReduceMotion ? 0 : blur ? BLUR_DISTANCE : DISTANCE;
+  const resolvedDuration = duration ?? (blur ? 0.65 : 0.3);
+  const easing: [number, number, number, number] = blur
+    ? [0.2, 0.8, 0.2, 1]
+    : [0.16, 1, 0.3, 1];
+  const hidden =
+    blur && !shouldReduceMotion
+      ? { opacity: 0, y: offset, scale: 0.985, filter: "blur(8px)" }
+      : { opacity: 0, y: offset };
+  const show =
+    blur && !shouldReduceMotion
+      ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+      : { opacity: 1, y: 0 };
 
   return (
     <Component
       className={className}
       variants={{
-        hidden: { opacity: 0, y: offset },
+        hidden,
         show: {
-          opacity: 1,
-          y: 0,
+          ...show,
           transition: {
-            duration: shouldReduceMotion ? 0 : duration,
-            ease: [0.16, 1, 0.3, 1],
+            duration: shouldReduceMotion ? 0 : resolvedDuration,
+            ease: easing,
           },
         },
       }}

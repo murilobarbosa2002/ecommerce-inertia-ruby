@@ -26,8 +26,12 @@ import PasswordGeneratorEntry from "./entries/components/PasswordGeneratorEntry"
 import FileDropzoneEntry from "./entries/components/FileDropzoneEntry";
 import DataTableEntry from "./entries/components/DataTableEntry";
 import GlowSurfaceEntry from "./entries/motion/GlowSurfaceEntry";
+import LightRibbonsEntry from "./entries/motion/LightRibbonsEntry";
 import MagneticEntry from "./entries/motion/MagneticEntry";
+import OdometerEntry from "./entries/motion/OdometerEntry";
 import ShineSweepEntry from "./entries/motion/ShineSweepEntry";
+import SparklineEntry from "./entries/motion/SparklineEntry";
+import StaggerBlurEntry from "./entries/motion/StaggerBlurEntry";
 import TiltSurfaceEntry from "./entries/motion/TiltSurfaceEntry";
 import ColorTokensEntry from "./entries/tokens/ColorTokensEntry";
 import RadiiShadowsEntry from "./entries/tokens/RadiiShadowsEntry";
@@ -278,5 +282,33 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.shineSweep.title",
     descriptionKey: "admin.designSystem.entries.shineSweep.description",
     component: ShineSweepEntry,
+  },
+  {
+    id: "odometer",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.odometer.title",
+    descriptionKey: "admin.designSystem.entries.odometer.description",
+    component: OdometerEntry,
+  },
+  {
+    id: "sparkline",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.sparkline.title",
+    descriptionKey: "admin.designSystem.entries.sparkline.description",
+    component: SparklineEntry,
+  },
+  {
+    id: "light-ribbons",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.lightRibbons.title",
+    descriptionKey: "admin.designSystem.entries.lightRibbons.description",
+    component: LightRibbonsEntry,
+  },
+  {
+    id: "stagger-blur",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.staggerBlur.title",
+    descriptionKey: "admin.designSystem.entries.staggerBlur.description",
+    component: StaggerBlurEntry,
   },
 ];

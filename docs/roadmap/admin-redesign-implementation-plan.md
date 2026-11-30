@@ -57,7 +57,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-01 | Concluído (#126) |
 | PR-01B | Concluído (#127) |
 | PR-01C | Concluído (#129) |
-| PR-03A | Em revisão |
+| PR-03A | Concluído (#130) |
+| PR-03B | Em revisão |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
