@@ -1,0 +1,48 @@
+require "rails_helper"
+
+# Os helpers de spec/support/browser_helpers.rb são a base de toda
+# verificação no navegador real (skill browser-verification) — se um deles
+# quebrar em silêncio (ex. o tema não aplicar), as capturas mostram a coisa
+# errada e ninguém percebe. Estes exemplos provam o efeito de cada um.
+RSpec.describe "Helpers de verificação no navegador", type: :system do
+  let(:dir) { Rails.root.join("tmp", "browser-helpers-spec").to_s }
+
+  after { FileUtils.rm_rf(dir) }
+
+  it "sign_in_as_admin entra no painel com 2FA e aplica as permissões pedidas" do
+    admin = sign_in_as_admin(permissions: %w[manage_admins])
+
+    expect(admin.otp_required_for_login).to be(true)
+    expect(page).to have_link("Admins")
+    expect(page).to have_no_link("Papéis")
+  end
+
+  it "use_theme troca o tema da página sem recarregar" do
+    sign_in_as_admin
+
+    use_theme("dark")
+    expect(page.evaluate_script("document.documentElement.classList.contains('dark')")).to be(true)
+
+    use_theme("light")
+    expect(page.evaluate_script("document.documentElement.classList.contains('dark')")).to be(false)
+  end
+
+  it "capture_screens salva uma imagem por largura e tema" do
+    sign_in_as_admin
+
+    paths = capture_screens("painel", dir: dir, widths: [ 375, 1440 ], settle: 0.1)
+
+    expect(paths.map { |path| File.basename(path) }).to contain_exactly(
+      "painel-375-light.png", "painel-375-dark.png", "painel-1440-light.png", "painel-1440-dark.png"
+    )
+    expect(paths).to all(satisfy { |path| File.size(path).positive? })
+  end
+
+  it "emulate_media simula prefers-reduced-motion" do
+    sign_in_as_admin
+
+    emulate_media(reduced_motion: true)
+
+    expect(page.evaluate_script("matchMedia('(prefers-reduced-motion: reduce)').matches")).to be(true)
+  end
+end
