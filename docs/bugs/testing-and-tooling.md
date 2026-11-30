@@ -421,3 +421,33 @@ Stub de `window.matchMedia` em `test/setup.ts`, mesmo padrão já usado pros out
 ### Verificação
 
 Suíte completa (498 testes) rodada antes (vermelha, erro em cascata) e depois (verde) do stub — mais 3 testes novos em `Popover.test.tsx` cobrindo especificamente o comportamento de `drawerOnMobile` com `matchMedia` simulado como mobile.
+
+## Throttle de login do Rack::Attack acumulava entre system specs e derrubava a suíte com "Retry later"
+
+- **Data:** 2026-11-29
+- **Severidade:** média
+- **PR:** #111
+
+### O que aconteceu
+
+Ao adicionar um spec de sistema com mais 4 logins (`spec/system/browser_helpers_spec.rb`), a suíte completa passou a falhar em 3 exemplos no passo de preencher o código 2FA, embora o spec passasse sozinho. A captura da falha mostrava só "Retry later" — a resposta de throttle do Rack::Attack.
+
+### Causa raiz
+
+`spec/support/rack_attack.rb` trocava o cache do Rack::Attack por um `MemoryStore` novo antes de cada **request spec** (no ambiente de teste o cache padrão é `:null_store`, e o throttle seria no-op). Antes de **system spec** nada era feito: depois que o primeiro request spec rodava, o mesmo `MemoryStore` ficava valendo pra todos os system specs seguintes. Como todo login de system spec vem do mesmo IP local, a contagem do throttle `admin/login/ip` (10 por IP a cada 3 minutos) se acumulava entre specs. A suíte só passava enquanto o total de logins de system spec ficasse abaixo de 10.
+
+### Como foi encontrado
+
+Pelo hook `pre-push`, que roda a suíte completa: o push do PR dos helpers de navegador foi barrado. A captura automática da falha (Capybara) mostrou "Retry later".
+
+### Impacto
+
+Só testes, sem efeito no app. Mas qualquer system spec novo com login poderia quebrar outros specs de forma dependente da ordem de execução — falha intermitente difícil de diagnosticar, que só aparecia na suíte completa.
+
+### Correção
+
+`spec/support/rack_attack.rb` passa a trocar o cache por um `MemoryStore` novo antes de cada system spec também, isolando a contagem do throttle por exemplo.
+
+### Verificação
+
+Reproduzido com o suporte antigo rodando um request spec antes dos system specs (`rspec spec/requests/admin/sessions_spec.rb spec/system --order defined`): 23 exemplos, 3 falhas. Com a correção: 23 exemplos, 0 falhas; suíte completa verde.
