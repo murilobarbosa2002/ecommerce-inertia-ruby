@@ -1,0 +1,146 @@
+/* Tela de carregamento inicial (DESIGN.md, seção 9): HTML e CSS puros no layout
+   do Rails (app/views/layouts/_boot_screen.html.erb), exibida antes do bundle
+   de JavaScript. Some quando o app monta (lib/bootScreen.ts); se o JavaScript
+   nunca montar, a animação de segurança abaixo a libera depois de 20s para
+   não esconder o erro da página por trás. */
+#boot-screen,
+.boot-preview {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: color-mix(in srgb, var(--canvas, #08090a) 80%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  color: var(--fg-muted, #a1a1aa);
+}
+
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 350ms;
+  animation: boot-failsafe 0.01s 20s forwards;
+}
+
+#boot-screen[data-state="done"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot-preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  min-height: 14rem;
+  border-radius: var(--radius-card, 12px);
+  border: 1px solid var(--line, #1f2023);
+}
+
+.boot-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.boot-logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent, #6a5be6);
+  color: var(--accent-fg, #fff);
+  box-shadow: 0 0 40px -4px var(--accent, #6a5be6);
+  animation: boot-pulse 1.8s ease-in-out infinite;
+}
+
+.boot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 40%,
+    var(--accent, #6a5be6),
+    var(--glow-edge, #38bdf8) 85%,
+    transparent
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  animation: boot-rotate 1.6s linear infinite;
+}
+
+.boot-label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.boot-bar {
+  width: 140px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-strong, #1a1b1e);
+}
+
+.boot-bar > i {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent, #6a5be6),
+    var(--glow-edge, #38bdf8)
+  );
+  animation: boot-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes boot-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes boot-pulse {
+  50% {
+    transform: scale(0.93);
+    box-shadow: 0 0 56px 2px var(--accent, #6a5be6);
+  }
+}
+
+@keyframes boot-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes boot-failsafe {
+  to {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-ring {
+    animation-duration: 2.4s;
+  }
+
+  .boot-logo,
+  .boot-bar > i {
+    animation: none;
+  }
+}

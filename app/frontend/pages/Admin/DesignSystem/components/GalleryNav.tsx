@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import entryAnchor from "../entryAnchor";
 import { type DesignSystemEntry, type DesignSystemGroup } from "../types";
 
 interface GalleryNavProps {
@@ -21,7 +22,7 @@ export default function GalleryNav({ groups }: GalleryNavProps) {
               {entries.map((entry) => (
                 <li key={entry.id}>
                   <a
-                    href={`#${entry.id}`}
+                    href={`#${entryAnchor(entry.id)}`}
                     className="block rounded-control px-2 py-1 text-sm text-fg-muted hover:bg-surface-muted hover:text-fg"
                   >
                     {t(entry.titleKey)}

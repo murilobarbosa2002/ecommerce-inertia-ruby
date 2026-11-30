@@ -1,0 +1,17 @@
+<%# Tela de carregamento inicial: HTML e CSS puros, exibida antes do bundle de
+    JavaScript e removida por app/frontend/lib/bootScreen.ts quando o app monta
+    (docs/adr/0046, DESIGN.md seção 9). Os estilos ficam em
+    app/frontend/styles/boot.css. %>
+<div id="boot-screen" role="status" aria-live="polite">
+  <div class="boot-core">
+    <div class="boot-ring" aria-hidden="true"></div>
+    <div class="boot-logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+        <path d="m3 13 9 5 9-5"/>
+      </svg>
+    </div>
+  </div>
+  <p class="boot-label"><%= t("layouts.boot.loading") %></p>
+  <div class="boot-bar" aria-hidden="true"><i></i></div>
+</div>

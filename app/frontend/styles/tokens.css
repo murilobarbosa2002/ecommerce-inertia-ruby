@@ -95,6 +95,7 @@
 
   --glow: rgb(91 75 213 / 0.1);
   --glow-edge: rgb(56 189 248);
+  --progress-end: rgb(244 114 182);
 
   --scrollbar-thumb: rgb(17 17 19 / 0.45);
   --scrollbar-thumb-hover: var(--accent);
@@ -139,6 +140,7 @@
 
   --glow: rgb(124 108 240 / 0.16);
   --glow-edge: rgb(56 189 248);
+  --progress-end: rgb(244 114 182);
 
   --scrollbar-thumb: rgb(255 255 255 / 0.35);
   --scrollbar-thumb-hover: var(--accent);

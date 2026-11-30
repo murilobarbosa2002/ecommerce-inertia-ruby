@@ -10,13 +10,14 @@ describe("Skeleton", () => {
     expect(container.firstChild).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("pulsa, mas respeita prefers-reduced-motion", () => {
+  it("usa a varredura de luz sobre surface-strong, sem o pulso antigo", () => {
     const { container } = render(<Skeleton />);
 
     expect(container.firstChild).toHaveClass(
-      "animate-pulse",
-      "motion-reduce:animate-none",
+      "skeleton-sweep",
+      "bg-surface-strong",
     );
+    expect(container.firstChild).not.toHaveClass("animate-pulse");
   });
 
   it("shape=circle fica redondo", () => {

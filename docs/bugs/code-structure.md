@@ -645,3 +645,33 @@ Barra nativa destoando do tema escuro na página e na maior parte das áreas com
 ### Verificação
 
 Teste de CSS (`test/styles/scrollbar.test.ts`): as duas formas ficam em ramos de `@supports` excludentes, nenhum outro arquivo do frontend declara `scrollbar-width`, `scrollbar-color`, `::-webkit-scrollbar` ou `themed-scrollbar`, e o polegar tem contraste de 3:1 contra o fundo nos dois temas. Vermelho ao misturar `scrollbar-width` no ramo do WebKit e ao reduzir a opacidade do polegar escuro; verde depois de restaurar. No navegador real, a barra da página mede 12px nos dois temas, com o polegar arredondado e o respiro de 3px.
+
+## Id de entrada da galeria de design colidia com `#boot-screen` e cobria a página inteira
+
+- **Data:** 2026-11-30
+- **Severidade:** baixa
+- **PR:** #132
+
+### O que aconteceu
+
+Ao adicionar a entrada "Tela de carregamento inicial" à galeria de design, a página `/admin/design-system` inteira ficou desfocada e coberta, sem conseguir interagir com nada além do cartão da própria entrada.
+
+### Causa raiz
+
+Cada entrada da galeria usa o id do registro como id do elemento do DOM (`id="boot-screen"`), e esse mesmo id é o da tela de carregamento inicial, cujo CSS (`#boot-screen`) é `position: fixed; inset: 0` com `backdrop-filter`. O seletor de id passou a valer para o cartão da galeria, que ocupou a viewport toda.
+
+### Como foi encontrado
+
+Na verificação visual do PR: a captura mostrou toda a galeria desfocada em volta da prévia. Confirmado inspecionando o DOM (`document.getElementById("boot-screen")` devolvia o cartão da galeria).
+
+### Impacto
+
+Só a galeria de design, e só nesse ponto do desenvolvimento; mas qualquer entrada futura cujo id coincidisse com um seletor de id do app teria o mesmo efeito.
+
+### Correção
+
+O id e os âncoras da galeria passam por `entryAnchor` (`pages/Admin/DesignSystem/entryAnchor.ts`), que acrescenta o prefixo `gallery-`: o cartão vira `gallery-boot-screen`, e o menu da galeria aponta para esse âncora.
+
+### Verificação
+
+`test/pages/Admin/DesignSystem/entryAnchors.test.tsx` confere que nenhum elemento da galeria usa o id solto de uma entrada (nem `boot-screen`) e que todos têm o âncora com prefixo; vermelho sem o prefixo e verde com ele. No navegador, `#boot-screen` deixa de existir na galeria e a prévia aparece contida no cartão.

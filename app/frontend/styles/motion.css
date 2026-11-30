@@ -107,3 +107,65 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+
+/* Carregamento (DESIGN.md, seção 9). Spinner: anel em gradiente cônico na cor
+   corrente, 0,8s por volta; com movimento reduzido gira mais devagar, nunca
+   para, porque ele comunica que há espera. */
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility spinner-ring {
+  background: conic-gradient(from 0deg, transparent 0 25%, currentColor);
+  border-radius: 9999px;
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--spinner-thickness, 2px) - 0.5px),
+    #000 calc(100% - var(--spinner-thickness, 2px))
+  );
+  animation: spinner-rotate 0.8s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Skeleton: varredura de luz do acento de 1,5s; some com movimento reduzido. */
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@utility skeleton-sweep {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent
+    );
+    animation: skeleton-sweep 1.5s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+}
+
+/* Barra de progresso de navegação: gradiente acento, ciano e rosa, com brilho. */
+@utility progress-bar-fill {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--glow-edge),
+    var(--progress-end)
+  );
+  box-shadow: 0 0 10px var(--accent);
+}

@@ -460,7 +460,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 | Telas de acesso | `components/admin/AuthLayout.tsx` e `pages/Admin/{Session,TwoFactorAuthentication,Password}` |
 | Telas de erro | Página de erro do Inertia + tratamento de exceção no backend |
 | Troca de tema | `app/frontend/hooks/useTheme.ts` e `components/shared/theme-toggle` (transição por View Transitions, `docs/adr/0020` continua valendo) |
-| Carregamento | `components/shared/skeleton` (ganha a varredura), spinner e barra de progresso novos, tela de carregamento inicial no layout do Rails (HTML e CSS puros) e `progress` do `createInertiaApp` desligado em favor do componente próprio |
+| Carregamento | Já existem: `components/shared/skeleton` (com a varredura), `components/shared/spinner`, o botão em carregamento (largura travada, `aria-busy`), `components/admin/navigation-progress` (ligado aos eventos `start`/`finish` do roteador, com `progress: false` em `entrypoints/inertia.tsx`) e a tela de carregamento inicial (`app/views/layouts/_boot_screen.html.erb`, `styles/boot.css` e `lib/bootScreen.ts`) |
 | Galeria de design | Rota própria no painel, em todos os ambientes, com o registro de entradas (`docs/adr/0049`, `docs/adr/0050`) |
 | Plano de implementação | [`docs/roadmap/admin-redesign-implementation-plan.md`](docs/roadmap/admin-redesign-implementation-plan.md) |
 | Pendências de implementação | [`docs/roadmap/admin-redesign-pending-features.md`](docs/roadmap/admin-redesign-pending-features.md) |

@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import Button from "@/components/shared/button/Button";
 
@@ -80,14 +80,14 @@ describe("Button", () => {
     it("mostra o spinner sem esconder o rótulo", () => {
       const { container } = render(<Button loading>Salvar</Button>);
 
-      expect(container.querySelector("svg")).toBeInTheDocument();
+      expect(container.querySelector("[data-spinner]")).toBeInTheDocument();
       expect(screen.getByText("Salvar")).toBeInTheDocument();
     });
 
     it("não renderiza spinner nem aria-busy quando não está carregando", () => {
       const { container } = render(<Button>Salvar</Button>);
 
-      expect(container.querySelector("svg")).not.toBeInTheDocument();
+      expect(container.querySelector("[data-spinner]")).not.toBeInTheDocument();
       expect(screen.getByRole("button")).not.toHaveAttribute("aria-busy");
     });
 
@@ -102,6 +102,39 @@ describe("Button", () => {
       screen.getByRole("button").click();
 
       expect(onClick).not.toHaveBeenCalled();
+    });
+
+    describe("largura", () => {
+      afterEach(() => {
+        vi.restoreAllMocks();
+      });
+
+      function stubWidth(width: number) {
+        vi.spyOn(
+          HTMLElement.prototype,
+          "getBoundingClientRect",
+        ).mockReturnValue({
+          width,
+        } as DOMRect);
+      }
+
+      it("trava a largura de antes do carregamento e solta depois", () => {
+        stubWidth(120);
+        const { rerender } = render(<Button>Salvar</Button>);
+
+        rerender(<Button loading>Salvando…</Button>);
+        expect(screen.getByRole("button").style.minWidth).toBe("120px");
+
+        rerender(<Button>Salvar</Button>);
+        expect(screen.getByRole("button").style.minWidth).toBe("");
+      });
+
+      it("não trava nada quando já nasce carregando", () => {
+        stubWidth(120);
+        render(<Button loading>Salvando…</Button>);
+
+        expect(screen.getByRole("button").style.minWidth).toBe("");
+      });
     });
   });
 });

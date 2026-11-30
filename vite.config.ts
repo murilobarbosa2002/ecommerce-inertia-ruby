@@ -16,6 +16,8 @@ export default defineConfig({
     css: {
       include: [
         /styles\/scrollbar\.css/,
+        /styles\/motion\.css/,
+        /styles\/boot\.css/,
         /styles\/tokens\.css/,
         /entrypoints\/application\.css/,
         /@fontsource-variable\/geist(-mono)?\/index\.css/,

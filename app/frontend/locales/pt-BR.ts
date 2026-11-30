@@ -413,6 +413,7 @@ export const ptBR = {
         tokens: "Tokens",
         components: "Componentes",
         motion: "Movimento",
+        loading: "Carregamento",
       },
       sections: {
         variants: "Variantes",
@@ -461,6 +462,11 @@ export const ptBR = {
         separatorBelow: "Abaixo",
         avatarName: "Maria Souza",
         glowHint: "Passe o mouse: o brilho e a borda acesa seguem o cursor.",
+        toggleLoading: "Alternar carregando e pronto",
+        stable: "estável",
+        simulateStart: "Simular navegação",
+        simulateFinish: "Concluir navegação",
+        bootLabel: "Carregando painel…",
         update: "Atualizar",
         replay: "Repetir",
         sparklineLabel: "Tendência dos últimos sete dias",
@@ -697,6 +703,26 @@ export const ptBR = {
           title: "Entrada escalonada",
           description:
             "Itens que entram em cascata, subindo, ganhando escala e saindo do desfoque.",
+        },
+        spinner: {
+          title: "Spinner",
+          description:
+            "Anel em gradiente na cor corrente, em três tamanhos; com rótulo vira status para o leitor de tela.",
+        },
+        skeletonLayout: {
+          title: "Skeleton em layout",
+          description:
+            "Blocos com a forma do conteúdo real e varredura de luz; o contêiner leva aria-busy até o conteúdo chegar.",
+        },
+        progressBar: {
+          title: "Barra de progresso",
+          description:
+            "Barra fina no topo durante a troca de página; só aparece depois de um atraso mínimo.",
+        },
+        bootScreen: {
+          title: "Tela de carregamento inicial",
+          description:
+            "Marca pulsando e anel orbitando, exibidos em HTML e CSS puros antes do JavaScript carregar.",
         },
       },
     },
