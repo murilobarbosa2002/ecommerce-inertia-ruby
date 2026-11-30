@@ -461,6 +461,11 @@ export const ptBR = {
         separatorBelow: "Abaixo",
         avatarName: "Maria Souza",
         glowHint: "Passe o mouse: o brilho e a borda acesa seguem o cursor.",
+        update: "Atualizar",
+        replay: "Repetir",
+        sparklineLabel: "Tendência dos últimos sete dias",
+        ribbonsHint:
+          "Passe o mouse: as fitas de luz se curvam na direção do cursor.",
         tiltHint: "Passe o mouse: o cartão inclina na direção do cursor.",
         open: "Abrir",
         close: "Concluir",
@@ -672,6 +677,26 @@ export const ptBR = {
           title: "Brilho varrendo",
           description:
             "Faixa de luz que atravessa o botão ao passar o mouse ou focar.",
+        },
+        odometer: {
+          title: "Odômetro",
+          description:
+            "Número que rola dígito a dígito até o valor final; o leitor de tela lê o valor, não a rolagem.",
+        },
+        sparkline: {
+          title: "Mini-gráfico",
+          description:
+            "Linha e área que se revelam ao entrar na tela, com o ponto final pulsando.",
+        },
+        lightRibbons: {
+          title: "Fitas de luz",
+          description:
+            "Fitas ondulantes só na metade direita do cabeçalho, que se curvam na direção do cursor.",
+        },
+        staggerBlur: {
+          title: "Entrada escalonada",
+          description:
+            "Itens que entram em cascata, subindo, ganhando escala e saindo do desfoque.",
         },
       },
     },

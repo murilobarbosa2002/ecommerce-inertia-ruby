@@ -92,4 +92,55 @@ describe("StaggerItem", () => {
     expect(variants.hidden.y).toBe(0);
     expect(variants.show.transition.duration).toBe(0);
   });
+
+  it("com effect=blur entra subindo 14px, de escala 0.985 e desfoque de 8px, em 0.65s", () => {
+    const { container } = render(
+      <StaggerItem effect="blur">
+        <p>conteúdo</p>
+      </StaggerItem>,
+    );
+
+    const variants = JSON.parse(
+      container.firstElementChild?.getAttribute("data-variants") ?? "{}",
+    ) as {
+      hidden: { opacity: number; y: number; scale: number; filter: string };
+      show: {
+        y: number;
+        scale: number;
+        filter: string;
+        transition: { duration: number; ease: number[] };
+      };
+    };
+
+    expect(variants.hidden).toEqual({
+      opacity: 0,
+      y: 14,
+      scale: 0.985,
+      filter: "blur(8px)",
+    });
+    expect(variants.show.scale).toBe(1);
+    expect(variants.show.filter).toBe("blur(0px)");
+    expect(variants.show.transition.duration).toBe(0.65);
+    expect(variants.show.transition.ease).toEqual([0.2, 0.8, 0.2, 1]);
+  });
+
+  it("com effect=blur e movimento reduzido, só o fundido: sem deslocamento, escala, desfoque nem duração", () => {
+    mockUseReducedMotion.mockReturnValue(true);
+
+    const { container } = render(
+      <StaggerItem effect="blur">
+        <p>conteúdo</p>
+      </StaggerItem>,
+    );
+
+    const variants = JSON.parse(
+      container.firstElementChild?.getAttribute("data-variants") ?? "{}",
+    ) as {
+      hidden: Record<string, unknown>;
+      show: { transition: { duration: number } };
+    };
+
+    expect(variants.hidden).toEqual({ opacity: 0, y: 0 });
+    expect(variants.show.transition.duration).toBe(0);
+  });
 });
