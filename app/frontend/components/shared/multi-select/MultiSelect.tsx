@@ -76,7 +76,7 @@ export default function MultiSelect({
 
         <fieldset>
           <legend className="sr-only">{label}</legend>
-          <ul className="mr-1 mb-1 themed-scrollbar max-h-48 space-y-0.5 overflow-y-auto">
+          <ul className="mr-1 mb-1 max-h-48 space-y-0.5 overflow-y-auto">
             {visibleOptions.map((option) => (
               <li key={option.value}>
                 <Label

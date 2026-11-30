@@ -14,5 +14,5 @@ export const popoverScrollArea = tv({
   // sem essa margem, overflow-y-auto desenha a barra de rolagem rente à
   // borda (ela vive na borda do próprio elemento com overflow, não
   // respeita o padding do conteúdo em volta dela).
-  base: "themed-scrollbar mr-1 mb-1 max-h-[inherit] overflow-y-auto p-4 pr-3",
+  base: "mr-1 mb-1 max-h-[inherit] overflow-y-auto p-4 pr-3",
 });
