@@ -67,3 +67,6 @@ node_modules
 /graphify-out/cache/*
 !/graphify-out/cache/semantic/
 /.graphify_*.json
+
+# Bytecode do Python (bin/graphify-sync-docs e os testes dele em spec/scripts/).
+__pycache__/
