@@ -459,6 +459,41 @@ export const ptBR = {
         separatorAbove: "Acima",
         separatorBelow: "Abaixo",
         avatarName: "Maria Souza",
+        open: "Abrir",
+        close: "Concluir",
+        show: "Mostrar",
+        hover: "Passe o mouse",
+        search: "Buscar…",
+        time: "00:00",
+        role: "Papel",
+        dialogTitle: "Título do diálogo",
+        dialogDescription:
+          "Descrição que o leitor de tela anuncia com o diálogo.",
+        confirmTitle: "Confirmar ação",
+        confirmDescription: "Esta ação não pode ser desfeita.",
+        confirm: "Confirmar",
+        drawerTitle: "Detalhe do item",
+        drawerBody:
+          "Conteúdo do painel lateral, que vira folha inferior no celular.",
+        menuTrigger: "Ações do item",
+        menuLabel: "Ações",
+        menuEdit: "Editar",
+        popoverBody: "Conteúdo do popover, ancorado ao gatilho.",
+        tooltipText: "Texto de apoio do tooltip",
+        multiLabel: "Opções",
+        selectedCount_one: "{{count}} selecionada",
+        selectedCount_other: "{{count}} selecionadas",
+        generatedEmpty: "Nenhuma senha gerada ainda.",
+        previewAlt: "Pré-visualização da imagem",
+        dropzoneInstructions:
+          "Arraste uma imagem ou clique para escolher (PNG ou JPEG, até 2 MB).",
+        invalidType: "Tipo de arquivo não aceito.",
+        tooLarge: "Arquivo maior que 2 MB.",
+        person1: "Maria Souza",
+        person2: "João Lima",
+        person3: "Ana Costa",
+        role1: "Proprietário",
+        role2: "Suporte",
       },
       colors: {
         light: "Tema claro",
@@ -558,6 +593,63 @@ export const ptBR = {
         tabs: {
           title: "Abas",
           description: "Navegação entre painéis, com teclado por setas.",
+        },
+        dialog: {
+          title: "Diálogo",
+          description:
+            "Janela modal com título, descrição anunciada e foco preso.",
+        },
+        confirmDialog: {
+          title: "Diálogo de confirmação",
+          description: "Confirmação de ação, com variante destrutiva.",
+        },
+        drawer: {
+          title: "Gaveta",
+          description:
+            "Painel lateral para detalhe, que vira folha inferior no celular.",
+        },
+        dropdownMenu: {
+          title: "Menu suspenso",
+          description:
+            "Menu de ações com rótulo, itens e separador, navegável por teclado.",
+        },
+        popover: {
+          title: "Popover",
+          description: "Painel flutuante ancorado a um gatilho.",
+        },
+        tooltip: {
+          title: "Tooltip",
+          description:
+            "Dica curta ao passar o mouse ou focar, nos quatro lados.",
+        },
+        toast: {
+          title: "Toast",
+          description: "Aviso temporário de sucesso ou erro, no canto da tela.",
+        },
+        multiSelect: {
+          title: "Seleção múltipla",
+          description: "Lista de opções com busca e resumo da escolha.",
+        },
+        timeInput: {
+          title: "Campo de hora",
+          description: "Escolha de horário em HH:mm.",
+        },
+        dateRangePicker: {
+          title: "Intervalo de datas",
+          description: "Datas inicial e final, com hora opcional.",
+        },
+        passwordGenerator: {
+          title: "Gerador de senha",
+          description: "Senha aleatória configurável.",
+        },
+        fileDropzone: {
+          title: "Área de arquivo",
+          description:
+            "Envio por arrastar ou clicar, com validação de tipo e tamanho.",
+        },
+        dataTable: {
+          title: "Tabela de dados",
+          description: "Ordenação, estado de carregamento e estado vazio.",
         },
       },
     },
