@@ -37,6 +37,10 @@ Rails.application.routes.draw do
   end
 
   namespace :admin, module: "admin_panel" do
+    # Galeria de design do painel (docs/adr/0050): leitura, dentro da proteção
+    # do painel (admin autenticado com 2FA).
+    resource :design_system, only: :show, path: "design-system"
+
     # param: :token (não :id) porque o identificador do recurso é o token de
     # reset assinado (Admin#password_reset_token), não um ID de registro —
     # mesmo padrão do gerador real do Rails 8 (resources :passwords, param: :token).

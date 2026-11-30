@@ -1,6 +1,7 @@
 import {
   History,
   LayoutDashboard,
+  Palette,
   ShieldCheck,
   Store,
   Users,
@@ -10,6 +11,7 @@ import { type NavSection } from "@/lib/navigation/navigation.types";
 import {
   admin_admins_path,
   admin_audit_events_path,
+  admin_design_system_path,
   admin_roles_path,
   admin_store_setting_path,
   edit_admin_store_setting_path,
@@ -63,6 +65,18 @@ const adminNavigation: NavSection[] = [
         icon: History,
         href: admin_audit_events_path,
         permission: "view_audit_log",
+      },
+    ],
+  },
+  {
+    key: "development",
+    labelKey: "shared.panelLayout.sections.development",
+    items: [
+      {
+        key: "design-system",
+        labelKey: "shared.panelLayout.nav.designSystem",
+        icon: Palette,
+        href: admin_design_system_path,
       },
     ],
   },

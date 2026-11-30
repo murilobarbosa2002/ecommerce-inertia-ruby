@@ -56,4 +56,5 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0046](0046-admin-design-system-and-design-md.md) | Sistema de design do painel admin e `DESIGN.md` como especificação | Aceito |
 | [0047](0047-webgl-scene-background-with-custom-shader.md) | Fundo 3D do painel em WebGL2 com shader próprio | Aceito |
 | [0048](0048-admin-access-and-error-screens-scoped-to-admin-panel.md) | Telas de acesso e de erro do painel são exclusivas do admin | Aceito |
-| [0049](0049-design-system-gallery-as-dev-only-admin-route.md) | Galeria de design como rota própria do painel, só em desenvolvimento e teste | Aceito |
+| [0049](0049-design-system-gallery-as-dev-only-admin-route.md) | Galeria de design como rota própria do painel, só em desenvolvimento e teste | Aceito; a parte de ambiente foi substituída pelo 0050 |
+| [0050](0050-design-system-gallery-available-in-production.md) | Galeria de design disponível também em produção | Aceito |

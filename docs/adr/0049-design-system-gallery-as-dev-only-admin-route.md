@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito
+Aceito. A parte que limitava a galeria a desenvolvimento e teste foi substituída por `docs/adr/0050`. O restante (rota própria do painel, registro tipado, componentes reais, regra de manutenção) continua vigente.
 
 ## Contexto
 

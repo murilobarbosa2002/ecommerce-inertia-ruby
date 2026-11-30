@@ -32,6 +32,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Conta de admin passa a ter nome e sobrenome (obrigatórios) e celular (opcional) — exibidos na lista de admins e editáveis nas telas de criar/editar, com o mesmo rastro de auditoria (motivo + histórico de versões) já existente pra e-mail e papel.
 - Busca (por nome, e-mail ou papel, no caso de Admins; por nome, no caso de Papéis) e ordenação por coluna nas telas de gerenciar Admins e Papéis.
 - Tela de log de auditoria completo (todo evento, não só o resumo do dashboard), restrita a quem tem a permissão `view_audit_log` — busca por e-mail, filtro por tipo de evento (múltiplo, com busca) e por usuário (múltiplo, com busca), período, ordenação por data e paginação. A coluna de usuário mostra o papel junto do e-mail, e, quando não há usuário identificado (ex. tentativa de login com e-mail inexistente), mostra o IP de quem tentou; o evento de login falhado mostra quantas tentativas faltam antes do bloqueio da conta.
+- Galeria de design no painel (menu lateral, seção "Referência"): tela que mostra as cores dos dois temas com o contraste de cada uma, a tipografia, os raios, as sombras e os componentes básicos com suas variantes e estados, além de controles para alternar o tema e simular movimento reduzido.
 
 ## Corrigido
 
