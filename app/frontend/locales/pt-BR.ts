@@ -467,6 +467,8 @@ export const ptBR = {
         simulateStart: "Simular navegação",
         simulateFinish: "Concluir navegação",
         bootLabel: "Carregando painel…",
+        periodLabel: "Período",
+        modeLabel: "Modo",
         update: "Atualizar",
         replay: "Repetir",
         sparklineLabel: "Tendência dos últimos sete dias",
@@ -615,9 +617,15 @@ export const ptBR = {
           title: "Seleção",
           description: "Lista de opções com valor controlado.",
         },
+        segmentedControl: {
+          title: "Controle segmentado",
+          description:
+            "Escolha de um período ou modo, com polegar que desliza até a opção marcada.",
+        },
         tabs: {
           title: "Abas",
-          description: "Navegação entre painéis, com teclado por setas.",
+          description:
+            "Navegação entre painéis, com teclado por setas, traço que desliza até a aba ativa e contagem em pílula.",
         },
         dialog: {
           title: "Diálogo",

@@ -454,7 +454,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 | Fontes Geist | Hospedadas localmente via `@fontsource-variable/geist` e `geist-mono`, em `app/frontend/entrypoints/application.css` (`docs/adr/0046`) |
 | Shell, sidebar, barra superior | `components/admin/panel-layout`, `sidebar`, `topbar`, `user-menu`, `breadcrumbs` (dados de navegação em `config/adminNavigation.ts`, `docs/adr/0034`) |
 | PageHeader (3 variantes) | `components/admin/page-header` |
-| Componentes compartilhados | `components/shared/*` (botão, campo, tag, tabela, drawer, diálogo, popover, abas...); já reestilizados: botão, campo, select, caixa de seleção, tag, erro de campo e o novo `switch` (interruptor) |
+| Componentes compartilhados | `components/shared/*` (botão, campo, tag, tabela, drawer, diálogo, popover, abas...); já reestilizados: botão, campo, select, caixa de seleção, tag, erro de campo, abas (traço deslizante e contagem) e os novos `switch` (interruptor) e `segmented-control`; o traço e o polegar usam `hooks/useSlidingIndicator` |
 | Efeitos e movimento | `components/motion/*`: já existem `GlowSurface` (brilho e borda acesa), `TiltSurface` (inclinação 3D), `Magnetic` e `ShineSweep` (brilho varrendo), `Odometer`, `Sparkline` (mini-gráfico que se revela), `LightRibbons` (fitas de luz) e `StaggerItem effect="blur"` (entrada escalonada com desfoque), com o CSS em `styles/motion.css` e os tokens `--glow`/`--glow-edge`; previsto o cursor |
 | Fundo Prisma | Componente `SceneBackground` com o shader em arquivo próprio |
 | Telas de acesso | `components/admin/AuthLayout.tsx` e `pages/Admin/{Session,TwoFactorAuthentication,Password}` |
