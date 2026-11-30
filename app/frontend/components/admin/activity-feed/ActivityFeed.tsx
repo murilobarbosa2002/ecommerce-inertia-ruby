@@ -5,11 +5,11 @@ import { Filter } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Pagination from "@/components/admin/pagination/Pagination";
+import Timeline from "@/components/admin/timeline/Timeline";
 import Reveal from "@/components/motion/Reveal";
 import Badge from "@/components/shared/badge/Badge";
 import Button from "@/components/shared/button/Button";
 import DateRangePicker from "@/components/shared/date-range-picker/DateRangePicker";
-import EmptyState from "@/components/shared/empty-state/EmptyState";
 import MultiSelect from "@/components/shared/multi-select/MultiSelect";
 import Popover from "@/components/shared/popover/Popover";
 import {
@@ -182,52 +182,23 @@ export default function ActivityFeed({ activity }: ActivityFeedProps) {
         </Popover>
       </div>
 
-      {activity.events.length === 0 ? (
-        <EmptyState
-          titleAs="h3"
-          title={t("admin.dashboard.show.activity.emptyTitle")}
-          description={t("admin.dashboard.show.activity.emptyDescription")}
+      <Reveal
+        key={activity.events.map((event) => event.id).join(",")}
+        direction="up"
+        duration={0.3}
+      >
+        <Timeline
+          items={activity.events.map((event) => ({
+            id: event.id,
+            icon: getAuditEventIcon(event.event_type),
+            tone: getAuditEventTone(event.event_type),
+            content: getAuditEventDescription(event, t),
+            happenedAt: event.happened_at,
+          }))}
+          emptyTitle={t("admin.dashboard.show.activity.emptyTitle")}
+          emptyDescription={t("admin.dashboard.show.activity.emptyDescription")}
         />
-      ) : (
-        <Reveal
-          as="ol"
-          key={activity.events.map((event) => event.id).join(",")}
-          direction="up"
-          duration={0.3}
-          className="space-y-1"
-        >
-          {activity.events.map((event) => {
-            const Icon = getAuditEventIcon(event.event_type);
-            const tone = getAuditEventTone(event.event_type);
-
-            return (
-              <li key={event.id}>
-                <div className="-mx-2 flex items-start gap-3 rounded-control px-2 py-2.5 transition-colors hover:bg-surface-muted">
-                  <div
-                    className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ${tone}`}
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm wrap-anywhere text-fg">
-                      {getAuditEventDescription(event, t)}
-                    </p>
-                    <time
-                      dateTime={event.happened_at}
-                      className="text-xs text-fg-subtle"
-                    >
-                      {new Intl.DateTimeFormat("pt-BR", {
-                        dateStyle: "short",
-                        timeStyle: "short",
-                      }).format(new Date(event.happened_at))}
-                    </time>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </Reveal>
-      )}
+      </Reveal>
 
       <Pagination
         page={activity.page}

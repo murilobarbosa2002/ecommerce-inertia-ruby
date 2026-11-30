@@ -50,6 +50,10 @@ export const ptBR = {
     dataTable: {
       detailColumn: "Abrir detalhes",
     },
+    timeline: {
+      today: "Hoje",
+      yesterday: "Ontem",
+    },
     dialog: {
       close: "Fechar",
     },
@@ -513,6 +517,13 @@ export const ptBR = {
         person3: "Ana Costa",
         role1: "Proprietário",
         role2: "Suporte",
+        statLabel: "Total de admins",
+        statDelta: "+1 esta semana",
+        statEmpty: "Sem dados",
+        statError: "Não foi possível carregar",
+        timelineLogin: "ana@example.com entrou no painel",
+        timelineFailed: "Tentativa de login com senha incorreta",
+        timelineLocked: "A conta de ana@example.com foi bloqueada",
         sectionIdentity: "Identidade",
         sectionIdentityHint: "Como o item aparece nas listas e nos registros.",
         sectionAccess: "Acesso",
@@ -671,6 +682,16 @@ export const ptBR = {
           title: "Controle segmentado",
           description:
             "Escolha de um período ou modo, com polegar que desliza até a opção marcada.",
+        },
+        statCard: {
+          title: "Cartão de métrica",
+          description:
+            "Rótulo, valor com odômetro, variação e mini-gráfico (só com dado real), com estados de vazio, carregando e erro; brilho e inclinação 3D ao passar o mouse.",
+        },
+        timeline: {
+          title: "Linha do tempo",
+          description:
+            "Eventos agrupados por dia (Hoje, Ontem), com ícone por tipo, marca do tipo e horário em mono.",
         },
         tabs: {
           title: "Abas",

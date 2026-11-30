@@ -11,11 +11,13 @@ import FormSectionEntry from "./entries/components/FormSectionEntry";
 import FormFieldEntry from "./entries/components/FormFieldEntry";
 import LinkEntry from "./entries/components/LinkEntry";
 import SaveBarEntry from "./entries/components/SaveBarEntry";
+import StatCardEntry from "./entries/components/StatCardEntry";
 import SegmentedControlEntry from "./entries/components/SegmentedControlEntry";
 import SelectEntry from "./entries/components/SelectEntry";
 import SeparatorEntry from "./entries/components/SeparatorEntry";
 import SkeletonEntry from "./entries/components/SkeletonEntry";
 import SwitchEntry from "./entries/components/SwitchEntry";
+import TimelineEntry from "./entries/components/TimelineEntry";
 import TabsEntry from "./entries/components/TabsEntry";
 import DialogEntry from "./entries/components/DialogEntry";
 import ConfirmDialogEntry from "./entries/components/ConfirmDialogEntry";
@@ -209,6 +211,20 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.segmentedControl.title",
     descriptionKey: "admin.designSystem.entries.segmentedControl.description",
     component: SegmentedControlEntry,
+  },
+  {
+    id: "stat-card",
+    group: "components",
+    titleKey: "admin.designSystem.entries.statCard.title",
+    descriptionKey: "admin.designSystem.entries.statCard.description",
+    component: StatCardEntry,
+  },
+  {
+    id: "timeline",
+    group: "components",
+    titleKey: "admin.designSystem.entries.timeline.title",
+    descriptionKey: "admin.designSystem.entries.timeline.description",
+    component: TimelineEntry,
   },
   {
     id: "tabs",

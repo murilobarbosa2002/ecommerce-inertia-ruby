@@ -43,6 +43,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Chip de filtro para as listas: tracejado quando não há filtro, sólido com ponto e contagem quando há; abre um popover de opções marcáveis com "Limpar", que fecha com Esc ou clique fora, devolve o foco ao chip e vira uma gaveta no celular. Ainda disponível só na galeria de design; as listas passam a usá-lo nas próximas etapas.
 - Seções de formulário em cartão de vidro (título e explicação à esquerda, campos à direita) e uma barra de salvar no fim do formulário que mostra "Alterações não salvas" ou "Tudo salvo", oferece Descartar e nunca cobre o último campo. O diálogo de confirmação também ganhou o vidro, e o aviso (toast) some em 2,8 s enquanto o erro fica 6 s na tela.
 - Nas listas do painel, clicar numa linha (ou focar e apertar Enter) abre o detalhe num painel lateral de 400 px, com o fundo desfocado e o conteúdo entrando em etapas; no celular continua a folha de baixo. A linha aberta fica destacada, o cabeçalho da tabela virou mono em maiúsculas e a linha ganha uma barra de acento e uma seta ao passar o mouse.
+- Cartões de métrica do dashboard com o número rolando dígito a dígito, brilho e inclinação 3D ao passar o mouse e estados de sem dado, carregando e erro; a atividade recente passou a ser uma linha do tempo agrupada por dia (Hoje, Ontem), com o horário em mono. Variação e mini-gráfico existem no componente, mas só aparecem quando houver dado real para eles.
 
 ## Corrigido
 

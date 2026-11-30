@@ -35,11 +35,11 @@ describe("Admin/Dashboard/Show", () => {
   it("mostra os cartões de métrica com os valores recebidos", () => {
     render(<DashboardShow {...baseProps} />);
 
-    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.getByText("3", { selector: ".sr-only" })).toBeInTheDocument();
     expect(screen.getByText("Total de admins")).toBeInTheDocument();
-    expect(screen.getByText("1")).toBeInTheDocument();
+    expect(screen.getByText("1", { selector: ".sr-only" })).toBeInTheDocument();
     expect(screen.getByText("Sem 2FA ativo")).toBeInTheDocument();
-    expect(screen.getByText("2")).toBeInTheDocument();
+    expect(screen.getByText("2", { selector: ".sr-only" })).toBeInTheDocument();
     expect(screen.getByText("Contas bloqueadas")).toBeInTheDocument();
   });
 
