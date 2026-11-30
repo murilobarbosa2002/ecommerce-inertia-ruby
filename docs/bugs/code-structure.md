@@ -555,3 +555,33 @@ Sem a correção, o recurso de acessibilidade seria entregue sem funcionar, com 
 ### Verificação
 
 `spec/system/admin_keyboard_navigation_spec.rb` (Chromium real) cobre troca de página, voltar no histórico, link de pular e a busca mantendo o foco. Com a versão antiga do hook de volta, 2 dos 4 exemplos falham (troca de página e histórico); com a correção, os 4 passam.
+
+## E-mail longo no feed de atividade estourava a largura do Painel no celular
+
+- **Data:** 2026-11-29
+- **Severidade:** média
+- **PR:** #115
+
+### O que aconteceu
+
+No feed de "Atividade recente" do Painel, a descrição de um evento com um e-mail longo e sem espaço (ex. `funcionario.com.email.longo@empresa.com.br alterou as configurações da loja`) não quebrava linha: o texto vazava pra fora do cartão e deixava a página inteira com 403px de largura numa tela de 320px, com rolagem horizontal.
+
+### Causa raiz
+
+O contêiner do texto tinha `min-w-0` (pode encolher dentro do flex), mas o parágrafo usava a quebra de linha padrão, que só quebra em espaço. Uma palavra sem espaço maior que a largura disponível — e-mail, URL — não tinha onde quebrar e transbordava.
+
+### Como foi encontrado
+
+Levantamento de responsividade da Fase F: todas as telas do painel em 6 larguras (320 a 1920px) e 2 temas, com dados longos de propósito (nomes, e-mails e papéis compridos), medindo `scrollWidth > clientWidth` em cada combinação. O Painel a 320 e 375px foi a única ocorrência. Com os dados curtos da conta de desenvolvimento, nunca aparecia.
+
+### Impacto
+
+Visual, só no celular, e só com dado real longo: rolagem horizontal na página inteira do Painel e texto cortado fora do cartão — a primeira tela depois do login.
+
+### Correção
+
+O parágrafo da descrição ganhou `wrap-anywhere` (`overflow-wrap: anywhere`), que permite quebrar no meio de uma palavra longa e entra no cálculo de largura mínima do item flex. Convenção registrada em `docs/contributing/frontend-conventions.md`.
+
+### Verificação
+
+`spec/system/admin_responsive_layout_spec.rb` percorre 10 telas a 320px com dados longos e falha se alguma tiver rolagem horizontal — vermelho com o código antigo, verde com a correção. O levantamento completo depois da correção: 0 ocorrências em 78 combinações de tela e largura.

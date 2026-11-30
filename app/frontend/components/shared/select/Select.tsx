@@ -2,7 +2,12 @@ import { ChevronDown } from "lucide-react";
 import { Select as RadixSelect } from "radix-ui";
 
 import { type SelectProps } from "./Select.types";
-import { selectContent, selectItem, selectTrigger } from "./Select.variants";
+import {
+  selectContent,
+  selectItem,
+  selectTrigger,
+  selectValue,
+} from "./Select.variants";
 
 export default function Select({
   value,
@@ -15,7 +20,9 @@ export default function Select({
   return (
     <RadixSelect.Root value={value} onValueChange={onValueChange} name={name}>
       <RadixSelect.Trigger id={id} className={selectTrigger()}>
-        <RadixSelect.Value placeholder={placeholder} />
+        <span className={selectValue()}>
+          <RadixSelect.Value placeholder={placeholder} />
+        </span>
         <RadixSelect.Icon>
           <ChevronDown className="size-4" aria-hidden="true" />
         </RadixSelect.Icon>
