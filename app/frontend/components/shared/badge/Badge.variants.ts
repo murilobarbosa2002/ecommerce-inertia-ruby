@@ -11,9 +11,10 @@ export const badge = tv({
       danger: "bg-danger-soft text-danger-text",
       info: "bg-info-soft text-info-text",
     },
+    // Pílula de 20px (sm) ou 24px (md).
     size: {
-      sm: "px-2 py-0.5 text-xs",
-      md: "px-2.5 py-1 text-sm",
+      sm: "h-5 px-2 text-xs",
+      md: "h-6 px-2.5 text-sm",
     },
   },
   defaultVariants: {

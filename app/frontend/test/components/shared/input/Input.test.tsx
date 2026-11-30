@@ -32,4 +32,25 @@ describe("Input", () => {
     // é pro texto da mensagem de erro, não pra borda do campo.
     expect(screen.getByLabelText("E-mail")).toHaveClass("border-danger-solid");
   });
+
+  it("tem 34px de altura e foco com borda de acento e halo accent-soft", () => {
+    render(<Input aria-label="Nome" />);
+
+    expect(screen.getByLabelText("Nome")).toHaveClass(
+      "h-8.5",
+      "border-field",
+      "focus-visible:border-accent",
+      "focus-visible:ring-3",
+      "focus-visible:ring-accent-soft",
+    );
+  });
+
+  it("inválido, a borda e o halo do foco passam a ser de perigo", () => {
+    render(<Input aria-label="Nome" invalid />);
+
+    expect(screen.getByLabelText("Nome")).toHaveClass(
+      "border-danger-solid",
+      "focus-visible:ring-danger-soft",
+    );
+  });
 });

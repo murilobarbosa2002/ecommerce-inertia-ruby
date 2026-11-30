@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Badge from "@/components/shared/badge/Badge";
@@ -26,6 +27,25 @@ export default function BadgeEntry() {
             <Badge tone={tone}>{t("admin.designSystem.demo.sample")}</Badge>
           </GalleryVariant>
         ))}
+      </GalleryExample>
+
+      <GalleryExample label={t("admin.designSystem.sections.states")}>
+        <GalleryVariant name="dot">
+          <Badge tone="success">{t("admin.designSystem.demo.sample")}</Badge>
+        </GalleryVariant>
+        <GalleryVariant name="icon">
+          <Badge
+            tone="success"
+            icon={<Check className="size-3" aria-hidden="true" />}
+          >
+            {t("admin.designSystem.demo.sample")}
+          </Badge>
+        </GalleryVariant>
+        <GalleryVariant name="dot={false}">
+          <Badge tone="neutral" dot={false}>
+            {t("admin.designSystem.demo.sample")}
+          </Badge>
+        </GalleryVariant>
       </GalleryExample>
 
       <GalleryExample label={t("admin.designSystem.sections.sizes")}>

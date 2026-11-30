@@ -43,4 +43,35 @@ describe("Badge", () => {
 
     expect(screen.getByText("x")).toHaveClass("uppercase");
   });
+
+  describe("ponto e ícone", () => {
+    it("leva um ponto por padrão, escondido do leitor de tela", () => {
+      const { container } = render(<Badge tone="success">Ativo</Badge>);
+
+      const dot = container.querySelector("[data-badge-dot]");
+      expect(dot).toHaveAttribute("aria-hidden", "true");
+      expect(dot).toHaveClass("bg-current");
+    });
+
+    it("o ícone substitui o ponto", () => {
+      const { container } = render(
+        <Badge icon={<svg data-testid="icone" />}>Ativo</Badge>,
+      );
+
+      expect(screen.getByTestId("icone")).toBeInTheDocument();
+      expect(container.querySelector("[data-badge-dot]")).toBeNull();
+    });
+
+    it("dot={false} tira o indicador", () => {
+      const { container } = render(<Badge dot={false}>Ativo</Badge>);
+
+      expect(container.querySelector("[data-badge-dot]")).toBeNull();
+    });
+
+    it("a tag sm é uma pílula de 20px", () => {
+      render(<Badge>Ativo</Badge>);
+
+      expect(screen.getByText("Ativo")).toHaveClass("h-5", "rounded-full");
+    });
+  });
 });

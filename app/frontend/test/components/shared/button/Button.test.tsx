@@ -58,10 +58,10 @@ describe("Button", () => {
   });
 
   it.each([
-    ["sm", "h-8"],
-    ["md", "h-10"],
-    ["lg", "h-12"],
-    ["icon", "size-10"],
+    ["sm", "h-7"],
+    ["md", "h-8"],
+    ["lg", "h-10"],
+    ["icon", "size-7.5"],
   ] as const)("size=%s aplica a classe %s", (size, expectedClass) => {
     render(<Button size={size}>Ação</Button>);
 
@@ -136,5 +136,35 @@ describe("Button", () => {
         expect(screen.getByRole("button").style.minWidth).toBe("");
       });
     });
+  });
+
+  it("o primário leva o brilho que varre, o filete claro e a sombra de acento", () => {
+    render(<Button>Salvar</Button>);
+
+    expect(screen.getByRole("button")).toHaveClass("button-shine");
+    expect(screen.getByRole("button").className).toContain(
+      "inset_0_1px_0_rgb(255_255_255/0.18)",
+    );
+  });
+
+  it("os outros tipos não levam o brilho que varre", () => {
+    render(<Button intent="secondary">Salvar</Button>);
+
+    expect(screen.getByRole("button")).not.toHaveClass("button-shine");
+  });
+
+  it("encolhe a 97% ao ser pressionado", () => {
+    render(<Button>Salvar</Button>);
+
+    expect(screen.getByRole("button")).toHaveClass("active:scale-97");
+  });
+
+  it("o secundário tem fundo surface-muted e borda line-strong", () => {
+    render(<Button intent="secondary">Salvar</Button>);
+
+    expect(screen.getByRole("button")).toHaveClass(
+      "bg-surface-muted",
+      "border-line-strong",
+    );
   });
 });

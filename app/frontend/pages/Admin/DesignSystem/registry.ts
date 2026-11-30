@@ -11,6 +11,7 @@ import LinkEntry from "./entries/components/LinkEntry";
 import SelectEntry from "./entries/components/SelectEntry";
 import SeparatorEntry from "./entries/components/SeparatorEntry";
 import SkeletonEntry from "./entries/components/SkeletonEntry";
+import SwitchEntry from "./entries/components/SwitchEntry";
 import TabsEntry from "./entries/components/TabsEntry";
 import DialogEntry from "./entries/components/DialogEntry";
 import ConfirmDialogEntry from "./entries/components/ConfirmDialogEntry";
@@ -154,6 +155,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.checkbox.title",
     descriptionKey: "admin.designSystem.entries.checkbox.description",
     component: CheckboxEntry,
+  },
+  {
+    id: "switch",
+    group: "components",
+    titleKey: "admin.designSystem.entries.switch.title",
+    descriptionKey: "admin.designSystem.entries.switch.description",
+    component: SwitchEntry,
   },
   {
     id: "select",

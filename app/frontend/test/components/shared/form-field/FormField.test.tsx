@@ -113,4 +113,29 @@ describe("FormField", () => {
       expect(input).toHaveAttribute("type", "password");
     });
   });
+
+  it("liga o campo ao erro por aria-describedby e aria-invalid", () => {
+    render(
+      <FormField
+        id="email_address"
+        label="E-mail"
+        error="Informe o e-mail"
+        register={fakeRegister}
+      />,
+    );
+
+    const input = screen.getByLabelText("E-mail");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription("Informe o e-mail");
+  });
+
+  it("sem erro, não declara aria-invalid nem aria-describedby", () => {
+    render(
+      <FormField id="email_address" label="E-mail" register={fakeRegister} />,
+    );
+
+    const input = screen.getByLabelText("E-mail");
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(input).not.toHaveAttribute("aria-describedby");
+  });
 });

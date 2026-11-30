@@ -169,3 +169,37 @@
   );
   box-shadow: 0 0 10px var(--accent);
 }
+
+/* Brilho que varre o botão primário no hover e no foco por teclado
+   (DESIGN.md, seção 7); some com movimento reduzido e com o botão desabilitado. */
+@utility button-shine {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateX(-130%);
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.45) 50%,
+      transparent 70%
+    );
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: translateX(130%);
+    transition: transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:disabled::after {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}

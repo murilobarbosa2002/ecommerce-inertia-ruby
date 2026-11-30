@@ -26,4 +26,15 @@ describe("Checkbox", () => {
 
     expect(screen.getByRole("checkbox", { name: "Opção" })).toBeChecked();
   });
+
+  it("tem 16px, borda de campo e, marcada, o acento com brilho", () => {
+    render(<Checkbox aria-label="Aceito" />);
+
+    expect(screen.getByRole("checkbox")).toHaveClass(
+      "size-4",
+      "border-field",
+      "data-[state=checked]:bg-accent",
+      "data-[state=checked]:shadow-[0_0_10px_-2px_var(--accent)]",
+    );
+  });
 });
