@@ -25,12 +25,20 @@ import DateRangePickerEntry from "./entries/components/DateRangePickerEntry";
 import PasswordGeneratorEntry from "./entries/components/PasswordGeneratorEntry";
 import FileDropzoneEntry from "./entries/components/FileDropzoneEntry";
 import DataTableEntry from "./entries/components/DataTableEntry";
+import GlowSurfaceEntry from "./entries/motion/GlowSurfaceEntry";
+import MagneticEntry from "./entries/motion/MagneticEntry";
+import ShineSweepEntry from "./entries/motion/ShineSweepEntry";
+import TiltSurfaceEntry from "./entries/motion/TiltSurfaceEntry";
 import ColorTokensEntry from "./entries/tokens/ColorTokensEntry";
 import RadiiShadowsEntry from "./entries/tokens/RadiiShadowsEntry";
 import TypographyEntry from "./entries/tokens/TypographyEntry";
 import { type DesignSystemEntry, type DesignSystemGroup } from "./types";
 
-export const designSystemGroups: DesignSystemGroup[] = ["tokens", "components"];
+export const designSystemGroups: DesignSystemGroup[] = [
+  "tokens",
+  "components",
+  "motion",
+];
 
 export const designSystemEntries: DesignSystemEntry[] = [
   {
@@ -242,5 +250,33 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.dataTable.title",
     descriptionKey: "admin.designSystem.entries.dataTable.description",
     component: DataTableEntry,
+  },
+  {
+    id: "glow-surface",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.glowSurface.title",
+    descriptionKey: "admin.designSystem.entries.glowSurface.description",
+    component: GlowSurfaceEntry,
+  },
+  {
+    id: "tilt-surface",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.tiltSurface.title",
+    descriptionKey: "admin.designSystem.entries.tiltSurface.description",
+    component: TiltSurfaceEntry,
+  },
+  {
+    id: "magnetic",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.magnetic.title",
+    descriptionKey: "admin.designSystem.entries.magnetic.description",
+    component: MagneticEntry,
+  },
+  {
+    id: "shine-sweep",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.shineSweep.title",
+    descriptionKey: "admin.designSystem.entries.shineSweep.description",
+    component: ShineSweepEntry,
   },
 ];

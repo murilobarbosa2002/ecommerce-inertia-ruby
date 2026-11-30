@@ -455,7 +455,7 @@ Referência viva do sistema, dentro do painel: uma tela que lista tokens, compon
 | Shell, sidebar, barra superior | `components/admin/panel-layout`, `sidebar`, `topbar`, `user-menu`, `breadcrumbs` (dados de navegação em `config/adminNavigation.ts`, `docs/adr/0034`) |
 | PageHeader (3 variantes) | `components/admin/page-header` |
 | Componentes compartilhados | `components/shared/*` (botão, campo, tag, tabela, drawer, diálogo, popover, abas...) |
-| Efeitos e movimento | `components/motion/*` (novos primitivos: brilho/borda viva, inclinação, magnético, odômetro, mini-gráfico, fitas, cursor) |
+| Efeitos e movimento | `components/motion/*`: já existem `GlowSurface` (brilho e borda acesa), `TiltSurface` (inclinação 3D), `Magnetic` e `ShineSweep` (brilho varrendo), com o CSS em `styles/motion.css` e os tokens `--glow`/`--glow-edge`; previstos odômetro, mini-gráfico, fitas e cursor |
 | Fundo Prisma | Componente `SceneBackground` com o shader em arquivo próprio |
 | Telas de acesso | `components/admin/AuthLayout.tsx` e `pages/Admin/{Session,TwoFactorAuthentication,Password}` |
 | Telas de erro | Página de erro do Inertia + tratamento de exceção no backend |
