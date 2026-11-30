@@ -481,3 +481,33 @@ Os dois testes que esperam a galeria passam o timeout também como último argum
 ### Verificação
 
 Quatro execuções seguidas de `pnpm test` completo, todas com 615 testes passando (antes: duas falhas em três). O teste sozinho nunca reproduziu o problema.
+
+## Chromium frio do CI estourava o `process_timeout` padrão de 10s do Ferrum
+
+- **Data:** 2026-11-30
+- **Severidade:** média
+- **PR:** #132
+
+### O que aconteceu
+
+O job `test` do CI falhou duas vezes seguidas, na mesma execução da suíte, no primeiro system spec (`admin_design_system_gallery_spec`), com `Ferrum::ProcessTimeoutError: Browser did not produce websocket url within 10 seconds`. Nenhuma asserção chegou a rodar: a falha era no `visit` do login, dentro do helper `sign_in_as_admin`. Localmente o mesmo spec passava em todas as execuções.
+
+### Causa raiz
+
+O Cuprite sobe o Chromium sob demanda e o Ferrum espera, por padrão, 10 segundos para o navegador publicar a URL do websocket. O primeiro system spec da suíte paga a partida a frio do Chromium (e, no CI, o do build dos assets em paralelo), que num runner do GitHub pode passar desse limite. Os specs seguintes reaproveitam o navegador, por isso só o primeiro falhava.
+
+### Como foi encontrado
+
+Lendo o log do job com falha (`gh run view --log-failed`) depois de duas execuções vermelhas; reexecutar só o job não resolveu, o que descartou falha aleatória.
+
+### Impacto
+
+PR bloqueado pelo CI sem nenhuma falha de comportamento, e qualquer PR poderia cair no mesmo limite dependendo da carga do runner.
+
+### Correção
+
+O driver Cuprite registrado em `spec/rails_helper.rb` passa `process_timeout: 30`.
+
+### Verificação
+
+Os system specs passam localmente com a opção. O efeito sobre o CI só se confirma na execução seguinte do job `test` (registrado no PR).

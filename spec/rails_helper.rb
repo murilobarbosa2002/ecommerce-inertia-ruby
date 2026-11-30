@@ -90,6 +90,7 @@ Capybara.register_driver(:cuprite) do |app|
     app,
     browser_path: "/usr/bin/chromium-browser",
     window_size: [ 1200, 800 ],
+    process_timeout: 30,
   )
 end
 

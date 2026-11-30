@@ -85,6 +85,7 @@ Registro completo e detalhado de todo bug real encontrado neste projeto, organiz
 | 2026-11-29 | Estrutura de código | E-mail longo no feed de atividade estourava a largura do Painel no celular | Média | #115 | [code-structure.md](code-structure.md) |
 | 2026-11-29 | Testes e ferramentas | Throttle de login do Rack::Attack acumulava entre system specs e derrubava a suíte com "Retry later" | Média | #111 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-11-29 | Estrutura de código | Convenção afirmava que `PanelLayout`/`AuthLayout` persistem entre navegações, mas eles remontam a cada página | Média | #107 | [code-structure.md](code-structure.md) |
+| 2026-11-30 | Testes e ferramentas | Chromium frio do CI estourava o `process_timeout` padrão de 10s do Ferrum | Média | #132 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-11-30 | Estrutura de código | Id de entrada da galeria de design colidia com `#boot-screen` e cobria a página inteira | Baixa | #132 | [code-structure.md](code-structure.md) |
 | 2026-11-30 | Testes e ferramentas | Teste da galeria de design estourava o limite de 5s só na suíte completa | Baixa | #128 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-11-30 | Estrutura de código | Barra de rolagem temática só valia em quatro contêineres e tinha regras mortas no Chromium | Baixa | #128 | [code-structure.md](code-structure.md) |
