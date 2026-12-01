@@ -114,3 +114,40 @@ describe("onde o vidro é aplicado", () => {
     expect(users.sort()).toEqual([...ALLOWED].sort());
   });
 });
+
+describe("elevação (sombra dos cartões e popovers)", () => {
+  it("--shadow-card e --shadow-popover não ficam em @theme, que embute o valor do claro", () => {
+    const theme = tokensCss.slice(
+      tokensCss.indexOf("@theme {"),
+      tokensCss.indexOf("\n}\n", tokensCss.indexOf("@theme {")),
+    );
+
+    expect(theme).not.toContain("--shadow-card");
+    expect(theme).not.toContain("--shadow-popover");
+  });
+
+  it.each(["--shadow-card", "--shadow-popover"])(
+    "%s tem um valor no claro e outro no escuro",
+    (token) => {
+      const light = new RegExp(`:root \\{[^]*?${token}:\\s*([^;]+);`).exec(
+        tokensCss,
+      );
+      const dark = new RegExp(`\\.dark \\{[^]*?${token}:\\s*([^;]+);`).exec(
+        tokensCss,
+      );
+
+      expect(light?.[1]).toBeTruthy();
+      expect(dark?.[1]).toBeTruthy();
+      expect(light?.[1]).not.toBe(dark?.[1]);
+    },
+  );
+
+  it.each(["shadow-card", "shadow-popover"])(
+    "o utilitário %s lê a variável, que o .dark sobrescreve",
+    (name) => {
+      expect(glassCss).toMatch(
+        new RegExp(`@utility ${name} \\{\\s*box-shadow: var\\(--${name}\\);`),
+      );
+    },
+  );
+});

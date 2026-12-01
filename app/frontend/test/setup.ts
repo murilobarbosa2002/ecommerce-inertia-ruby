@@ -27,6 +27,27 @@ if (typeof window.ResizeObserver === "undefined") {
   window.ResizeObserver = ResizeObserverStub;
 }
 
+{
+  const noop = () => undefined;
+  const context = new Proxy(
+    {},
+    {
+      get: (target, key) =>
+        key in target
+          ? (target as Record<PropertyKey, unknown>)[key]
+          : key === "createLinearGradient"
+            ? () => ({ addColorStop: noop })
+            : noop,
+      set: (target, key, value) => {
+        (target as Record<PropertyKey, unknown>)[key] = value;
+        return true;
+      },
+    },
+  );
+  HTMLCanvasElement.prototype.getContext = (() =>
+    context) as unknown as HTMLCanvasElement["getContext"];
+}
+
 if (typeof Element.prototype.hasPointerCapture !== "function") {
   Element.prototype.hasPointerCapture = function (): boolean {
     return false;

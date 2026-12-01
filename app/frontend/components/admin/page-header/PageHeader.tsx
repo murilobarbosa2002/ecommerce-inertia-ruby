@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useBarAction } from "@/components/admin/panel-layout/BarActionContext";
-import GradientBackdrop from "@/components/motion/GradientBackdrop";
 import LightRibbons from "@/components/motion/LightRibbons";
 import Link from "@/components/shared/link/Link";
 
@@ -57,9 +56,11 @@ export default function PageHeader({
 
   return (
     <header ref={rootRef} className={slots.root()} data-page-header={variant}>
-      <div className={isHero ? "" : "opacity-40"}>
-        <GradientBackdrop />
-      </div>
+      <div
+        aria-hidden="true"
+        data-page-header-aurora=""
+        className={`header-aurora ${isHero ? "" : "opacity-40"}`}
+      />
       <LightRibbons />
       <div aria-hidden="true" className="grain-overlay" />
 
@@ -93,7 +94,7 @@ export default function PageHeader({
                     aria-hidden="true"
                     className="size-[3px] rounded-full bg-fg-subtle"
                   />
-                  <span className="tracking-normal normal-case">
+                  <span className="inline-flex h-5 items-center rounded-full bg-accent-soft px-2 font-mono text-[11.5px] font-normal tracking-normal text-accent-text normal-case">
                     {eyebrow.context}
                   </span>
                 </>

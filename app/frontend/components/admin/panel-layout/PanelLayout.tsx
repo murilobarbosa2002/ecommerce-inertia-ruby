@@ -5,6 +5,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import MobileNav from "@/components/admin/mobile-nav/MobileNav";
+import SceneBackground from "@/components/admin/scene-background/SceneBackground";
 import Sidebar from "@/components/admin/sidebar/Sidebar";
 import Topbar from "@/components/admin/topbar/Topbar";
 import UserMenu from "@/components/admin/user-menu/UserMenu";
@@ -40,7 +41,8 @@ export default function PanelLayout({
 
   return (
     <ToastProvider>
-      <div className="min-h-screen bg-canvas text-fg lg:flex">
+      <SceneBackground />
+      <div className="relative z-10 min-h-screen text-fg lg:flex">
         <Head title={title} />
         <SkipLink targetId={MAIN_CONTENT_ID} />
 
@@ -107,7 +109,7 @@ export default function PanelLayout({
               id={MAIN_CONTENT_ID}
               ref={mainRef}
               tabIndex={-1}
-              className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 lg:px-8"
+              className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-12 outline-none sm:px-7"
             >
               {children}
             </main>

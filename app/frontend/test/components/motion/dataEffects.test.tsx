@@ -196,35 +196,66 @@ describe("LightRibbons", () => {
     return { ...view, host };
   }
 
-  it("é decorativa: escondida do leitor de tela", () => {
+  const canvas = (container: HTMLElement): HTMLCanvasElement => {
+    const element = container.querySelector("canvas");
+    if (!element) throw new Error("canvas não encontrado");
+    return element;
+  };
+
+  it("é decorativa: um canvas escondido do leitor de tela", () => {
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
     const { container } = renderInHost();
 
-    expect(container.querySelector("svg")).toHaveAttribute(
-      "aria-hidden",
-      "true",
-    );
+    expect(canvas(container)).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("curva as fitas na direção do cursor e solta ao sair", () => {
+  it("anima só enquanto está na tela e pausa fora dela", () => {
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
-    const { container, host } = renderInHost();
-    const svg = container.querySelector("svg");
+    const raf = vi.spyOn(window, "requestAnimationFrame");
+    const { container } = renderInHost();
 
-    fireEvent.pointerMove(host, {
-      clientX: 100,
-      clientY: 100,
-      pointerType: "mouse",
+    expect(canvas(container)).toHaveAttribute("data-ribbons", "paused");
+    expect(raf).not.toHaveBeenCalled();
+
+    act(() => {
+      notify(true);
     });
-    expect(svg?.style.getPropertyValue("--bend")).toBe("1");
 
-    fireEvent.pointerLeave(host);
-    expect(svg?.style.getPropertyValue("--bend")).toBe("0");
+    expect(canvas(container)).toHaveAttribute("data-ribbons", "running");
+    expect(raf).toHaveBeenCalled();
+    raf.mockRestore();
   });
 
-  it("ignora toque", () => {
+  it("para o laço de animação e solta os ouvintes ao desmontar", () => {
     vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
-    const { container, host } = renderInHost();
+    const cancel = vi.spyOn(window, "cancelAnimationFrame");
+    const { host, unmount } = renderInHost();
+    act(() => {
+      notify(true);
+    });
+    const remove = vi.spyOn(host, "removeEventListener");
+
+    unmount();
+
+    expect(cancel).toHaveBeenCalled();
+    expect(remove).toHaveBeenCalledWith("pointermove", expect.any(Function));
+    cancel.mockRestore();
+  });
+
+  it("com movimento reduzido, desenha um quadro parado e não anima", () => {
+    const raf = vi.spyOn(window, "requestAnimationFrame");
+    const { container } = render(reduced(<LightRibbons />));
+
+    expect(canvas(container)).toHaveAttribute("data-ribbons", "static");
+    expect(raf).not.toHaveBeenCalled();
+    raf.mockRestore();
+  });
+
+  it("ignora ponteiro de toque", () => {
+    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+    const now = vi.spyOn(performance, "now");
+    const { host } = renderInHost();
+    now.mockClear();
 
     fireEvent.pointerMove(host, {
       clientX: 100,
@@ -232,38 +263,7 @@ describe("LightRibbons", () => {
       pointerType: "touch",
     });
 
-    expect(
-      container.querySelector("svg")?.style.getPropertyValue("--bend"),
-    ).toBe("");
-  });
-
-  it("pausa as ondas fora da tela", () => {
-    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
-    const { container } = renderInHost();
-    const svg = container.querySelector("svg");
-
-    expect(svg).toHaveAttribute("data-ribbons", "paused");
-
-    act(() => {
-      notify(true);
-    });
-    expect(svg).toHaveAttribute("data-ribbons", "running");
-  });
-
-  it("remove os ouvintes do cabeçalho ao desmontar", () => {
-    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
-    const { host, unmount } = renderInHost();
-    const remove = vi.spyOn(host, "removeEventListener");
-
-    unmount();
-
-    expect(remove).toHaveBeenCalledWith("pointermove", expect.any(Function));
-    expect(remove).toHaveBeenCalledWith("pointerleave", expect.any(Function));
-  });
-
-  it("com movimento reduzido, nem monta", () => {
-    const { container } = render(reduced(<LightRibbons />));
-
-    expect(container.querySelector("svg")).toBeNull();
+    expect(now).not.toHaveBeenCalled();
+    now.mockRestore();
   });
 });

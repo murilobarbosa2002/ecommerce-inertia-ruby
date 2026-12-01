@@ -50,11 +50,6 @@
   --radius-modal: 0.875rem;
   --radius-auth: 1rem;
   --radius-tile: 0.8125rem;
-
-  --shadow-card:
-    0 1px 2px 0 rgb(0 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.14);
-  --shadow-popover:
-    0 24px 60px -16px rgb(0 0 0 / 0.25), 0 4px 6px -2px rgb(0 0 0 / 0.04);
 }
 
 :root {
@@ -93,7 +88,22 @@
   --info-soft: #eff8ff;
   --info-text: #175cd3;
 
+  --shadow-card:
+    0 1px 2px 0 rgb(0 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.14);
+  --shadow-popover:
+    0 24px 60px -16px rgb(0 0 0 / 0.25), 0 4px 6px -2px rgb(0 0 0 / 0.04);
   --glass-opacity: 0.72;
+  --mesh-1: rgb(91 75 213 / 0.16);
+  --mesh-2: rgb(56 189 248 / 0.14);
+  --mesh-3: rgb(236 106 106 / 0.08);
+  --scene-blob-1: rgb(99 82 224 / 0.2);
+  --scene-blob-2: rgb(56 189 248 / 0.24);
+  --scene-blob-3: rgb(244 114 182 / 0.2);
+  --scene-ray-1: rgb(99 82 224 / 0.15);
+  --scene-ray-2: rgb(56 189 248 / 0.18);
+  --scene-grain-opacity: 0.35;
+  --scene-grain-blend: multiply;
+  --scene-vignette: rgb(40 40 70 / 0.1);
   --glow: rgb(91 75 213 / 0.1);
   --glow-edge: rgb(56 189 248);
   --progress-end: rgb(244 114 182);
@@ -140,6 +150,17 @@
   --info-text: #84caff;
 
   --glass-opacity: 0.68;
+  --mesh-1: rgb(124 108 240 / 0.5);
+  --mesh-2: rgb(56 189 248 / 0.3);
+  --mesh-3: rgb(236 106 106 / 0.22);
+  --scene-blob-1: rgb(124 108 240 / 0.38);
+  --scene-blob-2: rgb(56 189 248 / 0.2);
+  --scene-blob-3: rgb(236 106 106 / 0.15);
+  --scene-ray-1: rgb(150 134 255 / 0.24);
+  --scene-ray-2: rgb(56 189 248 / 0.16);
+  --scene-grain-opacity: 0.3;
+  --scene-grain-blend: overlay;
+  --scene-vignette: rgb(0 0 0 / 0.55);
   --glow: rgb(124 108 240 / 0.16);
   --glow-edge: rgb(56 189 248);
   --progress-end: rgb(244 114 182);

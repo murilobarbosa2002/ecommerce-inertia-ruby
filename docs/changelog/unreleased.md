@@ -48,10 +48,13 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Cabeçalho das páginas do painel renovado: ícone em destaque, linha com a seção (e a permissão exigida, nas telas restritas), título em degradê e descrição; as telas de novo/editar ganham o botão de voltar no lugar do ícone. O componente também aceita uma faixa de métricas e abas no pé, ainda sem uso em tela por depender de dados que não existem.
 - Cabeçalho das páginas com fundo animado (aurora suave, grão e fitas de luz que se curvam com o cursor) e, no Painel, um feixe de luz girando na borda; com movimento reduzido tudo fica parado. Quando o cabeçalho rola para fora da tela, o botão principal da página (ex. "Novo admin") aparece na barra superior.
 - Navegar entre as telas do painel não recarrega mais o menu lateral e a barra superior: o menu recolhido continua recolhido, o aviso de 2FA dispensado não volta a cada tela e o destaque do item ativo desliza de um item para o outro.
+- Fundo do painel com a cena do protótipo: massas de cor que flutuam, feixes de luz, grão e vinheta atrás de menu, barra e cartões de vidro, nos dois temas; com movimento reduzido tudo fica parado. O espaçamento das páginas segue o `DESIGN.md` (largura máxima de 1280px).
+- Cabeçalhos das páginas com as fitas de luz coloridas do protótipo (cinco fitas com brilho que se curvam na direção do cursor), a aurora de três cores e a permissão exigida num selo.
 - Barra superior mais baixa (48px) e com vidro leve, breadcrumb com "/" como separador e a versão da aplicação num selo com um ponto verde pulsando (`v0.10 preview`, que sobe a cada etapa da reformulação) ao lado do botão de tema. A marca do menu volta para a inicial da loja quando a imagem do logo não carrega. No celular o menu do usuário continua na barra superior.
 
 ## Corrigido
 
+- Cartões e popovers do tema escuro usavam a sombra do tema claro (sem o filete claro no topo e com a sombra mais fraca); agora seguem o desenho, como no protótipo.
 - `bin/rails -T` mostra a descrição das tasks `admin:create` e `admin:disable_two_factor` em português, em vez de "Translation missing".
 - Painel no celular não ganha mais rolagem horizontal quando um evento recente traz um e-mail longo: o texto quebra dentro do cartão.
 - Atualização do servidor de aplicação Puma para `8.0.4`, corrigindo duas vulnerabilidades da `8.0.3` (esgotamento de memória em conexões SSL e parser que permitia alterar o caminho e a query string da requisição, contornando regras de proxy).

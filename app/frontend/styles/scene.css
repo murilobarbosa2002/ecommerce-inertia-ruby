@@ -1,0 +1,144 @@
+/* Fundo do painel (DESIGN.md, seção 8), versão em CSS: três massas de cor
+   desfocadas que flutuam, feixes de luz que balançam, um filete de luz no
+   topo, grão e vinheta. As massas de cor não usam `filter: blur`: o gradiente
+   radial já esmaece até transparente, e o desfoque de um elemento de 60vw
+   refazia a rasterização inteira a cada quadro da troca de tema (medido: 8
+   quadros em 3s contra 19 sem o desfoque, em renderização por software). É o fallback do fundo 3D (docs/adr/0047) e o fundo do
+   painel enquanto a cena WebGL não existe. As cores vêm dos tokens --scene-*.
+   Com movimento reduzido (sistema ou simulação da galeria) nada anima. */
+@keyframes scene-float-1 {
+  to {
+    transform: translate3d(14vw, 8vw, 0) scale(1.15);
+  }
+}
+
+@keyframes scene-float-2 {
+  to {
+    transform: translate3d(-12vw, 12vw, 0) scale(0.9);
+  }
+}
+
+@keyframes scene-float-3 {
+  to {
+    transform: translate3d(-16vw, -6vw, 0) scale(1.2);
+  }
+}
+
+@keyframes scene-sway {
+  from {
+    transform: rotate(-3deg) scaleX(1);
+  }
+  to {
+    transform: rotate(3deg) scaleX(1.08);
+  }
+}
+
+@utility scene-blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+@utility scene-blob-1 {
+  width: 62vw;
+  height: 62vw;
+  left: -12vw;
+  top: -30vw;
+  background: radial-gradient(circle, var(--scene-blob-1), transparent 68%);
+  animation: scene-float-1 26s ease-in-out infinite alternate;
+}
+
+@utility scene-blob-2 {
+  width: 54vw;
+  height: 54vw;
+  right: -14vw;
+  top: -12vw;
+  background: radial-gradient(circle, var(--scene-blob-2), transparent 68%);
+  animation: scene-float-2 32s ease-in-out infinite alternate;
+}
+
+@utility scene-blob-3 {
+  width: 50vw;
+  height: 50vw;
+  left: 30vw;
+  bottom: -32vw;
+  background: radial-gradient(circle, var(--scene-blob-3), transparent 68%);
+  animation: scene-float-3 38s ease-in-out infinite alternate;
+}
+
+@utility scene-rays {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -30%;
+  height: 120%;
+  opacity: 0.9;
+  transform-origin: 50% 0;
+  animation: scene-sway 14s ease-in-out infinite alternate;
+  background: conic-gradient(
+    from 168deg at 50% 0%,
+    transparent 0deg,
+    var(--scene-ray-1) 9deg,
+    transparent 18deg,
+    var(--scene-ray-2) 30deg,
+    transparent 40deg,
+    var(--scene-ray-1) 52deg,
+    transparent 62deg,
+    var(--scene-ray-2) 74deg,
+    transparent 86deg
+  );
+  filter: blur(26px);
+  mask: linear-gradient(180deg, #000 0%, transparent 62%);
+}
+
+@utility scene-horizon {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    var(--glow-edge),
+    transparent
+  );
+  opacity: 0.7;
+  box-shadow: 0 0 24px 2px var(--accent);
+}
+
+@utility scene-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--scene-grain-opacity);
+  mix-blend-mode: var(--scene-grain-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@utility scene-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 25%,
+    transparent 45%,
+    var(--scene-vignette)
+  );
+}
+
+[data-scene-static] .scene-blob-1,
+[data-scene-static] .scene-blob-2,
+[data-scene-static] .scene-blob-3,
+[data-scene-static] .scene-rays {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-blob-1,
+  .scene-blob-2,
+  .scene-blob-3,
+  .scene-rays {
+    animation: none;
+  }
+}

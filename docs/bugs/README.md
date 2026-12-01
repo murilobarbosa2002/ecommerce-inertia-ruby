@@ -91,6 +91,7 @@ Registro completo e detalhado de todo bug real encontrado neste projeto, organiz
 | 2026-11-30 | Testes e ferramentas | Teste da galeria de design estourava o limite de 5s só na suíte completa | Baixa | #128 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-11-30 | Estrutura de código | Barra de rolagem temática só valia em quatro contêineres e tinha regras mortas no Chromium | Baixa | #128 | [code-structure.md](code-structure.md) |
 | 2026-11-30 | Acessibilidade | Borda de campo de formulário abaixo do contraste mínimo de 3:1 | Média | #120 | [accessibility.md](accessibility.md) |
+| 2026-12-01 | Estrutura de código | Cartões do tema escuro usavam a sombra do tema claro (`--shadow-card` em `@theme`) | Baixa | #146 | [code-structure.md](code-structure.md) |
 
 ## Categorias
 
