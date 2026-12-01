@@ -36,6 +36,11 @@ export const ptBR = {
         search: "Buscar",
         searchShortcut: "⌘K",
         searchSoon: "Disponível em breve",
+        environment: {
+          production: "Produção",
+          development: "Desenvolvimento",
+          test: "Teste",
+        },
       },
       mobileNav: {
         open: "Abrir menu",

@@ -1,13 +1,12 @@
-import { Store } from "lucide-react";
-
 import { type SidebarBrandProps } from "./SidebarBrand.types";
 import { sidebarBrand } from "./SidebarBrand.variants";
 
 export default function SidebarBrand({
   name,
+  subtitle,
   logoUrl,
   collapsed = false,
-  bordered = true,
+  bordered = false,
 }: SidebarBrandProps) {
   const slots = sidebarBrand({ collapsed, bordered });
 
@@ -17,11 +16,18 @@ export default function SidebarBrand({
         {logoUrl ? (
           <img src={logoUrl} alt="" className="size-full object-cover" />
         ) : (
-          <Store className="size-5" aria-hidden="true" />
+          <span aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
         )}
       </span>
       {collapsed ? <span className="sr-only">{name}</span> : null}
-      {!collapsed && <span className={slots.name()}>{name}</span>}
+      {!collapsed && (
+        <span className="min-w-0 flex-1">
+          <span className={slots.name()}>{name}</span>
+          {subtitle ? (
+            <span className={slots.subtitle()}>{subtitle}</span>
+          ) : null}
+        </span>
+      )}
     </div>
   );
 }

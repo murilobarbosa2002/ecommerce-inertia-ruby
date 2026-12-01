@@ -18,15 +18,15 @@ export default function SidebarSearch({
       aria-disabled="true"
       data-sidebar-search=""
       aria-label={`${t("shared.panelLayout.sidebar.search")} (${soon})`}
-      className={`flex h-8 items-center gap-2 rounded-control border border-line bg-surface-muted/60 text-sm text-fg-subtle disabled:cursor-not-allowed ${collapsed ? "mx-auto size-10 justify-center" : "w-full px-2.5"}`}
+      className={`flex h-8 items-center gap-2 rounded-control border border-line-strong bg-canvas/55 text-[13.5px] whitespace-nowrap text-fg-subtle disabled:cursor-not-allowed ${collapsed ? "w-full justify-center px-0" : "w-full px-2.5"}`}
     >
-      <Search className="size-4 shrink-0" aria-hidden="true" />
+      <Search className="size-[15px] shrink-0" aria-hidden="true" />
       {!collapsed && (
         <>
           <span className="flex-1 text-left">
             {t("shared.panelLayout.sidebar.search")}
           </span>
-          <kbd className="rounded-sm border border-line bg-surface px-1.5 font-mono text-xs">
+          <kbd className="rounded-sm border border-line-strong px-[5px] font-mono text-[11px] leading-[normal] text-fg-muted">
             {t("shared.panelLayout.sidebar.searchShortcut")}
           </kbd>
         </>
@@ -35,10 +35,8 @@ export default function SidebarSearch({
   );
 
   return (
-    <div className="px-3 pb-1">
-      <Tooltip content={soon} side="right">
-        <span className="block">{control}</span>
-      </Tooltip>
-    </div>
+    <Tooltip content={soon} side="right">
+      <span className="block">{control}</span>
+    </Tooltip>
   );
 }

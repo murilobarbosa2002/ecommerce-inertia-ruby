@@ -1,4 +1,5 @@
 import { Head } from "@inertiajs/react";
+import { PanelLeft } from "lucide-react";
 import { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,6 +7,7 @@ import MobileNav from "@/components/admin/mobile-nav/MobileNav";
 import Sidebar from "@/components/admin/sidebar/Sidebar";
 import Topbar from "@/components/admin/topbar/Topbar";
 import UserMenu from "@/components/admin/user-menu/UserMenu";
+import Button from "@/components/shared/button/Button";
 import Link from "@/components/shared/link/Link";
 import SkipLink from "@/components/shared/skip-link/SkipLink";
 import ThemeToggle from "@/components/shared/theme-toggle/ThemeToggle";
@@ -47,19 +49,35 @@ export default function PanelLayout({
           brandName={brand.name}
           logoUrl={brand.logoUrl}
           collapsed={sidebar.collapsed}
-          onToggleCollapsed={sidebar.toggleCollapsed}
         />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar
             breadcrumbs={navigation.breadcrumbs}
             leading={
-              <MobileNav
-                sections={navigation.sections}
-                activeItemKey={navigation.activeItemKey}
-                brandName={brand.name}
-                logoUrl={brand.logoUrl}
-              />
+              <>
+                <Button
+                  type="button"
+                  intent="ghost"
+                  size="icon"
+                  aria-label={
+                    sidebar.collapsed
+                      ? t("shared.panelLayout.sidebar.expand")
+                      : t("shared.panelLayout.sidebar.collapse")
+                  }
+                  aria-expanded={!sidebar.collapsed}
+                  onClick={sidebar.toggleCollapsed}
+                  className="hidden lg:inline-flex"
+                >
+                  <PanelLeft className="size-[17px]" aria-hidden="true" />
+                </Button>
+                <MobileNav
+                  sections={navigation.sections}
+                  activeItemKey={navigation.activeItemKey}
+                  brandName={brand.name}
+                  logoUrl={brand.logoUrl}
+                />
+              </>
             }
           >
             <ThemeToggle />

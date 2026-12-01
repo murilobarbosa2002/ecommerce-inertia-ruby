@@ -1,8 +1,9 @@
 import { Link } from "@inertiajs/react";
-import { ChevronDown, ChevronsUpDown, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, LogOut, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Avatar from "@/components/shared/avatar/Avatar";
+import getInitials from "@/lib/getInitials";
 import DropdownMenu from "@/components/shared/dropdown-menu/DropdownMenu";
 import DropdownMenuContent from "@/components/shared/dropdown-menu/dropdown-menu-content/DropdownMenuContent";
 import DropdownMenuItem from "@/components/shared/dropdown-menu/dropdown-menu-item/DropdownMenuItem";
@@ -32,24 +33,23 @@ export default function UserMenu({
             type="button"
             aria-label={t("shared.panelLayout.userMenu.label")}
             data-user-menu="sidebar"
-            className={`flex w-full items-center gap-2.5 rounded-control p-2 text-left transition-colors select-none hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${collapsed ? "justify-center" : ""}`}
+            className={`flex w-full items-center gap-2 rounded-control text-left transition-colors select-none hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${collapsed ? "justify-center" : ""}`}
           >
-            <Avatar name={name} size="sm" />
+            <span
+              aria-hidden="true"
+              className="grid size-6.5 shrink-0 place-items-center rounded-full bg-accent-soft text-[11px] font-medium text-accent-text"
+            >
+              {getInitials(name)}
+            </span>
             {!collapsed && (
-              <>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-fg">
-                    {name}
-                  </span>
-                  <span className="block truncate font-mono text-xs text-fg-subtle">
-                    {roleName}
-                  </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13.5px] font-medium tracking-[-0.005em] text-fg">
+                  {name}
                 </span>
-                <ChevronsUpDown
-                  className="size-4 shrink-0 text-fg-muted"
-                  aria-hidden="true"
-                />
-              </>
+                <span className="block truncate text-[11.5px] tracking-[-0.005em] text-fg-subtle">
+                  {roleName}
+                </span>
+              </span>
             )}
           </button>
         ) : (

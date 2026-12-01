@@ -21,7 +21,7 @@ export default function SidebarItem({
       onClick={onNavigate}
       className={sidebarItem({ active, collapsed })}
     >
-      <Icon className="size-5 shrink-0" aria-hidden="true" />
+      <Icon className="size-[17px] shrink-0" aria-hidden="true" />
       {collapsed ? (
         <span className="sr-only">{label}</span>
       ) : (

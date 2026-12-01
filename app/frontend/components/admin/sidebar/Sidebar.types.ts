@@ -19,5 +19,4 @@ export interface SidebarProps {
   brandName: string;
   logoUrl: string | null;
   collapsed: boolean;
-  onToggleCollapsed: () => void;
 }
