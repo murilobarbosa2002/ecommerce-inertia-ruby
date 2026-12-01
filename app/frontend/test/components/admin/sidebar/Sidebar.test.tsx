@@ -455,6 +455,14 @@ describe("SidebarSearch (inerte até a paleta de comandos existir)", () => {
     expect(screen.getByText("⌘K")).toBeInTheDocument();
   });
 
+  it("usa a borda de campo (--field), mais clara que a divisória, para o controle se destacar", () => {
+    render(<SidebarSearch />);
+
+    const button = screen.getByRole("button", { name: /Buscar/ });
+    expect(button).toHaveClass("border-field");
+    expect(button).not.toHaveClass("border-line-strong");
+  });
+
   it("recolhida, mostra só o ícone, mantendo o nome acessível", () => {
     render(<SidebarSearch collapsed />);
 
