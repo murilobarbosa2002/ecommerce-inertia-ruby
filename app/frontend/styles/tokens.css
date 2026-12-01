@@ -96,6 +96,7 @@
   --mesh-1: rgb(91 75 213 / 0.16);
   --mesh-2: rgb(56 189 248 / 0.14);
   --mesh-3: rgb(236 106 106 / 0.08);
+  --scene-intensity: 0.62;
   --scene-blob-1: rgb(99 82 224 / 0.2);
   --scene-blob-2: rgb(56 189 248 / 0.24);
   --scene-blob-3: rgb(244 114 182 / 0.2);
@@ -153,6 +154,7 @@
   --mesh-1: rgb(124 108 240 / 0.5);
   --mesh-2: rgb(56 189 248 / 0.3);
   --mesh-3: rgb(236 106 106 / 0.22);
+  --scene-intensity: 0.5;
   --scene-blob-1: rgb(124 108 240 / 0.38);
   --scene-blob-2: rgb(56 189 248 / 0.2);
   --scene-blob-3: rgb(236 106 106 / 0.15);

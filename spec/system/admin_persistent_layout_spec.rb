@@ -19,6 +19,17 @@ RSpec.describe "Layout persistente do painel", type: :system do
     JS
   end
 
+  # O menu encolhe numa transição de 250ms; clicar num link enquanto ele ainda
+  # se move erra o alvo numa máquina sem GPU. Espera a largura final.
+  def wait_for_sidebar_width(width)
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 5
+    until page.evaluate_script("Math.round(document.querySelector('aside').getBoundingClientRect().width)") == width
+      break if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      sleep 0.1
+    end
+  end
+
   def persisted?(selector)
     page.evaluate_script("document.querySelector(#{selector.to_json})?.dataset.persisted === 'sim'")
   end
@@ -37,6 +48,7 @@ RSpec.describe "Layout persistente do painel", type: :system do
   it "o menu recolhido continua recolhido ao navegar" do
     find("button[aria-label='Recolher menu']").click
     expect(page).to have_css("aside[class*='w-15']")
+    wait_for_sidebar_width(60)
 
     within("aside nav") { click_link "Papéis", match: :first }
     expect(page).to have_css("h1", text: "Papéis")
