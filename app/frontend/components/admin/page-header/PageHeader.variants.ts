@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const pageHeader = tv({
   slots: {
-    root: "relative isolate mb-4.5 overflow-hidden rounded-card border border-line bg-surface px-5.5 pt-5.5 pb-5 shadow-card",
+    root: "relative isolate mb-4.5 overflow-hidden rounded-card border bg-surface px-5.5 pt-5.5 pb-5 shadow-card",
     top: "relative flex flex-wrap items-start gap-4 min-[901px]:flex-nowrap",
     main: "min-w-0 flex-1",
     eyebrow:
@@ -20,9 +20,9 @@ export const pageHeader = tv({
   },
   variants: {
     variant: {
-      hero: { title: "text-[30px] leading-[1.15]" },
-      list: { title: "text-[26px] leading-[1.15]" },
-      form: { title: "text-[26px] leading-[1.15]" },
+      hero: { root: "header-beam", title: "text-[30px] leading-[1.15]" },
+      list: { root: "header-ring", title: "text-[26px] leading-[1.15]" },
+      form: { root: "header-ring", title: "text-[26px] leading-[1.15]" },
     },
   },
   defaultVariants: { variant: "list" },

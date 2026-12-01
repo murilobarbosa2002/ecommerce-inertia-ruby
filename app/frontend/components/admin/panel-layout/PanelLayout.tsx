@@ -1,6 +1,6 @@
 import { Head } from "@inertiajs/react";
 import { PanelLeft } from "lucide-react";
-import { type ReactNode } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import MobileNav from "@/components/admin/mobile-nav/MobileNav";
@@ -14,6 +14,7 @@ import ThemeToggle from "@/components/shared/theme-toggle/ThemeToggle";
 import Toast, { ToastProvider } from "@/components/shared/toast/Toast";
 import { admin_profile_path, new_admin_two_factor_path } from "@/routes";
 
+import { BarActionContext, type BarActionState } from "./BarActionContext";
 import usePanelLayout from "./usePanelLayout";
 
 const MAIN_CONTENT_ID = "main-content";
@@ -28,6 +29,12 @@ export default function PanelLayout({
   const { t } = useTranslation();
   const { mainRef, sidebar, navigation, brand, account, toasts } =
     usePanelLayout(title);
+
+  const [barAction, setBarAction] = useState<BarActionState>({
+    node: null,
+    visible: false,
+  });
+  const barActionValue = useMemo(() => ({ setBarAction }), []);
 
   return (
     <ToastProvider>
@@ -54,6 +61,7 @@ export default function PanelLayout({
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar
             breadcrumbs={navigation.breadcrumbs}
+            action={barAction}
             leading={
               <>
                 <Button
@@ -92,14 +100,16 @@ export default function PanelLayout({
             </div>
           </Topbar>
 
-          <main
-            id={MAIN_CONTENT_ID}
-            ref={mainRef}
-            tabIndex={-1}
-            className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 lg:px-8"
-          >
-            {children}
-          </main>
+          <BarActionContext.Provider value={barActionValue}>
+            <main
+              id={MAIN_CONTENT_ID}
+              ref={mainRef}
+              tabIndex={-1}
+              className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 lg:px-8"
+            >
+              {children}
+            </main>
+          </BarActionContext.Provider>
         </div>
 
         <Toast
