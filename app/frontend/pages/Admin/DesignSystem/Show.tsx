@@ -3,7 +3,7 @@ import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "@/components/admin/page-header/PageHeader";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Skeleton from "@/components/shared/skeleton/Skeleton";
 
 const DesignSystemGallery = lazy(
@@ -14,7 +14,7 @@ export default function DesignSystemShow() {
   const { t } = useTranslation();
 
   return (
-    <PanelLayout title={t("admin.designSystem.title")}>
+    <>
       <Head title={t("admin.designSystem.title")} />
 
       <PageHeader
@@ -35,6 +35,8 @@ export default function DesignSystemShow() {
       >
         <DesignSystemGallery />
       </Suspense>
-    </PanelLayout>
+    </>
   );
 }
+
+DesignSystemShow.layout = withPanelLayout("admin.designSystem.title");

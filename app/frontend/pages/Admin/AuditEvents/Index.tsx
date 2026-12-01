@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import Pagination from "@/components/admin/pagination/Pagination";
 import PageHeader from "@/components/admin/page-header/PageHeader";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
 import DataTable from "@/components/shared/data-table/DataTable";
 import DataTableSearchInput from "@/components/shared/data-table/data-table-search-input/DataTableSearchInput";
@@ -36,7 +36,7 @@ export default function AuditEventsIndex({
   const columns = getAuditEventColumns(t);
 
   return (
-    <PanelLayout title={t("admin.auditEvents.index.title")}>
+    <>
       <Head title={t("admin.auditEvents.index.title")} />
 
       <PageHeader
@@ -87,6 +87,8 @@ export default function AuditEventsIndex({
           changePage(auditEvents.page + 1);
         }}
       />
-    </PanelLayout>
+    </>
   );
 }
+
+AuditEventsIndex.layout = withPanelLayout("admin.auditEvents.index.title");

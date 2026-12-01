@@ -10,10 +10,9 @@ vi.mock("@inertiajs/react", () => ({ usePage: () => usePageMock() }));
 
 type Hook = typeof import("@/hooks/useFocusOnPageChange").default;
 
-// O layout real remonta a cada troca de página (cada página renderiza o
-// próprio PanelLayout), então cada "página" aqui é uma montagem nova do
-// Layout — e o módulo do hook é recarregado a cada teste pra zerar o último
-// componente visto.
+// O layout real é persistente (Page.layout do Inertia): fica montado entre as
+// páginas, então trocar de página aqui é re-renderizar o mesmo Layout com
+// outro componente.
 let useFocusOnPageChange: Hook;
 
 function Layout() {
@@ -33,7 +32,6 @@ function showPage(component: string) {
 }
 
 beforeEach(async () => {
-  vi.resetModules();
   ({ default: useFocusOnPageChange } =
     await import("@/hooks/useFocusOnPageChange"));
   showPage("Admin/Dashboard/Show");
@@ -46,12 +44,11 @@ describe("useFocusOnPageChange", () => {
     expect(screen.getByRole("main")).not.toHaveFocus();
   });
 
-  it("leva o foco ao conteúdo quando o layout remonta numa página nova", () => {
-    const { unmount } = render(<Layout />);
-    unmount();
+  it("leva o foco ao conteúdo quando o componente de página muda", () => {
+    const { rerender } = render(<Layout />);
 
     showPage("Admin/Admins/Index");
-    render(<Layout />);
+    rerender(<Layout />);
 
     expect(screen.getByRole("main")).toHaveFocus();
   });

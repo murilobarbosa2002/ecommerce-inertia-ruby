@@ -3,7 +3,7 @@ import { Copy, FileDown, ImageDown, KeyRound, ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "@/components/admin/page-header/PageHeader";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
 import StaggerGroup from "@/components/motion/StaggerGroup";
 import StaggerItem from "@/components/motion/StaggerItem";
@@ -22,7 +22,7 @@ export default function TwoFactorRecoveryCodes({
     useTwoFactorRecoveryCodes(recovery_codes);
 
   return (
-    <PanelLayout title={t("admin.twoFactor.recoveryCodes.title")}>
+    <>
       <Head title={t("admin.twoFactor.recoveryCodes.title")} />
 
       <PageHeader
@@ -85,6 +85,10 @@ export default function TwoFactorRecoveryCodes({
           </Button>
         </Card>
       </Reveal>
-    </PanelLayout>
+    </>
   );
 }
+
+TwoFactorRecoveryCodes.layout = withPanelLayout(
+  "admin.twoFactor.recoveryCodes.title",
+);

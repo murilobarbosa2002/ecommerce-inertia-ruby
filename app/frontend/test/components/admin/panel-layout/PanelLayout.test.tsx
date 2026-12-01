@@ -74,7 +74,7 @@ describe("PanelLayout", () => {
 
   it("renderiza o conteúdo da página", () => {
     render(
-      <PanelLayout title="Painel">
+      <PanelLayout titleKey="admin.dashboard.show.title">
         <p>conteúdo da página</p>
       </PanelLayout>,
     );
@@ -85,7 +85,9 @@ describe("PanelLayout", () => {
   describe("navegação por teclado", () => {
     it("o primeiro item focável é o link de pular pro conteúdo", async () => {
       const user = userEvent.setup();
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       await user.tab();
 
@@ -96,7 +98,9 @@ describe("PanelLayout", () => {
 
     it("o link de pular leva o foco ao conteúdo principal", async () => {
       const user = userEvent.setup();
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       await user.click(
         screen.getByRole("link", { name: "Pular para o conteúdo" }),
@@ -108,7 +112,9 @@ describe("PanelLayout", () => {
 
   describe("marca da loja", () => {
     it("usa o nome padrão quando a loja não tem nome", () => {
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(screen.getByText("Ecommerce Inertia Ruby")).toBeInTheDocument();
     });
@@ -122,7 +128,9 @@ describe("PanelLayout", () => {
         },
       });
 
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(screen.getByText("Loja Aurora")).toBeInTheDocument();
       expect(
@@ -140,7 +148,7 @@ describe("PanelLayout", () => {
       });
 
       const { container } = render(
-        <PanelLayout title="Painel">{null}</PanelLayout>,
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
       );
 
       expect(
@@ -151,7 +159,9 @@ describe("PanelLayout", () => {
 
   describe("navegação lateral", () => {
     it("mostra o Painel pra qualquer admin, sem permissão", () => {
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       const nav = screen.getByRole("navigation", {
         name: "Navegação principal",
@@ -168,7 +178,7 @@ describe("PanelLayout", () => {
       ["manage_store_settings", "Configurações da loja"],
     ])("o item de %s só aparece com a permissão", (permission, label) => {
       const { unmount } = render(
-        <PanelLayout title="Painel">{null}</PanelLayout>,
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
       );
       expect(
         screen.queryByRole("link", { name: label }),
@@ -176,13 +186,17 @@ describe("PanelLayout", () => {
       unmount();
 
       usePageMock.mockReturnValue(withPermissions([permission]));
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
     });
 
     it("esconde a seção Administração inteira quando nenhum item dela é permitido", () => {
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       const nav = screen.getByRole("navigation", {
         name: "Navegação principal",
@@ -197,7 +211,9 @@ describe("PanelLayout", () => {
         url: "/admin/admins",
       });
 
-      render(<PanelLayout title="Admins">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.admins.index.title">{null}</PanelLayout>,
+      );
 
       expect(screen.getByRole("link", { name: "Admins" })).toHaveAttribute(
         "aria-current",
@@ -217,7 +233,9 @@ describe("PanelLayout", () => {
         url: `${admin_admins_path()}/3/edit`,
       });
 
-      render(<PanelLayout title="Editar admin">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.admins.edit.title">{null}</PanelLayout>,
+      );
 
       expect(screen.getByRole("link", { name: "Admins" })).toHaveAttribute(
         "aria-current",
@@ -233,7 +251,9 @@ describe("PanelLayout", () => {
         url: "/admin/admins",
       });
 
-      render(<PanelLayout title="Admins">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.admins.index.title">{null}</PanelLayout>,
+      );
 
       const crumbs = screen.getByRole("navigation", { name: "Você está em" });
       expect(within(crumbs).getByText("Administração")).toBeInTheDocument();
@@ -246,7 +266,7 @@ describe("PanelLayout", () => {
     it("cai no título da página quando ela não está na navegação (ex. perfil)", () => {
       usePageMock.mockReturnValue({ ...defaultPage, url: "/admin/profile" });
 
-      render(<PanelLayout title="Perfil">{null}</PanelLayout>);
+      render(<PanelLayout titleKey="admin.profile.title">{null}</PanelLayout>);
 
       const crumbs = screen.getByRole("navigation", { name: "Você está em" });
       expect(within(crumbs).getByText("Perfil")).toHaveAttribute(
@@ -259,7 +279,9 @@ describe("PanelLayout", () => {
   describe("sidebar recolhível", () => {
     it("começa expandida e recolhe ao clicar, guardando a preferência", async () => {
       const user = userEvent.setup();
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       await user.click(screen.getByRole("button", { name: "Recolher menu" }));
 
@@ -272,7 +294,9 @@ describe("PanelLayout", () => {
     it("começa recolhida quando a preferência salva é essa", () => {
       localStorage.setItem("sidebar-collapsed", "true");
 
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(
         screen.getByRole("button", { name: "Expandir menu" }),
@@ -282,7 +306,9 @@ describe("PanelLayout", () => {
     it("recolhida, os itens continuam com nome acessível (rótulo só some da tela)", () => {
       localStorage.setItem("sidebar-collapsed", "true");
 
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(screen.getByRole("link", { name: "Painel" })).toBeInTheDocument();
     });
@@ -299,7 +325,9 @@ describe("PanelLayout", () => {
 
     it("mostra e-mail e papel do admin ao abrir", async () => {
       const user = userEvent.setup();
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       await user.click(sidebarUserMenu());
 
@@ -310,7 +338,9 @@ describe("PanelLayout", () => {
 
     it("leva ao perfil", async () => {
       const user = userEvent.setup();
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       await user.click(sidebarUserMenu());
 
@@ -321,7 +351,9 @@ describe("PanelLayout", () => {
 
     it("encerra a sessão ao escolher Sair", async () => {
       const user = userEvent.setup();
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       await user.click(sidebarUserMenu());
       await user.click(await screen.findByRole("menuitem", { name: "Sair" }));
@@ -336,7 +368,9 @@ describe("PanelLayout", () => {
       flash: { notice: "Admin criado com sucesso" },
     });
 
-    render(<PanelLayout title="Painel">{null}</PanelLayout>);
+    render(
+      <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+    );
 
     // getByRole("status") pegaria também o anunciador oculto que o próprio
     // Radix Toast mantém pra leitor de tela (role="status" fixo, independente
@@ -353,7 +387,9 @@ describe("PanelLayout", () => {
       flash: { alert: "E-mail já cadastrado" },
     });
 
-    render(<PanelLayout title="Painel">{null}</PanelLayout>);
+    render(
+      <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+    );
 
     expect(
       screen.getByText("E-mail já cadastrado").closest('[role="alert"]'),
@@ -370,7 +406,9 @@ describe("PanelLayout", () => {
     it("aparece quando o admin não tem 2FA ativo", () => {
       usePageMock.mockReturnValue(withoutTwoFactor("Admin/Dashboard/Show"));
 
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(
         screen.getByText("Autenticação de dois fatores obrigatória"),
@@ -378,7 +416,9 @@ describe("PanelLayout", () => {
     });
 
     it("não aparece quando o admin já tem 2FA ativo", () => {
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(
         screen.queryByText("Autenticação de dois fatores obrigatória"),
@@ -388,7 +428,9 @@ describe("PanelLayout", () => {
     it("não aparece nas próprias páginas de configurar o 2FA, mesmo sem 2FA ativo", () => {
       usePageMock.mockReturnValue(withoutTwoFactor("Admin/TwoFactor/New"));
 
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(
         screen.queryByText("Autenticação de dois fatores obrigatória"),
@@ -400,7 +442,7 @@ describe("PanelLayout", () => {
       usePageMock.mockReturnValue(withoutTwoFactor("Admin/Dashboard/Show"));
 
       const { unmount } = render(
-        <PanelLayout title="Painel">{null}</PanelLayout>,
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
       );
 
       await user.click(screen.getByRole("button", { name: "Fechar" }));
@@ -419,7 +461,9 @@ describe("PanelLayout", () => {
       // monta (nunca é o mesmo layout recebendo props novas via rerender).
       unmount();
       usePageMock.mockReturnValue(withoutTwoFactor("Admin/Profile/Show"));
-      render(<PanelLayout title="Painel">{null}</PanelLayout>);
+      render(
+        <PanelLayout titleKey="admin.dashboard.show.title">{null}</PanelLayout>,
+      );
 
       expect(
         screen.getByText("Autenticação de dois fatores obrigatória"),
