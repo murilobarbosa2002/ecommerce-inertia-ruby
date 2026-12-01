@@ -13,10 +13,19 @@ RSpec.describe "Abas e controle segmentado", type: :system do
 
   # O Radix só marca a opção se a seta ainda estiver pressionada quando o foco
   # chega (a mudança de foco é assíncrona); press_key solta a tecla na hora.
-  def hold_key(key)
+  # Numa máquina sem GPU (o CI) a cena WebGL deixa a thread principal lenta e o
+  # foco chega depois de 100ms: segura a tecla até a condição valer, com prazo.
+  def hold_key(key, timeout: 5)
     keyboard = page.driver.browser.keyboard
     keyboard.down(key)
-    sleep 0.1
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout
+    sleep 0.1 unless block_given?
+    loop do
+      break if !block_given? || yield
+      break if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      sleep 0.05
+    end
     keyboard.up(key)
   end
 
@@ -57,7 +66,9 @@ RSpec.describe "Abas e controle segmentado", type: :system do
 
   it "as setas movem o foco e marcam a opção do controle segmentado" do
     find("#gallery-segmented-control [role=radio]", text: "7d").click
-    hold_key(:right)
+    hold_key(:right) do
+      page.evaluate_script("document.querySelector('#gallery-segmented-control [role=radio][data-state=checked]')?.textContent.includes('30d')")
+    end
 
     expect(page).to have_css("#gallery-segmented-control [role=radio][data-state=checked]", text: "30d")
     wait_until_aligned("#gallery-segmented-control [data-segmented-thumb]", "#gallery-segmented-control [role=radio][data-state=checked]")
