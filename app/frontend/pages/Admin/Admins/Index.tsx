@@ -1,5 +1,5 @@
 import { Head, Link } from "@inertiajs/react";
-import { UserPlus } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Pagination from "@/components/admin/pagination/Pagination";
@@ -28,6 +28,13 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
       <Head title={t("admin.admins.index.title")} />
 
       <PageHeader
+        icon={Users}
+        eyebrow={{
+          section: t("shared.panelLayout.sections.administration"),
+          context: t("shared.pageHeader.requires", {
+            permission: "manage_admins",
+          }),
+        }}
         title={t("admin.admins.index.title")}
         description={t("admin.admins.index.description", {
           count: admins.total_count,

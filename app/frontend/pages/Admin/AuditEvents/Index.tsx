@@ -1,3 +1,4 @@
+import { History } from "lucide-react";
 import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
@@ -39,6 +40,13 @@ export default function AuditEventsIndex({
       <Head title={t("admin.auditEvents.index.title")} />
 
       <PageHeader
+        icon={History}
+        eyebrow={{
+          section: t("shared.panelLayout.sections.administration"),
+          context: t("shared.pageHeader.requires", {
+            permission: "view_audit_log",
+          }),
+        }}
         title={t("admin.auditEvents.index.title")}
         description={t("admin.auditEvents.index.description", {
           count: auditEvents.total_count,

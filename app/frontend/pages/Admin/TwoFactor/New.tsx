@@ -1,5 +1,5 @@
 import { Head } from "@inertiajs/react";
-import { Info, KeyRound } from "lucide-react";
+import { Info, KeyRound, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "@/components/admin/page-header/PageHeader";
@@ -21,6 +21,7 @@ export default function TwoFactorNew({
       <Head title={t("admin.twoFactor.new.title")} />
 
       <PageHeader
+        icon={ShieldCheck}
         title={t("admin.twoFactor.new.title")}
         description={t("admin.twoFactor.new.description")}
       />

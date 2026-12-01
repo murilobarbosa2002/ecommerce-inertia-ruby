@@ -1,29 +1,98 @@
+import { ArrowLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
 import GradientBackdrop from "@/components/motion/GradientBackdrop";
+import Link from "@/components/shared/link/Link";
 
 import { type PageHeaderProps } from "./PageHeader.types";
+import { pageHeader } from "./PageHeader.variants";
 
 export default function PageHeader({
   title,
   description,
+  variant = "list",
+  icon: Icon,
+  eyebrow,
   action,
+  metrics,
+  tabs,
+  backHref,
+  badge,
 }: PageHeaderProps) {
+  const { t } = useTranslation();
+  const slots = pageHeader({ variant });
+  const isForm = variant === "form";
+
   return (
-    <div className="relative mb-8 overflow-hidden rounded-card border border-line bg-surface p-8 shadow-card">
+    <header className={slots.root()} data-page-header={variant}>
       <GradientBackdrop />
 
-      <div className="relative flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-1.5 max-w-prose text-sm text-fg-muted">
-              {description}
-            </p>
-          )}
+      <div className={slots.top()}>
+        {isForm && backHref ? (
+          <Link
+            href={backHref}
+            aria-label={t("shared.pageHeader.back")}
+            className="icon-tile relative inline-grid size-12 shrink-0 place-items-center rounded-tile text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+          >
+            <ArrowLeft className="size-[22px]" aria-hidden="true" />
+          </Link>
+        ) : null}
+        {!isForm && Icon ? (
+          <span
+            aria-hidden="true"
+            data-page-header-tile=""
+            className="icon-tile relative inline-grid size-12 shrink-0 place-items-center rounded-tile text-white"
+          >
+            <Icon className="size-[22px]" />
+          </span>
+        ) : null}
+
+        <div className={slots.main()}>
+          {eyebrow ? (
+            <div className={slots.eyebrow()} data-page-header-eyebrow="">
+              <span>{eyebrow.section}</span>
+              {eyebrow.context ? (
+                <>
+                  <i
+                    aria-hidden="true"
+                    className="size-[3px] rounded-full bg-fg-subtle"
+                  />
+                  <span className="tracking-normal normal-case">
+                    {eyebrow.context}
+                  </span>
+                </>
+              ) : null}
+            </div>
+          ) : null}
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className={slots.title()}>{title}</h1>
+            {badge}
+          </div>
+          {description ? (
+            <p className={slots.description()}>{description}</p>
+          ) : null}
         </div>
-        {action}
+
+        {action ? <div className={slots.actions()}>{action}</div> : null}
       </div>
-    </div>
+
+      {metrics && metrics.length > 0 ? (
+        <dl className={slots.metrics()} data-page-header-metrics="">
+          {metrics.map((metric) => (
+            <div key={metric.label} className={slots.metric()}>
+              {metric.live ? (
+                <i className="live-dot" aria-hidden="true" />
+              ) : null}
+              <dt className="order-2">{metric.label}</dt>
+              <dd className={`${slots.metricValue()} order-1`}>
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {tabs ? <div className={slots.tabs()}>{tabs}</div> : null}
+    </header>
   );
 }

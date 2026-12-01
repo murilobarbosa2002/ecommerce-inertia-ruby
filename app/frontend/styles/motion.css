@@ -264,3 +264,36 @@
     }
   }
 }
+
+/* Tile de ícone do cabeçalho de página (DESIGN.md, seção 5): quadrado de 48px
+   com degradê do acento, filete claro no topo, sombra de acento e um halo
+   desfocado atrás. O halo usa z-index negativo; quem usa o utilitário vive
+   dentro de um contêiner com `isolate`, pra o halo ficar acima do fundo dele. */
+@utility icon-tile {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 85%, #fff),
+    var(--accent) 60%,
+    color-mix(in srgb, var(--accent) 60%, #000)
+  );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 -6px 12px rgb(0 0 0 / 0.18) inset,
+    0 10px 28px -8px var(--accent),
+    0 0 0 1px rgb(255 255 255 / 0.08);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+    border-radius: 18px;
+    background: var(--accent);
+    filter: blur(16px);
+    opacity: 0.28;
+  }
+
+  & > svg {
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
+  }
+}

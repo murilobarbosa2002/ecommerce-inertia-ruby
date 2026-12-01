@@ -18,7 +18,12 @@ export default function RolesNew({ permissions }: RolesNewProps) {
     <PanelLayout title={t("admin.roles.new.title")}>
       <Head title={t("admin.roles.new.title")} />
 
-      <PageHeader title={t("admin.roles.new.title")} />
+      <PageHeader
+        variant="form"
+        backHref={admin_roles_path()}
+        eyebrow={{ section: t("shared.panelLayout.sections.administration") }}
+        title={t("admin.roles.new.title")}
+      />
 
       <Reveal direction="up" duration={0.4}>
         <Card>

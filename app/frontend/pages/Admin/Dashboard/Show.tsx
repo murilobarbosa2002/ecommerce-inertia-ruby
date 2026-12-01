@@ -1,5 +1,5 @@
 import { Head, usePage } from "@inertiajs/react";
-import { Lock, ShieldOff, Users } from "lucide-react";
+import { LayoutDashboard, Lock, ShieldOff, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import ActivityFeed from "@/components/admin/activity-feed/ActivityFeed";
@@ -30,6 +30,9 @@ export default function DashboardShow({
       <Head title={t("admin.dashboard.show.title")} />
 
       <PageHeader
+        variant="hero"
+        icon={LayoutDashboard}
+        eyebrow={{ section: t("shared.panelLayout.sections.general") }}
         title={t("admin.dashboard.show.title")}
         description={t("admin.dashboard.show.description")}
       />

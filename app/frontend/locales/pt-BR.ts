@@ -3,6 +3,10 @@
 // validar toda chave passada a `t("...")` em compile-time.
 export const ptBR = {
   shared: {
+    pageHeader: {
+      back: "Voltar",
+      requires: "Requer {{permission}}",
+    },
     themeToggle: {
       switchToLight: "Ativar tema claro",
       switchToDark: "Ativar tema escuro",
@@ -444,7 +448,23 @@ export const ptBR = {
         checked: "Marcado",
         unchecked: "Desmarcado",
       },
+      pageHeader: {
+        hero: "Hero (dashboard)",
+        list: "Lista, com métricas e abas",
+        form: "Formulário, com botão voltar e selo",
+        minimal: "Mínimo: só ícone e título",
+      },
       demo: {
+        headerHeroTitle: "Bom dia, Ana",
+        headerHeroDescription: "Visão operacional da loja.",
+        headerListTitle: "Admins",
+        headerListDescription:
+          "Quem acessa o painel, com qual papel e se a conta está protegida por 2FA.",
+        headerFormTitle: "Novo admin",
+        metricTotal: "total",
+        metricProtected: "com 2FA",
+        metricBlocked: "bloqueados",
+        draft: "Rascunho",
         save: "Salvar",
         saving: "Salvando…",
         cancel: "Cancelar",
@@ -663,6 +683,11 @@ export const ptBR = {
           title: "Campo de formulário",
           description:
             "O conjunto rótulo, campo e erro ligado ao React Hook Form.",
+        },
+        pageHeader: {
+          title: "Cabeçalho de página",
+          description:
+            "Tile de ícone, eyebrow em mono, título em degradê, descrição, ações, faixa de métricas e abas; três variantes: hero, lista e formulário (com botão voltar e selo).",
         },
         formSection: {
           title: "Seção de formulário",
