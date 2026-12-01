@@ -22,7 +22,8 @@ module AdminPanel
         # Identidade do admin logado e da loja pro shell do painel (menu do
         # usuário, marca da sidebar) — nil nas páginas pré-autenticação.
         current_admin: current_admin_json,
-        store: store_json
+        store: store_json,
+        nav_counts: nav_counts_json
       }
     end
 
@@ -42,6 +43,18 @@ module AdminPanel
         last_name: admin.last_name,
         role_name: admin.role.name
       }
+    end
+
+    # Contadores do menu lateral, só dos itens que o admin pode abrir: contar
+    # algo que a pessoa não tem permissão de ver vazaria o tamanho dessa lista
+    # (docs/roadmap/admin-redesign-pending-features.md). Nas páginas
+    # pré-autenticação, vazio.
+    def nav_counts_json
+      permissions = Current.admin&.role&.permissions&.pluck(:key) || []
+      counts = {}
+      counts[:admins] = Admin.count if permissions.include?("manage_admins")
+      counts[:roles] = Role.count if permissions.include?("manage_roles")
+      counts
     end
 
     # Não usa StoreSetting.instance: ele cria o registro quando não existe, e

@@ -7,6 +7,7 @@ import Sidebar from "@/components/admin/sidebar/Sidebar";
 import SidebarBrand from "@/components/admin/sidebar-brand/SidebarBrand";
 import SidebarItem from "@/components/admin/sidebar-item/SidebarItem";
 import SidebarNav from "@/components/admin/sidebar-nav/SidebarNav";
+import SidebarSearch from "@/components/admin/sidebar-search/SidebarSearch";
 import { type NavSection } from "@/lib/navigation/navigation.types";
 
 vi.mock("@inertiajs/react", () => ({ Link: "a" }));
@@ -107,10 +108,8 @@ describe("SidebarItem", () => {
   it("destaca o ativo com a cor de acento", () => {
     render(<SidebarItem icon={Home} label="Admins" href="/a" active />);
 
-    expect(screen.getByRole("link")).toHaveClass(
-      "bg-accent-soft",
-      "text-accent-text",
-    );
+    expect(screen.getByRole("link")).toHaveClass("text-accent-text");
+    expect(screen.getByRole("link")).not.toHaveClass("bg-accent-soft");
   });
 
   it("recolhido, o rótulo vira texto só pra leitor de tela", () => {
@@ -218,6 +217,13 @@ describe("Sidebar", () => {
   const baseProps = {
     sections,
     activeItemKey: null,
+    account: {
+      name: "Ana Souza",
+      email: "ana@example.com",
+      roleName: "owner",
+      profileHref: "/admin/profile",
+      onSignOut: vi.fn(),
+    },
     brandName: "Loja",
     logoUrl: null,
     onToggleCollapsed: vi.fn(),
@@ -288,5 +294,192 @@ describe("Sidebar", () => {
     const buttonAfter = screen.getByRole("button", { name: "Recolher menu" });
 
     expect(buttonAfter).toBe(buttonBefore);
+  });
+});
+
+describe("SidebarItem — contador", () => {
+  it("mostra o contador real ao lado do rótulo", () => {
+    const { container } = render(
+      <SidebarItem
+        icon={Home}
+        label="Admins"
+        href="/a"
+        active={false}
+        count={12}
+      />,
+    );
+
+    expect(container.querySelector("[data-sidebar-count]")).toHaveTextContent(
+      "12",
+    );
+  });
+
+  it("mostra o zero (a contagem 0 não some)", () => {
+    const { container } = render(
+      <SidebarItem
+        icon={Home}
+        label="Admins"
+        href="/a"
+        active={false}
+        count={0}
+      />,
+    );
+
+    expect(container.querySelector("[data-sidebar-count]")).toHaveTextContent(
+      "0",
+    );
+  });
+
+  it("sem contador, não renderiza a pílula", () => {
+    const { container } = render(
+      <SidebarItem icon={Home} label="Admins" href="/a" active={false} />,
+    );
+
+    expect(container.querySelector("[data-sidebar-count]")).toBeNull();
+  });
+
+  it("recolhido, esconde o contador", () => {
+    const { container } = render(
+      <SidebarItem
+        icon={Home}
+        label="Admins"
+        href="/a"
+        active={false}
+        count={12}
+        collapsed
+      />,
+    );
+
+    expect(container.querySelector("[data-sidebar-count]")).toBeNull();
+  });
+});
+
+describe("SidebarNav — contadores e pílula", () => {
+  const withCounts: NavSection[] = [
+    {
+      key: "admin",
+      labelKey: "shared.panelLayout.sections.administration",
+      items: [
+        {
+          key: "admins",
+          labelKey: "shared.panelLayout.nav.admins",
+          icon: Home,
+          href: () => "/admin/admins",
+          countKey: "admins",
+        },
+        {
+          key: "roles",
+          labelKey: "shared.panelLayout.nav.roles",
+          icon: Home,
+          href: () => "/admin/roles",
+          countKey: "roles",
+        },
+      ],
+    },
+  ];
+
+  it("passa a contagem de cada item pela chave", () => {
+    const { container } = render(
+      <SidebarNav
+        sections={withCounts}
+        activeItemKey={null}
+        counts={{ admins: 3, roles: 5 }}
+      />,
+    );
+
+    const counts = [...container.querySelectorAll("[data-sidebar-count]")].map(
+      (element) => element.textContent,
+    );
+    expect(counts).toEqual(["3", "5"]);
+  });
+
+  it("item cuja contagem não veio (sem permissão) não mostra contador", () => {
+    const { container } = render(
+      <SidebarNav
+        sections={withCounts}
+        activeItemKey={null}
+        counts={{ roles: 5 }}
+      />,
+    );
+
+    const counts = [...container.querySelectorAll("[data-sidebar-count]")].map(
+      (element) => element.textContent,
+    );
+    expect(counts).toEqual(["5"]);
+  });
+
+  it("tem uma pílula deslizante decorativa, sem transição com movimento reduzido", () => {
+    const { container } = render(
+      <SidebarNav sections={withCounts} activeItemKey="admins" />,
+    );
+
+    const pill = container.querySelector("[data-sidebar-pill]");
+    expect(pill).toHaveAttribute("aria-hidden", "true");
+    expect(pill).toHaveClass("sidebar-pill", "motion-reduce:transition-none");
+  });
+});
+
+describe("SidebarSearch (inerte até a paleta de comandos existir)", () => {
+  it("é um botão desabilitado com o atalho ⌘K e a dica de que vem em breve", () => {
+    render(<SidebarSearch />);
+
+    const button = screen.getByRole("button", { name: /Buscar/ });
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveAccessibleName("Buscar (Disponível em breve)");
+    expect(screen.getByText("⌘K")).toBeInTheDocument();
+  });
+
+  it("recolhida, mostra só o ícone, mantendo o nome acessível", () => {
+    render(<SidebarSearch collapsed />);
+
+    expect(screen.queryByText("⌘K")).toBeNull();
+    expect(screen.getByRole("button", { name: /Buscar/ })).toBeDisabled();
+  });
+
+  it("não faz nada ao ser clicado", async () => {
+    const user = userEvent.setup();
+    render(<SidebarSearch />);
+
+    await user.click(screen.getByRole("button", { name: /Buscar/ }));
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+describe("Sidebar — usuário no rodapé", () => {
+  const account = {
+    name: "Ana Souza",
+    email: "ana@example.com",
+    roleName: "owner",
+    profileHref: "/admin/profile",
+    onSignOut: vi.fn(),
+  };
+  const props = {
+    sections,
+    activeItemKey: null,
+    account,
+    brandName: "Loja",
+    logoUrl: null,
+    onToggleCollapsed: vi.fn(),
+  };
+
+  it("mostra o nome e o papel do admin no rodapé da barra lateral", () => {
+    render(<Sidebar {...props} collapsed={false} />);
+
+    expect(screen.getByText("Ana Souza")).toBeInTheDocument();
+    expect(screen.getByText("owner")).toBeInTheDocument();
+  });
+
+  it("recolhida, mostra só o avatar do usuário", () => {
+    render(<Sidebar {...props} collapsed />);
+
+    expect(screen.queryByText("owner")).toBeNull();
+  });
+
+  it("tem a busca inerte entre a marca e a navegação", () => {
+    const { container } = render(<Sidebar {...props} collapsed={false} />);
+
+    expect(container.querySelector("[data-sidebar-search]")).not.toBeNull();
   });
 });

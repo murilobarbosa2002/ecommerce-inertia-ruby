@@ -1,6 +1,8 @@
 import { type ParseKeys } from "i18next";
 import { type LucideIcon } from "lucide-react";
 
+export type NavCountKey = "admins" | "roles";
+
 export interface NavItem {
   key: string;
   labelKey: ParseKeys;
@@ -11,6 +13,8 @@ export interface NavItem {
   activePath?: () => string;
   // Permissão exigida pra o item aparecer. Sem isso, todo admin vê.
   permission?: string;
+  // Contador do item no menu lateral (nav_counts, props compartilhadas).
+  countKey?: NavCountKey;
 }
 
 export interface NavSection {

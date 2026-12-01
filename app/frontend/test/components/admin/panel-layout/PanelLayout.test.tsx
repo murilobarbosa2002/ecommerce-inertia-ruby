@@ -289,21 +289,30 @@ describe("PanelLayout", () => {
   });
 
   describe("menu do usuário", () => {
+    function sidebarUserMenu() {
+      const trigger = document.querySelector<HTMLElement>(
+        "[data-user-menu='sidebar']",
+      );
+      if (!trigger) throw new Error("sem menu do usuário na barra lateral");
+      return trigger;
+    }
+
     it("mostra e-mail e papel do admin ao abrir", async () => {
       const user = userEvent.setup();
       render(<PanelLayout title="Painel">{null}</PanelLayout>);
 
-      await user.click(screen.getByRole("button", { name: "Menu da conta" }));
+      await user.click(sidebarUserMenu());
 
-      expect(await screen.findByText("ana.souza@loja.com")).toBeInTheDocument();
-      expect(screen.getByText("Gerente")).toBeInTheDocument();
+      const menu = await screen.findByRole("menu");
+      expect(within(menu).getByText("ana.souza@loja.com")).toBeInTheDocument();
+      expect(within(menu).getByText("Gerente")).toBeInTheDocument();
     });
 
     it("leva ao perfil", async () => {
       const user = userEvent.setup();
       render(<PanelLayout title="Painel">{null}</PanelLayout>);
 
-      await user.click(screen.getByRole("button", { name: "Menu da conta" }));
+      await user.click(sidebarUserMenu());
 
       expect(
         await screen.findByRole("menuitem", { name: "Perfil" }),
@@ -314,7 +323,7 @@ describe("PanelLayout", () => {
       const user = userEvent.setup();
       render(<PanelLayout title="Painel">{null}</PanelLayout>);
 
-      await user.click(screen.getByRole("button", { name: "Menu da conta" }));
+      await user.click(sidebarUserMenu());
       await user.click(await screen.findByRole("menuitem", { name: "Sair" }));
 
       expect(routerDeleteMock).toHaveBeenCalledWith(admin_session_path());

@@ -46,7 +46,7 @@ export default function useSlidingIndicator(
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ["data-state", "aria-checked"],
+      attributeFilter: ["data-state", "aria-checked", "aria-current"],
     });
     const resizes = new ResizeObserver(measure);
     resizes.observe(container);

@@ -3,7 +3,7 @@ import { Link } from "@inertiajs/react";
 import Tooltip from "@/components/shared/tooltip/Tooltip";
 
 import { type SidebarItemProps } from "./SidebarItem.types";
-import { sidebarItem } from "./SidebarItem.variants";
+import { sidebarItem, sidebarItemCount } from "./SidebarItem.variants";
 
 export default function SidebarItem({
   icon: Icon,
@@ -11,6 +11,7 @@ export default function SidebarItem({
   href,
   active,
   collapsed = false,
+  count,
   onNavigate,
 }: SidebarItemProps) {
   const link = (
@@ -24,7 +25,14 @@ export default function SidebarItem({
       {collapsed ? (
         <span className="sr-only">{label}</span>
       ) : (
-        <span>{label}</span>
+        <>
+          <span>{label}</span>
+          {count !== undefined && (
+            <span data-sidebar-count="" className={sidebarItemCount()}>
+              {count}
+            </span>
+          )}
+        </>
       )}
     </Link>
   );

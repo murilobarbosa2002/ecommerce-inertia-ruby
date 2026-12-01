@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import SidebarBrand from "@/components/admin/sidebar-brand/SidebarBrand";
 import SidebarNav from "@/components/admin/sidebar-nav/SidebarNav";
+import SidebarSearch from "@/components/admin/sidebar-search/SidebarSearch";
+import UserMenu from "@/components/admin/user-menu/UserMenu";
 import Button from "@/components/shared/button/Button";
 import Tooltip from "@/components/shared/tooltip/Tooltip";
 
@@ -12,6 +14,8 @@ import { sidebar } from "./Sidebar.variants";
 export default function Sidebar({
   sections,
   activeItemKey,
+  counts,
+  account,
   brandName,
   logoUrl,
   collapsed,
@@ -41,12 +45,23 @@ export default function Sidebar({
   return (
     <aside className={sidebar({ collapsed })}>
       <SidebarBrand name={brandName} logoUrl={logoUrl} collapsed={collapsed} />
+      <SidebarSearch collapsed={collapsed} />
       <SidebarNav
         sections={sections}
         activeItemKey={activeItemKey}
+        counts={counts}
         collapsed={collapsed}
       />
-      <div className="border-t border-line p-3">
+      <div className="space-y-1 border-t border-line p-3">
+        <UserMenu
+          variant="sidebar"
+          collapsed={collapsed}
+          name={account.name}
+          email={account.email}
+          roleName={account.roleName}
+          profileHref={account.profileHref}
+          onSignOut={account.onSignOut}
+        />
         <Tooltip content={collapsed ? toggleLabel : null} side="right">
           {toggle}
         </Tooltip>

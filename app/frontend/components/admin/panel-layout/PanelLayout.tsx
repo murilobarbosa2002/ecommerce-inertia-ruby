@@ -36,6 +36,14 @@ export default function PanelLayout({
         <Sidebar
           sections={navigation.sections}
           activeItemKey={navigation.activeItemKey}
+          counts={navigation.counts}
+          account={{
+            name: account.name,
+            email: account.email,
+            roleName: account.roleName,
+            profileHref: admin_profile_path(),
+            onSignOut: account.signOut,
+          }}
           brandName={brand.name}
           logoUrl={brand.logoUrl}
           collapsed={sidebar.collapsed}
@@ -55,13 +63,15 @@ export default function PanelLayout({
             }
           >
             <ThemeToggle />
-            <UserMenu
-              name={account.name}
-              email={account.email}
-              roleName={account.roleName}
-              profileHref={admin_profile_path()}
-              onSignOut={account.signOut}
-            />
+            <div className="lg:hidden">
+              <UserMenu
+                name={account.name}
+                email={account.email}
+                roleName={account.roleName}
+                profileHref={admin_profile_path()}
+                onSignOut={account.signOut}
+              />
+            </div>
           </Topbar>
 
           <main

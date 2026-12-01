@@ -43,6 +43,7 @@ const adminNavigation: NavSection[] = [
         icon: Users,
         href: admin_admins_path,
         permission: "manage_admins",
+        countKey: "admins",
       },
       {
         key: "roles",
@@ -50,6 +51,7 @@ const adminNavigation: NavSection[] = [
         icon: ShieldCheck,
         href: admin_roles_path,
         permission: "manage_roles",
+        countKey: "roles",
       },
       {
         key: "store-settings",
