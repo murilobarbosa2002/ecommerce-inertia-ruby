@@ -72,7 +72,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-13A | Concluído (#142) |
 | PR-13B | Concluído (#143) |
 | PR-13C | Concluído (#144) |
-| PR-14A | Em revisão |
+| PR-14A | Concluído (#145) |
+| PR-14B | Em revisão |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
@@ -121,7 +122,7 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 | PR-13B | `feat/page-header` | `PageHeader` nas três variantes (hero, lista, formulário), com tile de ícone, eyebrow em mono, título em degradê, faixa de métricas e abas no pé; botão voltar e selo na variante formulário; entrada na galeria. API compatível com as páginas atuais. | Variantes, tile, eyebrow, métricas só com dado, voltar, abas. | M |
 | PR-13C | `feat/page-header-effects` | Fundo do cabeçalho com aurora, grão e fitas de luz, feixe giratório na borda do Hero e ação principal condensada na barra superior ao rolar. | Condensação, movimento reduzido, fundo sem cobrir o texto. | M |
 | PR-14A | `feat/persistent-panel-layout` | `PanelLayout` como layout persistente do Inertia (`Page.layout`), com o título por chave de I18n; a pílula do menu passa a deslizar entre telas (`docs/adr/0053`). | Teste de fonte das páginas, persistência no Chromium, foco ao trocar de tela, `admin_responsive_layout_spec.rb` verde. | M |
-| PR-14B | `feat/panel-layout-glass-shell` | `PanelLayout` com a camada de fundo (por ora o fallback em CSS), vidro e espaçamentos do `DESIGN.md`. | `spec/system/admin_responsive_layout_spec.rb` continua verde a 320px. | M |
+| PR-14B | `feat/panel-layout-glass-shell` | `PanelLayout` com a camada de fundo em CSS (massas de cor, feixes, filete, grão e vinheta, tokens `--scene-*`), vidro na barra superior, espaçamentos do `DESIGN.md`; fitas do cabeçalho em canvas 2D e aurora de três cores como no protótipo. | `spec/system/admin_responsive_layout_spec.rb` continua verde a 320px; cores do cabeçalho medidas contra o protótipo. | M |
 
 ### Fase 4: fundo e interação global
 

@@ -81,8 +81,8 @@ describe("Topbar (medidas e versão)", () => {
 
     expect(screen.getByRole("banner")).toHaveClass(
       "h-12",
-      "bg-canvas/80",
-      "backdrop-blur-[10px]",
+      "bg-canvas/55",
+      "backdrop-blur-[18px]",
     );
   });
 

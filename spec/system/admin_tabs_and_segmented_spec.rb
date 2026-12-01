@@ -29,11 +29,24 @@ RSpec.describe "Abas e controle segmentado", type: :system do
     JS
   end
 
+  # O traço desliza por uma transição de 450ms; numa máquina sem GPU e com a
+  # galeria cheia de efeitos, a transição leva mais que um sleep fixo. Espera o
+  # traço chegar em vez de medir no meio do caminho.
+  def wait_until_aligned(moving, target)
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 5
+    loop do
+      break if box(moving)["left"] == box(target)["left"] && box(moving)["width"] == box(target)["width"]
+      break if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      sleep 0.1
+    end
+  end
+
   it "o traço da aba tem 2px e fica sobre a aba ativa, também depois de trocar" do
     find("#gallery-tabs [role=tab]", text: "Segurança").click
 
     expect(page).to have_css("#gallery-tabs [role=tab][aria-selected=true]", text: "Segurança")
-    sleep 0.7
+    wait_until_aligned("#gallery-tabs [data-tabs-indicator]", "#gallery-tabs [role=tab][data-state=active]")
     indicator = box("#gallery-tabs [data-tabs-indicator]")
     active = box("#gallery-tabs [role=tab][data-state=active]")
 
@@ -47,7 +60,7 @@ RSpec.describe "Abas e controle segmentado", type: :system do
     hold_key(:right)
 
     expect(page).to have_css("#gallery-segmented-control [role=radio][data-state=checked]", text: "30d")
-    sleep 0.7
+    wait_until_aligned("#gallery-segmented-control [data-segmented-thumb]", "#gallery-segmented-control [role=radio][data-state=checked]")
     thumb = box("#gallery-segmented-control [data-segmented-thumb]")
     checked = box("#gallery-segmented-control [role=radio][data-state=checked]")
 

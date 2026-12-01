@@ -34,3 +34,15 @@
     backdrop-filter: blur(22px) saturate(150%);
   }
 }
+
+/* Elevação (DESIGN.md, seção 6). Os valores vivem em --shadow-card e
+   --shadow-popover, redefinidos no .dark. Não declare esses tokens em @theme:
+   o Tailwind embute o valor do tema na compilação e a sobrescrita do .dark
+   deixa de valer (os cartões do tema escuro ficavam com a sombra do claro). */
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-popover {
+  box-shadow: var(--shadow-popover);
+}

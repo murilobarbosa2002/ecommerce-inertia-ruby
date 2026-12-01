@@ -15,7 +15,7 @@ export default function Topbar({
   const appVersion = formatVersion(__APP_VERSION__);
 
   return (
-    <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-canvas/80 px-4 backdrop-blur-[10px] transition-shadow duration-300 has-data-[bar-action=visible]:shadow-[0_10px_30px_-20px_rgb(0_0_0/0.8)] sm:px-5">
+    <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-canvas/55 px-4 backdrop-blur-[18px] backdrop-saturate-150 transition-shadow duration-300 has-data-[bar-action=visible]:shadow-[0_10px_30px_-20px_rgb(0_0_0/0.8)] sm:px-5">
       {leading}
       <div className="min-w-0 flex-1">
         <Breadcrumbs items={breadcrumbs} />

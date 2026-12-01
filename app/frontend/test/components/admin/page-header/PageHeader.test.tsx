@@ -118,6 +118,25 @@ describe("PageHeader", () => {
       ).toBeInTheDocument();
     });
 
+    it("o contexto vira um selo de acento em mono, como no protótipo", () => {
+      render(
+        <PageHeader
+          title="Admins"
+          eyebrow={{
+            section: "Administração",
+            context: "Requer manage_admins",
+          }}
+        />,
+      );
+
+      expect(screen.getByText("Requer manage_admins")).toHaveClass(
+        "rounded-full",
+        "bg-accent-soft",
+        "text-accent-text",
+        "font-mono",
+      );
+    });
+
     it("só com a seção, não desenha o separador", () => {
       const { container } = render(
         <PageHeader title="Painel" eyebrow={{ section: "Geral" }} />,
@@ -225,11 +244,11 @@ describe("PageHeader", () => {
       const { container, rerender } = render(
         <PageHeader title="Admins" variant="list" />,
       );
-      const aurora = () =>
-        container.querySelector("[data-page-header] > div:first-child");
-      expect(aurora()).toHaveClass("opacity-40");
+      const aurora = () => container.querySelector("[data-page-header-aurora]");
+      expect(aurora()).toHaveClass("header-aurora", "opacity-40");
 
       rerender(<PageHeader title="Painel" variant="hero" />);
+      expect(aurora()).toHaveClass("header-aurora");
       expect(aurora()).not.toHaveClass("opacity-40");
     });
   });

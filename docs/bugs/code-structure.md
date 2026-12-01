@@ -675,3 +675,33 @@ O id e os âncoras da galeria passam por `entryAnchor` (`pages/Admin/DesignSyste
 ### Verificação
 
 `test/pages/Admin/DesignSystem/entryAnchors.test.tsx` confere que nenhum elemento da galeria usa o id solto de uma entrada (nem `boot-screen`) e que todos têm o âncora com prefixo; vermelho sem o prefixo e verde com ele. No navegador, `#boot-screen` deixa de existir na galeria e a prévia aparece contida no cartão.
+
+## Cartões do tema escuro usavam a sombra do tema claro
+
+- **Data:** 2026-12-01
+- **Severidade:** baixa
+- **PR:** #146
+
+### O que aconteceu
+
+Na comparação com o protótipo, os cartões de vidro do tema escuro ficavam sem o filete claro interno no topo e com uma sombra bem mais fraca do que a especificada (`DESIGN.md`, seção 6). O valor computado de `box-shadow` num cartão com a classe `dark` ativa era o do tema claro.
+
+### Causa raiz
+
+`--shadow-card` e `--shadow-popover` estavam declarados em `@theme` (valor do claro) e redefinidos em `.dark`. O Tailwind v4 analisa o valor de sombra do `@theme` e o embute no utilitário (`shadow-card`) na compilação, para poder injetar a cor da sombra; por isso a sobrescrita da variável no `.dark` nunca chegava ao utilitário. A variável tinha o valor certo (conferido em `getComputedStyle(document.documentElement)`), mas a classe não lia a variável.
+
+### Como foi encontrado
+
+Medindo os estilos computados do cartão no app e no protótipo, lado a lado: fundo, desfoque, borda e raio batiam; só a sombra diferia, e o token e o valor aplicado discordavam entre si.
+
+### Impacto
+
+Todo cartão e popover no tema escuro (23 usos de `shadow-card`/`shadow-popover`), sem erro e sem quebrar nenhum teste: só uma diferença visual sutil.
+
+### Correção
+
+Os dois tokens saíram do `@theme` e vivem em `:root`/`.dark`; `styles/glass.css` define os utilitários `shadow-card` e `shadow-popover` lendo `var(--shadow-card)`/`var(--shadow-popover)`. Os nomes das classes não mudaram, então nenhum componente foi tocado.
+
+### Verificação
+
+`test/styles/glass.test.ts` (grupo "elevação") confere que os tokens não estão em `@theme`, que têm valores diferentes no claro e no escuro e que o utilitário lê a variável; fica vermelho se `--shadow-card` voltar para o `@theme`. No navegador, o `box-shadow` computado do cartão no escuro passou a ser `0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px -12px rgba(0,0,0,.6)`, igual ao protótipo.
