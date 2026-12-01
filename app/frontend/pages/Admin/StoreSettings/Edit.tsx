@@ -1,3 +1,4 @@
+import { Store } from "lucide-react";
 import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
@@ -20,6 +21,13 @@ export default function StoreSettingsEdit({
       <Head title={t("admin.storeSettings.edit.title")} />
 
       <PageHeader
+        icon={Store}
+        eyebrow={{
+          section: t("shared.panelLayout.sections.administration"),
+          context: t("shared.pageHeader.requires", {
+            permission: "manage_store_settings",
+          }),
+        }}
         title={t("admin.storeSettings.edit.title")}
         description={t("admin.storeSettings.edit.description")}
       />

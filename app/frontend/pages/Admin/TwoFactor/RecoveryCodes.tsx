@@ -1,5 +1,5 @@
 import { Head, router } from "@inertiajs/react";
-import { Copy, FileDown, ImageDown, ShieldAlert } from "lucide-react";
+import { Copy, FileDown, ImageDown, KeyRound, ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "@/components/admin/page-header/PageHeader";
@@ -26,6 +26,7 @@ export default function TwoFactorRecoveryCodes({
       <Head title={t("admin.twoFactor.recoveryCodes.title")} />
 
       <PageHeader
+        icon={KeyRound}
         title={t("admin.twoFactor.recoveryCodes.title")}
         description={t("admin.twoFactor.recoveryCodes.description")}
       />

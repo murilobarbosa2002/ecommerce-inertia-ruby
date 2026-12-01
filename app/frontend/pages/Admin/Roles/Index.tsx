@@ -1,5 +1,5 @@
 import { Head, Link } from "@inertiajs/react";
-import { ShieldPlus } from "lucide-react";
+import { ShieldCheck, ShieldPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import Pagination from "@/components/admin/pagination/Pagination";
@@ -28,6 +28,13 @@ export default function RolesIndex({ roles }: RolesIndexProps) {
       <Head title={t("admin.roles.index.title")} />
 
       <PageHeader
+        icon={ShieldCheck}
+        eyebrow={{
+          section: t("shared.panelLayout.sections.administration"),
+          context: t("shared.pageHeader.requires", {
+            permission: "manage_roles",
+          }),
+        }}
         title={t("admin.roles.index.title")}
         description={t("admin.roles.index.description", {
           count: roles.total_count,

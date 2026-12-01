@@ -8,6 +8,7 @@ import EmptyStateEntry from "./entries/components/EmptyStateEntry";
 import FieldEntry from "./entries/components/FieldEntry";
 import FilterPopoverEntry from "./entries/components/FilterPopoverEntry";
 import FormSectionEntry from "./entries/components/FormSectionEntry";
+import PageHeaderEntry from "./entries/components/PageHeaderEntry";
 import FormFieldEntry from "./entries/components/FormFieldEntry";
 import LinkEntry from "./entries/components/LinkEntry";
 import SaveBarEntry from "./entries/components/SaveBarEntry";
@@ -169,6 +170,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.formField.title",
     descriptionKey: "admin.designSystem.entries.formField.description",
     component: FormFieldEntry,
+  },
+  {
+    id: "page-header",
+    group: "components",
+    titleKey: "admin.designSystem.entries.pageHeader.title",
+    descriptionKey: "admin.designSystem.entries.pageHeader.description",
+    component: PageHeaderEntry,
   },
   {
     id: "form-section",

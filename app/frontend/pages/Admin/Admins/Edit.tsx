@@ -19,7 +19,12 @@ export default function AdminsEdit({ admin, roles }: AdminsEditProps) {
     <PanelLayout title={t("admin.admins.edit.title")}>
       <Head title={t("admin.admins.edit.title")} />
 
-      <PageHeader title={t("admin.admins.edit.title")} />
+      <PageHeader
+        variant="form"
+        backHref={admin_admins_path()}
+        eyebrow={{ section: t("shared.panelLayout.sections.administration") }}
+        title={t("admin.admins.edit.title")}
+      />
 
       <Reveal direction="up" duration={0.4}>
         <Card>

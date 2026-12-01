@@ -18,7 +18,12 @@ export default function RolesEdit({ role, permissions }: RolesEditProps) {
     <PanelLayout title={t("admin.roles.edit.title")}>
       <Head title={t("admin.roles.edit.title")} />
 
-      <PageHeader title={t("admin.roles.edit.title")} />
+      <PageHeader
+        variant="form"
+        backHref={admin_roles_path()}
+        eyebrow={{ section: t("shared.panelLayout.sections.administration") }}
+        title={t("admin.roles.edit.title")}
+      />
 
       <Reveal direction="up" duration={0.4}>
         <Card>

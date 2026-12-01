@@ -1,3 +1,4 @@
+import { UserRound } from "lucide-react";
 import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
@@ -25,6 +26,7 @@ export default function ProfileShow({ two_factor_enabled }: ProfileShowProps) {
       <Head title={t("admin.profile.title")} />
 
       <PageHeader
+        icon={UserRound}
         title={t("admin.profile.title")}
         description={t("admin.profile.description")}
       />

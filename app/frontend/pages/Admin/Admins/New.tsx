@@ -18,7 +18,12 @@ export default function AdminsNew({ roles }: AdminsNewProps) {
     <PanelLayout title={t("admin.admins.new.title")}>
       <Head title={t("admin.admins.new.title")} />
 
-      <PageHeader title={t("admin.admins.new.title")} />
+      <PageHeader
+        variant="form"
+        backHref={admin_admins_path()}
+        eyebrow={{ section: t("shared.panelLayout.sections.administration") }}
+        title={t("admin.admins.new.title")}
+      />
 
       <Reveal direction="up" duration={0.4}>
         <Card>
