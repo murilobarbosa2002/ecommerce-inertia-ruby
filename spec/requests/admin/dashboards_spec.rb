@@ -78,6 +78,52 @@ RSpec.describe "Admin::Dashboards", type: :request do
     end
   end
 
+  describe "contadores do menu lateral (nav_counts)" do
+    def inertia_props
+      get root_path, headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+      JSON.parse(response.body).fetch("props")
+    end
+
+    def role_with(*keys)
+      create(:role).tap do |role|
+        keys.each do |key|
+          role.permissions << (Permission.find_by(key: key) || create(:permission, key: key))
+        end
+      end
+    end
+
+    it "conta admins e papéis para quem tem as duas permissões" do
+      create(:admin)
+      create(:role)
+      sign_in(create(:admin, role: role_with("manage_admins", "manage_roles")))
+
+      counts = inertia_props["nav_counts"]
+
+      expect(counts["admins"]).to eq(Admin.count)
+      expect(counts["roles"]).to eq(Role.count)
+    end
+
+    it "não revela a contagem de admins a quem não tem manage_admins" do
+      sign_in(create(:admin, role: role_with("manage_roles")))
+
+      expect(inertia_props["nav_counts"]).not_to have_key("admins")
+      expect(inertia_props["nav_counts"]).to have_key("roles")
+    end
+
+    it "não revela a contagem de papéis a quem não tem manage_roles" do
+      sign_in(create(:admin, role: role_with("manage_admins")))
+
+      expect(inertia_props["nav_counts"]).not_to have_key("roles")
+      expect(inertia_props["nav_counts"]).to have_key("admins")
+    end
+
+    it "vem vazio para quem não tem nenhuma das duas permissões" do
+      sign_in(create(:admin))
+
+      expect(inertia_props["nav_counts"]).to eq({})
+    end
+  end
+
   describe "props de stats" do
     def inertia_props
       get root_path, headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }

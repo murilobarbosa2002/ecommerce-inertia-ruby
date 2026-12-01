@@ -58,6 +58,7 @@ export default function usePanelLayout(title: string) {
     current_admin_two_factor_enabled,
     current_admin,
     store,
+    nav_counts,
   } = pageProps;
 
   const { collapsed, toggleCollapsed } = useSidebarState();
@@ -81,6 +82,7 @@ export default function usePanelLayout(title: string) {
     sidebar: { collapsed, toggleCollapsed },
     navigation: {
       sections,
+      counts: nav_counts ?? {},
       activeItemKey: active?.item.key ?? null,
       breadcrumbs: active
         ? [t(active.section.labelKey), t(active.item.labelKey)]

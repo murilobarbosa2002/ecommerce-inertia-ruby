@@ -33,6 +33,14 @@ export const ptBR = {
         navLabel: "Navegação principal",
         collapse: "Recolher menu",
         expand: "Expandir menu",
+        search: "Buscar",
+        searchShortcut: "⌘K",
+        searchSoon: "Disponível em breve",
+        environment: {
+          production: "Produção",
+          development: "Desenvolvimento",
+          test: "Teste",
+        },
       },
       mobileNav: {
         open: "Abrir menu",

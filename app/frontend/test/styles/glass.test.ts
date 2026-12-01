@@ -95,6 +95,7 @@ describe("regra glass-surface", () => {
 describe("onde o vidro é aplicado", () => {
   const ALLOWED = [
     "components/admin/save-bar/SaveBar.tsx",
+    "components/admin/sidebar/Sidebar.variants.ts",
     "components/shared/card/Card.variants.ts",
     "components/shared/data-table/DataTable.variants.ts",
     "components/shared/confirm-dialog/ConfirmDialog.variants.ts",

@@ -203,3 +203,26 @@
     }
   }
 }
+
+/* Pílula que desliza até o item ativo do menu lateral (DESIGN.md, seção 4):
+   gradiente do acento suave, filete de borda e barra de acento à esquerda. */
+@utility sidebar-pill {
+  background: linear-gradient(
+    90deg,
+    var(--accent-soft),
+    var(--surface-muted) 70%
+  );
+  box-shadow: 0 0 0 1px var(--line-strong) inset;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: -1px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 14px 2px var(--accent);
+  }
+}

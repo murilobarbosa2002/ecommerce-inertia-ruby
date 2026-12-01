@@ -8,5 +8,7 @@ export interface SidebarItemProps {
   // Recolhido mostra só o ícone; o rótulo continua como nome acessível e
   // aparece num tooltip.
   collapsed?: boolean;
+  // Contador real do item (ex. quantos admins); some quando recolhido.
+  count?: number;
   onNavigate?: () => void;
 }

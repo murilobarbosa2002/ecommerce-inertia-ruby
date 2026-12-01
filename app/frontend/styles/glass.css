@@ -18,3 +18,19 @@
     backdrop-filter: blur(18px) saturate(150%);
   }
 }
+
+/* Variante com desfoque de 22px, para a barra lateral e o cartão de acesso
+   (DESIGN.md, seção 6). */
+@utility glass-surface-strong {
+  background-color: var(--surface);
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background-color: color-mix(
+      in srgb,
+      var(--surface) calc(var(--glass-opacity) * 100%),
+      transparent
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+}

@@ -26,6 +26,9 @@ export interface SharedProps {
   // Opcional no tipo só porque o PanelLayout também é renderizado fora do
   // contexto compartilhado (ex. testes); o backend sempre envia.
   store?: { name: string | null; logo_url: string | null };
+  // Contadores do menu lateral, só dos itens que o admin pode abrir (o
+  // backend omite a chave de quem não tem a permissão). Opcional como `store`.
+  nav_counts?: Partial<Record<"admins" | "roles", number>>;
   // PageProps do @inertiajs/core exige index signature de string — sem
   // isso, "SharedProps does not satisfy the constraint PageProps".
   [key: string]: unknown;
