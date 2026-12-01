@@ -195,4 +195,42 @@ describe("PageHeader", () => {
     expect(screen.getByRole("tablist")).toBeInTheDocument();
     expect(screen.getByText("Rascunho")).toBeInTheDocument();
   });
+
+  describe("fundo e borda", () => {
+    it("o hero tem o feixe girando na borda; lista e formulário, o filete fixo", () => {
+      const { container, rerender } = render(
+        <PageHeader title="Painel" variant="hero" />,
+      );
+      expect(container.firstChild).toHaveClass("header-beam");
+      expect(container.firstChild).not.toHaveClass("header-ring");
+
+      rerender(<PageHeader title="Admins" variant="list" />);
+      expect(container.firstChild).toHaveClass("header-ring");
+      expect(container.firstChild).not.toHaveClass("header-beam");
+
+      rerender(<PageHeader title="Novo" variant="form" />);
+      expect(container.firstChild).toHaveClass("header-ring");
+    });
+
+    it("tem o grão decorativo em todas as variantes", () => {
+      const { container } = render(<PageHeader title="Admins" />);
+
+      expect(container.querySelector(".grain-overlay")).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+    });
+
+    it("a aurora é mais suave fora do hero", () => {
+      const { container, rerender } = render(
+        <PageHeader title="Admins" variant="list" />,
+      );
+      const aurora = () =>
+        container.querySelector("[data-page-header] > div:first-child");
+      expect(aurora()).toHaveClass("opacity-40");
+
+      rerender(<PageHeader title="Painel" variant="hero" />);
+      expect(aurora()).not.toHaveClass("opacity-40");
+    });
+  });
 });

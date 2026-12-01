@@ -15,6 +15,15 @@ function block(css: string, marker: string): string {
 }
 
 describe("estilos de carregamento", () => {
+  it("o feixe do hero gira e fica parado com movimento reduzido", () => {
+    const beam = block(motionCss, "@utility header-beam");
+
+    expect(beam).toContain("animation: beam-spin 5s linear infinite");
+    expect(beam).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*&::after\s*\{\s*animation: none/,
+    );
+  });
+
   it("o ponto verde pulsa e para com movimento reduzido", () => {
     const dot = block(motionCss, "@utility live-dot");
 

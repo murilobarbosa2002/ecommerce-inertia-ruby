@@ -1,7 +1,10 @@
 import { ArrowLeft } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useBarAction } from "@/components/admin/panel-layout/BarActionContext";
 import GradientBackdrop from "@/components/motion/GradientBackdrop";
+import LightRibbons from "@/components/motion/LightRibbons";
 import Link from "@/components/shared/link/Link";
 
 import { type PageHeaderProps } from "./PageHeader.types";
@@ -22,10 +25,43 @@ export default function PageHeader({
   const { t } = useTranslation();
   const slots = pageHeader({ variant });
   const isForm = variant === "form";
+  const isHero = variant === "hero";
+  const rootRef = useRef<HTMLElement>(null);
+  const actionRef = useRef(action);
+  const bar = useBarAction();
+
+  useEffect(() => {
+    actionRef.current = action;
+  });
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!bar || !root || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        bar.setBarAction({
+          node: actionRef.current,
+          visible: !entry.isIntersecting && actionRef.current !== undefined,
+        });
+      },
+      { rootMargin: "-60px 0px 0px 0px" },
+    );
+    observer.observe(root);
+
+    return () => {
+      observer.disconnect();
+      bar.setBarAction({ node: null, visible: false });
+    };
+  }, [bar]);
 
   return (
-    <header className={slots.root()} data-page-header={variant}>
-      <GradientBackdrop />
+    <header ref={rootRef} className={slots.root()} data-page-header={variant}>
+      <div className={isHero ? "" : "opacity-40"}>
+        <GradientBackdrop />
+      </div>
+      <LightRibbons />
+      <div aria-hidden="true" className="grain-overlay" />
 
       <div className={slots.top()}>
         {isForm && backHref ? (
