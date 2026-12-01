@@ -93,6 +93,10 @@ describe("Topbar (medidas e versão)", () => {
     expect(screen.getByText(`v${shown}`)).toHaveAccessibleName(
       `Versão ${shown}`,
     );
+    expect(
+      screen.getByText(`v${shown}`).querySelector(".live-dot"),
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText(`v${shown}`)).toHaveClass("gap-[7px]");
     expect(__APP_VERSION__).toMatch(/^\d+\.\d+\.\d+(-[a-z.0-9]+)?$/);
   });
 });

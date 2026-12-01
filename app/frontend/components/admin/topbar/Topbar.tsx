@@ -21,12 +21,12 @@ export default function Topbar({
       </div>
       <div className="flex items-center gap-2">
         <span
-          className="hidden h-6 items-center rounded-full border border-line-strong px-2.5 font-mono text-[11.5px] leading-[normal] font-medium text-fg-muted sm:inline-flex"
+          className="hidden h-6 items-center gap-[7px] rounded-full border border-line-strong px-2.5 font-mono text-[11.5px] leading-[normal] font-medium text-fg-muted sm:inline-flex"
           aria-label={t("shared.panelLayout.version", {
             version: appVersion,
           })}
         >
-          v{appVersion}
+          <i className="live-dot" aria-hidden="true" />v{appVersion}
         </span>
         {children}
       </div>
