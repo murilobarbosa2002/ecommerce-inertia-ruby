@@ -2,7 +2,7 @@ import { UserRound } from "lucide-react";
 import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import Reveal from "@/components/motion/Reveal";
 import Link from "@/components/shared/link/Link";
@@ -22,7 +22,7 @@ export default function ProfileShow({ two_factor_enabled }: ProfileShowProps) {
   const { t } = useTranslation();
 
   return (
-    <PanelLayout title={t("admin.profile.title")}>
+    <>
       <Head title={t("admin.profile.title")} />
 
       <PageHeader
@@ -67,6 +67,8 @@ export default function ProfileShow({ two_factor_enabled }: ProfileShowProps) {
           </TabsContent>
         </Tabs>
       </Reveal>
-    </PanelLayout>
+    </>
   );
 }
+
+ProfileShow.layout = withPanelLayout("admin.profile.title");

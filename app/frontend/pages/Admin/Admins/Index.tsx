@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import Pagination from "@/components/admin/pagination/Pagination";
 import PageHeader from "@/components/admin/page-header/PageHeader";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import { button } from "@/components/shared/button/Button.variants";
 import DataTable from "@/components/shared/data-table/DataTable";
 import DataTableSearchInput from "@/components/shared/data-table/data-table-search-input/DataTableSearchInput";
@@ -24,7 +24,7 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
   const columns = getAdminColumns(t);
 
   return (
-    <PanelLayout title={t("admin.admins.index.title")}>
+    <>
       <Head title={t("admin.admins.index.title")} />
 
       <PageHeader
@@ -85,6 +85,8 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
           changePage(admins.page + 1);
         }}
       />
-    </PanelLayout>
+    </>
   );
 }
+
+AdminsIndex.layout = withPanelLayout("admin.admins.index.title");

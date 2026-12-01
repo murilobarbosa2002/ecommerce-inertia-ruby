@@ -36,10 +36,9 @@ function useFlashToast(message: string | undefined) {
   };
 }
 
-// O PanelLayout remonta a cada troca de página (cada página renderiza o
-// próprio layout), então todo estado daqui volta ao inicial ao navegar — o
-// aviso de 2FA dispensado reaparece na página seguinte sem nenhum reset
-// explícito.
+// O PanelLayout é persistente (Page.layout do Inertia) e fica montado entre as
+// páginas, então o estado daqui (menu recolhido, aviso de 2FA dispensado)
+// sobrevive à navegação.
 export default function usePanelLayout(title: string) {
   const { t } = useTranslation();
   const {

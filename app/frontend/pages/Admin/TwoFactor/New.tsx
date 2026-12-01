@@ -3,7 +3,7 @@ import { Info, KeyRound, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "@/components/admin/page-header/PageHeader";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
 import Card from "@/components/shared/card/Card";
 
@@ -17,7 +17,7 @@ export default function TwoFactorNew({
   const { t } = useTranslation();
 
   return (
-    <PanelLayout title={t("admin.twoFactor.new.title")}>
+    <>
       <Head title={t("admin.twoFactor.new.title")} />
 
       <PageHeader
@@ -59,6 +59,8 @@ export default function TwoFactorNew({
           </Reveal>
         </div>
       </Card>
-    </PanelLayout>
+    </>
   );
 }
+
+TwoFactorNew.layout = withPanelLayout("admin.twoFactor.new.title");

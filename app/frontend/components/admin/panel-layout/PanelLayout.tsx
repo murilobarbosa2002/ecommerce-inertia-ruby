@@ -1,4 +1,5 @@
 import { Head } from "@inertiajs/react";
+import { type ParseKeys } from "i18next";
 import { PanelLeft } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,13 +21,14 @@ import usePanelLayout from "./usePanelLayout";
 const MAIN_CONTENT_ID = "main-content";
 
 export default function PanelLayout({
-  title,
+  titleKey,
   children,
 }: {
-  title: string;
+  titleKey: ParseKeys;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
+  const title = t(titleKey);
   const { mainRef, sidebar, navigation, brand, account, toasts } =
     usePanelLayout(title);
 

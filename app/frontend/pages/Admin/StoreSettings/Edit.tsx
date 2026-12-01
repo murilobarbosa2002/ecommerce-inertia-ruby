@@ -2,7 +2,7 @@ import { Store } from "lucide-react";
 import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import Reveal from "@/components/motion/Reveal";
 import Card from "@/components/shared/card/Card";
@@ -17,7 +17,7 @@ export default function StoreSettingsEdit({
   const { t } = useTranslation();
 
   return (
-    <PanelLayout title={t("admin.storeSettings.edit.title")}>
+    <>
       <Head title={t("admin.storeSettings.edit.title")} />
 
       <PageHeader
@@ -37,6 +37,8 @@ export default function StoreSettingsEdit({
           <StoreSettingsEditForm name={name} logo_url={logo_url} />
         </Card>
       </Reveal>
-    </PanelLayout>
+    </>
   );
 }
+
+StoreSettingsEdit.layout = withPanelLayout("admin.storeSettings.edit.title");

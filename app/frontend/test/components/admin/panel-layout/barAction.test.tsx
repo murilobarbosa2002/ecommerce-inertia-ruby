@@ -66,7 +66,7 @@ describe("ação principal condensada na barra superior", () => {
 
   const renderPage = (action?: React.ReactNode) =>
     render(
-      <PanelLayout title="Admins">
+      <PanelLayout titleKey="admin.admins.index.title">
         <PageHeader title="Admins" action={action} />
       </PanelLayout>,
     );

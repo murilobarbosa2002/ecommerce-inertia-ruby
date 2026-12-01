@@ -6,7 +6,7 @@ import ActivityFeed from "@/components/admin/activity-feed/ActivityFeed";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import QuickActions from "@/components/admin/quick-actions/QuickActions";
 import StatCard from "@/components/admin/stat-card/StatCard";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
 import StaggerGroup from "@/components/motion/StaggerGroup";
 import StaggerItem from "@/components/motion/StaggerItem";
@@ -26,7 +26,7 @@ export default function DashboardShow({
   } = usePage<SharedProps>();
 
   return (
-    <PanelLayout title={t("admin.dashboard.show.title")}>
+    <>
       <Head title={t("admin.dashboard.show.title")} />
 
       <PageHeader
@@ -81,6 +81,8 @@ export default function DashboardShow({
           />
         </div>
       </Reveal>
-    </PanelLayout>
+    </>
   );
 }
+
+DashboardShow.layout = withPanelLayout("admin.dashboard.show.title");

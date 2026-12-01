@@ -2,7 +2,7 @@ import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "@/components/admin/page-header/PageHeader";
-import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
+import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
 import Card from "@/components/shared/card/Card";
 import Link from "@/components/shared/link/Link";
@@ -16,7 +16,7 @@ export default function AdminsEdit({ admin, roles }: AdminsEditProps) {
   const { t } = useTranslation();
 
   return (
-    <PanelLayout title={t("admin.admins.edit.title")}>
+    <>
       <Head title={t("admin.admins.edit.title")} />
 
       <PageHeader
@@ -39,6 +39,8 @@ export default function AdminsEdit({ admin, roles }: AdminsEditProps) {
           {t("admin.admins.edit.backToList")}
         </Link>
       </p>
-    </PanelLayout>
+    </>
   );
 }
+
+AdminsEdit.layout = withPanelLayout("admin.admins.edit.title");
