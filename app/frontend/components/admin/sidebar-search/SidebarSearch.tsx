@@ -18,7 +18,7 @@ export default function SidebarSearch({
       aria-disabled="true"
       data-sidebar-search=""
       aria-label={`${t("shared.panelLayout.sidebar.search")} (${soon})`}
-      className={`flex h-8 items-center gap-2 rounded-control border border-line-strong bg-canvas/55 text-[13.5px] whitespace-nowrap text-fg-subtle disabled:cursor-not-allowed ${collapsed ? "w-full justify-center px-0" : "w-full px-2.5"}`}
+      className={`flex h-8 items-center gap-2 rounded-control border border-field bg-canvas/55 text-[13.5px] whitespace-nowrap text-fg-subtle disabled:cursor-not-allowed ${collapsed ? "w-full justify-center px-0" : "w-full px-2.5"}`}
     >
       <Search className="size-[15px] shrink-0" aria-hidden="true" />
       {!collapsed && (
