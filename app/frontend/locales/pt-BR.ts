@@ -16,6 +16,7 @@ export const ptBR = {
       signOut: "Sair",
       profile: "Perfil",
       breadcrumbs: "Você está em",
+      version: "Versão {{version}}",
       sections: {
         general: "Geral",
         administration: "Administração",

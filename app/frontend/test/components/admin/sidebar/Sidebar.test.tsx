@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Home } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
@@ -55,6 +55,28 @@ describe("SidebarBrand", () => {
       <SidebarBrand name="Loja" subtitle="Produção" logoUrl={null} collapsed />,
     );
     expect(screen.queryByText("Produção")).toBeNull();
+  });
+
+  it("volta pra inicial da loja quando a imagem do logo não carrega", () => {
+    const { container } = render(
+      <SidebarBrand name="Loja Aurora" logoUrl="/quebrado.png" />,
+    );
+
+    fireEvent.error(screen.getByRole("presentation"));
+
+    expect(container.querySelector("img")).not.toBeInTheDocument();
+    expect(screen.getByText("L")).toBeInTheDocument();
+  });
+
+  it("tenta de novo quando o logo muda depois de uma falha", () => {
+    const { container, rerender } = render(
+      <SidebarBrand name="Loja Aurora" logoUrl="/quebrado.png" />,
+    );
+    fireEvent.error(screen.getByRole("presentation"));
+
+    rerender(<SidebarBrand name="Loja Aurora" logoUrl="/novo.png" />);
+
+    expect(container.querySelector("img")).toHaveAttribute("src", "/novo.png");
   });
 
   it("usa o logo quando há um, como imagem decorativa", () => {

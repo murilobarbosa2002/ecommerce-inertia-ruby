@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import Breadcrumbs from "@/components/admin/breadcrumbs/Breadcrumbs";
+import { formatVersion } from "@/lib/formatVersion";
 import Topbar from "@/components/admin/topbar/Topbar";
 import UserMenu from "@/components/admin/user-menu/UserMenu";
 
@@ -33,14 +34,22 @@ describe("Breadcrumbs", () => {
     expect(container.querySelector("svg")).not.toBeInTheDocument();
   });
 
-  it("separadores são decorativos", () => {
+  it("separadores são barras decorativas, uma entre cada item", () => {
     const { container } = render(<Breadcrumbs items={["A", "B", "C"]} />);
 
-    const separators = container.querySelectorAll("svg");
+    const separators = container.querySelectorAll("[aria-hidden='true']");
     expect(separators).toHaveLength(2);
     separators.forEach((separator) => {
-      expect(separator).toHaveAttribute("aria-hidden", "true");
+      expect(separator).toHaveTextContent("/");
     });
+    expect(container.querySelector("svg")).not.toBeInTheDocument();
+  });
+
+  it("a página atual fica em destaque e os itens anteriores em tom suave", () => {
+    render(<Breadcrumbs items={["Administração", "Admins"]} />);
+
+    expect(screen.getByText("Admins")).toHaveClass("font-medium", "text-fg");
+    expect(screen.getByText("Administração")).toHaveClass("text-fg-subtle");
   });
 });
 
@@ -63,6 +72,28 @@ describe("Topbar", () => {
     expect(
       within(header).getByRole("button", { name: "Ação" }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("Topbar (medidas e versão)", () => {
+  it("tem 48px de altura e fundo de vidro leve", () => {
+    render(<Topbar breadcrumbs={["Perfil"]} />);
+
+    expect(screen.getByRole("banner")).toHaveClass(
+      "h-12",
+      "bg-canvas/80",
+      "backdrop-blur-[10px]",
+    );
+  });
+
+  it("mostra a versão da aplicação, vinda do package.json", () => {
+    render(<Topbar breadcrumbs={["Perfil"]} />);
+
+    const shown = formatVersion(__APP_VERSION__);
+    expect(screen.getByText(`v${shown}`)).toHaveAccessibleName(
+      `Versão ${shown}`,
+    );
+    expect(__APP_VERSION__).toMatch(/^\d+\.\d+\.\d+(-[a-z.0-9]+)?$/);
   });
 });
 

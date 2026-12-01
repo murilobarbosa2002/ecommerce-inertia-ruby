@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { type SidebarBrandProps } from "./SidebarBrand.types";
 import { sidebarBrand } from "./SidebarBrand.variants";
 
@@ -9,12 +11,21 @@ export default function SidebarBrand({
   bordered = false,
 }: SidebarBrandProps) {
   const slots = sidebarBrand({ collapsed, bordered });
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const showLogo = logoUrl !== null && failedUrl !== logoUrl;
 
   return (
     <div className={slots.root()}>
       <span className={slots.mark()}>
-        {logoUrl ? (
-          <img src={logoUrl} alt="" className="size-full object-cover" />
+        {showLogo ? (
+          <img
+            src={logoUrl}
+            alt=""
+            className="size-full object-cover"
+            onError={() => {
+              setFailedUrl(logoUrl);
+            }}
+          />
         ) : (
           <span aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
         )}

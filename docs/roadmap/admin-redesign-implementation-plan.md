@@ -68,10 +68,13 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-09 | Concluído (#138) |
 | PR-10 | Concluído (#139) |
 | PR-11 | Concluído (#140) |
-| PR-12 | Em revisão |
+| PR-12 | Concluído (#141) |
+| PR-13A | Em revisão |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
+
+Versão: cada PR deste plano que for mergeado sobe o `version` do `package.json` em um menor, em pré-lançamento (PR-13A = `0.10.0-preview`, PR-13B = `0.11.0-preview`, e assim por diante; `docs/adr/0052`). O `-preview` só sai quando a reformulação inteira estiver concluída.
 
 Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (mais de um dia e meio, ou mexe em backend).
 
@@ -111,7 +114,8 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 | PR | Branch | Escopo | Testes | Tam. |
 | --- | --- | --- | --- | --- |
 | PR-12 | `feat/sidebar-redesign` | Marca, busca com `⌘K` (inerte até a paleta existir), contadores reais, pílula deslizante, menu do usuário em popover; navegação continua como dado. | Testes de navegação existentes, permissões, recolhida e expandida. | M |
-| PR-13 | `feat/topbar-and-page-header` | Barra superior (breadcrumb, ação condensada ao rolar) e `PageHeader` nas três variantes, com tile, eyebrow, faixa de métricas, abas, aurora, grão e fitas. API compatível com as páginas atuais. | Variantes, condensação, `PageHeader` sem métricas (dado ausente). | G |
+| PR-13A | `feat/topbar-and-page-header` | Barra superior de 48px com vidro leve, breadcrumb com `/`, versão da aplicação (`docs/adr/0052`) e fallback da marca quando o logo não carrega. | Medidas, separador, versão, fallback de imagem. | M |
+| PR-13B | `feat/page-header` | `PageHeader` nas três variantes, com tile, eyebrow, faixa de métricas, abas, aurora, grão e fitas; ação principal condensada na barra superior ao rolar. API compatível com as páginas atuais. | Variantes, condensação, `PageHeader` sem métricas (dado ausente). | G |
 | PR-14 | `feat/panel-layout-glass-shell` | `PanelLayout` com a camada de fundo (por ora o fallback em CSS), vidro e espaçamentos do `DESIGN.md`. | `spec/system/admin_responsive_layout_spec.rb` continua verde a 320px. | M |
 
 ### Fase 4: fundo e interação global
@@ -197,6 +201,6 @@ Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-featu
 
 ## 8. Ordem sugerida
 
-Caminho crítico: PR-00 → PR-01 → PR-01B → PR-02 → PR-03A e PR-03B → PR-04 → PR-05 → PR-06A e PR-06B → PR-07 → PR-08 e PR-09 → PR-10 → PR-11 → PR-12 → PR-13 → PR-14 → telas (PR-19 a PR-26) → PR-27.
+Caminho crítico: PR-00 → PR-01 → PR-01B → PR-02 → PR-03A e PR-03B → PR-04 → PR-05 → PR-06A e PR-06B → PR-07 → PR-08 e PR-09 → PR-10 → PR-11 → PR-12 → PR-13A → PR-13B → PR-14 → telas (PR-19 a PR-26) → PR-27.
 
 O fundo 3D (PR-15) e o cursor (PR-16) podem entrar em qualquer ponto depois do PR-05, mas só aparecem para o usuário depois do PR-14. A paleta de comandos (PR-18) e os atalhos (PR-17) entram por último entre os itens de interação, porque dependem das decisões da seção 6.
