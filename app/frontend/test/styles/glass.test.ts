@@ -17,6 +17,15 @@ import tokensCss from "@/styles/tokens.css?raw";
 // de 50% a 62% com o fundo, que só os suaviza.
 const WORST_CASE_BACKDROP = { dark: "#6b63b8", light: "#9c98b8" } as const;
 
+// Pior caso medido na cena real (prism.frag.glsl): o pixel mais claro no escuro
+// e o mais escuro no claro, em 56 instantes entre 10s e 400s, com a mistura de
+// 50% (escuro) e 62% (claro) do token --scene-intensity. Mais favoráveis que os
+// valores provisórios acima, que seguem valendo como margem. Se o shader ou a
+// intensidade mudarem, medir de novo (readPixels num canvas com
+// preserveDrawingBuffer, rodando o programa por instantes e guardando o pixel de
+// maior ou menor luminância).
+const MEASURED_SCENE_BACKDROP = { dark: "#77758c", light: "#d1d1d7" } as const;
+
 function glassOpacity(selector: string): number {
   const block = new RegExp(
     `(?:^|\\n)${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`,
@@ -55,6 +64,21 @@ describe.each([
       "%s passa de 4,5:1 sobre o pior caso do fundo",
       (token) => {
         expect(contrastRatio(tokens[token], composite)).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      },
+    );
+
+    it.each(["fg", "fg-muted", "fg-subtle"])(
+      "%s passa de 4,5:1 sobre o pior caso medido na cena real",
+      (token) => {
+        const measured = compositeOver(
+          tokens.surface,
+          glassOpacity(selector),
+          MEASURED_SCENE_BACKDROP[theme],
+        );
+
+        expect(contrastRatio(tokens[token], measured)).toBeGreaterThanOrEqual(
           4.5,
         );
       },

@@ -44,8 +44,10 @@ if (typeof window.ResizeObserver === "undefined") {
       },
     },
   );
-  HTMLCanvasElement.prototype.getContext = (() =>
-    context) as unknown as HTMLCanvasElement["getContext"];
+  HTMLCanvasElement.prototype.getContext = ((type: string) =>
+    type === "2d"
+      ? context
+      : null) as unknown as HTMLCanvasElement["getContext"];
 }
 
 if (typeof Element.prototype.hasPointerCapture !== "function") {
