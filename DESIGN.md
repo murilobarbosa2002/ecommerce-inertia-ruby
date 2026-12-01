@@ -257,7 +257,7 @@ Escala base de 4px. Medidas fixas:
 ### Estrutura do painel
 
 - **Sidebar:** seletor de loja (nome), busca com `⌘K`, grupos com rótulo mono, itens com contador, usuário no rodapé (abre menu com Perfil, Configurar 2FA, Sair). Item ativo = pílula que **desliza** entre itens, com barra de acento à esquerda. Recolhível para só ícones, com a escolha persistida.
-- **Barra superior:** botão de recolher, breadcrumb (no celular só a página atual), tema e, quando o cabeçalho de página rola para fora, a **ação principal** da tela.
+- **Barra superior:** botão de recolher, breadcrumb com `/` como separador (no celular só a página atual), selo de versão da aplicação com o ponto verde pulsando (`v0.10 preview`, do `package.json`, `docs/adr/0052`), tema e, quando o cabeçalho de página rola para fora, a **ação principal** da tela.
 - **Conteúdo:** `PageHeader` e, abaixo, o corpo da tela. Nenhuma tela repete o título na barra superior.
 - **Responsivo:** de 320px a telas largas, sem rolagem horizontal. Abaixo de 900px a sidebar vira navegação móvel, as grades colapsam para uma coluna e a tabela vira cartões (`docs/adr/0037`).
 

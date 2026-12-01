@@ -4,7 +4,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vitest/config";
 import RubyPlugin from "vite-plugin-ruby";
 
+import { version } from "./package.json";
+
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [tailwindcss(), RubyPlugin(), inertia(), react()],
   test: {
     environment: "jsdom",

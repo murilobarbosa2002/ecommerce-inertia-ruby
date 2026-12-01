@@ -226,3 +226,41 @@
     box-shadow: 0 0 14px 2px var(--accent);
   }
 }
+
+/* Ponto verde que pulsa (selo de versão da barra superior): um círculo de
+   6px na cor de sucesso e um anel que se expande e some. Com movimento
+   reduzido, o anel não anima e o ponto fica parado. */
+@keyframes live-dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@utility live-dot {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success-text);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--success-text);
+    animation: live-dot-ping 1.8s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}

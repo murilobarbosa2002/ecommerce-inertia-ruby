@@ -15,6 +15,15 @@ function block(css: string, marker: string): string {
 }
 
 describe("estilos de carregamento", () => {
+  it("o ponto verde pulsa e para com movimento reduzido", () => {
+    const dot = block(motionCss, "@utility live-dot");
+
+    expect(dot).toContain("animation: live-dot-ping 1.8s ease-out infinite");
+    expect(dot).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*&::after\s*\{\s*display: none/,
+    );
+  });
+
   it("o spinner gira mais devagar com movimento reduzido, sem parar", () => {
     const spinner = block(motionCss, "@utility spinner-ring");
 

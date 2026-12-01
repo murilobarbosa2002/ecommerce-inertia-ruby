@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { type BreadcrumbsProps } from "./Breadcrumbs.types";
@@ -8,7 +7,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <nav aria-label={t("shared.panelLayout.breadcrumbs")} className="min-w-0">
-      <ol className="flex items-center gap-1.5 text-sm">
+      <ol className="flex items-center gap-1.5 text-[13.5px]">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
 
@@ -22,17 +21,19 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
               }
             >
               {index > 0 && (
-                <ChevronRight
-                  className="hidden size-4 shrink-0 text-fg-subtle sm:block"
+                <span
+                  className="hidden shrink-0 text-fg-subtle sm:block"
                   aria-hidden="true"
-                />
+                >
+                  /
+                </span>
               )}
               <span
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isCurrent
-                    ? "truncate font-semibold text-fg"
-                    : "truncate text-fg-muted"
+                    ? "truncate font-medium text-fg"
+                    : "truncate text-fg-subtle"
                 }
               >
                 {item}
