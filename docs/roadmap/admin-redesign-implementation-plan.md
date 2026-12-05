@@ -74,7 +74,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-13C | Concluído (#144) |
 | PR-14A | Concluído (#145) |
 | PR-14B | Concluído (#146) |
-| PR-15 | Em revisão |
+| PR-15 | Concluído (#147) |
+| PR-21A | Em revisão |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
@@ -142,7 +143,8 @@ Cada tela entra completa (cabeçalho, listas, formulários, estados vazios e de 
 | --- | --- | --- | --- | --- |
 | PR-19 | `feat/admin-auth-screens` | `AuthLayout` e as páginas de login, verificação em duas etapas, esqueci minha senha e nova senha, mantendo hooks, schemas, limites de tentativa e mensagens genéricas. | System specs de acesso existentes atualizados; botão de mostrar senha. | M |
 | PR-20 | `feat/admin-error-pages` | Backend (`rescue_from` por tipo, `request_id` como código do erro, CSRF expirado) e as páginas 404, 403, 500 e sessão expirada do painel. | System spec que provoca cada erro; foco no título; nenhum detalhe técnico em produção. | G |
-| PR-21 | `feat/dashboard-redesign` | Cabeçalho hero, cartões de métrica e atividade recente com os dados que existem, diálogo de atalhos no visual novo. | Specs do dashboard; permissão por atalho. | M |
+| PR-21A | `feat/dashboard-hero-header` | Cabeçalho hero do dashboard adiantado do PR-21, só com o que tem dado real: saudação pelo nome e pela hora, data no eyebrow, subtítulo com os logins com falha da última semana (só com `view_audit_log`) e botão "Novo admin" (só com `manage_admins`). Seletor de período, exportar, disponibilidade, "sistema saudável" e "atualizado há" ficam de fora (`admin-redesign-pending-features.md`). | Saudação por faixa de horário, subtítulo nas três situações, permissão do botão e da contagem. | P |
+| PR-21 | `feat/dashboard-redesign` | Cartões de métrica e atividade recente com os dados que existem, diálogo de atalhos no visual novo. | Specs do dashboard; permissão por atalho. | M |
 | PR-22A | `feat/admins-list-redesign` | Lista de admins com busca, filtros, abas e drawer de detalhe. | Filtros no servidor, vazio, 320px. | G |
 | PR-22B | `feat/admins-forms-redesign` | Novo admin e editar admin, redefinir 2FA e excluir no visual novo. | Validação, guardas (própria conta, último `owner`), motivo obrigatório. | M |
 | PR-23 | `feat/roles-redesign` | Papéis em mestre-detalhe e tela de novo papel; `owner` imutável. | Permissões agrupadas, `owner` somente leitura. | M |

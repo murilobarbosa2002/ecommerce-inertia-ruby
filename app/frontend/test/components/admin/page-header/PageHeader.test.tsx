@@ -137,6 +137,24 @@ describe("PageHeader", () => {
       );
     });
 
+    it("o meta aparece como texto simples em mono, sem selo, depois de um ponto", () => {
+      const { container } = render(
+        <PageHeader
+          title="Painel"
+          eyebrow={{ section: "Geral", meta: "segunda-feira, 30 de novembro" }}
+        />,
+      );
+
+      const meta = container.querySelector("[data-page-header-meta]");
+      expect(meta).toHaveTextContent("segunda-feira, 30 de novembro");
+      expect(meta).not.toHaveClass("bg-accent-soft", "rounded-full");
+      expect(
+        container
+          .querySelector("[data-page-header-eyebrow]")
+          ?.querySelector("[aria-hidden='true']"),
+      ).toBeInTheDocument();
+    });
+
     it("só com a seção, não desenha o separador", () => {
       const { container } = render(
         <PageHeader title="Painel" eyebrow={{ section: "Geral" }} />,

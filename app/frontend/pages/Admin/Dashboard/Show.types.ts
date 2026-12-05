@@ -12,5 +12,8 @@ export interface DashboardShowProps {
   // view_audit_log — distingue "sem permissão" de "tem permissão, mas nada
   // pra mostrar".
   activity: ActivityData | null;
+  // Logins com falha dos últimos 7 dias; null sem a permissão view_audit_log
+  // (a contagem vem da auditoria), 0 quando tem a permissão e não houve falha.
+  failed_logins: number | null;
   quick_action_keys: string[];
 }

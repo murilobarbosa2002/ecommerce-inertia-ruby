@@ -5,10 +5,13 @@ module AdminPanel
     # obrigatório e o caminho pra resolver.
     skip_before_action :require_two_factor!
 
+    FAILED_LOGINS_WINDOW = 7.days
+
     def show
       render inertia: "Admin/Dashboard/Show", props: {
         stats: stats_json,
         activity: activity_json,
+        failed_logins: failed_logins_json,
         quick_action_keys: Current.admin.quick_action_keys
       }
     end
@@ -21,6 +24,15 @@ module AdminPanel
         admins_without_two_factor: Admin.where(otp_required_for_login: false).count,
         locked_admins: Admin.currently_locked.count
       }
+    end
+
+    # Logins com falha dos últimos 7 dias, pro subtítulo do cabeçalho. nil
+    # (não 0) sem view_audit_log: o número vem da auditoria, então quem não
+    # pode ver o log também não vê a contagem, e 0 seria "nenhuma falha".
+    def failed_logins_json
+      return unless Current.admin.role.permission?("view_audit_log")
+
+      AuditEvent.login_failed.where(created_at: FAILED_LOGINS_WINDOW.ago..).count
     end
 
     # nil (não um objeto vazio) quando o admin não tem view_audit_log —
