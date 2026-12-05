@@ -75,7 +75,10 @@ RSpec.describe "Cursor personalizado do painel", type: :system, fine_pointer: tr
 
     move_mouse_to(500, 350)
 
-    arrived = wait_until do
+    # O anel anda uma fração do caminho por quadro (uns 30 quadros até chegar) e
+    # numa máquina sem GPU (o CI) a cena WebGL deixa a página em poucos quadros
+    # por segundo: o prazo é em segundos, não em quadros.
+    arrived = wait_until(timeout: 30) do
       center = page.evaluate_script("(() => { const r = document.querySelector('[data-cursor-ring]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
       (center[0] - 500).abs < 1 && (center[1] - 350).abs < 1
     end
