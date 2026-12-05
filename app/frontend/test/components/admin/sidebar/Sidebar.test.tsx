@@ -7,6 +7,7 @@ import Sidebar from "@/components/admin/sidebar/Sidebar";
 import SidebarBrand from "@/components/admin/sidebar-brand/SidebarBrand";
 import SidebarItem from "@/components/admin/sidebar-item/SidebarItem";
 import SidebarNav from "@/components/admin/sidebar-nav/SidebarNav";
+import { CommandPaletteContext } from "@/components/admin/command-palette/CommandPaletteContext";
 import SidebarSearch from "@/components/admin/sidebar-search/SidebarSearch";
 import { type NavSection } from "@/lib/navigation/navigation.types";
 
@@ -444,37 +445,56 @@ describe("SidebarNav — contadores e pílula", () => {
   });
 });
 
-describe("SidebarSearch (inerte até a paleta de comandos existir)", () => {
-  it("é um botão desabilitado com o atalho ⌘K e a dica de que vem em breve", () => {
-    render(<SidebarSearch />);
+describe("SidebarSearch", () => {
+  function renderSearch(collapsed = false) {
+    const setOpen = vi.fn<(open: boolean) => void>();
+    render(
+      <CommandPaletteContext.Provider value={{ open: false, setOpen }}>
+        <SidebarSearch collapsed={collapsed} />
+      </CommandPaletteContext.Provider>,
+    );
 
-    const button = screen.getByRole("button", { name: /Buscar/ });
-    expect(button).toBeDisabled();
-    expect(button).toHaveAttribute("aria-disabled", "true");
-    expect(button).toHaveAccessibleName("Buscar (Disponível em breve)");
+    return setOpen;
+  }
+
+  it("é um botão ativo com o atalho ⌘K que anuncia um diálogo", () => {
+    renderSearch();
+
+    const button = screen.getByRole("button", { name: "Buscar" });
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute("aria-haspopup", "dialog");
     expect(screen.getByText("⌘K")).toBeInTheDocument();
   });
 
   it("usa a borda de campo (--field), mais clara que a divisória, para o controle se destacar", () => {
-    render(<SidebarSearch />);
+    renderSearch();
 
-    const button = screen.getByRole("button", { name: /Buscar/ });
+    const button = screen.getByRole("button", { name: "Buscar" });
     expect(button).toHaveClass("border-field");
     expect(button).not.toHaveClass("border-line-strong");
   });
 
-  it("recolhida, mostra só o ícone, mantendo o nome acessível", () => {
-    render(<SidebarSearch collapsed />);
+  it("recolhida, mostra só o ícone, mantendo o nome acessível com o atalho", () => {
+    renderSearch(true);
 
     expect(screen.queryByText("⌘K")).toBeNull();
-    expect(screen.getByRole("button", { name: /Buscar/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Buscar (⌘K)" })).toBeEnabled();
   });
 
-  it("não faz nada ao ser clicado", async () => {
+  it("ao ser clicado, abre a paleta de comandos", async () => {
+    const user = userEvent.setup();
+    const setOpen = renderSearch();
+
+    await user.click(screen.getByRole("button", { name: "Buscar" }));
+
+    expect(setOpen).toHaveBeenCalledWith(true);
+  });
+
+  it("sem a paleta montada (fora do painel), clicar não quebra", async () => {
     const user = userEvent.setup();
     render(<SidebarSearch />);
 
-    await user.click(screen.getByRole("button", { name: /Buscar/ }));
+    await user.click(screen.getByRole("button", { name: "Buscar" }));
 
     expect(screen.queryByRole("dialog")).toBeNull();
   });
@@ -510,7 +530,7 @@ describe("Sidebar — usuário no rodapé", () => {
     expect(screen.queryByText("owner")).toBeNull();
   });
 
-  it("tem a busca inerte entre a marca e a navegação", () => {
+  it("tem a busca entre a marca e a navegação", () => {
     const { container } = render(<Sidebar {...props} collapsed={false} />);
 
     expect(container.querySelector("[data-sidebar-search]")).not.toBeNull();

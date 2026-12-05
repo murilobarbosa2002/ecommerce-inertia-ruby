@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.20.0-preview](docs/changelog/v0.20.0-preview.md) | 2026-12-05 | #155 | paleta de comandos: ⌘K abre um diálogo com páginas e ações filtradas pela permissão da conta. |
 | [0.19.0-preview](docs/changelog/v0.19.0-preview.md) | 2026-12-05 | #154 | atalhos de teclado: as teclas da conta funcionam em todo o painel, com dica da sequência e selo da tecla nos botões. |
 | [0.18.0-preview](docs/changelog/v0.18.0-preview.md) | 2026-12-05 | #153 | atalhos por conta: páginas do card "Atalhos" e teclas escolhidas por cada conta, com interruptor geral. |
 | [0.17.0-preview](docs/changelog/v0.17.0-preview.md) | 2026-12-05 | #152 | cursor personalizado: cursor de ponto e anel no painel admin, com os estados do desenho e todos os fallbacks. |

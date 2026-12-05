@@ -7,6 +7,18 @@ export const ptBR = {
       back: "Voltar",
       requires: "Requer {{permission}}",
     },
+    commandPalette: {
+      label: "Paleta de comandos",
+      placeholder: "Digite um comando ou busque…",
+      empty: "Nenhum resultado",
+      results_one: "{{count}} resultado",
+      results_other: "{{count}} resultados",
+      toggleTheme: "Alternar tema",
+      groups: {
+        go: "Ir para",
+        actions: "Ações",
+      },
+    },
     themeToggle: {
       switchToLight: "Ativar tema claro",
       switchToDark: "Ativar tema escuro",
@@ -40,7 +52,6 @@ export const ptBR = {
         expand: "Expandir menu",
         search: "Buscar",
         searchShortcut: "⌘K",
-        searchSoon: "Disponível em breve",
         environment: {
           production: "Produção",
           development: "Desenvolvimento",
@@ -473,6 +484,10 @@ export const ptBR = {
         minimal: "Mínimo: só ícone e título",
       },
       demo: {
+        commandPalette: {
+          open: "Abrir a paleta de comandos",
+          note: "Abre também por ⌘K ou Ctrl K em qualquer tela do painel e pelo botão de busca da barra lateral. Lista só as páginas e ações que a permissão da conta abre, filtra sem diferenciar acento e se usa só com o teclado (setas, Início, Fim, Enter e Esc).",
+        },
         shortcuts: {
           button: "Novo admin",
           note: "As teclas vêm da conta (G leva a uma página, N cria algo) e a dica aparece por 1,6s depois do prefixo. Nunca dispara dentro de um campo de texto, com um diálogo aberto ou com os atalhos desligados.",
@@ -833,6 +848,11 @@ export const ptBR = {
         magnetic: {
           title: "Botão magnético",
           description: "O conteúdo é puxado levemente na direção do ponteiro.",
+        },
+        commandPalette: {
+          title: "Paleta de comandos",
+          description:
+            "Diálogo com busca (⌘K) para ir a uma página ou executar uma ação, filtrado pela permissão da conta.",
         },
         keyboardShortcuts: {
           title: "Atalhos de teclado",

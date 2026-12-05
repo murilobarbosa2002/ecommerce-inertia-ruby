@@ -63,3 +63,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0053](0053-persistent-panel-layout.md) | PanelLayout como layout persistente do Inertia | Aceito |
 | [0054](0054-versioned-releases-and-git-tags.md) | Releases versionadas com tag no Git e release no GitHub | Aceito |
 | [0055](0055-per-account-keyboard-shortcuts.md) | Atalhos de teclado personalizados e guardados por conta | Aceito |
+| [0056](0056-own-command-palette-on-radix-dialog.md) | Paleta de comandos própria sobre o Radix Dialog, sem biblioteca nova | Aceito |

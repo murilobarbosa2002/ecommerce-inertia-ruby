@@ -86,3 +86,10 @@ if (typeof window.matchMedia !== "function") {
     dispatchEvent: () => false,
   });
 }
+
+// jsdom não implementa scrollIntoView (a paleta de comandos rola o item ativo
+// para a vista) — stub que não faz nada.
+if (typeof Element.prototype.scrollIntoView !== "function") {
+  // eslint-disable-next-line @typescript-eslint/no-empty-function -- stub
+  Element.prototype.scrollIntoView = () => {};
+}
