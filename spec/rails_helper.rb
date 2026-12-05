@@ -87,13 +87,22 @@ RSpec.configure do |config|
   # `fine_pointer: true` no exemplo faz o Chromium se declarar com mouse
   # (`pointer: fine`, `hover: hover`): o headless se declara sem dispositivo
   # apontador (`pointer: none`), e o que depende de ponteiro fino (o cursor
-  # personalizado do painel) não ligaria.
+  # personalizado do painel) não ligaria. As flags do Chromium só valem na hora
+  # em que o navegador sobe, e os exemplos reaproveitam o navegador da primeira
+  # sessão: por isso esses exemplos usam uma sessão do Capybara própria
+  # (`:fine_pointer`, com o seu navegador), e não dependem da ordem em que a
+  # suíte roda (docs/bugs/testing-and-tooling.md).
   config.before(:each, type: :system) do |example|
     options = { process_timeout: 30 }
     if example.metadata[:fine_pointer]
       options[:browser_options] = { "blink-settings" => "primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2" }
+      Capybara.session_name = :fine_pointer
     end
     driven_by :cuprite, options: options
+  end
+
+  config.after(:each, type: :system) do
+    Capybara.session_name = :default
   end
 end
 

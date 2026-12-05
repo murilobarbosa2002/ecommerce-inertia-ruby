@@ -77,7 +77,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-15 | Concluído (#147) |
 | PR-16 | Concluído (#152) |
 | PR-17A | Concluído (#153) |
-| PR-17B | Em revisão |
+| PR-17B | Concluído (#154) |
+| PR-18A | Em revisão |
 | PR-21A | Concluído (#149) |
 | PR-02 | Concluído (#128) |
 
@@ -137,7 +138,8 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 | PR-16 | `feat/custom-cursor` | Cursor de ponto e anel, só com ponteiro fino, desligado em `forced-colors`, cursor nativo sobre campo de texto. | Estados (normal, clicável, pressionado, texto), movimento reduzido. | P |
 | PR-17A | `feat/shortcut-preferences` | Atalhos por conta (`docs/adr/0055`): colunas `shortcut_bindings` e `keyboard_shortcuts_enabled`, endpoint do card, catálogo com qualquer página fixável, diálogo para escolher as páginas e a tecla de cada uma (prefixo fixo `G`/`N` e uma tecla), interruptor geral (WCAG 2.1.4) e o card no visual do protótipo. | Validação e unicidade no modelo, descarte da tecla da página removida, diálogo, conflito, system spec. | G |
 | PR-17B | `feat/keyboard-shortcuts` | Motor do teclado: registro das sequências da conta, expiração de 1,6s, dica na tela só com o que a conta pode usar, selos `N A` nos botões, nunca em campo de texto, entrada na galeria. | Não dispara em campo, expiração, permissão, desativado; system spec. | M |
-| PR-18 | `feat/command-palette` | Paleta `⌘K` com busca filtrada por permissão. **Bloqueado por decisão** (seção 6). | Combobox acessível, navegação por teclado, resultado sem vazar registro sem permissão. | G |
+| PR-18A | `feat/command-palette` | Paleta `⌘K` própria sobre o Radix Dialog (`docs/adr/0056`): páginas e ações do catálogo filtradas pela permissão, troca de tema, busca sem acento, combobox acessível, botão de busca da barra lateral e atalho `⌘K`/`Ctrl K`. | Combobox acessível, navegação por teclado, permissão, foco devolvido, system spec. | G |
+| PR-18B | `feat/command-palette-records` | Busca de admins e papéis na paleta, com endpoint no servidor e a permissão de cada tipo de registro verificada no backend. | Resultado sem vazar registro sem permissão, limite e formato da busca. | G |
 
 ### Fase 5: telas
 
@@ -191,7 +193,7 @@ Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-featu
 
 | Decisão | Bloqueia | Observação |
 | --- | --- | --- |
-| Biblioteca da paleta de comandos (o Radix não tem primitivo equivalente) | PR-18 | Exige exceção documentada em ADR, como a de `docs/adr/0035`. |
+| ~~Biblioteca da paleta de comandos (o Radix não tem primitivo equivalente)~~ | PR-18 | Decidido: paleta própria sobre o Radix Dialog, sem biblioteca nova (`docs/adr/0056`). |
 | Marca da loja na tela de login (dado público de `StoreSetting`) | PR-19 | Avaliar expor nome e logo antes de autenticar. |
 | Fundo 3D nas telas de acesso (primeira carga, página pública) | PR-19 e PR-15 | Pode começar com fundo estático nessas telas. |
 | ~~Onde guardar a preferência de desativar atalhos (navegador ou conta)~~ | PR-17 | Decidido: por conta, com as teclas e as páginas do card (`docs/adr/0055`). |

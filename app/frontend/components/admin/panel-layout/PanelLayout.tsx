@@ -4,6 +4,7 @@ import { PanelLeft } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import CommandPaletteProvider from "@/components/admin/command-palette/CommandPaletteProvider";
 import KeyboardShortcuts from "@/components/admin/keyboard-shortcuts/KeyboardShortcuts";
 import MobileNav from "@/components/admin/mobile-nav/MobileNav";
 import SceneBackground from "@/components/admin/scene-background/SceneBackground";
@@ -43,115 +44,117 @@ export default function PanelLayout({
 
   return (
     <ToastProvider>
-      <SceneBackground />
-      <CustomCursor />
-      <KeyboardShortcuts />
-      <div className="relative z-10 min-h-screen text-fg lg:flex">
-        <Head title={title} />
-        <SkipLink targetId={MAIN_CONTENT_ID} />
+      <CommandPaletteProvider>
+        <SceneBackground />
+        <CustomCursor />
+        <KeyboardShortcuts />
+        <div className="relative z-10 min-h-screen text-fg lg:flex">
+          <Head title={title} />
+          <SkipLink targetId={MAIN_CONTENT_ID} />
 
-        <Sidebar
-          sections={navigation.sections}
-          activeItemKey={navigation.activeItemKey}
-          counts={navigation.counts}
-          account={{
-            name: account.name,
-            email: account.email,
-            roleName: account.roleName,
-            profileHref: admin_profile_path(),
-            onSignOut: account.signOut,
-          }}
-          brandName={brand.name}
-          logoUrl={brand.logoUrl}
-          collapsed={sidebar.collapsed}
-        />
+          <Sidebar
+            sections={navigation.sections}
+            activeItemKey={navigation.activeItemKey}
+            counts={navigation.counts}
+            account={{
+              name: account.name,
+              email: account.email,
+              roleName: account.roleName,
+              profileHref: admin_profile_path(),
+              onSignOut: account.signOut,
+            }}
+            brandName={brand.name}
+            logoUrl={brand.logoUrl}
+            collapsed={sidebar.collapsed}
+          />
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Topbar
-            breadcrumbs={navigation.breadcrumbs}
-            action={barAction}
-            leading={
-              <>
-                <Button
-                  type="button"
-                  intent="ghost"
-                  size="icon"
-                  aria-label={
-                    sidebar.collapsed
-                      ? t("shared.panelLayout.sidebar.expand")
-                      : t("shared.panelLayout.sidebar.collapse")
-                  }
-                  aria-expanded={!sidebar.collapsed}
-                  onClick={sidebar.toggleCollapsed}
-                  className="hidden lg:inline-flex"
-                >
-                  <PanelLeft className="size-[17px]" aria-hidden="true" />
-                </Button>
-                <MobileNav
-                  sections={navigation.sections}
-                  activeItemKey={navigation.activeItemKey}
-                  brandName={brand.name}
-                  logoUrl={brand.logoUrl}
-                />
-              </>
-            }
-          >
-            <ThemeToggle />
-            <div className="lg:hidden">
-              <UserMenu
-                name={account.name}
-                email={account.email}
-                roleName={account.roleName}
-                profileHref={admin_profile_path()}
-                onSignOut={account.signOut}
-              />
-            </div>
-          </Topbar>
-
-          <BarActionContext.Provider value={barActionValue}>
-            <main
-              id={MAIN_CONTENT_ID}
-              ref={mainRef}
-              tabIndex={-1}
-              className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-12 outline-none sm:px-7"
+          <div className="flex min-w-0 flex-1 flex-col">
+            <Topbar
+              breadcrumbs={navigation.breadcrumbs}
+              action={barAction}
+              leading={
+                <>
+                  <Button
+                    type="button"
+                    intent="ghost"
+                    size="icon"
+                    aria-label={
+                      sidebar.collapsed
+                        ? t("shared.panelLayout.sidebar.expand")
+                        : t("shared.panelLayout.sidebar.collapse")
+                    }
+                    aria-expanded={!sidebar.collapsed}
+                    onClick={sidebar.toggleCollapsed}
+                    className="hidden lg:inline-flex"
+                  >
+                    <PanelLeft className="size-[17px]" aria-hidden="true" />
+                  </Button>
+                  <MobileNav
+                    sections={navigation.sections}
+                    activeItemKey={navigation.activeItemKey}
+                    brandName={brand.name}
+                    logoUrl={brand.logoUrl}
+                  />
+                </>
+              }
             >
-              {children}
-            </main>
-          </BarActionContext.Provider>
-        </div>
+              <ThemeToggle />
+              <div className="lg:hidden">
+                <UserMenu
+                  name={account.name}
+                  email={account.email}
+                  roleName={account.roleName}
+                  profileHref={admin_profile_path()}
+                  onSignOut={account.signOut}
+                />
+              </div>
+            </Topbar>
 
-        <Toast
-          tone="notice"
-          open={toasts.notice.message !== null}
-          onOpenChange={toasts.notice.onOpenChange}
-        >
-          {toasts.notice.message}
-        </Toast>
-        <Toast
-          tone="alert"
-          open={toasts.alert.message !== null}
-          onOpenChange={toasts.alert.onOpenChange}
-        >
-          {toasts.alert.message}
-        </Toast>
+            <BarActionContext.Provider value={barActionValue}>
+              <main
+                id={MAIN_CONTENT_ID}
+                ref={mainRef}
+                tabIndex={-1}
+                className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-12 outline-none sm:px-7"
+              >
+                {children}
+              </main>
+            </BarActionContext.Provider>
+          </div>
 
-        <Toast
-          tone="alert"
-          open={toasts.twoFactor.open}
-          onOpenChange={toasts.twoFactor.onOpenChange}
-        >
-          <p className="font-medium">
-            {t("shared.panelLayout.twoFactorRequiredTitle")}
-          </p>
-          <p>{t("shared.panelLayout.twoFactorRequiredDescription")}</p>
-          <Link
-            href={new_admin_two_factor_path()}
-            className="font-medium underline"
+          <Toast
+            tone="notice"
+            open={toasts.notice.message !== null}
+            onOpenChange={toasts.notice.onOpenChange}
           >
-            {t("shared.panelLayout.twoFactorRequiredButton")}
-          </Link>
-        </Toast>
-      </div>
+            {toasts.notice.message}
+          </Toast>
+          <Toast
+            tone="alert"
+            open={toasts.alert.message !== null}
+            onOpenChange={toasts.alert.onOpenChange}
+          >
+            {toasts.alert.message}
+          </Toast>
+
+          <Toast
+            tone="alert"
+            open={toasts.twoFactor.open}
+            onOpenChange={toasts.twoFactor.onOpenChange}
+          >
+            <p className="font-medium">
+              {t("shared.panelLayout.twoFactorRequiredTitle")}
+            </p>
+            <p>{t("shared.panelLayout.twoFactorRequiredDescription")}</p>
+            <Link
+              href={new_admin_two_factor_path()}
+              className="font-medium underline"
+            >
+              {t("shared.panelLayout.twoFactorRequiredButton")}
+            </Link>
+          </Toast>
+        </div>
+      </CommandPaletteProvider>
     </ToastProvider>
   );
 }

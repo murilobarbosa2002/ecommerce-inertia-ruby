@@ -514,3 +514,33 @@ As opções passam pelo próprio `driven_by`: `driven_by :cuprite, options: { pr
 ### Verificação
 
 Com `process_timeout: 0.01` no `driven_by`, o spec falha com "within 0.01 seconds" (a opção chega ao Ferrum); com 30, os 21 system specs passam localmente. O efeito sobre o CI se confirma na execução seguinte do job `test`.
+
+## Specs do cursor falhavam na suíte completa: as flags do Chromium só valem na primeira sessão
+
+- **Data:** 2026-12-05
+- **Severidade:** média
+- **PR:** #155
+
+### O que aconteceu
+
+Seis system specs falharam no `pre-push` (a suíte completa): cinco do cursor personalizado (`[data-cursor-host]` não existia na página) e um da paleta de comandos. Rodando cada arquivo sozinho, todos passavam. O mesmo código tinha passado no CI em três PRs seguidos (#152, #153 e #154).
+
+### Causa raiz
+
+A marcação `fine_pointer: true` (PR do cursor) fazia o `driven_by :cuprite` receber `--blink-settings` de ponteiro fino, mas essas flags só valem na hora em que o Chromium sobe, e todos os exemplos reaproveitam o navegador da primeira sessão do Capybara. Com a ordem aleatória do RSpec, se um spec sem ponteiro fino rodava antes, o navegador subia sem as flags e os specs do cursor herdavam `pointer: none`, então o cursor nunca ligava. Se um spec do cursor rodava primeiro, todos os seguintes herdavam o ponteiro fino e a suíte passava, por isso o CI passou por sorte da semente. O sétimo caso (devolução de foco da paleta) era outra coisa: uma corrida do próprio spec, que lia o foco antes de o Radix refocalizar o elemento, depois que o diálogo sai do DOM.
+
+### Como foi encontrado
+
+O `git push` foi barrado pelo hook `pre-push`; o log da suíte completa mostrou os cinco specs do cursor. Rodar os dois arquivos juntos na ordem definida (`--order defined`, o da paleta primeiro) reproduziu as 5 falhas, e a ordem inversa passava.
+
+### Impacto
+
+Suíte intermitente conforme a semente da ordem aleatória: qualquer PR podia ser barrado sem ter quebrado nada, e o cursor ficava sem cobertura real quando o azar caía. Sem efeito no comportamento do painel.
+
+### Correção
+
+Os exemplos com `fine_pointer: true` usam uma sessão do Capybara própria (`Capybara.session_name = :fine_pointer`, com o seu navegador, em `spec/rails_helper.rb`), restaurada para `:default` depois de cada exemplo; as flags passam a valer sempre no navegador desses exemplos, qualquer que seja a ordem. O spec da paleta passou a esperar o foco com um laço de espera, em vez de ler o foco na hora.
+
+### Verificação
+
+Sem a sessão própria, `rspec admin_command_palette_spec.rb admin_custom_cursor_spec.rb --order defined` dá 5 falhas em 15 exemplos; com ela, 0 falhas nas duas ordens (15 exemplos).
