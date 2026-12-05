@@ -24,6 +24,11 @@ pt-BR:
         change_reason: "Motivo da alteração"
     errors:
       models:
+        admin:
+          attributes:
+            shortcut_bindings:
+              invalid: "tem uma tecla de atalho inválida"
+              duplicate_sequence: "tem duas páginas com a mesma tecla de atalho"
         store_setting:
           attributes:
             logo:
@@ -95,6 +100,7 @@ pt-BR:
     quick_actions:
       update:
         success: "Atalhos do dashboard atualizados"
+        invalid: "Não foi possível salvar os atalhos: confira as teclas escolhidas"
   admin_panel:
     passwords_mailer:
       reset:
