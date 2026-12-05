@@ -473,6 +473,10 @@ export const ptBR = {
         minimal: "Mínimo: só ícone e título",
       },
       demo: {
+        shortcuts: {
+          button: "Novo admin",
+          note: "As teclas vêm da conta (G leva a uma página, N cria algo) e a dica aparece por 1,6s depois do prefixo. Nunca dispara dentro de um campo de texto, com um diálogo aberto ou com os atalhos desligados.",
+        },
         cursor: {
           normal: "Normal",
           clickable: "Sobre clicável",
@@ -829,6 +833,11 @@ export const ptBR = {
         magnetic: {
           title: "Botão magnético",
           description: "O conteúdo é puxado levemente na direção do ponteiro.",
+        },
+        keyboardShortcuts: {
+          title: "Atalhos de teclado",
+          description:
+            "Dica da sequência (G e N) e selo da tecla no botão; as teclas e as páginas são escolhidas por conta.",
         },
         customCursor: {
           title: "Cursor personalizado",

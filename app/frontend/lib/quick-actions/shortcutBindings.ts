@@ -62,3 +62,14 @@ export function conflictingKeys(
 
   return [...owners.values()].filter((keys) => keys.length > 1).flat();
 }
+
+// Páginas fixadas no card: as escolhidas pela conta ou, enquanto ela não
+// escolheu nenhuma, as padrão do catálogo.
+export function pinnedKeys(
+  allowed: QuickAction[],
+  quickActionKeys: string[],
+): string[] {
+  return quickActionKeys.length > 0
+    ? quickActionKeys
+    : allowed.filter((action) => action.defaultPinned).map((a) => a.key);
+}

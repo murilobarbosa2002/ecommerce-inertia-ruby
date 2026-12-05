@@ -36,6 +36,7 @@ export interface SharedProps {
   keyboard_shortcuts?: {
     enabled: boolean;
     bindings: Record<string, string>;
+    pinned_keys: string[];
   } | null;
   // PageProps do @inertiajs/core exige index signature de string — sem
   // isso, "SharedProps does not satisfy the constraint PageProps".

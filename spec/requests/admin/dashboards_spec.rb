@@ -101,12 +101,14 @@ RSpec.describe "Admin::Dashboards", type: :request do
     end
 
     it "expõe as teclas de atalho da conta e o interruptor geral" do
-      admin = create(:admin, keyboard_shortcuts_enabled: false, shortcut_bindings: { "admins" => "g x" })
+      admin = create(:admin, keyboard_shortcuts_enabled: false, shortcut_bindings: { "admins" => "g x" },
+                     quick_action_keys: [ "admins" ])
       sign_in(admin)
 
       expect(inertia_props["keyboard_shortcuts"]).to eq(
         "enabled" => false,
-        "bindings" => { "admins" => "g x" }
+        "bindings" => { "admins" => "g x" },
+        "pinned_keys" => [ "admins" ]
       )
     end
 

@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.19.0-preview](docs/changelog/v0.19.0-preview.md) | 2026-12-05 | #154 | atalhos de teclado: as teclas da conta funcionam em todo o painel, com dica da sequência e selo da tecla nos botões. |
 | [0.18.0-preview](docs/changelog/v0.18.0-preview.md) | 2026-12-05 | #153 | atalhos por conta: páginas do card "Atalhos" e teclas escolhidas por cada conta, com interruptor geral. |
 | [0.17.0-preview](docs/changelog/v0.17.0-preview.md) | 2026-12-05 | #152 | cursor personalizado: cursor de ponto e anel no painel admin, com os estados do desenho e todos os fallbacks. |
 | [0.16.0-preview](docs/changelog/v0.16.0-preview.md) | 2026-12-05 | #148–#150 | Cabeçalho do Painel: saudação, data, logins com falha e botão de novo admin no cabeçalho do dashboard. |

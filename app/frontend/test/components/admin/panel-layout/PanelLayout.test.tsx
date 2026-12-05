@@ -65,6 +65,19 @@ function withPermissions(permissions: string[]): MockPage {
   };
 }
 
+describe("PanelLayout: atalhos de teclado", () => {
+  it("monta a dica dos atalhos (região de status) no painel", () => {
+    usePageMock.mockReturnValue(defaultPage);
+    const { container } = render(
+      <PanelLayout titleKey="admin.dashboard.show.title">
+        <p>conteúdo</p>
+      </PanelLayout>,
+    );
+
+    expect(container.querySelector("[data-shortcut-hint]")).not.toBeNull();
+  });
+});
+
 describe("PanelLayout: cursor personalizado", () => {
   const originalMatchMedia = Object.getOwnPropertyDescriptor(
     window,

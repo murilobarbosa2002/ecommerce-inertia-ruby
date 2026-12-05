@@ -6,9 +6,11 @@ import Pagination from "@/components/admin/pagination/Pagination";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import { button } from "@/components/shared/button/Button.variants";
+import ShortcutKey from "@/components/shared/shortcut-key/ShortcutKey";
 import DataTable from "@/components/shared/data-table/DataTable";
 import DataTableSearchInput from "@/components/shared/data-table/data-table-search-input/DataTableSearchInput";
 import useDataTable from "@/components/shared/data-table/useDataTable";
+import useShortcutSequence from "@/hooks/useShortcutSequence";
 import { new_admin_role_path } from "@/routes";
 
 import { type RolesIndexProps } from "./Index.types";
@@ -18,6 +20,7 @@ import RoleRowActionsMenu from "./components/RoleRowActionsMenu";
 
 export default function RolesIndex({ roles }: RolesIndexProps) {
   const { t } = useTranslation();
+  const newRoleSequence = useShortcutSequence("new_role");
   const { search, sort, isLoading, changeSearch, changeSort, changePage } =
     useDataTable({ only: ["roles"], paramPrefix: "roles" });
 
@@ -46,6 +49,9 @@ export default function RolesIndex({ roles }: RolesIndexProps) {
           >
             <ShieldPlus className="size-4" aria-hidden="true" />
             {t("admin.roles.index.newButtonLabel")}
+            {newRoleSequence ? (
+              <ShortcutKey>{newRoleSequence}</ShortcutKey>
+            ) : null}
           </Link>
         }
       />

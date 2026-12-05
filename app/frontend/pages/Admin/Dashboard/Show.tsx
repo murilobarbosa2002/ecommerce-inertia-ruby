@@ -18,7 +18,9 @@ import Reveal from "@/components/motion/Reveal";
 import StaggerGroup from "@/components/motion/StaggerGroup";
 import StaggerItem from "@/components/motion/StaggerItem";
 import { button } from "@/components/shared/button/Button.variants";
+import ShortcutKey from "@/components/shared/shortcut-key/ShortcutKey";
 import Card from "@/components/shared/card/Card";
+import useShortcutSequence from "@/hooks/useShortcutSequence";
 import { formatLongDate, greetingPeriod } from "@/lib/greeting";
 import { new_admin_admin_path } from "@/routes";
 import { type SharedProps } from "@/types";
@@ -32,6 +34,7 @@ export default function DashboardShow({
   quick_action_keys: quickActionKeys,
 }: DashboardShowProps) {
   const { t } = useTranslation();
+  const newAdminSequence = useShortcutSequence("new_admin");
   const {
     props: {
       current_admin_permissions,
@@ -82,6 +85,9 @@ export default function DashboardShow({
             >
               <Plus className="size-3.5" aria-hidden="true" />
               {t("admin.dashboard.show.newAdminAction")}
+              {newAdminSequence ? (
+                <ShortcutKey>{newAdminSequence}</ShortcutKey>
+              ) : null}
             </Link>
           ) : undefined
         }
