@@ -43,7 +43,9 @@ RSpec.describe "Navegação por teclado no painel", type: :system do
 
     search.send_keys("adm")
 
-    expect(page).to have_current_path(/admins_search=adm/)
+    # A busca espera 300ms parados antes de pedir (debounce) e a requisição do
+    # Inertia leva mais que os 2s padrão numa máquina sem GPU (o CI).
+    expect(page).to have_current_path(/admins_search=adm/, wait: 10)
     expect(page.evaluate_script("document.activeElement === document.querySelector('input[placeholder^=\"Buscar\"]')")).to be(true)
   end
 end
