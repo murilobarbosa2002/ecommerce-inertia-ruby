@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import PanelLayout from "@/components/admin/panel-layout/PanelLayout";
 import {
@@ -64,6 +64,61 @@ function withPermissions(permissions: string[]): MockPage {
     props: { ...defaultPage.props, current_admin_permissions: permissions },
   };
 }
+
+describe("PanelLayout: cursor personalizado", () => {
+  const originalMatchMedia = Object.getOwnPropertyDescriptor(
+    window,
+    "matchMedia",
+  );
+
+  function mockPointer(fine: boolean) {
+    // eslint-disable-next-line @typescript-eslint/no-empty-function -- stub
+    const noop = (): void => {};
+    window.matchMedia = (query: string): MediaQueryList => ({
+      matches: fine && query === "(pointer: fine)",
+      media: query,
+      onchange: null,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- MediaQueryList exige, mesmo deprecated
+      addListener: noop,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- MediaQueryList exige, mesmo deprecated
+      removeListener: noop,
+      addEventListener: noop,
+      removeEventListener: noop,
+      dispatchEvent: () => false,
+    });
+  }
+
+  beforeEach(() => {
+    usePageMock.mockReturnValue(defaultPage);
+  });
+
+  afterEach(() => {
+    if (originalMatchMedia)
+      Object.defineProperty(window, "matchMedia", originalMatchMedia);
+  });
+
+  it("monta o cursor personalizado no painel quando o ponteiro é fino", () => {
+    mockPointer(true);
+    const { container } = render(
+      <PanelLayout titleKey="admin.dashboard.show.title">
+        <p>conteúdo</p>
+      </PanelLayout>,
+    );
+
+    expect(container.querySelector("[data-cursor-host]")).not.toBeNull();
+  });
+
+  it("não monta o cursor personalizado sem ponteiro fino", () => {
+    mockPointer(false);
+    const { container } = render(
+      <PanelLayout titleKey="admin.dashboard.show.title">
+        <p>conteúdo</p>
+      </PanelLayout>,
+    );
+
+    expect(container.querySelector("[data-cursor-host]")).toBeNull();
+  });
+});
 
 describe("PanelLayout", () => {
   beforeEach(() => {
