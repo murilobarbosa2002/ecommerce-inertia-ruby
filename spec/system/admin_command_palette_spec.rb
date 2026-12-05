@@ -132,4 +132,67 @@ RSpec.describe "Paleta de comandos do painel", type: :system do
 
     expect(page).to have_css("[role=dialog] [role=combobox]", wait: 5)
   end
+
+  context "busca de registros" do
+    let!(:marina) { create(:admin, first_name: "Marina", last_name: "Souza", email_address: "marina.souza@example.com") }
+    let!(:marinheiro) { create(:role, name: "Marinheiro") }
+
+    def type_in_palette(text)
+      open_palette
+      keyboard.type(text)
+    end
+
+    it "acha admin e papel pelo servidor e mostra em grupos próprios" do
+      type_in_palette("marin")
+
+      expect(page).to have_css("[role=group] [role=option]", text: "Marina Souza", wait: 10)
+      expect(page).to have_css("[role=option]", text: "marina.souza@example.com")
+      expect(page).to have_css("[role=option]", text: "Marinheiro")
+      expect(page).to have_css("[role=group]", text: /admins/i)
+      expect(page).to have_css("[role=group]", text: /papéis/i)
+    end
+
+    it "Enter no admin abre a edição dele" do
+      type_in_palette("marina.souza")
+      expect(page).to have_css("[role=option]", text: "Marina Souza", wait: 10)
+
+      find("[role=option]", text: "Marina Souza").click
+
+      expect(page).to have_current_path(edit_admin_admin_path(marina), wait: 10)
+    end
+
+    it "o papel achado abre a edição dele" do
+      type_in_palette("marinheiro")
+      expect(page).to have_css("[role=option]", text: "Marinheiro", wait: 10)
+
+      find("[role=option]", text: "Marinheiro").click
+
+      expect(page).to have_current_path(edit_admin_role_path(marinheiro), wait: 10)
+    end
+
+    context "só com a permissão de papéis" do
+      let(:permissions) { %w[manage_roles] }
+
+      it "nunca mostra admin, mesmo existindo um que combina" do
+        type_in_palette("marin")
+
+        expect(page).to have_css("[role=option]", text: "Marinheiro", wait: 10)
+        expect(page).to have_no_css("[role=option]", text: "Marina Souza")
+        expect(page).to have_no_text("marina.souza@example.com")
+      end
+    end
+
+    context "sem permissão de admins nem de papéis" do
+      let(:permissions) { [] }
+
+      it "não pede nada ao servidor e não mostra registros" do
+        page.execute_script("window.__searchCalls = 0; const original = window.fetch; window.fetch = (...args) => { if (String(args[0]).includes('/admin/search')) window.__searchCalls += 1; return original(...args); };")
+        type_in_palette("marina")
+        sleep 1
+
+        expect(page).to have_no_css("[role=option]", text: "Marina Souza")
+        expect(page.evaluate_script("window.__searchCalls")).to eq(0)
+      end
+    end
+  end
 end

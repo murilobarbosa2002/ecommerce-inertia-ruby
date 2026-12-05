@@ -84,6 +84,10 @@ Rails.application.routes.draw do
     # própria (editado inline no dashboard).
     resource :quick_actions, only: %i[update]
 
+    # Busca de registros da paleta de comandos (docs/adr/0056) — JSON, só show;
+    # a permissão é por tipo de registro, dentro de CommandPalette::Search.
+    resource :search, only: :show
+
     # Configuração da loja (nome, logo) — singular, singleton de verdade
     # (StoreSetting.instance), gated por require_permission
     # :manage_store_settings. Sem :new/:index/:destroy — só existe uma
