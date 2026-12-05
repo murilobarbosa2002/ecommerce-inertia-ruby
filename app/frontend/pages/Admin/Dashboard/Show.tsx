@@ -33,7 +33,11 @@ export default function DashboardShow({
 }: DashboardShowProps) {
   const { t } = useTranslation();
   const {
-    props: { current_admin_permissions, current_admin: currentAdmin },
+    props: {
+      current_admin_permissions,
+      current_admin: currentAdmin,
+      keyboard_shortcuts: keyboardShortcuts,
+    },
   } = usePage<SharedProps>();
   const now = new Date();
   const canCreateAdmin = current_admin_permissions.includes("manage_admins");
@@ -123,6 +127,7 @@ export default function DashboardShow({
           <QuickActions
             className="order-1 lg:order-0"
             permissions={current_admin_permissions}
+            shortcuts={keyboardShortcuts ?? { enabled: true, bindings: {} }}
             quickActionKeys={quickActionKeys}
           />
         </div>

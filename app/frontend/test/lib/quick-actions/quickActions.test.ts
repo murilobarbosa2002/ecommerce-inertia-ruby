@@ -11,6 +11,8 @@ const actions: QuickAction[] = [
     icon: Home,
     href: () => "/admin/admins/new",
     permission: "manage_admins",
+    kind: "new",
+    defaultKey: "a",
   },
   {
     key: "new_role",
@@ -18,6 +20,8 @@ const actions: QuickAction[] = [
     icon: Home,
     href: () => "/admin/roles/new",
     permission: "manage_roles",
+    kind: "new",
+    defaultKey: "p",
   },
 ];
 

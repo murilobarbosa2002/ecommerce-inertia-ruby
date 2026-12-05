@@ -62,3 +62,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0052](0052-app-version-from-package-json.md) | Versão da aplicação lida do package.json e exibida na barra superior | Aceito; a regra do índice de changelog foi substituída pelo 0054 |
 | [0053](0053-persistent-panel-layout.md) | PanelLayout como layout persistente do Inertia | Aceito |
 | [0054](0054-versioned-releases-and-git-tags.md) | Releases versionadas com tag no Git e release no GitHub | Aceito |
+| [0055](0055-per-account-keyboard-shortcuts.md) | Atalhos de teclado personalizados e guardados por conta | Aceito |

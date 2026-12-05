@@ -212,7 +212,11 @@ describe("Admin/Dashboard/Show", () => {
 
     expect(routerPatchMock).toHaveBeenCalledWith(
       "/admin/quick_actions",
-      { quick_action_keys: ["new_admin", "new_role"] },
+      {
+        quick_action_keys: ["new_admin", "new_role"],
+        shortcut_bindings: { new_admin: "n a", new_role: "n p" },
+        keyboard_shortcuts_enabled: true,
+      },
       expect.objectContaining({
         onFinish: expect.any(Function) as () => void,
       }),

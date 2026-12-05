@@ -391,6 +391,7 @@ Pegadinha medida: no Chromium moderno (Chrome 156), declarar `scrollbar-width` o
 - **Foco visível sempre**: anel de acento de 2px com deslocamento de 2px; ordem de foco segue a leitura; "Pular para o conteúdo" é o primeiro item.
 - **Atalhos em sequência** (nunca em campo de texto, nunca com modificador): `G` depois de uma letra **vai para** uma tela (`D` painel, `A` admins, `P` papéis, `C` configurações, `U` auditoria); `N` depois de uma letra **cria** (`A` admin, `P` papel). Uma dica no canto mostra as opções durante 1,6s. `⌘K`/`Ctrl K` abre a paleta.
 - **WCAG 2.1.4:** atalhos de uma tecla de caractere exigem um jeito de desativar ou remapear; implementar essa opção antes de liberar os atalhos.
+- **Atalhos por conta (`docs/adr/0055`):** cada conta escolhe as páginas do card "Atalhos" e a tecla de cada uma (prefixo fixo `G` para páginas e `N` para criações, mais uma letra ou dígito), e liga ou desliga os atalhos no diálogo "Configurar atalhos". Tirar a página do card tira a tecla. As teclas padrão são `G D`, `G A`, `G P`, `G C`, `G U`, `N A` e `N P`. O card segue o protótipo: cabeçalho em linha própria (padding 12/16, borda embaixo, título em peso 500), linhas de 8px de padding com raio 8, texto `fg-muted`, ícone de 16px e a tecla em mono de 11px, `fg-subtle`, sem borda, no canto direito.
 
 ## 13. Telas de acesso do painel
 

@@ -75,7 +75,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-14A | Concluído (#145) |
 | PR-14B | Concluído (#146) |
 | PR-15 | Concluído (#147) |
-| PR-16 | Em revisão |
+| PR-16 | Concluído (#152) |
+| PR-17A | Em revisão |
 | PR-21A | Concluído (#149) |
 | PR-02 | Concluído (#128) |
 
@@ -133,7 +134,8 @@ Tamanho: **P** (até meio dia de trabalho), **M** (até um dia e meio), **G** (m
 | --- | --- | --- | --- | --- |
 | PR-15 | `feat/scene-background` | `SceneBackground` em WebGL2 com o shader em arquivo próprio, intensidade por token, fallbacks (sem WebGL2, movimento reduzido, **perda de contexto**), pausa com a aba oculta, orçamento de desempenho. | Fallback no jsdom, perda e restauração de contexto com `WEBGL_lose_context`, medição em GPU real. | G |
 | PR-16 | `feat/custom-cursor` | Cursor de ponto e anel, só com ponteiro fino, desligado em `forced-colors`, cursor nativo sobre campo de texto. | Estados (normal, clicável, pressionado, texto), movimento reduzido. | P |
-| PR-17 | `feat/keyboard-shortcuts` | Registro de atalhos em sequência (`G` navega, `N` cria), dica na tela, **opção de desativar** (WCAG 2.1.4). | Não dispara em campo, expiração da sequência, desativação persistida. | M |
+| PR-17A | `feat/shortcut-preferences` | Atalhos por conta (`docs/adr/0055`): colunas `shortcut_bindings` e `keyboard_shortcuts_enabled`, endpoint do card, catálogo com qualquer página fixável, diálogo para escolher as páginas e a tecla de cada uma (prefixo fixo `G`/`N` e uma tecla), interruptor geral (WCAG 2.1.4) e o card no visual do protótipo. | Validação e unicidade no modelo, descarte da tecla da página removida, diálogo, conflito, system spec. | G |
+| PR-17B | `feat/keyboard-shortcuts` | Motor do teclado: registro das sequências da conta, expiração de 1,6s, dica na tela só com o que a conta pode usar, selos `N A` nos botões, nunca em campo de texto, entrada na galeria. | Não dispara em campo, expiração, permissão, desativado; system spec. | M |
 | PR-18 | `feat/command-palette` | Paleta `⌘K` com busca filtrada por permissão. **Bloqueado por decisão** (seção 6). | Combobox acessível, navegação por teclado, resultado sem vazar registro sem permissão. | G |
 
 ### Fase 5: telas
@@ -191,8 +193,8 @@ Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-featu
 | Biblioteca da paleta de comandos (o Radix não tem primitivo equivalente) | PR-18 | Exige exceção documentada em ADR, como a de `docs/adr/0035`. |
 | Marca da loja na tela de login (dado público de `StoreSetting`) | PR-19 | Avaliar expor nome e logo antes de autenticar. |
 | Fundo 3D nas telas de acesso (primeira carga, página pública) | PR-19 e PR-15 | Pode começar com fundo estático nessas telas. |
-| Onde guardar a preferência de desativar atalhos (navegador ou conta) | PR-17 | Conta exige coluna e endpoint; navegador é mais simples. |
-| Fixar qualquer tela como atalho do dashboard | PR-21 | Hoje o catálogo só tem ações de criação. |
+| ~~Onde guardar a preferência de desativar atalhos (navegador ou conta)~~ | PR-17 | Decidido: por conta, com as teclas e as páginas do card (`docs/adr/0055`). |
+| ~~Fixar qualquer tela como atalho do dashboard~~ | PR-17A | Decidido: qualquer página do catálogo pode ser fixada, cada uma com a sua tecla (`docs/adr/0055`). |
 | Drawer de detalhe no desktop altera o contrato da `DataTable` | PR-10 | Decidido: toda `DataTable` abre o drawer lateral no desktop, como no protótipo; ADR 0051 substitui a parte do 0037 sobre o desktop. |
 
 ## 7. Riscos e mitigação

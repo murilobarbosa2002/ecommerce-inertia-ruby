@@ -1,6 +1,50 @@
 require "rails_helper"
 
 RSpec.describe Admin, type: :model do
+  describe "atalhos de teclado (docs/adr/0055)" do
+    it "começam ligados e sem nenhuma tecla personalizada" do
+      admin = build(:admin)
+
+      expect(admin.keyboard_shortcuts_enabled).to be(true)
+      expect(admin.shortcut_bindings).to eq({})
+    end
+
+    it "aceita sequências g/n mais uma letra ou dígito, e página sem tecla" do
+      admin = build(:admin, shortcut_bindings: { "admins" => "g a", "new_admin" => "n 1", "roles" => "" })
+
+      expect(admin).to be_valid
+    end
+
+    it "recusa duas páginas com a mesma sequência, mas aceita várias sem tecla" do
+      duplicated = build(:admin, shortcut_bindings: { "admins" => "g a", "roles" => "g a" })
+      many_blank = build(:admin, shortcut_bindings: { "admins" => "", "roles" => "" })
+
+      expect(duplicated).not_to be_valid
+      expect(duplicated.errors[:shortcut_bindings]).to include("tem duas páginas com a mesma tecla de atalho")
+      expect(many_blank).to be_valid
+    end
+
+    it "recusa sequência fora do formato" do
+      [ "a", "x a", "g ab", "g !", "G A", "g  a", "ga", nil, 7 ].each do |sequence|
+        admin = build(:admin, shortcut_bindings: { "admins" => sequence })
+
+        expect(admin).not_to be_valid, "aceitou #{sequence.inspect}"
+        expect(admin.errors[:shortcut_bindings]).to include("tem uma tecla de atalho inválida")
+      end
+    end
+
+    it "recusa nome de página fora do formato e mais de 30 páginas" do
+      expect(build(:admin, shortcut_bindings: { "Admins" => "g a" })).not_to be_valid
+      expect(build(:admin, shortcut_bindings: { "" => "g a" })).not_to be_valid
+      too_many = (1..31).to_h { |index| [ "page_#{index}", "" ] }
+      expect(build(:admin, shortcut_bindings: too_many)).not_to be_valid
+    end
+
+    it "recusa interruptor geral nulo" do
+      expect(build(:admin, keyboard_shortcuts_enabled: nil)).not_to be_valid
+    end
+  end
+
   describe "validações" do
     it { is_expected.to validate_presence_of(:email_address) }
 

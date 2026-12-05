@@ -128,6 +128,13 @@ export const ptBR = {
           newAdmin: "Novo admin",
           newRole: "Novo papel",
           storeSettings: "Configurações da loja",
+          profile: "Meu perfil",
+          keyboardEnabled: "Atalhos de teclado",
+          keyboardEnabledHint:
+            "G mais uma tecla leva à página; N mais uma tecla cria algo. Cada página fixada tem a sua tecla, e tirar a página tira a tecla.",
+          keyFor: "Tecla do atalho de {{name}}",
+          keyConflict:
+            "Duas páginas estão com a mesma tecla. Troque uma delas.",
           emptyTitle: "Nenhum atalho disponível",
           emptyDescription:
             "Configure quais atalhos você quer ver aqui, ou peça a permissão de alguma ação.",

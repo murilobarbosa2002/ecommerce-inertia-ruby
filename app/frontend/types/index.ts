@@ -29,6 +29,14 @@ export interface SharedProps {
   // Contadores do menu lateral, só dos itens que o admin pode abrir (o
   // backend omite a chave de quem não tem a permissão). Opcional como `store`.
   nav_counts?: Partial<Record<"admins" | "roles", number>>;
+  // Teclas de atalho da conta (docs/adr/0055): `bindings` é página => sequência
+  // ("g a"), vazia quando a pessoa tirou a tecla; página que nunca foi
+  // configurada não aparece e usa a tecla padrão do catálogo. Opcional como
+  // `store`; null nas páginas pré-autenticação.
+  keyboard_shortcuts?: {
+    enabled: boolean;
+    bindings: Record<string, string>;
+  } | null;
   // PageProps do @inertiajs/core exige index signature de string — sem
   // isso, "SharedProps does not satisfy the constraint PageProps".
   [key: string]: unknown;

@@ -23,7 +23,10 @@ module AdminPanel
         # usuário, marca da sidebar) — nil nas páginas pré-autenticação.
         current_admin: current_admin_json,
         store: store_json,
-        nav_counts: nav_counts_json
+        nav_counts: nav_counts_json,
+        # Teclas de atalho da conta (docs/adr/0055), lidas por toda tela do
+        # painel; nil nas páginas pré-autenticação.
+        keyboard_shortcuts: keyboard_shortcuts_json
       }
     end
 
@@ -32,6 +35,13 @@ module AdminPanel
     end
 
     private
+
+    def keyboard_shortcuts_json
+      admin = Current.admin
+      return unless admin
+
+      { enabled: admin.keyboard_shortcuts_enabled, bindings: admin.shortcut_bindings }
+    end
 
     def current_admin_json
       admin = Current.admin

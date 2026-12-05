@@ -6,6 +6,13 @@ class Admin < ApplicationRecord
   # da normalização abaixo.
   PHONE_FORMAT = /\A\d{2}9\d{8}\z/
 
+  # Atalho de teclado em sequência (docs/adr/0055): prefixo fixo e uma tecla
+  # escolhida. "g" leva a uma página e "n" cria algo; a tecla é uma letra ou
+  # um dígito. Nunca uma tecla sozinha (conflita com leitor de tela).
+  SHORTCUT_SEQUENCE_FORMAT = /\A[gn] [a-z0-9]\z/
+  SHORTCUT_TARGET_FORMAT = /\A[a-z][a-z0-9_]{0,59}\z/
+  MAX_SHORTCUT_BINDINGS = 30
+
   has_secure_password
   belongs_to :role
   has_many :admin_sessions, dependent: :destroy
@@ -41,4 +48,29 @@ class Admin < ApplicationRecord
   validates :last_name, presence: true, length: { maximum: 100 }
   # allow_blank: celular é opcional (nem todo admin precisa informar um).
   validates :phone, format: { with: PHONE_FORMAT }, allow_blank: true
+  validates :keyboard_shortcuts_enabled, inclusion: { in: [ true, false ] }
+  validate :shortcut_bindings_are_valid
+
+  private
+
+  # Mapa página => sequência ("" quando a pessoa tirou a tecla da página). O
+  # catálogo de páginas vive só no frontend (config/quickActions.ts), então o
+  # backend garante o formato e que duas páginas não dividem a mesma sequência;
+  # página desconhecida é inofensiva, nunca casa com nada e é ignorada.
+  def shortcut_bindings_are_valid
+    bindings = shortcut_bindings
+    unless bindings.is_a?(Hash) && bindings.size <= MAX_SHORTCUT_BINDINGS &&
+           bindings.all? { |target, sequence| valid_shortcut_binding?(target, sequence) }
+      errors.add(:shortcut_bindings, :invalid)
+      return
+    end
+
+    sequences = bindings.values.compact_blank
+    errors.add(:shortcut_bindings, :duplicate_sequence) if sequences.uniq.size != sequences.size
+  end
+
+  def valid_shortcut_binding?(target, sequence)
+    target.is_a?(String) && target.match?(SHORTCUT_TARGET_FORMAT) &&
+      sequence.is_a?(String) && (sequence.empty? || sequence.match?(SHORTCUT_SEQUENCE_FORMAT))
+  end
 end

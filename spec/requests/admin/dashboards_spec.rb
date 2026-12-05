@@ -100,6 +100,16 @@ RSpec.describe "Admin::Dashboards", type: :request do
       expect(inertia_props.dig("store", "logo_url")).to match(%r{/rails/active_storage/blobs/})
     end
 
+    it "expõe as teclas de atalho da conta e o interruptor geral" do
+      admin = create(:admin, keyboard_shortcuts_enabled: false, shortcut_bindings: { "admins" => "g x" })
+      sign_in(admin)
+
+      expect(inertia_props["keyboard_shortcuts"]).to eq(
+        "enabled" => false,
+        "bindings" => { "admins" => "g x" }
+      )
+    end
+
     it "não cria o registro da loja só por renderizar a página (GET não escreve no banco)" do
       StoreSetting.delete_all
       sign_in(create(:admin))
