@@ -1,5 +1,12 @@
-import { Head, usePage } from "@inertiajs/react";
-import { LayoutDashboard, Lock, ShieldOff, Users } from "lucide-react";
+import { Head, Link, usePage } from "@inertiajs/react";
+import {
+  CalendarDays,
+  LayoutDashboard,
+  Lock,
+  Plus,
+  ShieldOff,
+  Users,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import ActivityFeed from "@/components/admin/activity-feed/ActivityFeed";
@@ -10,7 +17,10 @@ import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
 import StaggerGroup from "@/components/motion/StaggerGroup";
 import StaggerItem from "@/components/motion/StaggerItem";
+import { button } from "@/components/shared/button/Button.variants";
 import Card from "@/components/shared/card/Card";
+import { formatLongDate, greetingPeriod } from "@/lib/greeting";
+import { new_admin_admin_path } from "@/routes";
 import { type SharedProps } from "@/types";
 
 import { type DashboardShowProps } from "./Show.types";
@@ -18,12 +28,23 @@ import { type DashboardShowProps } from "./Show.types";
 export default function DashboardShow({
   stats,
   activity,
+  failed_logins: failedLogins,
   quick_action_keys: quickActionKeys,
 }: DashboardShowProps) {
   const { t } = useTranslation();
   const {
-    props: { current_admin_permissions },
+    props: { current_admin_permissions, current_admin: currentAdmin },
   } = usePage<SharedProps>();
+  const now = new Date();
+  const canCreateAdmin = current_admin_permissions.includes("manage_admins");
+  const description =
+    failedLogins === null
+      ? t("admin.dashboard.show.description")
+      : failedLogins === 0
+        ? t("admin.dashboard.show.descriptionAllClear")
+        : t("admin.dashboard.show.descriptionFailedLogins", {
+            count: failedLogins,
+          });
 
   return (
     <>
@@ -32,9 +53,34 @@ export default function DashboardShow({
       <PageHeader
         variant="hero"
         icon={LayoutDashboard}
-        eyebrow={{ section: t("shared.panelLayout.sections.general") }}
-        title={t("admin.dashboard.show.title")}
-        description={t("admin.dashboard.show.description")}
+        eyebrow={{
+          section: t("shared.panelLayout.sections.general"),
+          meta: (
+            <>
+              <CalendarDays className="size-3" aria-hidden="true" />
+              <time dateTime={now.toISOString()}>{formatLongDate(now)}</time>
+            </>
+          ),
+        }}
+        title={
+          currentAdmin
+            ? t(`admin.dashboard.show.greeting.${greetingPeriod(now)}`, {
+                name: currentAdmin.first_name,
+              })
+            : t("admin.dashboard.show.title")
+        }
+        description={description}
+        action={
+          canCreateAdmin ? (
+            <Link
+              href={new_admin_admin_path()}
+              className={button({ intent: "primary", size: "sm" })}
+            >
+              <Plus className="size-3.5" aria-hidden="true" />
+              {t("admin.dashboard.show.newAdminAction")}
+            </Link>
+          ) : undefined
+        }
       />
 
       <StaggerGroup

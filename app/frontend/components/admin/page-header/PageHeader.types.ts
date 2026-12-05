@@ -18,7 +18,9 @@ export interface PageHeaderProps {
   // Tile de ícone à esquerda; a variante form usa o botão voltar no lugar.
   icon?: LucideIcon;
   // Seção e, opcionalmente, o contexto (permissão exigida, data) em mono.
-  eyebrow?: { section: string; context?: ReactNode };
+  // `context` é o selo de acento (ex. permissão exigida); `meta` é o texto
+  // simples em mono, sem selo (ex. a data do dashboard).
+  eyebrow?: { section: string; context?: ReactNode; meta?: ReactNode };
   // Ações do canto (ex. botão "Novo admin"); opcional.
   action?: ReactNode;
   // Faixa de métricas da própria tela; só com dado real.

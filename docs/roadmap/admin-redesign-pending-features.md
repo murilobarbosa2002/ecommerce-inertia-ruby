@@ -38,7 +38,7 @@ Legenda da coluna **Hoje**:
 | Coluna "2FA" e selo "Bloqueada" na lista de admins | Lista de admins | Dado existe | `otp_required_for_login` e `locked_at` já estão na tabela `admins`; expor nas props da lista. |
 | Contadores no menu lateral (admins, papéis) | Sidebar | Dado existe | Props compartilhadas respeitando permissão (nunca revelar contagem de algo que a pessoa não pode ver). |
 | Contagem de admins por papel | Tela de papéis | Dado existe | Contagem agregada na listagem de papéis. |
-| Saudação "Bom dia, {nome}" | Cabeçalho do dashboard | Manter, pendente | O nome existe (`first_name`); a saudação por horário exige definir o fuso e as chaves de I18n (manhã, tarde, noite). |
+| Saudação "Bom dia, {nome}" | Cabeçalho do dashboard | Existe | Implementada: usa `first_name` e a hora do navegador (o servidor não tem fuso configurado), com as chaves de I18n manhã, tarde e noite. A data por extenso do eyebrow segue a mesma regra. |
 
 ## 2. Ações que não existem
 

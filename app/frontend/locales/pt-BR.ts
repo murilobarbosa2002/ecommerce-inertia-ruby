@@ -100,6 +100,17 @@ export const ptBR = {
       show: {
         title: "Painel",
         description: "Visão geral da operação e atalhos mais usados.",
+        greeting: {
+          morning: "Bom dia, {{name}}",
+          afternoon: "Boa tarde, {{name}}",
+          evening: "Boa noite, {{name}}",
+        },
+        descriptionAllClear: "Visão operacional da loja. Tudo sob controle.",
+        descriptionFailedLogins_one:
+          "Visão operacional da loja. {{count}} login com falha nos últimos 7 dias para revisar.",
+        descriptionFailedLogins_other:
+          "Visão operacional da loja. {{count}} logins com falha nos últimos 7 dias para revisar.",
+        newAdminAction: "Novo admin",
         stats: {
           totalAdmins: "Total de admins",
           adminsWithoutTwoFactor: "Sem 2FA ativo",

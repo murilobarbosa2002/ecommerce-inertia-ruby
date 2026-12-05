@@ -99,6 +99,20 @@ export default function PageHeader({
                   </span>
                 </>
               ) : null}
+              {eyebrow.meta ? (
+                <>
+                  <i
+                    aria-hidden="true"
+                    className="size-[3px] rounded-full bg-fg-subtle"
+                  />
+                  <span
+                    data-page-header-meta=""
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    {eyebrow.meta}
+                  </span>
+                </>
+              ) : null}
             </div>
           ) : null}
           <div className="flex flex-wrap items-center gap-3">

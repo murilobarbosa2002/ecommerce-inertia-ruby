@@ -27,6 +27,43 @@ RSpec.describe "Admin::Dashboards", type: :request do
     end
   end
 
+  # Logins com falha dos últimos 7 dias: alimentam o subtítulo do cabeçalho do
+  # painel e só existem pra quem pode ver a auditoria.
+  describe "failed_logins" do
+    def inertia_props
+      get root_path, headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+      JSON.parse(response.body).fetch("props")
+    end
+
+    def admin_with_audit_permission
+      role = create(:role)
+      role.permissions << (Permission.find_by(key: "view_audit_log") || create(:permission, key: "view_audit_log"))
+      create(:admin, role: role)
+    end
+
+    it "conta só os logins com falha da última semana" do
+      create_list(:audit_event, 2, event_type: :login_failed, created_at: 2.days.ago)
+      create(:audit_event, event_type: :login_failed, created_at: 8.days.ago)
+      create(:audit_event, event_type: :login_succeeded, created_at: 1.day.ago)
+      sign_in(admin_with_audit_permission)
+
+      expect(inertia_props["failed_logins"]).to eq(2)
+    end
+
+    it "devolve 0 (e não nil) quando tem permissão e não houve falha" do
+      sign_in(admin_with_audit_permission)
+
+      expect(inertia_props["failed_logins"]).to eq(0)
+    end
+
+    it "devolve nil sem a permissão view_audit_log, pra não vazar a contagem" do
+      create(:audit_event, event_type: :login_failed, created_at: 1.day.ago)
+      sign_in(create(:admin))
+
+      expect(inertia_props["failed_logins"]).to be_nil
+    end
+  end
+
   # Props compartilhadas que o shell do painel (sidebar, menu do usuário)
   # lê em toda página autenticada — lidas pela resposta JSON do Inertia.
   describe "props compartilhadas do shell" do

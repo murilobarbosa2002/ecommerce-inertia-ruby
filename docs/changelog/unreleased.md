@@ -52,6 +52,7 @@ Entradas acumuladas aqui até a primeira versão (`v0.1.0`) ser fechada, quando 
 - Fundo do painel com a cena do protótipo: massas de cor que flutuam, feixes de luz, grão e vinheta atrás de menu, barra e cartões de vidro, nos dois temas; com movimento reduzido tudo fica parado. O espaçamento das páginas segue o `DESIGN.md` (largura máxima de 1280px).
 - Cabeçalhos das páginas com as fitas de luz coloridas do protótipo (cinco fitas com brilho que se curvam na direção do cursor), a aurora de três cores e a permissão exigida num selo.
 - Barra superior mais baixa (48px) e com vidro leve, breadcrumb com "/" como separador e a versão da aplicação num selo com um ponto verde pulsando (`v0.10 preview`, que sobe a cada etapa da reformulação) ao lado do botão de tema. A marca do menu volta para a inicial da loja quando a imagem do logo não carrega. No celular o menu do usuário continua na barra superior.
+- Cabeçalho do Painel com saudação pelo seu nome e pela hora do dia, a data por extenso, um resumo dos logins com falha da última semana (só para quem pode ver a auditoria) e o botão "Novo admin" (só para quem pode criar admins), também disponível na barra superior ao rolar a página.
 
 ## Corrigido
 

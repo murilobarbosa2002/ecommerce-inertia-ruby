@@ -1,20 +1,29 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import DashboardShow from "@/pages/Admin/Dashboard/Show";
 
-const { routerPatchMock } = vi.hoisted(() => ({ routerPatchMock: vi.fn() }));
+const { routerPatchMock, pageProps } = vi.hoisted(() => ({
+  routerPatchMock: vi.fn(),
+  pageProps: {
+    current_admin_permissions: ["manage_admins", "manage_roles"] as string[],
+    current_admin_two_factor_enabled: true,
+    current_admin: {
+      email_address: "ana@example.com",
+      first_name: "Ana",
+      last_name: "Silva",
+      role_name: "owner",
+    },
+  },
+}));
 
 vi.mock("@inertiajs/react", () => ({
   Head: () => null,
   Link: "a",
   router: { patch: routerPatchMock, delete: vi.fn(), reload: vi.fn() },
   usePage: () => ({
-    props: {
-      current_admin_permissions: ["manage_admins", "manage_roles"],
-      current_admin_two_factor_enabled: true,
-    },
+    props: pageProps,
     component: "Admin/Dashboard/Show",
   }),
 }));
@@ -22,14 +31,104 @@ vi.mock("@inertiajs/react", () => ({
 const baseProps = {
   stats: { total_admins: 3, admins_without_two_factor: 1, locked_admins: 2 },
   activity: null,
+  failed_logins: null,
   quick_action_keys: [],
 };
 
+// Os atalhos e o cabeçalho têm um link "Novo admin" cada: a busca dos atalhos
+// fica dentro do cartão deles pra não confundir os dois.
+function shortcutsCard() {
+  let node = screen.getByRole("heading", { name: "Atalhos" }).parentElement;
+  while (node && !node.querySelector("ul")) node = node.parentElement;
+
+  return within(node ?? document.body);
+}
+
 describe("Admin/Dashboard/Show", () => {
-  it("renderiza o título do painel", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    pageProps.current_admin_permissions = ["manage_admins", "manage_roles"];
+  });
+
+  it("saúda o admin pelo primeiro nome, conforme a hora do navegador", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 9, 0));
+    const { unmount } = render(<DashboardShow {...baseProps} />);
+    expect(
+      screen.getByRole("heading", { name: "Bom dia, Ana" }),
+    ).toBeInTheDocument();
+    unmount();
+
+    vi.setSystemTime(new Date(2026, 10, 30, 15, 0));
+    const second = render(<DashboardShow {...baseProps} />);
+    expect(
+      screen.getByRole("heading", { name: "Boa tarde, Ana" }),
+    ).toBeInTheDocument();
+    second.unmount();
+
+    vi.setSystemTime(new Date(2026, 10, 30, 22, 0));
+    render(<DashboardShow {...baseProps} />);
+    expect(
+      screen.getByRole("heading", { name: "Boa noite, Ana" }),
+    ).toBeInTheDocument();
+  });
+
+  it("mostra a data por extenso no eyebrow", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 9, 0));
     render(<DashboardShow {...baseProps} />);
 
-    expect(screen.getByRole("heading", { name: "Painel" })).toBeInTheDocument();
+    expect(
+      screen.getByText("segunda-feira, 30 de novembro"),
+    ).toBeInTheDocument();
+  });
+
+  it("sem permissão de auditoria (failed_logins nulo), mantém o subtítulo neutro", () => {
+    render(<DashboardShow {...baseProps} failed_logins={null} />);
+
+    expect(
+      screen.getByText("Visão geral da operação e atalhos mais usados."),
+    ).toBeInTheDocument();
+  });
+
+  it("sem falhas de login, diz que está tudo sob controle", () => {
+    render(<DashboardShow {...baseProps} failed_logins={0} />);
+
+    expect(
+      screen.getByText("Visão operacional da loja. Tudo sob controle."),
+    ).toBeInTheDocument();
+  });
+
+  it("com falhas de login, mostra a contagem no singular e no plural", () => {
+    const { unmount } = render(
+      <DashboardShow {...baseProps} failed_logins={1} />,
+    );
+    expect(
+      screen.getByText(
+        "Visão operacional da loja. 1 login com falha nos últimos 7 dias para revisar.",
+      ),
+    ).toBeInTheDocument();
+    unmount();
+
+    render(<DashboardShow {...baseProps} failed_logins={7} />);
+    expect(
+      screen.getByText(
+        "Visão operacional da loja. 7 logins com falha nos últimos 7 dias para revisar.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("mostra o botão Novo admin no cabeçalho só com a permissão manage_admins", () => {
+    const { unmount } = render(<DashboardShow {...baseProps} />);
+    const header = document.querySelector("header") ?? document.body;
+    expect(
+      within(header).getByRole("link", { name: "Novo admin" }),
+    ).toHaveAttribute("href", "/admin/admins/new");
+    unmount();
+
+    pageProps.current_admin_permissions = ["manage_roles"];
+    render(<DashboardShow {...baseProps} />);
+    expect(screen.queryByRole("link", { name: "Novo admin" })).toBeNull();
   });
 
   it("mostra os cartões de métrica com os valores recebidos", () => {
@@ -80,13 +179,13 @@ describe("Admin/Dashboard/Show", () => {
     render(<DashboardShow {...baseProps} quick_action_keys={[]} />);
 
     expect(
-      screen.getByRole("link", { name: "Novo admin" }),
+      shortcutsCard().getByRole("link", { name: "Novo admin" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Novo papel" }),
+      shortcutsCard().getByRole("link", { name: "Novo papel" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: "Configurações da loja" }),
+      shortcutsCard().queryByRole("link", { name: "Configurações da loja" }),
     ).not.toBeInTheDocument();
   });
 
@@ -94,10 +193,10 @@ describe("Admin/Dashboard/Show", () => {
     render(<DashboardShow {...baseProps} quick_action_keys={["new_admin"]} />);
 
     expect(
-      screen.getByRole("link", { name: "Novo admin" }),
+      shortcutsCard().getByRole("link", { name: "Novo admin" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: "Novo papel" }),
+      shortcutsCard().queryByRole("link", { name: "Novo papel" }),
     ).not.toBeInTheDocument();
   });
 
