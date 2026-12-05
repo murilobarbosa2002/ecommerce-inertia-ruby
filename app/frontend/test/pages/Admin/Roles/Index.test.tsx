@@ -5,21 +5,24 @@ import { describe, expect, it, vi } from "vitest";
 import RolesIndex from "@/pages/Admin/Roles/Index";
 import { edit_admin_role_path, new_admin_role_path } from "@/routes";
 
-const { routerReloadMock } = vi.hoisted(() => ({
+const { routerReloadMock, pageProps } = vi.hoisted(() => ({
   routerReloadMock: vi.fn(),
+  pageProps: {
+    current_admin_permissions: ["manage_roles"],
+    current_admin_two_factor_enabled: true,
+    keyboard_shortcuts: null as {
+      enabled: boolean;
+      bindings: Record<string, string>;
+      pinned_keys: string[];
+    } | null,
+  },
 }));
 
 vi.mock("@inertiajs/react", () => ({
   Head: () => null,
   Link: "a",
   router: { reload: routerReloadMock },
-  usePage: () => ({
-    props: {
-      current_admin_permissions: ["manage_roles"],
-      current_admin_two_factor_enabled: true,
-    },
-    component: "test",
-  }),
+  usePage: () => ({ props: pageProps, component: "test" }),
 }));
 
 function desktopTable() {
@@ -46,6 +49,32 @@ describe("Admin/Roles/Index", () => {
     total_pages: 1,
     total_count: 2,
   };
+
+  it("o botão Novo papel mostra a tecla do atalho da conta", () => {
+    pageProps.keyboard_shortcuts = {
+      enabled: true,
+      bindings: { new_role: "n r" },
+      pinned_keys: [],
+    };
+    render(<RolesIndex roles={roles} />);
+    pageProps.keyboard_shortcuts = null;
+
+    expect(
+      screen
+        .getByRole("link", { name: "Novo papel" })
+        .querySelector("[data-shortcut-badge]"),
+    ).toHaveTextContent("N R");
+  });
+
+  it("sem atalhos nas preferências, o botão Novo papel fica sem selo", () => {
+    render(<RolesIndex roles={roles} />);
+
+    expect(
+      screen
+        .getByRole("link", { name: "Novo papel" })
+        .querySelector("[data-shortcut-badge]"),
+    ).toBeNull();
+  });
 
   it("lista os papéis com nome e chips de permissão", () => {
     render(<RolesIndex roles={roles} />);

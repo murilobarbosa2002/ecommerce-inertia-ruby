@@ -39,6 +39,7 @@ import MagneticEntry from "./entries/motion/MagneticEntry";
 import OdometerEntry from "./entries/motion/OdometerEntry";
 import ShineSweepEntry from "./entries/motion/ShineSweepEntry";
 import CustomCursorEntry from "./entries/motion/CustomCursorEntry";
+import KeyboardShortcutsEntry from "./entries/motion/KeyboardShortcutsEntry";
 import SparklineEntry from "./entries/motion/SparklineEntry";
 import StaggerBlurEntry from "./entries/motion/StaggerBlurEntry";
 import TiltSurfaceEntry from "./entries/motion/TiltSurfaceEntry";
@@ -360,6 +361,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.customCursor.title",
     descriptionKey: "admin.designSystem.entries.customCursor.description",
     component: CustomCursorEntry,
+  },
+  {
+    id: "keyboard-shortcuts",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.keyboardShortcuts.title",
+    descriptionKey: "admin.designSystem.entries.keyboardShortcuts.description",
+    component: KeyboardShortcutsEntry,
   },
   {
     id: "shine-sweep",

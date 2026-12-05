@@ -40,7 +40,12 @@ module AdminPanel
       admin = Current.admin
       return unless admin
 
-      { enabled: admin.keyboard_shortcuts_enabled, bindings: admin.shortcut_bindings }
+      {
+        enabled: admin.keyboard_shortcuts_enabled,
+        bindings: admin.shortcut_bindings,
+        # Páginas fixadas no card: só elas têm atalho (docs/adr/0055).
+        pinned_keys: admin.quick_action_keys
+      }
     end
 
     def current_admin_json

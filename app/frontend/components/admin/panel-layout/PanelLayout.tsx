@@ -4,6 +4,7 @@ import { PanelLeft } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import KeyboardShortcuts from "@/components/admin/keyboard-shortcuts/KeyboardShortcuts";
 import MobileNav from "@/components/admin/mobile-nav/MobileNav";
 import SceneBackground from "@/components/admin/scene-background/SceneBackground";
 import Sidebar from "@/components/admin/sidebar/Sidebar";
@@ -44,6 +45,7 @@ export default function PanelLayout({
     <ToastProvider>
       <SceneBackground />
       <CustomCursor />
+      <KeyboardShortcuts />
       <div className="relative z-10 min-h-screen text-fg lg:flex">
         <Head title={title} />
         <SkipLink targetId={MAIN_CONTENT_ID} />

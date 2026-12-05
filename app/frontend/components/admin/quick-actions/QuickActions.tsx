@@ -22,6 +22,7 @@ import {
   formatSequence,
   isValidShortcutKey,
   keyOfSequence,
+  pinnedKeys,
   sequencePrefix,
 } from "@/lib/quick-actions/shortcutBindings";
 import { admin_quick_actions_path } from "@/routes";
@@ -42,10 +43,7 @@ export default function QuickActions({
   const [page, setPage] = useState(1);
 
   const allowed = filterQuickActions(quickActionsCatalog, permissions);
-  const effectiveKeys =
-    quickActionKeys.length > 0
-      ? quickActionKeys
-      : allowed.filter((a) => a.defaultPinned).map((a) => a.key);
+  const effectiveKeys = pinnedKeys(allowed, quickActionKeys);
   const visible = allowed.filter((action) =>
     effectiveKeys.includes(action.key),
   );

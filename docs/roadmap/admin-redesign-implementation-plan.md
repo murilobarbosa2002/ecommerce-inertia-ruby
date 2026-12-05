@@ -76,7 +76,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-14B | Concluído (#146) |
 | PR-15 | Concluído (#147) |
 | PR-16 | Concluído (#152) |
-| PR-17A | Em revisão |
+| PR-17A | Concluído (#153) |
+| PR-17B | Em revisão |
 | PR-21A | Concluído (#149) |
 | PR-02 | Concluído (#128) |
 

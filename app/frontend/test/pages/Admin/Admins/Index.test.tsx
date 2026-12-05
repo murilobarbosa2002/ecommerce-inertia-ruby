@@ -70,6 +70,34 @@ describe("Admin/Admins/Index", () => {
     expect(table.getByText("—")).toBeInTheDocument();
   });
 
+  it("o botão Novo admin mostra a tecla do atalho da conta, e some com os atalhos desligados", () => {
+    const withShortcuts = (enabled: boolean) => ({
+      props: {
+        current_admin_permissions: ["manage_admins", "reset_two_factor"],
+        current_admin_two_factor_enabled: true,
+        current_admin_id: 999,
+        keyboard_shortcuts: { enabled, bindings: {}, pinned_keys: [] },
+      },
+      component: "test",
+    });
+    usePageMock.mockReturnValue(withShortcuts(true));
+    const { unmount } = render(<AdminsIndex admins={admins} />);
+    expect(
+      screen
+        .getByRole("link", { name: "Novo admin" })
+        .querySelector("[data-shortcut-badge]"),
+    ).toHaveTextContent("N A");
+    unmount();
+
+    usePageMock.mockReturnValue(withShortcuts(false));
+    render(<AdminsIndex admins={admins} />);
+    expect(
+      screen
+        .getByRole("link", { name: "Novo admin" })
+        .querySelector("[data-shortcut-badge]"),
+    ).toBeNull();
+  });
+
   it("mostra quantos admins existem no total na descrição", () => {
     render(<AdminsIndex admins={admins} />);
 

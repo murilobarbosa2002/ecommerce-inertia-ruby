@@ -9,6 +9,11 @@ const { routerPatchMock, pageProps } = vi.hoisted(() => ({
   pageProps: {
     current_admin_permissions: ["manage_admins", "manage_roles"] as string[],
     current_admin_two_factor_enabled: true,
+    keyboard_shortcuts: null as {
+      enabled: boolean;
+      bindings: Record<string, string>;
+      pinned_keys: string[];
+    } | null,
     current_admin: {
       email_address: "ana@example.com",
       first_name: "Ana",
@@ -48,6 +53,41 @@ describe("Admin/Dashboard/Show", () => {
   afterEach(() => {
     vi.useRealTimers();
     pageProps.current_admin_permissions = ["manage_admins", "manage_roles"];
+    pageProps.keyboard_shortcuts = null;
+  });
+
+  it("o botão Novo admin do cabeçalho mostra a tecla do atalho da conta", () => {
+    pageProps.keyboard_shortcuts = {
+      enabled: true,
+      bindings: { new_admin: "n x" },
+      pinned_keys: [],
+    };
+    render(<DashboardShow {...baseProps} />);
+
+    const header = document.querySelector("header") ?? document.body;
+    const link = within(header).getByRole("link", { name: "Novo admin" });
+    expect(link.querySelector("[data-shortcut-badge]")).toHaveTextContent(
+      "N X",
+    );
+  });
+
+  it("sem atalho ativo (desligado ou página fora do card), o botão fica sem selo", () => {
+    pageProps.keyboard_shortcuts = {
+      enabled: false,
+      bindings: {},
+      pinned_keys: [],
+    };
+    const { unmount } = render(<DashboardShow {...baseProps} />);
+    expect(document.querySelector("header [data-shortcut-badge]")).toBeNull();
+    unmount();
+
+    pageProps.keyboard_shortcuts = {
+      enabled: true,
+      bindings: {},
+      pinned_keys: ["new_role"],
+    };
+    render(<DashboardShow {...baseProps} />);
+    expect(document.querySelector("header [data-shortcut-badge]")).toBeNull();
   });
 
   it("saúda o admin pelo primeiro nome, conforme a hora do navegador", () => {
