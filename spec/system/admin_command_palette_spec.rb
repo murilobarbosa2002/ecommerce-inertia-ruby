@@ -29,6 +29,18 @@ RSpec.describe "Paleta de comandos do painel", type: :system do
     within(palette) { all("[role=option]").map(&:text) }
   end
 
+  # O Radix devolve o foco depois que o diálogo sai do DOM (depois da animação
+  # de saída), então a checagem do foco espera em vez de ler na hora.
+  def wait_until(timeout: 5)
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout
+    loop do
+      return true if yield
+      return false if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      sleep 0.05
+    end
+  end
+
   def open_palette
     press_ctrl_k
     expect(page).to have_css("[role=dialog] [role=combobox]", wait: 5)
@@ -52,7 +64,7 @@ RSpec.describe "Paleta de comandos do painel", type: :system do
     keyboard.type(:escape)
 
     expect(page).to have_no_css("[role=dialog]", wait: 5)
-    expect(page.evaluate_script("document.activeElement.hasAttribute('data-sidebar-search')")).to be(true)
+    expect(wait_until { page.evaluate_script("document.activeElement.hasAttribute('data-sidebar-search')") }).to be(true)
   end
 
   it "lista só o que a permissão da conta abre" do
