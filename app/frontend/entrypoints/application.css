@@ -12,6 +12,7 @@
 @import "../styles/theme-transition.css";
 @import "../styles/glass.css";
 @import "../styles/scene.css";
+@import "../styles/cursor.css";
 
 /* dark: passa a responder à classe .dark na árvore (aplicada via script
    inline em application.html.erb + hook useTheme), não só à preferência

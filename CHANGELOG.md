@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.17.0-preview](docs/changelog/v0.17.0-preview.md) | 2026-12-05 | #152 | cursor personalizado: cursor de ponto e anel no painel admin, com os estados do desenho e todos os fallbacks. |
 | [0.16.0-preview](docs/changelog/v0.16.0-preview.md) | 2026-12-05 | #148–#150 | Cabeçalho do Painel: saudação, data, logins com falha e botão de novo admin no cabeçalho do dashboard. |
 | [0.15.0-preview](docs/changelog/v0.15.0-preview.md) | 2026-12-01 | #147 | Fundo 3D Prisma: fundo 3D em WebGL2 com todos os fallbacks. |
 | [0.14.0-preview](docs/changelog/v0.14.0-preview.md) | 2026-12-01 | #146 | Fundo do painel e vidro: cena de fundo do painel em CSS, vidro na barra e cabeçalho como no protótipo. |

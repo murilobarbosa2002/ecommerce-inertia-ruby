@@ -9,6 +9,7 @@ import SceneBackground from "@/components/admin/scene-background/SceneBackground
 import Sidebar from "@/components/admin/sidebar/Sidebar";
 import Topbar from "@/components/admin/topbar/Topbar";
 import UserMenu from "@/components/admin/user-menu/UserMenu";
+import CustomCursor from "@/components/motion/CustomCursor";
 import Button from "@/components/shared/button/Button";
 import Link from "@/components/shared/link/Link";
 import SkipLink from "@/components/shared/skip-link/SkipLink";
@@ -42,6 +43,7 @@ export default function PanelLayout({
   return (
     <ToastProvider>
       <SceneBackground />
+      <CustomCursor />
       <div className="relative z-10 min-h-screen text-fg lg:flex">
         <Head title={title} />
         <SkipLink targetId={MAIN_CONTENT_ID} />

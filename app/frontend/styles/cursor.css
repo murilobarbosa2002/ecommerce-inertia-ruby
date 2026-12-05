@@ -1,0 +1,127 @@
+/* Cursor personalizado do painel (DESIGN.md, seção 10): ponto de 6px com
+   brilho de acento e anel de 32px que segue com inércia. O estado vem de
+   atributos no [data-cursor-host] (components/motion/CustomCursor.tsx):
+   data-active (ponteiro dentro da janela), data-target (default, hot, text) e
+   data-down (botão pressionado). O cursor nativo só some depois do primeiro
+   movimento (data-custom-cursor em <html>) e volta sobre campo de texto. */
+html[data-custom-cursor],
+html[data-custom-cursor] * {
+  cursor: none !important;
+}
+
+html[data-custom-cursor]
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not(
+        [type="submit"]
+      ):not([type="reset"]),
+    textarea,
+    [contenteditable]:not([contenteditable="false"])
+  ) {
+  cursor: text !important;
+}
+
+[data-cursor-host] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Pré-visualização da galeria de design: mesmas regras, mas na caixa do
+   exemplo em vez da janela. */
+[data-cursor-host][data-preview] {
+  position: relative;
+  z-index: auto;
+}
+
+[data-cursor-dot],
+[data-cursor-ring] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform;
+}
+
+[data-cursor-dot] {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+  box-shadow: 0 0 10px 1px var(--accent);
+  transition:
+    opacity 0.2s,
+    width 0.2s,
+    height 0.2s,
+    margin 0.2s;
+}
+
+[data-cursor-ring] {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  background: transparent;
+  transition:
+    opacity 0.2s,
+    width 0.28s cubic-bezier(0.2, 1.3, 0.3, 1),
+    height 0.28s cubic-bezier(0.2, 1.3, 0.3, 1),
+    margin 0.28s cubic-bezier(0.2, 1.3, 0.3, 1),
+    background 0.2s,
+    border-color 0.2s;
+}
+
+[data-cursor-host][data-active] :is([data-cursor-dot], [data-cursor-ring]) {
+  opacity: 1;
+}
+
+[data-cursor-host][data-target="hot"] [data-cursor-ring] {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+[data-cursor-host][data-target="hot"] [data-cursor-dot] {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+}
+
+[data-cursor-host][data-down] [data-cursor-ring] {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+}
+
+[data-cursor-host][data-down][data-target="hot"] [data-cursor-ring] {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+}
+
+[data-cursor-host][data-target="text"]
+  :is([data-cursor-dot], [data-cursor-ring]) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cursor-dot],
+  [data-cursor-ring] {
+    transition-duration: 0s;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-custom-cursor],
+  html[data-custom-cursor] * {
+    cursor: auto !important;
+  }
+
+  [data-cursor-host] {
+    display: none;
+  }
+}

@@ -32,4 +32,4 @@ gh release create "v$VERSION" --target "$COMMIT" --title "v$VERSION" \
   --notes-file "docs/changelog/v$VERSION.md" --prerelease
 ```
 
-`gh release create` cria a tag no GitHub sem passar pelo `pre-push`. Confira com `gh release list` e `git fetch --tags && git tag`. Release criada com versão errada se corrige com `gh release delete` mais `git push --delete origin <tag>` (só com confirmação) e nova criação; nunca reaproveite a tag em outro commit.
+`gh release create` cria a tag no GitHub sem passar pelo `pre-push`. O `--target` exige o **SHA completo de 40 caracteres**: com o hash curto de 7 (`git log --oneline`) a API responde HTTP 422 (`target_commitish` inválido) e nada é criado. Confira com `gh release list` e `git fetch --tags && git tag`. Release criada com versão errada se corrige com `gh release delete` mais `git push --delete origin <tag>` (só com confirmação) e nova criação; nunca reaproveite a tag em outro commit.

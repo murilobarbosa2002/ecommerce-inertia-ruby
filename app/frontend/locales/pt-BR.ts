@@ -466,6 +466,15 @@ export const ptBR = {
         minimal: "Mínimo: só ícone e título",
       },
       demo: {
+        cursor: {
+          normal: "Normal",
+          clickable: "Sobre clicável",
+          pressed: "Pressionado",
+          pressedClickable: "Pressionado sobre clicável",
+          text: "Sobre campo de texto",
+          textValue: "Cursor nativo",
+          note: "O cursor personalizado vale em todo o painel, só com ponteiro fino. Sobre campos de texto o cursor nativo volta, e com contraste forçado ou movimento reduzido ele não atrapalha (o anel acompanha sem inércia).",
+        },
         headerHeroTitle: "Bom dia, Ana",
         headerHeroDescription: "Visão operacional da loja.",
         headerListTitle: "Admins",
@@ -813,6 +822,11 @@ export const ptBR = {
         magnetic: {
           title: "Botão magnético",
           description: "O conteúdo é puxado levemente na direção do ponteiro.",
+        },
+        customCursor: {
+          title: "Cursor personalizado",
+          description:
+            "Ponto com brilho de acento e anel que segue com inércia, em quatro estados; sobre campo de texto o cursor nativo volta.",
         },
         shineSweep: {
           title: "Brilho varrendo",

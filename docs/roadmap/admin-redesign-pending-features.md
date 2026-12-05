@@ -90,7 +90,7 @@ Legenda da coluna **Hoje**:
 | Item | Hoje | O que falta |
 | --- | --- | --- |
 | Fundo 3D em WebGL2 (objetos de vidro iridescente) | Não existe | Componente isolado, shader em arquivo próprio, fallback sem WebGL2, pausa com a aba oculta, quadro estático com `prefers-reduced-motion`, intensidade como token, resolução reduzida, orçamento de desempenho e medição em GPU real. Teste de fallback e de movimento reduzido. |
-| Cursor personalizado (ponto e anel) | Não existe | Só com ponteiro fino; cursor nativo de texto sobre campos; desligar em `forced-colors` e dar um jeito de desativar; sem impacto na navegação por teclado. |
+| Cursor personalizado (ponto e anel) | Existe | Implementado só no painel, com ponteiro fino, cursor nativo de texto sobre campos, desligado em `forced-colors` e sem impacto na navegação por teclado. Sem opção de desativar, por decisão: respeita `pointer: fine` e `forced-colors`. |
 | Vidro translúcido (blur) em sidebar, cards e formulários | Não existe | Cor sólida de fallback quando não há `backdrop-filter`; teste de contraste calculado sobre o pior caso do fundo. |
 | Fitas de luz no cabeçalho | Não existe | Primitivo de movimento; pausar fora da tela; tema claro com contraste próprio. |
 | Inclinação 3D, brilho que segue o cursor, borda acesa, botão magnético | Não existe | Primitivos em `components/motion/`, sem efeito em listas longas, desligados em `prefers-reduced-motion`. |

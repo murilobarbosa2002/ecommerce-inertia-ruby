@@ -23,6 +23,7 @@ export default defineConfig({
         /styles\/boot\.css/,
         /styles\/glass\.css/,
         /styles\/scene\.css/,
+        /styles\/cursor\.css/,
         /styles\/theme-transition\.css/,
         /styles\/tokens\.css/,
         /entrypoints\/application\.css/,

@@ -83,8 +83,17 @@ RSpec.configure do |config|
   # driven_by do Rails registra o driver :cuprite de novo a cada exemplo e
   # descartaria qualquer registro feito antes (docs/bugs/testing-and-tooling.md).
   # process_timeout: o Chromium frio do CI passa dos 10s padrão do Ferrum.
-  config.before(:each, type: :system) do
-    driven_by :cuprite, options: { process_timeout: 30 }
+  #
+  # `fine_pointer: true` no exemplo faz o Chromium se declarar com mouse
+  # (`pointer: fine`, `hover: hover`): o headless se declara sem dispositivo
+  # apontador (`pointer: none`), e o que depende de ponteiro fino (o cursor
+  # personalizado do painel) não ligaria.
+  config.before(:each, type: :system) do |example|
+    options = { process_timeout: 30 }
+    if example.metadata[:fine_pointer]
+      options[:browser_options] = { "blink-settings" => "primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2" }
+    end
+    driven_by :cuprite, options: options
   end
 end
 

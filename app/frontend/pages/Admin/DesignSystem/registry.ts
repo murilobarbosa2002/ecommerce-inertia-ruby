@@ -38,6 +38,7 @@ import LightRibbonsEntry from "./entries/motion/LightRibbonsEntry";
 import MagneticEntry from "./entries/motion/MagneticEntry";
 import OdometerEntry from "./entries/motion/OdometerEntry";
 import ShineSweepEntry from "./entries/motion/ShineSweepEntry";
+import CustomCursorEntry from "./entries/motion/CustomCursorEntry";
 import SparklineEntry from "./entries/motion/SparklineEntry";
 import StaggerBlurEntry from "./entries/motion/StaggerBlurEntry";
 import TiltSurfaceEntry from "./entries/motion/TiltSurfaceEntry";
@@ -352,6 +353,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.magnetic.title",
     descriptionKey: "admin.designSystem.entries.magnetic.description",
     component: MagneticEntry,
+  },
+  {
+    id: "custom-cursor",
+    group: "motion",
+    titleKey: "admin.designSystem.entries.customCursor.title",
+    descriptionKey: "admin.designSystem.entries.customCursor.description",
+    component: CustomCursorEntry,
   },
   {
     id: "shine-sweep",
