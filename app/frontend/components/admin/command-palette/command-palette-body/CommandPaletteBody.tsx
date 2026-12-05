@@ -30,9 +30,7 @@ export default function CommandPaletteBody(props: CommandPaletteBodyProps) {
         className={slots.input()}
       />
       <div role="status" className="sr-only">
-        {palette.resultCount === 0
-          ? t("shared.commandPalette.empty")
-          : t("shared.commandPalette.results", { count: palette.resultCount })}
+        {palette.statusText}
       </div>
       <div
         id={palette.listId}
@@ -40,9 +38,14 @@ export default function CommandPaletteBody(props: CommandPaletteBodyProps) {
         aria-label={t("shared.commandPalette.label")}
         className={slots.list()}
       >
-        {palette.resultCount === 0 ? (
+        {palette.emptyText ? (
           <p aria-hidden="true" className={slots.empty()}>
-            {t("shared.commandPalette.empty")}
+            {palette.emptyText}
+          </p>
+        ) : null}
+        {palette.notice ? (
+          <p aria-hidden="true" className={slots.empty()}>
+            {palette.notice}
           </p>
         ) : null}
         {palette.groups.map((group) => (

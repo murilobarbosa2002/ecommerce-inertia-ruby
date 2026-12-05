@@ -14,9 +14,13 @@ export const ptBR = {
       results_one: "{{count}} resultado",
       results_other: "{{count}} resultados",
       toggleTheme: "Alternar tema",
+      searching: "Buscando…",
+      searchError: "Não foi possível buscar admins e papéis agora.",
       groups: {
         go: "Ir para",
         actions: "Ações",
+        admins: "Admins",
+        roles: "Papéis",
       },
     },
     themeToggle: {

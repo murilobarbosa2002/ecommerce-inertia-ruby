@@ -13,6 +13,13 @@ class Rack::Attack
     end
   end
 
+  # A busca da paleta de comandos dispara uma requisição por pausa na
+  # digitação; o limite barra varredura de e-mails e papéis pelo endpoint
+  # (docs/adr/0056).
+  throttle("admin/search/ip", limit: 60, period: 1.minute) do |req|
+    req.ip if req.path == "/admin/search" && req.get?
+  end
+
   # Evita spam de e-mail/enumeração de conta via POST /admin/passwords
   # (pedido de reset de senha) — ver docs/adr/0013.
   throttle("admin/passwords/email", limit: 5, period: 15.minutes) do |req|

@@ -4,7 +4,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import CommandPaletteProvider from "@/components/admin/command-palette/CommandPaletteProvider";
 import { useCommandPalette } from "@/components/admin/command-palette/CommandPaletteContext";
-import { admin_admins_path, root_path } from "@/routes";
+import {
+  admin_admins_path,
+  edit_admin_admin_path,
+  edit_admin_role_path,
+  root_path,
+} from "@/routes";
 
 const { visitMock, pageProps } = vi.hoisted(() => ({
   visitMock: vi.fn(),
@@ -58,8 +63,26 @@ function optionNames() {
   return screen.getAllByRole("option").map((option) => option.textContent);
 }
 
+const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<unknown>>();
+
+function jsonResponse(
+  body: unknown,
+  init: { ok?: boolean; type?: string } = {},
+) {
+  return {
+    ok: init.ok ?? true,
+    headers: new Headers({ "content-type": init.type ?? "application/json" }),
+    json: () => Promise.resolve(body),
+  };
+}
+
+const NO_RECORDS = { admins: [], roles: [] };
+
 beforeEach(() => {
   visitMock.mockClear();
+  fetchMock.mockReset();
+  fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(NO_RECORDS)));
+  vi.stubGlobal("fetch", fetchMock);
   document.documentElement.classList.remove("dark");
 });
 
@@ -253,9 +276,11 @@ describe("CommandPalette: busca e teclado", () => {
 
     await user.type(combobox(), "zzzz");
 
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("Nenhum resultado");
+    });
     expect(screen.queryAllByRole("option")).toHaveLength(0);
     expect(screen.getAllByText("Nenhum resultado")).toHaveLength(2);
-    expect(screen.getByRole("status")).toHaveTextContent("Nenhum resultado");
     expect(combobox()).not.toHaveAttribute("aria-activedescendant");
   });
 
@@ -268,7 +293,9 @@ describe("CommandPalette: busca e teclado", () => {
 
     await user.type(combobox(), "tema");
 
-    expect(screen.getByRole("status")).toHaveTextContent("1 resultado");
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("1 resultado");
+    });
   });
 
   it("o primeiro item começa ativo e as setas movem o ativo, dando a volta", async () => {
@@ -392,5 +419,222 @@ describe("CommandPalette: executar", () => {
       "aria-selected",
       "true",
     );
+  });
+});
+
+describe("CommandPalette: busca de registros", () => {
+  const MARINA = {
+    id: 7,
+    first_name: "Marina",
+    last_name: "Souza",
+    email_address: "marina@example.com",
+    role_name: "Suporte",
+  };
+  const RECORDS = {
+    admins: [MARINA],
+    roles: [{ id: 3, name: "Marinheiro" }],
+  };
+
+  function answerWith(body: unknown) {
+    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(body)));
+  }
+
+  async function openAndType(text: string, permissions?: string[]) {
+    const user = userEvent.setup();
+    renderPalette(permissions);
+    pressCtrlK();
+    await screen.findByRole("dialog");
+    await user.type(combobox(), text);
+
+    return user;
+  }
+
+  it("mostra os admins e papéis achados em grupos próprios, com o e-mail ao lado do admin", async () => {
+    answerWith(RECORDS);
+    await openAndType("marin");
+
+    expect(
+      await screen.findByRole("group", { name: "Admins" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Papéis" })).toBeInTheDocument();
+    const admin = screen.getByRole("option", { name: /Marina Souza/ });
+    expect(within(admin).getByText("marina@example.com")).toBeInTheDocument();
+    expect(
+      screen.getByRole("option", { name: "Marinheiro" }),
+    ).toBeInTheDocument();
+  });
+
+  it("os registros vêm depois das páginas e ações no teclado", async () => {
+    answerWith(RECORDS);
+    await openAndType("marin");
+    await screen.findByRole("group", { name: "Admins" });
+
+    const names = optionNames();
+    expect(names[names.length - 2]).toMatch(/Marina Souza/);
+    expect(names[names.length - 1]).toBe("Marinheiro");
+  });
+
+  it("o que o servidor achou aparece mesmo sem o texto da busca estar no nome (busca por e-mail)", async () => {
+    answerWith({
+      admins: [{ ...MARINA, first_name: "Ana", last_name: "Lima" }],
+      roles: [],
+    });
+    await openAndType("marina@");
+
+    expect(
+      await screen.findByRole("option", { name: /Ana Lima/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("Enter no admin ativo abre a edição dele e fecha a paleta", async () => {
+    answerWith({ admins: [MARINA], roles: [] });
+    const user = await openAndType("marin");
+    await screen.findByRole("option", { name: /Marina Souza/ });
+
+    await user.keyboard("{End}{Enter}");
+
+    expect(visitMock).toHaveBeenCalledWith(edit_admin_admin_path(7));
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+  });
+
+  it("clicar no papel abre a edição dele", async () => {
+    answerWith(RECORDS);
+    const user = await openAndType("marin");
+
+    await user.click(await screen.findByRole("option", { name: "Marinheiro" }));
+
+    expect(visitMock).toHaveBeenCalledWith(edit_admin_role_path(3));
+  });
+
+  it("busca no servidor com o texto digitado, em JSON, e espera a pausa da digitação (uma só requisição)", async () => {
+    answerWith(RECORDS);
+    await openAndType("marin");
+    await screen.findByRole("group", { name: "Admins" });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("/admin/search?q=marin");
+    expect(init.headers).toEqual({ Accept: "application/json" });
+  });
+
+  it("não busca no servidor com menos de 2 letras", async () => {
+    await openAndType("m");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("não busca no servidor para quem não tem permissão de admins nem de papéis", async () => {
+    await openAndType("marina", []);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.queryByRole("group", { name: "Admins" })).toBeNull();
+  });
+
+  it("anuncia que está buscando e depois a quantidade de resultados", async () => {
+    answerWith({ admins: [MARINA], roles: [] });
+    await openAndType("marin");
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("1 resultado");
+    });
+  });
+
+  it("ignora a resposta de uma busca antiga quando a pessoa já digitou outra coisa", async () => {
+    const resolvers: ((value: unknown) => void)[] = [];
+    fetchMock.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolvers.push(resolve);
+        }),
+    );
+    const user = await openAndType("mar");
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    await user.type(combobox(), "i");
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+    resolvers[1](jsonResponse({ admins: [MARINA], roles: [] }));
+    await screen.findByRole("option", { name: /Marina Souza/ });
+    resolvers[0](
+      jsonResponse({
+        admins: [
+          { ...MARINA, id: 9, first_name: "Antigo", last_name: "Resultado" },
+        ],
+        roles: [],
+      }),
+    );
+    await Promise.resolve();
+
+    expect(
+      screen.queryByRole("option", { name: /Antigo Resultado/ }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("option", { name: /Marina Souza/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("cancela a busca em andamento quando a paleta fecha", async () => {
+    fetchMock.mockImplementation(() => new Promise(() => undefined));
+    const user = await openAndType("marin");
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => {
+      expect(fetchMock.mock.calls[0][1].signal?.aborted).toBe(true);
+    });
+  });
+
+  it("se a busca falhar, avisa e as páginas e ações continuam disponíveis", async () => {
+    fetchMock.mockImplementation(() => Promise.reject(new Error("rede")));
+    await openAndType("admin");
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Não foi possível buscar admins e papéis agora.",
+      );
+    });
+    expect(screen.getByRole("option", { name: "Admins" })).toBeInTheDocument();
+  });
+
+  it("resposta que não é JSON (sessão expirada devolve a tela de login) conta como falha", async () => {
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(jsonResponse("<html>", { type: "text/html" })),
+    );
+    await openAndType("marin");
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("Não foi possível");
+    });
+  });
+
+  it("resposta com formato inesperado também conta como falha, sem mostrar nada", async () => {
+    answerWith({ admins: "nada", roles: null });
+    await openAndType("marin");
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("Não foi possível");
+    });
+    expect(screen.queryByRole("group", { name: "Admins" })).toBeNull();
+  });
+
+  it("resposta de erro do servidor (500) conta como falha", async () => {
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(jsonResponse({}, { ok: false })),
+    );
+    await openAndType("marin");
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("Não foi possível");
+    });
   });
 });

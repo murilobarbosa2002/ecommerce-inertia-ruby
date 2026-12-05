@@ -1,5 +1,5 @@
 import { router, usePage } from "@inertiajs/react";
-import { SunMoon } from "lucide-react";
+import { type LucideIcon, SunMoon } from "lucide-react";
 import { type KeyboardEvent, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -12,14 +12,30 @@ import {
   type PaletteGroup,
   type PaletteItem,
 } from "@/lib/command-palette/commandPalette";
+import {
+  type PaletteRecordGroup,
+  recordItems,
+} from "@/lib/command-palette/records";
 import { type SharedProps } from "@/types";
 
 import {
   type CommandPaletteBodyGroup,
   type CommandPaletteBodyProps,
 } from "./CommandPaletteBody.types";
+import useCommandPaletteRecords from "./useCommandPaletteRecords";
 
-const GROUPS: PaletteGroup[] = ["go", "actions"];
+type EntryGroup = PaletteGroup | PaletteRecordGroup;
+
+interface Entry {
+  id: string;
+  group: EntryGroup;
+  label: string;
+  hint?: string;
+  icon: LucideIcon;
+  run: () => void;
+}
+
+const GROUPS: EntryGroup[] = ["go", "actions", "admins", "roles"];
 
 const MOVES = {
   ArrowDown: "next",
@@ -43,6 +59,7 @@ export default function useCommandPaletteBody({
   const listId = useId();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const records = useCommandPaletteRecords(query, permissions);
 
   const items = useMemo(
     () =>
@@ -52,13 +69,45 @@ export default function useCommandPaletteBody({
       }),
     [permissions],
   );
-  const visible = items.filter((item) => matchesQuery(t(item.labelKey), query));
+
+  const execute = (command: PaletteItem["command"]) => {
+    onClose();
+    if (command.type === "visit") {
+      router.visit(command.href);
+    } else {
+      toggleTheme();
+    }
+  };
+
+  const staticEntries: Entry[] = items
+    .filter((item) => matchesQuery(t(item.labelKey), query))
+    .map((item) => ({
+      id: item.id,
+      group: item.group,
+      label: t(item.labelKey),
+      icon: item.icon,
+      run: () => {
+        execute(item.command);
+      },
+    }));
+  const recordEntries: Entry[] = recordItems(records.records).map((item) => ({
+    id: item.id,
+    group: item.group,
+    label: item.label,
+    hint: item.hint,
+    icon: item.icon,
+    run: () => {
+      execute({ type: "visit", href: item.href });
+    },
+  }));
+  const entries = [...staticEntries, ...recordEntries];
+
   const flat = GROUPS.flatMap((group) =>
-    visible.filter((item) => item.group === group),
+    entries.filter((entry) => entry.group === group),
   );
   const activeIndex =
     flat.length === 0 ? -1 : Math.min(active, flat.length - 1);
-  const optionId = (item: PaletteItem) => `${listId}-${item.id}`;
+  const optionId = (entry: Entry) => `${listId}-${entry.id}`;
   const activeId = activeIndex >= 0 ? optionId(flat[activeIndex]) : undefined;
 
   useEffect(() => {
@@ -67,32 +116,22 @@ export default function useCommandPaletteBody({
     }
   }, [activeId]);
 
-  const run = (item: PaletteItem) => {
-    onClose();
-    if (item.command.type === "visit") {
-      router.visit(item.command.href);
-    } else {
-      toggleTheme();
-    }
-  };
-
   const groups: CommandPaletteBodyGroup[] = GROUPS.map((group) => ({
     key: group,
     headingId: `${listId}-group-${group}`,
     heading: t(`shared.commandPalette.groups.${group}`),
     options: flat
-      .filter((item) => item.group === group)
-      .map((item) => ({
-        id: optionId(item),
-        label: t(item.labelKey),
-        icon: item.icon,
-        selected: flat.indexOf(item) === activeIndex,
+      .filter((entry) => entry.group === group)
+      .map((entry) => ({
+        id: optionId(entry),
+        label: entry.label,
+        hint: entry.hint,
+        icon: entry.icon,
+        selected: flat.indexOf(entry) === activeIndex,
         onActivate: () => {
-          setActive(flat.indexOf(item));
+          setActive(flat.indexOf(entry));
         },
-        onRun: () => {
-          run(item);
-        },
+        onRun: entry.run,
       })),
   })).filter((group) => group.options.length > 0);
 
@@ -102,9 +141,24 @@ export default function useCommandPaletteBody({
       setActive(moveActive(activeIndex, flat.length, MOVES[event.key]));
     } else if (event.key === "Enter" && activeIndex >= 0) {
       event.preventDefault();
-      run(flat[activeIndex]);
+      flat[activeIndex].run();
     }
   };
+
+  const searching = records.status === "loading";
+  const failed = records.status === "error";
+  let emptyText: string | null = null;
+  if (flat.length === 0 && !failed) {
+    emptyText = searching
+      ? t("shared.commandPalette.searching")
+      : t("shared.commandPalette.empty");
+  }
+  let statusText: string = t("shared.commandPalette.results", {
+    count: flat.length,
+  });
+  if (failed) statusText = t("shared.commandPalette.searchError");
+  else if (searching) statusText = t("shared.commandPalette.searching");
+  else if (flat.length === 0) statusText = t("shared.commandPalette.empty");
 
   return {
     listId,
@@ -114,7 +168,9 @@ export default function useCommandPaletteBody({
       setActive(0);
     },
     activeId,
-    resultCount: flat.length,
+    statusText,
+    emptyText,
+    notice: failed ? t("shared.commandPalette.searchError") : null,
     groups,
     onKeyDown,
   };

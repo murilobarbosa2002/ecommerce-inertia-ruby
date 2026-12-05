@@ -7,6 +7,7 @@ export interface CommandPaletteBodyProps {
 export interface CommandPaletteBodyOption {
   id: string;
   label: string;
+  hint?: string;
   icon: LucideIcon;
   selected: boolean;
   onActivate: () => void;
