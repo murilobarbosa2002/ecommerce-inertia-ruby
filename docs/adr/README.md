@@ -59,5 +59,6 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0049](0049-design-system-gallery-as-dev-only-admin-route.md) | Galeria de design como rota própria do painel, só em desenvolvimento e teste | Aceito; a parte de ambiente foi substituída pelo 0050 |
 | [0050](0050-design-system-gallery-available-in-production.md) | Galeria de design disponível também em produção | Aceito |
 | [0051](0051-detail-drawer-on-desktop-in-data-table.md) | Drawer de detalhe também no desktop, em toda DataTable | Aceito |
-| [0052](0052-app-version-from-package-json.md) | Versão da aplicação lida do package.json e exibida na barra superior | Aceito |
+| [0052](0052-app-version-from-package-json.md) | Versão da aplicação lida do package.json e exibida na barra superior | Aceito; a regra do índice de changelog foi substituída pelo 0054 |
 | [0053](0053-persistent-panel-layout.md) | PanelLayout como layout persistente do Inertia | Aceito |
+| [0054](0054-versioned-releases-and-git-tags.md) | Releases versionadas com tag no Git e release no GitHub | Aceito |
