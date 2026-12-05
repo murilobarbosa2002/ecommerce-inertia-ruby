@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito.
+Aceito. A regra de que as subidas de preview não ganham linha no índice foi substituída por `docs/adr/0054-versioned-releases-and-git-tags.md`. O resto continua vigente, sem mudança.
 
 ## Contexto
 

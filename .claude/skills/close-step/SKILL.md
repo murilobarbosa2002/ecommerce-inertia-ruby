@@ -65,3 +65,7 @@ A branch remota é apagada pelo próprio repositório no merge (configuração "
 ## Passo 6 — reportar
 
 Relato final ao mantenedor com tudo que foi feito (`CLAUDE.md`): número do PR, o que entrou, bugs encontrados, resultado das verificações, e o que fica pra próxima etapa. Em trabalho de várias etapas, pare aqui e espere a confirmação antes de começar a próxima.
+
+## Versão e release
+
+Todo PR do plano de reformulação fecha uma versão: antes do commit, siga a skill `release-version` (sobe o `package.json`, cria `docs/changelog/vX.Y.Z-preview.md`, atualiza o índice) e, depois do merge, ela cria a tag e a release no GitHub com a confirmação do mantenedor (`docs/adr/0054`). PR fora do plano só escreve em `docs/changelog/unreleased.md`.
