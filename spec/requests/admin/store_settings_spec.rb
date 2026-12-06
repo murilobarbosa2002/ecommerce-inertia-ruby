@@ -21,8 +21,7 @@ RSpec.describe "Admin::StoreSettings", type: :request do
 
       get edit_admin_store_setting_path
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("manage_store_settings")
     end
 
     it "permite GET /admin/store-setting/edit pra admin com a permissão manage_store_settings" do
@@ -183,8 +182,7 @@ RSpec.describe "Admin::StoreSettings", type: :request do
         patch admin_store_setting_path, params: { name: "Não deveria mudar", change_reason: "Teste" }
       end.not_to change(AuditEvent, :count)
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("manage_store_settings")
     end
   end
 end

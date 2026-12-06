@@ -23,8 +23,7 @@ RSpec.describe "Admin::Admins", type: :request do
 
       get admin_admins_path
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("manage_admins")
     end
 
     it "permite GET /admin/admins pra admin com a permissão manage_admins" do
@@ -262,8 +261,7 @@ RSpec.describe "Admin::Admins", type: :request do
 
       post reset_two_factor_admin_admin_path(target)
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("manage_admins")
       expect(target.reload.otp_required_for_login?).to be true
     end
 
@@ -274,8 +272,7 @@ RSpec.describe "Admin::Admins", type: :request do
 
       post reset_two_factor_admin_admin_path(target)
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("reset_two_factor")
       expect(target.reload.otp_required_for_login?).to be true
     end
 
@@ -341,8 +338,7 @@ RSpec.describe "Admin::Admins", type: :request do
 
       delete admin_admin_path(target)
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("manage_admins")
       expect(Admin.exists?(target.id)).to be true
     end
 
@@ -353,8 +349,7 @@ RSpec.describe "Admin::Admins", type: :request do
 
       delete admin_admin_path(target)
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("delete_admin")
       expect(Admin.exists?(target.id)).to be true
     end
 

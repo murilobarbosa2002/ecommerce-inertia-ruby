@@ -19,7 +19,10 @@ export default function useFocusOnPageChange(
 
   useEffect(() => {
     if (lastComponent.current !== null && lastComponent.current !== component) {
-      target.current?.focus({ preventScroll: true });
+      const element = target.current;
+      if (element && !element.contains(document.activeElement)) {
+        element.focus({ preventScroll: true });
+      }
     }
     lastComponent.current = component;
   }, [component, target]);

@@ -43,8 +43,6 @@ pt-BR:
     messages:
       password_too_long: "é muito longa"
   admin:
-    authorization:
-      forbidden: "Você não tem permissão pra acessar essa página"
     admins:
       create:
         success: "Admin criado com sucesso"

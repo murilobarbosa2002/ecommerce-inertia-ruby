@@ -14,7 +14,7 @@ module AdminPanel
     def require_admin_permission(permission)
       return if Current.admin&.role&.permission?(permission)
 
-      redirect_to root_path, alert: I18n.t("admin.authorization.forbidden")
+      render_forbidden_page(permission)
     end
   end
 end

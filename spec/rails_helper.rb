@@ -14,6 +14,7 @@ require_relative 'support/rake'
 require_relative 'support/admin_credentials'
 require_relative 'support/rack_attack'
 require_relative 'support/browser_helpers'
+require_relative 'support/inertia_helpers'
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -54,6 +55,7 @@ RSpec.configure do |config|
   # config.use_active_record = false
 
   config.include ActiveSupport::Testing::TimeHelpers
+  config.include InertiaHelpers, type: :request
 
   # RSpec Rails uses metadata to mix in different behaviours to your tests,
   # for example enabling you to call `get` and `post` in request specs. e.g.:
