@@ -79,7 +79,8 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-17A | Concluído (#153) |
 | PR-17B | Concluído (#154) |
 | PR-18A | Concluído (#155) |
-| PR-18B | Em revisão |
+| PR-18B | Concluído (#156) |
+| PR-19 | Em revisão |
 | PR-21A | Concluído (#149) |
 | PR-02 | Concluído (#128) |
 
@@ -195,8 +196,8 @@ Cada item de [`admin-redesign-pending-features.md`](admin-redesign-pending-featu
 | Decisão | Bloqueia | Observação |
 | --- | --- | --- |
 | ~~Biblioteca da paleta de comandos (o Radix não tem primitivo equivalente)~~ | PR-18 | Decidido: paleta própria sobre o Radix Dialog, sem biblioteca nova (`docs/adr/0056`). |
-| Marca da loja na tela de login (dado público de `StoreSetting`) | PR-19 | Avaliar expor nome e logo antes de autenticar. |
-| Fundo 3D nas telas de acesso (primeira carga, página pública) | PR-19 e PR-15 | Pode começar com fundo estático nessas telas. |
+| ~~Marca da loja na tela de login (dado público de `StoreSetting`)~~ | PR-19 | Decidido: nome e logo aparecem nas telas de acesso (`docs/adr/0057`). |
+| ~~Fundo 3D nas telas de acesso (primeira carga, página pública)~~ | PR-19 e PR-15 | Decidido: as telas de acesso usam o fundo 3D, com os fallbacks do ADR 0047 (`docs/adr/0057`). |
 | ~~Onde guardar a preferência de desativar atalhos (navegador ou conta)~~ | PR-17 | Decidido: por conta, com as teclas e as páginas do card (`docs/adr/0055`). |
 | ~~Fixar qualquer tela como atalho do dashboard~~ | PR-17A | Decidido: qualquer página do catálogo pode ser fixada, cada uma com a sua tecla (`docs/adr/0055`). |
 | Drawer de detalhe no desktop altera o contrato da `DataTable` | PR-10 | Decidido: toda `DataTable` abre o drawer lateral no desktop, como no protótipo; ADR 0051 substitui a parte do 0037 sobre o desktop. |

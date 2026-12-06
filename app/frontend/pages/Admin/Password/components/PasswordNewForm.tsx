@@ -14,7 +14,7 @@ export default function PasswordNewForm() {
       onSubmit={(event) => {
         void onSubmit(event);
       }}
-      className="space-y-5"
+      className="space-y-3.5"
       noValidate
     >
       <FormField
@@ -30,7 +30,13 @@ export default function PasswordNewForm() {
         register={register("email_address")}
       />
 
-      <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
+      <Button
+        type="submit"
+        size="lg"
+        fullWidth
+        loading={isSubmitting}
+        className="mt-1.5"
+      >
         {isSubmitting
           ? t("admin.password.new.submitting")
           : t("admin.password.new.submit")}

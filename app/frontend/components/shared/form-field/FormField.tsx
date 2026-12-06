@@ -12,6 +12,8 @@ export default function FormField({
   id,
   label,
   error,
+  hint,
+  inputClassName,
   register,
   type,
   ...inputProps
@@ -19,6 +21,10 @@ export default function FormField({
   const { t } = useTranslation();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const isPassword = type === "password";
+  const describedBy =
+    [error ? `${id}-error` : null, hint ? `${id}-hint` : null]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   return (
     <div>
@@ -29,8 +35,12 @@ export default function FormField({
           type={isPassword && passwordVisible ? "text" : type}
           invalid={!!error}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className={isPassword ? "pr-10" : undefined}
+          aria-describedby={describedBy}
+          className={
+            [isPassword ? "pr-10" : null, inputClassName]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
           {...inputProps}
           {...register}
         />
@@ -55,6 +65,11 @@ export default function FormField({
           </button>
         )}
       </div>
+      {hint && (
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-fg-subtle">
+          {hint}
+        </p>
+      )}
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </div>
   );

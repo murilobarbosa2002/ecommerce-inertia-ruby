@@ -36,6 +36,49 @@ describe("Admin/Session/New", () => {
     });
   });
 
+  it("o aviso do lembrar de mim muda com a marcação: 24 horas sem marcar, 30 dias marcado", async () => {
+    const user = userEvent.setup();
+    render(<SessionNew />);
+    const checkbox = screen.getByRole("checkbox", { name: "Lembrar de mim" });
+    const notice = () => document.getElementById("remember_me-notice");
+
+    expect(notice()).toHaveTextContent("Sem marcar, a sessão dura 24 horas.");
+    expect(notice()).not.toHaveTextContent("30 dias");
+
+    await user.click(checkbox);
+    expect(notice()).toHaveTextContent("30 dias");
+    expect(notice()).toHaveTextContent(
+      "não recomendado em computadores compartilhados",
+    );
+    expect(notice()).not.toHaveTextContent("24 horas");
+
+    await user.click(checkbox);
+    expect(notice()).toHaveTextContent("Sem marcar, a sessão dura 24 horas.");
+  });
+
+  it("o aviso é anunciado e descreve a caixa de lembrar de mim", () => {
+    render(<SessionNew />);
+
+    const notice = document.getElementById("remember_me-notice");
+    expect(notice).toHaveAttribute("aria-live", "polite");
+    expect(
+      screen.getByRole("checkbox", { name: "Lembrar de mim" }),
+    ).toHaveAttribute("aria-describedby", "remember_me-notice");
+  });
+
+  it("mostra o título, a descrição, a etiqueta do painel e o link de esqueci minha senha", () => {
+    render(<SessionNew />);
+
+    expect(screen.getByRole("heading", { name: "Entrar" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Acesse o painel administrativo da loja."),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Painel administrativo")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Esqueci minha senha" }),
+    ).toBeInTheDocument();
+  });
+
   it("envia remember_me true quando a caixa é marcada", async () => {
     const user = userEvent.setup();
     render(<SessionNew />);

@@ -544,3 +544,33 @@ Os exemplos com `fine_pointer: true` usam uma sessão do Capybara própria (`Cap
 ### Verificação
 
 Sem a sessão própria, `rspec admin_command_palette_spec.rb admin_custom_cursor_spec.rb --order defined` dá 5 falhas em 15 exemplos; com ela, 0 falhas nas duas ordens (15 exemplos).
+
+## Login nos system specs estourava os 2s do Capybara quando a tela de acesso passou a rodar a cena WebGL
+
+- **Data:** 2026-12-06
+- **Severidade:** alta
+- **PR:** #157
+
+### O que aconteceu
+
+O job `test` do CI falhou com 18 system specs de arquivos sem relação entre si (paleta de comandos, cursor, barra de salvar, troca de tema, helpers de navegador), todos pelo mesmo caminho: o helper `sign_in_as_admin`. O erro era `Unable to find field "Código"` ou `expected "/admin/two-factor" to equal "/"`. Localmente, e no `pre-push`, tudo passava.
+
+### Causa raiz
+
+O PR das telas de acesso colocou a cena WebGL (`SceneBackground`, `docs/adr/0057`) na tela de login. Num Chromium sem GPU (o CI) a cena roda em software e satura a thread principal, então a página do login, o envio do formulário e a página do código levam muito mais que os 2 segundos de espera padrão do Capybara que cada passo do helper usava. Com a CPU 4 vezes mais lenta o login já leva uns 10s, e com 16 vezes o helper falha com o mesmo erro do CI.
+
+### Como foi encontrado
+
+Lendo o log do job (`gh run view --log-failed`), que listou 18 falhas com o mesmo ponto de partida. A falha reproduziu localmente limitando a CPU do Chromium com `Emulation.setCPUThrottlingRate` (4x e 8x passavam, 16x falhava com o erro idêntico).
+
+### Impacto
+
+PR bloqueado pelo CI sem nenhuma falha de comportamento; qualquer spec que entra pelo painel dependia do login e podia cair, conforme a carga do runner.
+
+### Correção
+
+Cada passo de `sign_in_as_admin` (`spec/support/browser_helpers.rb`) espera até `SIGN_IN_WAIT` (30s) em vez dos 2s padrão. Um exemplo novo em `spec/system/browser_helpers_spec.rb` faz o login com a CPU 16 vezes mais lenta.
+
+### Verificação
+
+Com os 2s antigos, o exemplo novo falha com `expected "/admin/two-factor" to equal "/"` (o erro do CI); com os 30s passa, e os 5 exemplos do arquivo passam.

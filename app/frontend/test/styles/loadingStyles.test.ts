@@ -18,7 +18,9 @@ describe("estilos de carregamento", () => {
   it("o feixe do hero gira e fica parado com movimento reduzido", () => {
     const beam = block(motionCss, "@utility header-beam");
 
-    expect(beam).toContain("animation: beam-spin 5s linear infinite");
+    expect(beam).toContain(
+      "animation: beam-spin var(--beam-duration, 5s) linear infinite",
+    );
     expect(beam).toMatch(
       /prefers-reduced-motion: reduce\)\s*\{\s*&::after\s*\{\s*animation: none/,
     );

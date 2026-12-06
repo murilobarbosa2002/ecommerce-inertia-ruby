@@ -19,6 +19,18 @@ describe("Admin/TwoFactorAuthentication/New", () => {
     routerPostMock.mockClear();
   });
 
+  it("o campo de código mostra a dica de 6 dígitos ou código de recuperação, ligada ao campo", () => {
+    render(<TwoFactorAuthenticationNew />);
+
+    const field = screen.getByLabelText("Código");
+    expect(field).toHaveAttribute("placeholder", "000000");
+    expect(field).toHaveAttribute("autocomplete", "one-time-code");
+    expect(field).toHaveAttribute("aria-describedby", "otp_code-hint");
+    expect(
+      screen.getByText("6 dígitos do app, ou um código de recuperação."),
+    ).toHaveAttribute("id", "otp_code-hint");
+  });
+
   it("envia o código TOTP de 6 dígitos pra /admin/two-factor", async () => {
     const user = userEvent.setup();
     render(<TwoFactorAuthenticationNew />);

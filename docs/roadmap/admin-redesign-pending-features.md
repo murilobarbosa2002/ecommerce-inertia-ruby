@@ -108,12 +108,12 @@ As telas de login, verificação em duas etapas, esqueci minha senha e nova senh
 
 | Item | Hoje | O que falta ou decidir |
 | --- | --- | --- |
-| Marca da loja (logo e nome) acima do formulário de acesso | Decidir | Os dados vêm de `StoreSetting` (`docs/adr/0030`), mas a tela de login é pública; avaliar se expor o nome/logo antes de autenticar é aceitável. |
-| Fundo animado em WebGL nas telas de acesso | Decidir | A tela de login é a primeira carga e roda em qualquer dispositivo; avaliar custo, bateria e a necessidade de um fundo estático por padrão nessas telas. |
-| Botão de mostrar/ocultar senha | Não existe | Botão com nome acessível ("Mostrar senha" / "Ocultar senha") e estado anunciado. |
-| Aviso do "Lembrar de mim" que muda conforme a marcação (24 horas ou 30 dias) | Dado existe | Regra e textos já existem (`docs/adr/0039`); só a troca dinâmica do aviso é nova. |
+| Marca da loja (logo e nome) acima do formulário de acesso | Existe | Implementada (`docs/adr/0057`): nome e logo de `StoreSetting` acima do cartão, com a inicial no lugar de um logo ausente ou que falhou. O dado já chegava às telas de acesso pela prop compartilhada `store`. |
+| Fundo animado em WebGL nas telas de acesso | Existe | As telas de acesso usam o fundo 3D, com os fallbacks do ADR 0047 (sem WebGL2, movimento reduzido, perda de contexto). Decidido em `docs/adr/0057`. |
+| Botão de mostrar/ocultar senha | Existe | Já existia no `FormField` ("Mostrar senha" / "Ocultar senha", com o estado anunciado) e entra no visual novo. |
+| Aviso do "Lembrar de mim" que muda conforme a marcação (24 horas ou 30 dias) | Existe | Implementado no login (`aria-live`, ligado à caixa por `aria-describedby`), com os textos do `docs/adr/0039`. |
 | Botão de copiar a chave manual do 2FA e passos numerados (1, 2, 3) no passo de configuração | Não existe | Detalhe de interface; não altera o fluxo. |
-| Campo de usuário oculto (`autocomplete="username"`) nos formulários de senha | Não existe | Gerenciadores de senha e a verificação do navegador pedem esse campo em formulários de trocar/redefinir senha. |
+| Campo de usuário oculto (`autocomplete="username"`) nos formulários de senha | Decidido não fazer na nova senha | O campo exigiria o e-mail da conta na página; nenhuma tela de acesso expõe o e-mail (`docs/adr/0057`). Segue possível no perfil (trocar senha, PR-26), onde a pessoa já está autenticada. |
 
 ## Telas de erro
 

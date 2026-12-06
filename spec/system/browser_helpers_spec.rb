@@ -17,6 +17,14 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
     expect(page).to have_no_link("Papéis")
   end
 
+  it "sign_in_as_admin entra mesmo numa máquina lenta (CPU 16 vezes mais lenta, como o CI sem GPU)" do
+    page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 16)
+
+    sign_in_as_admin
+
+    expect(page).to have_current_path(root_path)
+  end
+
   it "use_theme troca o tema da página sem recarregar" do
     sign_in_as_admin
 

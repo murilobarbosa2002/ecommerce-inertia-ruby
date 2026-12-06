@@ -128,6 +128,7 @@ describe("onde o vidro é aplicado", () => {
     "components/shared/drawer/Drawer.variants.ts",
     "components/shared/dropdown-menu/dropdown-menu-content/DropdownMenuContent.variants.ts",
     "components/shared/select/Select.variants.ts",
+    "components/admin/auth-layout/AuthLayout.variants.ts",
   ];
 
   it("só nos contêineres principais, nunca em item de lista (custo de desempenho)", () => {

@@ -7,6 +7,10 @@ export const ptBR = {
       back: "Voltar",
       requires: "Requer {{permission}}",
     },
+    authLayout: {
+      badge: "Painel administrativo",
+      restricted: "Acesso restrito a administradores da loja.",
+    },
     commandPalette: {
       label: "Paleta de comandos",
       placeholder: "Digite um comando ou busque…",
@@ -355,13 +359,15 @@ export const ptBR = {
     session: {
       new: {
         title: "Entrar",
+        description: "Acesse o painel administrativo da loja.",
         emailLabel: "E-mail",
         passwordLabel: "Senha",
         emailRequired: "Informe o e-mail",
         passwordRequired: "Informe a senha",
         rememberMeLabel: "Lembrar de mim",
-        rememberMeWarning:
-          "Mantém você conectado por 30 dias neste dispositivo, não recomendado em computadores compartilhados. Sem marcar, a sessão dura 24 horas.",
+        rememberMeShort: "Sem marcar, a sessão dura 24 horas.",
+        rememberMeLong:
+          "Mantém você conectado por 30 dias neste dispositivo, não recomendado em computadores compartilhados.",
         submit: "Entrar",
         submitting: "Entrando...",
         forgotPassword: "Esqueci minha senha",
@@ -370,6 +376,8 @@ export const ptBR = {
     password: {
       new: {
         title: "Esqueci minha senha",
+        description:
+          "Informe o e-mail da sua conta e enviaremos as instruções para criar uma nova senha.",
         emailLabel: "E-mail",
         emailRequired: "Informe o e-mail",
         submit: "Enviar instruções",
@@ -378,6 +386,8 @@ export const ptBR = {
       },
       edit: {
         title: "Nova senha",
+        description:
+          "Escolha uma senha nova para a sua conta de administrador.",
         passwordLabel: "Nova senha",
         passwordConfirmationLabel: "Confirme a nova senha",
         passwordRequired: "Informe a nova senha",
@@ -393,6 +403,7 @@ export const ptBR = {
         description:
           "Digite o código do seu aplicativo autenticador ou um código de recuperação.",
         codeLabel: "Código",
+        codeHint: "6 dígitos do app, ou um código de recuperação.",
         codeRequired: "Informe o código",
         submit: "Verificar",
         submitting: "Verificando...",

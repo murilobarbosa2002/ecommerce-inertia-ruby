@@ -9,7 +9,7 @@ import useSessionNewForm from "../useSessionNewForm";
 
 export default function SessionNewForm() {
   const { t } = useTranslation();
-  const { register, control, errors, isSubmitting, onSubmit } =
+  const { register, control, errors, rememberMe, isSubmitting, onSubmit } =
     useSessionNewForm();
 
   return (
@@ -17,7 +17,7 @@ export default function SessionNewForm() {
       onSubmit={(event) => {
         void onSubmit(event);
       }}
-      className="space-y-5"
+      className="space-y-3.5"
       noValidate
     >
       <FormField
@@ -52,6 +52,7 @@ export default function SessionNewForm() {
             render={({ field }) => (
               <Checkbox
                 id="remember_me"
+                aria-describedby="remember_me-notice"
                 checked={field.value}
                 onCheckedChange={(checked) => {
                   field.onChange(checked === true);
@@ -66,12 +67,24 @@ export default function SessionNewForm() {
             {t("admin.session.new.rememberMeLabel")}
           </label>
         </div>
-        <p className="mt-1.5 text-xs text-fg-subtle">
-          {t("admin.session.new.rememberMeWarning")}
+        <p
+          id="remember_me-notice"
+          aria-live="polite"
+          className="mt-1.5 text-xs text-fg-subtle"
+        >
+          {rememberMe
+            ? t("admin.session.new.rememberMeLong")
+            : t("admin.session.new.rememberMeShort")}
         </p>
       </div>
 
-      <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
+      <Button
+        type="submit"
+        size="lg"
+        fullWidth
+        loading={isSubmitting}
+        className="mt-1.5"
+      >
         {isSubmitting
           ? t("admin.session.new.submitting")
           : t("admin.session.new.submit")}
