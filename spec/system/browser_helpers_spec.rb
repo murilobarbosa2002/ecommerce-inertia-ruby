@@ -9,6 +9,10 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
 
   after { FileUtils.rm_rf(dir) }
 
+  # O limite de CPU fica no navegador, que os exemplos seguintes reaproveitam:
+  # sem voltar ao normal, o exemplo lento deixaria os outros lentos também.
+  after { page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 1) }
+
   it "sign_in_as_admin entra no painel com 2FA e aplica as permissões pedidas" do
     admin = sign_in_as_admin(permissions: %w[manage_admins])
 

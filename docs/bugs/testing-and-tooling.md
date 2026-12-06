@@ -634,3 +634,33 @@ PR bloqueado pelo CI sem falha de comportamento; 28 minutos de CI perdidos por t
 ### Verificação
 
 O exemplo novo de `spec/system/browser_helpers_spec.rb` faz o login com a CPU 32 vezes mais lenta. Com os 2s antigos no helper ele falha (`Unable to find field "E-mail"`); com `SIGN_IN_WAIT` passa. A 16x o prazo antigo ainda passava, então o exemplo usa 32x.
+
+## Exemplo de CPU lenta estourava o timeout de 5s dos comandos do navegador
+
+- **Data:** 2026-12-06
+- **Severidade:** baixa
+- **PR:** #159
+
+### O que aconteceu
+
+O exemplo de `spec/system/browser_helpers_spec.rb` que faz o login com a CPU do Chromium 32 vezes mais lenta passou várias vezes na máquina de desenvolvimento e depois falhou no `pre-push` (e em seguida, sozinho) com `Ferrum::TimeoutError: Timed out waiting for a response to Runtime.callFunctionOn`, sem nenhuma asserção do spec falhando.
+
+### Causa raiz
+
+O Ferrum espera no máximo 5 segundos (`timeout`) pela resposta de cada comando do navegador. Com a CPU limitada a 32x, uma única chamada (`fill_in`) já passa disso quando a máquina está um pouco mais ocupada, então a espera de 30s do helper (`SIGN_IN_WAIT`) nem chegava a valer: o erro vinha do protocolo, antes. O limite de CPU também não voltava ao normal depois do exemplo, e o navegador é reaproveitado pelos exemplos seguintes.
+
+### Como foi encontrado
+
+O `pre-push` do PR-20B barrou o push e a falha reproduziu rodando o arquivo sozinho (`Ferrum::TimeoutError`, não `Unable to find field`).
+
+### Impacto
+
+Push barrado e exemplo instável conforme a carga da máquina; nenhum comportamento do app afetado.
+
+### Correção
+
+`timeout: 30` nas opções do Cuprite (`spec/rails_helper.rb`), ao lado do `process_timeout` que já existia, e um `after` no arquivo que devolve o limite de CPU a 1x.
+
+### Verificação
+
+O arquivo passou 3 vezes seguidas (6 exemplos) com a correção; com o helper antigo (2s) o exemplo continua falhando com `Unable to find field "E-mail"`, então ele ainda pega a regressão do prazo.
