@@ -7,6 +7,7 @@ module BrowserHelpers
   THEMES = %w[light dark].freeze
   WIDTHS = [ 320, 375, 768, 1024, 1440, 1920 ].freeze
   DEFAULT_SIZE = [ 1200, 800 ].freeze
+  SIGN_IN_WAIT = 30
 
   # Cria um admin com 2FA ativo e um papel com as permissões pedidas, e
   # entra no painel pelo fluxo real de login + código. Devolve o admin.
@@ -17,13 +18,16 @@ module BrowserHelpers
     end
     admin = create(:admin, :with_two_factor_enabled, role: role, **admin_attributes)
 
+    # A tela de acesso roda a cena WebGL (docs/adr/0057); num Chromium sem GPU
+    # (o CI) a página fica lenta e os 2s padrão do Capybara estouram a cada
+    # passo, então cada espera do login tem prazo largo.
     visit new_admin_session_path
-    fill_in "E-mail", with: admin.email_address
-    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD
-    click_button "Entrar"
-    fill_in "Código", with: ROTP::TOTP.new(admin.otp_secret).now
-    click_button "Verificar"
-    expect(page).to have_current_path(root_path)
+    fill_in "E-mail", with: admin.email_address, wait: SIGN_IN_WAIT
+    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD, wait: SIGN_IN_WAIT
+    click_button "Entrar", wait: SIGN_IN_WAIT
+    fill_in "Código", with: ROTP::TOTP.new(admin.otp_secret).now, wait: SIGN_IN_WAIT
+    click_button "Verificar", wait: SIGN_IN_WAIT
+    expect(page).to have_current_path(root_path, wait: SIGN_IN_WAIT)
 
     admin
   end
