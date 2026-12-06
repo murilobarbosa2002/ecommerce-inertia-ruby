@@ -10,6 +10,11 @@ Rails.application.routes.draw do
   # autenticado, sem precisar de lógica própria aqui.
   root to: "admin_panel/dashboards#show"
 
+  # Só o config.exceptions_app chega aqui (ExceptionsApp): a página do erro 500
+  # em tela cheia (docs/adr/0058). O controller devolve 404 se o endereço for
+  # aberto direto, sem uma exceção por trás.
+  match "/500", to: "errors#internal_server_error", via: :all, as: nil
+
   # module: "admin_panel" porque o model Admin (app/models/admin.rb) já ocupa
   # o nome Admin como classe — não pode também ser reaberto como módulo de
   # namespace. URL e route helpers continuam /admin/... e admin_session_path,

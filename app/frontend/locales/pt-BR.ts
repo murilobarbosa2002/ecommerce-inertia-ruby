@@ -130,6 +130,19 @@ export const ptBR = {
         text: "A sua conta não tem a permissão necessária. Peça a um owner para ajustar o seu papel.",
         permission: "Permissão necessária",
       },
+      internalServerError: {
+        title: "Algo deu errado do nosso lado",
+        text: "Não foi possível concluir o que você pediu. Tente de novo; se continuar, informe o código abaixo ao suporte.",
+        code: "Código do erro",
+        copy: "Copiar código do erro",
+        copied: "Código copiado",
+        retry: "Tentar de novo",
+      },
+      sessionExpired: {
+        title: "Sua sessão expirou",
+        text: "Por segurança, a página ficou aberta por tempo demais e a sua ação não foi enviada. Entre de novo para continuar de onde parou.",
+        signIn: "Entrar de novo",
+      },
     },
     dashboard: {
       show: {
@@ -893,7 +906,7 @@ export const ptBR = {
         errorPage: {
           title: "Páginas de erro",
           description:
-            "404 e 403 dentro do painel, com o numeral em gradiente atrás do texto, que acompanha o ponteiro; mostram as telas sugeridas ou a permissão exigida.",
+            "404 e 403 dentro do painel e 500 em tela cheia, com o numeral em gradiente atrás do texto, que acompanha o ponteiro; mostram as telas sugeridas, a permissão exigida ou o código do erro, que se copia.",
         },
         customCursor: {
           title: "Cursor personalizado",

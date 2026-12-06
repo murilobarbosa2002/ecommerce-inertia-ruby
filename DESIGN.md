@@ -414,6 +414,8 @@ Numeral grande em gradiente de acento **acima** do conteúdo (nunca atrás do te
 
 Em produção nenhuma página de erro mostra detalhe técnico além do código do erro.
 
+O 500 e a sessão expirada (`components/admin/error-screen`, `docs/adr/0058`) usam a mesma `ErrorPage`, centralizada na tela e sem menu nem barra (`ErrorScreen`, largura máxima de 720px). O 500 responde com o status 500 e mostra o `request_id` num `code` com um botão de copiar (ícone `Copy`, que vira `Check` por 2s e avisa "Código copiado" por `role="status"`), com "Tentar de novo" (recarrega a página inteira) e "Ir para o painel". A sessão expirada responde 419, explica a expiração por segurança e tem só "Entrar de novo".
+
 Como está implementado (`components/admin/error-page`, `docs/adr/0058`): o 404 e o 403 renderizam como páginas do Inertia com o status HTTP de verdade, dentro do layout do painel; o card é de vidro com borda, mínimo de `min(560px, 70vh)`, o numeral (`error-numeral`, em fonte mono de até 300px, com o gradiente do acento a 50% de opacidade e brilho) fica atrás do conteúdo e se desloca até 26px na horizontal e 18px na vertical com o ponteiro (primitivo `Parallax`, parado com movimento reduzido ou toque); o tile de ícone tem 48px, o título 28px, e as sugestões do 404 e a permissão do 403 (em `code`) ficam entre o texto e as ações. O título recebe o foco. O 403 vem antes de qualquer busca de registro, e o 404 de um endereço desconhecido só aparece para quem está logado.
 
 ## 15. Acessibilidade

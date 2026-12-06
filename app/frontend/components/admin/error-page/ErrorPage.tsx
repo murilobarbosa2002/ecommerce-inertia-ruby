@@ -7,6 +7,7 @@ import Link from "@/components/shared/link/Link";
 import useAutoFocus from "@/hooks/useAutoFocus";
 
 import ErrorCode from "./error-code/ErrorCode";
+import ErrorMeta from "./error-meta/ErrorMeta";
 import { type ErrorPageAction, type ErrorPageProps } from "./ErrorPage.types";
 import { errorPage } from "./ErrorPage.variants";
 
@@ -58,12 +59,7 @@ export default function ErrorPage({
           {title}
         </h1>
         <p className={slots.text()}>{text}</p>
-        {meta ? (
-          <p className={slots.meta()}>
-            {meta.label}
-            <code className={slots.metaValue()}>{meta.value}</code>
-          </p>
-        ) : null}
+        {meta ? <ErrorMeta {...meta} /> : null}
         {suggestions.length > 0 ? (
           <div className={slots.suggestions()}>
             <span>{suggestionsLabel}</span>

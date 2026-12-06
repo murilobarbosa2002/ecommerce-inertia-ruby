@@ -121,8 +121,8 @@ As telas de login, verificação em duas etapas, esqueci minha senha e nova senh
 | --- | --- | --- |
 | Erro 404 (página não encontrada), com sugestões de telas | Existe | Implementado (`docs/adr/0058`): registro inexistente e qualquer `/admin/*` desconhecido, dentro do layout do painel, com as telas que a permissão da conta abre; quem não está logado vai ao login. |
 | Erro 403 (sem permissão), com a permissão necessária | Existe | Implementado (`docs/adr/0058`): `require_permission` renderiza a página com a chave da permissão e status 403; a checagem vem antes de buscar o registro, então nunca revela se ele existe. |
-| Erro 500, com código do erro copiável | Não existe | `rescue_from` com página de erro do Inertia (tela cheia, sem depender de dados do painel) e o `request_id` como código do erro; o mesmo identificador deve constar no log. |
-| Sessão expirada (419/expiração), com retorno ao login | Dado existe | A expiração de sessão existe (`docs/adr/0039`); falta tratar o token CSRF expirado do Inertia e levar ao login, preservando a rota de destino. |
+| Erro 500, com código do erro copiável | Existe | Implementado (`docs/adr/0058`): `config.exceptions_app` leva o `/500` a `ErrorsController`, que renderiza a página em tela cheia com o `request_id` como código copiável; o mesmo identificador vai no log. |
+| Sessão expirada (419/expiração), com retorno ao login | Existe | Implementado (`docs/adr/0058`): o token CSRF vencido mostra a página 419 em tela cheia e "Entrar de novo" leva ao login, com o destino guardado só se for um caminho do painel. O cookie de sessão vencido segue redirecionando ao login (`docs/adr/0039`). |
 | Teste de cada página de erro | Não existe | System spec que provoca cada erro e confere conteúdo, foco no título e ausência de vazamento de detalhe técnico em produção. |
 
 ## 7. Carregamento e troca de tema

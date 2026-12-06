@@ -1,12 +1,15 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import ErrorsForbidden from "@/pages/Admin/Errors/Forbidden";
+import ErrorsInternalServerError from "@/pages/Admin/Errors/InternalServerError";
 import ErrorsNotFound from "@/pages/Admin/Errors/NotFound";
+import ErrorsSessionExpired from "@/pages/Admin/Errors/SessionExpired";
 import {
   admin_admins_path,
   admin_audit_events_path,
+  new_admin_session_path,
   root_path,
 } from "@/routes";
 
@@ -109,5 +112,83 @@ describe("Admin/Errors/Forbidden", () => {
     render(<ErrorsForbidden permission="manage_roles" />);
 
     expect(screen.queryByText("Talvez você procure:")).toBeNull();
+  });
+});
+
+describe("Admin/Errors/InternalServerError", () => {
+  const reload = vi.fn();
+  const originalLocation = window.location;
+
+  beforeEach(() => {
+    reload.mockClear();
+    Object.defineProperty(window, "location", {
+      value: { reload },
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    Object.defineProperty(window, "location", {
+      value: originalLocation,
+      configurable: true,
+    });
+  });
+
+  it("mostra a página 500 em tela cheia, sem menu nem barra do painel", () => {
+    render(<ErrorsInternalServerError request_id="req-9f3a" />);
+
+    expect(
+      screen.getByRole("heading", { name: "Algo deu errado do nosso lado" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+
+  it("mostra o request_id como código do erro e permite copiá-lo", async () => {
+    const user = userEvent.setup({ writeToClipboard: false });
+    const writeText = vi
+      .spyOn(navigator.clipboard, "writeText")
+      .mockResolvedValue(undefined);
+    render(<ErrorsInternalServerError request_id="req-9f3a" />);
+
+    expect(screen.getByText("Código do erro")).toBeInTheDocument();
+    expect(screen.getByText("req-9f3a").tagName).toBe("CODE");
+    await user.click(
+      screen.getByRole("button", { name: "Copiar código do erro" }),
+    );
+
+    expect(writeText).toHaveBeenCalledWith("req-9f3a");
+  });
+
+  it("'Tentar de novo' recarrega a página e 'Ir para o painel' leva ao dashboard", async () => {
+    const user = userEvent.setup();
+    render(<ErrorsInternalServerError request_id="req-9f3a" />);
+
+    await user.click(screen.getByRole("button", { name: "Tentar de novo" }));
+
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByRole("link", { name: "Ir para o painel" }),
+    ).toHaveAttribute("href", root_path());
+  });
+});
+
+describe("Admin/Errors/SessionExpired", () => {
+  it("explica a expiração por segurança, em tela cheia", () => {
+    render(<ErrorsSessionExpired />);
+
+    expect(
+      screen.getByRole("heading", { name: "Sua sessão expirou" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Por segurança/)).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+
+  it("'Entrar de novo' leva ao login", () => {
+    render(<ErrorsSessionExpired />);
+
+    expect(
+      screen.getByRole("link", { name: "Entrar de novo" }),
+    ).toHaveAttribute("href", new_admin_session_path());
   });
 });

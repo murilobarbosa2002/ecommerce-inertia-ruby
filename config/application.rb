@@ -43,5 +43,10 @@ module EcommerceInertiaRuby
     # docs/adr/0014-i18n-default-locale-and-content-separation.md.
     config.i18n.default_locale = :"pt-BR"
     config.i18n.load_path += Dir[Rails.root.join("config/locales/**/*.yml")]
+
+    # O erro 500 vira a página própria em tela cheia (docs/adr/0058); o resto
+    # continua nas páginas estáticas de public/. Lambda para resolver a classe
+    # só na hora do erro, já carregada pelo autoload.
+    config.exceptions_app = ->(env) { ExceptionsApp.new.call(env) }
   end
 end

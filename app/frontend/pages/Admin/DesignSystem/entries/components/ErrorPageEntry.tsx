@@ -1,4 +1,4 @@
-import { Lock, Search } from "lucide-react";
+import { Lock, Search, ServerCrash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import ErrorPage from "@/components/admin/error-page/ErrorPage";
@@ -37,6 +37,28 @@ export default function ErrorPageEntry() {
         secondary={{
           label: t("shared.errorPage.back"),
           onClick: () => undefined,
+        }}
+      />
+      <ErrorPage
+        code="500"
+        icon={ServerCrash}
+        title={t("admin.errors.internalServerError.title")}
+        text={t("admin.errors.internalServerError.text")}
+        meta={{
+          label: t("admin.errors.internalServerError.code"),
+          value: "b1946ac9-2cc1-4f7e-9d3a-6f0c1d2e3a4b",
+          copy: {
+            label: t("admin.errors.internalServerError.copy"),
+            copiedLabel: t("admin.errors.internalServerError.copied"),
+          },
+        }}
+        primary={{
+          label: t("admin.errors.internalServerError.retry"),
+          onClick: () => undefined,
+        }}
+        secondary={{
+          label: t("shared.errorPage.goToDashboard"),
+          href: "#",
         }}
       />
     </div>
