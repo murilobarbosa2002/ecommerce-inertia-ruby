@@ -17,8 +17,8 @@ RSpec.describe "Admin routes", type: :routing do
     expect(post: "/admin/login").to route_to("admin_panel/sessions#create")
   end
 
-  it "/admin/login/new não existe mais" do
-    expect(get: "/admin/login/new").not_to be_routable
+  it "/admin/login/new não existe mais: cai na página 404 do painel" do
+    expect(get: "/admin/login/new").to route_to(controller: "admin_panel/errors", action: "not_found", unmatched: "login/new")
   end
 
   it "new_admin_two_factor_authentication_path aponta pra /admin/two-factor, sem /new" do
@@ -31,7 +31,7 @@ RSpec.describe "Admin routes", type: :routing do
     expect(post: "/admin/two-factor").to route_to("admin_panel/two_factor_authentications#create")
   end
 
-  it "/admin/two-factor/new não existe mais" do
-    expect(get: "/admin/two-factor/new").not_to be_routable
+  it "/admin/two-factor/new não existe mais: cai na página 404 do painel" do
+    expect(get: "/admin/two-factor/new").to route_to(controller: "admin_panel/errors", action: "not_found", unmatched: "two-factor/new")
   end
 end

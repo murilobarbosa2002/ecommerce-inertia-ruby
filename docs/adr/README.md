@@ -65,3 +65,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0055](0055-per-account-keyboard-shortcuts.md) | Atalhos de teclado personalizados e guardados por conta | Aceito |
 | [0056](0056-own-command-palette-on-radix-dialog.md) | Paleta de comandos própria sobre o Radix Dialog, sem biblioteca nova | Aceito |
 | [0057](0057-auth-screens-brand-3d-background-no-email.md) | Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página | Aceito |
+| [0058](0058-admin-error-pages-rescue-from-and-exceptions-app.md) | Páginas de erro do painel: `rescue_from` por tipo e `exceptions_app` para o resto | Aceito |

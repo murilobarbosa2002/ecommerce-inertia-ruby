@@ -574,3 +574,63 @@ Cada passo de `sign_in_as_admin` (`spec/support/browser_helpers.rb`) espera até
 ### Verificação
 
 Com os 2s antigos, o exemplo novo falha com `expected "/admin/two-factor" to equal "/"` (o erro do CI); com os 30s passa, e os 5 exemplos do arquivo passam.
+
+## Spec de limite de requisições falhava só na suíte completa: o Rack::Attack conta por janela de relógio
+
+- **Data:** 2026-12-06
+- **Severidade:** média
+- **PR:** #158
+
+### O que aconteceu
+
+`searches_spec.rb` ("bloqueia a partir da 61ª busca no mesmo minuto, por IP") passou sozinho, em 3 execuções seguidas e no CI do PR em que nasceu, mas falhou na suíte completa do `pre-push` com `expected :too_many_requests (429) but it was :ok (200)`.
+
+### Causa raiz
+
+O Rack::Attack conta cada throttle por **janela de relógio** (o contador é indexado por `tempo / período`): as 60 requisições permitidas e a de bloqueio precisam cair no mesmo minuto do relógio. O spec fazia 61 requisições mais o login sem fixar o relógio; na suíte completa, mais lenta, elas atravessavam a virada do minuto, o contador zerava e a 61ª voltava 200. A mesma fragilidade existe em qualquer spec de throttle (os de login, por IP e por e-mail, contam por 3 e por 15 minutos e atravessam a virada com menos frequência).
+
+### Como foi encontrado
+
+O `pre-push` barrou o push; o log da suíte completa mostrava a falha, e o mesmo spec isolado passava. Uma sonda com o relógio em 12:00:59 e um `travel 3.seconds` no meio das buscas devolveu 200 na 61ª busca, reproduzindo o mecanismo.
+
+### Impacto
+
+Suíte intermitente conforme o segundo em que o spec começava: qualquer PR podia ser barrado sem ter quebrado nada, e o teste do limite perdia o valor justamente quando a máquina estava lenta.
+
+### Correção
+
+O spec roda dentro de `travel_to Time.zone.local(2026, 12, 1, 12, 0, 5)`, que congela o relógio no começo de uma janela de 1 minuto, e deixou de trocar o `Rack::Attack.cache.store` por conta própria (`spec/support/rack_attack.rb` já dá um `MemoryStore` novo a cada exemplo de request).
+
+### Verificação
+
+Com o relógio atravessando a virada do minuto, a 61ª busca volta 200 (o comportamento que quebrava); com o relógio congelado no começo da janela, o spec passa de forma determinística, e os 19 exemplos de rotas e buscas passam.
+
+## Specs de login feito à mão caíam no CI: só o helper `sign_in_as_admin` tinha o prazo largo
+
+- **Data:** 2026-12-06
+- **Severidade:** média
+- **PR:** #158
+
+### O que aconteceu
+
+O job `test` do CI do PR das páginas 404 e 403 falhou em 1 de 534 exemplos: `admin_enable_two_factor_flow_spec.rb` ficou na tela de login (`expected to find text "Autenticação de dois fatores obrigatória"` com o texto do formulário de login na página). Localmente e no `pre-push` o spec passava.
+
+### Causa raiz
+
+A correção anterior (`SIGN_IN_WAIT`) cobriu só `sign_in_as_admin`. Três specs de sistema (`admin_enable_two_factor_flow_spec`, `admin_login_flow_spec`, `admin_auth_screens_spec`) repetiam o login à mão, com o prazo padrão de 2s do Capybara, na mesma tela com a cena WebGL em software. O mesmo problema voltou por um caminho que o helper não cobria.
+
+### Como foi encontrado
+
+Lendo o log do job pela API (`gh run view --log-failed` veio vazio; `gh api repos/<dono>/<repo>/actions/jobs/<id>/logs` trouxe a seção `Failures:`).
+
+### Impacto
+
+PR bloqueado pelo CI sem falha de comportamento; 28 minutos de CI perdidos por tentativa.
+
+### Correção
+
+`submit_login_form(admin)` em `spec/support/browser_helpers.rb` (visita o login e envia e-mail e senha com `SIGN_IN_WAIT`); `sign_in_as_admin` e os três specs passam a usá-lo, e as asserções logo depois do login também esperam `SIGN_IN_WAIT`.
+
+### Verificação
+
+O exemplo novo de `spec/system/browser_helpers_spec.rb` faz o login com a CPU 32 vezes mais lenta. Com os 2s antigos no helper ele falha (`Unable to find field "E-mail"`); com `SIGN_IN_WAIT` passa. A 16x o prazo antigo ainda passava, então o exemplo usa 32x.

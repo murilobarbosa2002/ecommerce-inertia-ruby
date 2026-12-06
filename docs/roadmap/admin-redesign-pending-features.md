@@ -119,8 +119,8 @@ As telas de login, verificação em duas etapas, esqueci minha senha e nova senh
 
 | Item | Hoje | O que falta |
 | --- | --- | --- |
-| Erro 404 (página não encontrada), com sugestões de telas | Não existe | Página de erro do Inertia para rota/registro inexistente dentro do painel (hoje o Rails devolve a página estática). Mantém o menu e a barra superior. |
-| Erro 403 (sem permissão), com a permissão necessária | Não existe | Hoje a permissão negada redireciona; criar a página de erro e mostrar a chave da permissão exigida. Nunca revelar a existência de registros que a pessoa não pode ver. |
+| Erro 404 (página não encontrada), com sugestões de telas | Existe | Implementado (`docs/adr/0058`): registro inexistente e qualquer `/admin/*` desconhecido, dentro do layout do painel, com as telas que a permissão da conta abre; quem não está logado vai ao login. |
+| Erro 403 (sem permissão), com a permissão necessária | Existe | Implementado (`docs/adr/0058`): `require_permission` renderiza a página com a chave da permissão e status 403; a checagem vem antes de buscar o registro, então nunca revela se ele existe. |
 | Erro 500, com código do erro copiável | Não existe | `rescue_from` com página de erro do Inertia (tela cheia, sem depender de dados do painel) e o `request_id` como código do erro; o mesmo identificador deve constar no log. |
 | Sessão expirada (419/expiração), com retorno ao login | Dado existe | A expiração de sessão existe (`docs/adr/0039`); falta tratar o token CSRF expirado do Inertia e levar ao login, preservando a rota de destino. |
 | Teste de cada página de erro | Não existe | System spec que provoca cada erro e confere conteúdo, foco no título e ausência de vazamento de detalhe técnico em produção. |

@@ -10,45 +10,36 @@ RSpec.describe "Fluxo de login do admin", type: :system do
   it "sem 2FA ativo, login vai direto pro dashboard" do
     admin = create(:admin)
 
-    visit new_admin_session_path
-    fill_in "E-mail", with: admin.email_address
-    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD
-    click_button "Entrar"
+    submit_login_form(admin)
 
-    expect(page).to have_current_path(root_path)
-    expect(page).to have_content("Painel")
+    expect(page).to have_current_path(root_path, wait: BrowserHelpers::SIGN_IN_WAIT)
+    expect(page).to have_content("Painel", wait: BrowserHelpers::SIGN_IN_WAIT)
   end
 
   it "com 2FA ativo, login passa pela verificação antes do dashboard" do
     admin = create(:admin, :with_two_factor_enabled)
 
-    visit new_admin_session_path
-    fill_in "E-mail", with: admin.email_address
-    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD
-    click_button "Entrar"
+    submit_login_form(admin)
 
-    expect(page).to have_current_path(new_admin_two_factor_authentication_path)
-    expect(page).to have_content("Verificação em duas etapas")
+    expect(page).to have_current_path(new_admin_two_factor_authentication_path, wait: BrowserHelpers::SIGN_IN_WAIT)
+    expect(page).to have_content("Verificação em duas etapas", wait: BrowserHelpers::SIGN_IN_WAIT)
 
-    fill_in "Código", with: ROTP::TOTP.new(admin.otp_secret).now
-    click_button "Verificar"
+    fill_in "Código", with: ROTP::TOTP.new(admin.otp_secret).now, wait: BrowserHelpers::SIGN_IN_WAIT
+    click_button "Verificar", wait: BrowserHelpers::SIGN_IN_WAIT
 
-    expect(page).to have_current_path(root_path)
-    expect(page).to have_content("Painel")
+    expect(page).to have_current_path(root_path, wait: BrowserHelpers::SIGN_IN_WAIT)
+    expect(page).to have_content("Painel", wait: BrowserHelpers::SIGN_IN_WAIT)
   end
 
   it "código de 2FA errado mostra erro e não deixa passar" do
     admin = create(:admin, :with_two_factor_enabled)
 
-    visit new_admin_session_path
-    fill_in "E-mail", with: admin.email_address
-    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD
-    click_button "Entrar"
+    submit_login_form(admin)
 
-    fill_in "Código", with: "000000"
-    click_button "Verificar"
+    fill_in "Código", with: "000000", wait: BrowserHelpers::SIGN_IN_WAIT
+    click_button "Verificar", wait: BrowserHelpers::SIGN_IN_WAIT
 
-    expect(page).to have_current_path(new_admin_two_factor_authentication_path)
-    expect(page).to have_content("Código inválido")
+    expect(page).to have_current_path(new_admin_two_factor_authentication_path, wait: BrowserHelpers::SIGN_IN_WAIT)
+    expect(page).to have_content("Código inválido", wait: BrowserHelpers::SIGN_IN_WAIT)
   end
 end

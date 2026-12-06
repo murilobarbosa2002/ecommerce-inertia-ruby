@@ -10,12 +10,9 @@ RSpec.describe "Fluxo de ativar o 2FA", type: :system do
   it "ativa o 2FA, mostra os códigos de recuperação e cobre copiar/baixar .txt/baixar imagem" do
     admin = create(:admin)
 
-    visit new_admin_session_path
-    fill_in "E-mail", with: admin.email_address
-    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD
-    click_button "Entrar"
+    submit_login_form(admin)
 
-    expect(page).to have_content("Autenticação de dois fatores obrigatória")
+    expect(page).to have_content("Autenticação de dois fatores obrigatória", wait: BrowserHelpers::SIGN_IN_WAIT)
     click_link "Configurar agora"
 
     expect(page).to have_current_path(new_admin_two_factor_path)

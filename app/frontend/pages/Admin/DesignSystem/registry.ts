@@ -39,6 +39,7 @@ import MagneticEntry from "./entries/motion/MagneticEntry";
 import OdometerEntry from "./entries/motion/OdometerEntry";
 import ShineSweepEntry from "./entries/motion/ShineSweepEntry";
 import CustomCursorEntry from "./entries/motion/CustomCursorEntry";
+import ErrorPageEntry from "./entries/components/ErrorPageEntry";
 import CommandPaletteEntry from "./entries/motion/CommandPaletteEntry";
 import KeyboardShortcutsEntry from "./entries/motion/KeyboardShortcutsEntry";
 import SparklineEntry from "./entries/motion/SparklineEntry";
@@ -362,6 +363,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.customCursor.title",
     descriptionKey: "admin.designSystem.entries.customCursor.description",
     component: CustomCursorEntry,
+  },
+  {
+    id: "error-page",
+    group: "components",
+    titleKey: "admin.designSystem.entries.errorPage.title",
+    descriptionKey: "admin.designSystem.entries.errorPage.description",
+    component: ErrorPageEntry,
   },
   {
     id: "command-palette",

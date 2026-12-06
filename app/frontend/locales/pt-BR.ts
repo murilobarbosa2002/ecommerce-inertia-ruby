@@ -7,6 +7,10 @@ export const ptBR = {
       back: "Voltar",
       requires: "Requer {{permission}}",
     },
+    errorPage: {
+      back: "Voltar",
+      goToDashboard: "Ir para o painel",
+    },
     authLayout: {
       badge: "Painel administrativo",
       restricted: "Acesso restrito a administradores da loja.",
@@ -115,6 +119,18 @@ export const ptBR = {
     },
   },
   admin: {
+    errors: {
+      notFound: {
+        title: "Página não encontrada",
+        text: "O endereço não existe ou foi movido. Confira o link ou volte para uma tela conhecida.",
+        suggestions: "Talvez você procure:",
+      },
+      forbidden: {
+        title: "Você não tem acesso a esta tela",
+        text: "A sua conta não tem a permissão necessária. Peça a um owner para ajustar o seu papel.",
+        permission: "Permissão necessária",
+      },
+    },
     dashboard: {
       show: {
         title: "Painel",
@@ -873,6 +889,11 @@ export const ptBR = {
           title: "Atalhos de teclado",
           description:
             "Dica da sequência (G e N) e selo da tecla no botão; as teclas e as páginas são escolhidas por conta.",
+        },
+        errorPage: {
+          title: "Páginas de erro",
+          description:
+            "404 e 403 dentro do painel, com o numeral em gradiente atrás do texto, que acompanha o ponteiro; mostram as telas sugeridas ou a permissão exigida.",
         },
         customCursor: {
           title: "Cursor personalizado",

@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { StrictMode, useRef } from "react";
+import { type ReactNode, StrictMode, useRef } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { usePageMock } = vi.hoisted(() => ({
@@ -15,14 +15,16 @@ type Hook = typeof import("@/hooks/useFocusOnPageChange").default;
 // outro componente.
 let useFocusOnPageChange: Hook;
 
-function Layout() {
+function Layout({ children }: { children?: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   useFocusOnPageChange(mainRef);
 
   return (
     <>
       <input aria-label="busca" />
-      <main ref={mainRef} tabIndex={-1} />
+      <main ref={mainRef} tabIndex={-1}>
+        {children}
+      </main>
     </>
   );
 }
@@ -51,6 +53,24 @@ describe("useFocusOnPageChange", () => {
     rerender(<Layout />);
 
     expect(screen.getByRole("main")).toHaveFocus();
+  });
+
+  it("não rouba o foco quando a página nova já o pôs dentro do conteúdo (o título da página de erro)", () => {
+    const { rerender } = render(<Layout />);
+
+    showPage("Admin/Errors/NotFound");
+    rerender(
+      <Layout>
+        <h1 tabIndex={-1} ref={(node) => node?.focus()}>
+          Página não encontrada
+        </h1>
+      </Layout>,
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "Página não encontrada" }),
+    ).toHaveFocus();
+    expect(screen.getByRole("main")).not.toHaveFocus();
   });
 
   it("não move o foco numa visita à mesma página (busca, filtro, paginação)", () => {

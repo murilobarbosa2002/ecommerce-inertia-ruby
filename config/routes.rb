@@ -93,6 +93,11 @@ Rails.application.routes.draw do
     # :manage_store_settings. Sem :new/:index/:destroy — só existe uma
     # configuração, nunca criada/listada/destruída pela UI.
     resource :store_setting, only: %i[edit update]
+
+    # Qualquer outro endereço sob /admin vira a página 404 do painel (docs/adr/0058).
+    # Tem que ser a última rota do escopo; a autenticação do painel vale antes,
+    # então quem não está logado vai para o login em vez de ver o 404.
+    match "*unmatched", to: "errors#not_found", via: :all, format: false, as: nil
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

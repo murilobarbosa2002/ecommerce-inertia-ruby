@@ -21,8 +21,7 @@ RSpec.describe "Admin::Roles", type: :request do
 
       get admin_roles_path
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("manage_roles")
     end
 
     it "permite GET /admin/roles pra admin com a permissão manage_roles" do

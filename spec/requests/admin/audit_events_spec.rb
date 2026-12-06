@@ -21,8 +21,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       get admin_audit_events_path
 
-      expect(response).to redirect_to(root_path)
-      expect(flash[:alert]).to eq("Você não tem permissão pra acessar essa página")
+      expect_forbidden_page("view_audit_log")
     end
 
     it "permite GET /admin/audit_events pra admin com a permissão view_audit_log" do
