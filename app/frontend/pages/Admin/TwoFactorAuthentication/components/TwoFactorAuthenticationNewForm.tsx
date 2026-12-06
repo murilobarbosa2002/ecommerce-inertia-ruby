@@ -15,7 +15,7 @@ export default function TwoFactorAuthenticationNewForm() {
       onSubmit={(event) => {
         void onSubmit(event);
       }}
-      className="space-y-5"
+      className="space-y-3.5"
       noValidate
     >
       <FormField
@@ -24,6 +24,9 @@ export default function TwoFactorAuthenticationNewForm() {
         inputMode="text"
         autoComplete="one-time-code"
         label={t("admin.twoFactorAuthentication.new.codeLabel")}
+        hint={t("admin.twoFactorAuthentication.new.codeHint")}
+        placeholder="000000"
+        inputClassName="h-12 text-center font-mono text-[22px] tracking-[0.3em]"
         error={
           errors.otp_code
             ? t("admin.twoFactorAuthentication.new.codeRequired")
@@ -32,7 +35,13 @@ export default function TwoFactorAuthenticationNewForm() {
         register={register("otp_code")}
       />
 
-      <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
+      <Button
+        type="submit"
+        size="lg"
+        fullWidth
+        loading={isSubmitting}
+        className="mt-1.5"
+      >
         {isSubmitting
           ? t("admin.twoFactorAuthentication.new.submitting")
           : t("admin.twoFactorAuthentication.new.submit")}

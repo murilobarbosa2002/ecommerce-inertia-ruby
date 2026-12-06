@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import AuthLayout from "@/components/admin/AuthLayout";
+import { Lock } from "lucide-react";
+
+import AuthLayout from "@/components/admin/auth-layout/AuthLayout";
 
 interface MockPage {
   flash?: { notice?: string; alert?: string };
@@ -97,6 +99,79 @@ describe("AuthLayout", () => {
       expect(
         container.querySelector('img[src="/logo.png"]'),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("marca da loja e identificação do painel", () => {
+    it("sem logo, mostra a inicial do nome da loja no lugar dele", () => {
+      usePageMock.mockReturnValue({
+        props: { store: { name: "aurora", logo_url: null } },
+      });
+
+      const { container } = render(
+        <AuthLayout title="Entrar">{null}</AuthLayout>,
+      );
+
+      expect(container.querySelector("img")).toBeNull();
+      expect(screen.getByText("A")).toBeInTheDocument();
+    });
+
+    it("se o logo não carregar, volta para a inicial", () => {
+      usePageMock.mockReturnValue({
+        props: { store: { name: "Loja Aurora", logo_url: "/quebrado.png" } },
+      });
+
+      const { container } = render(
+        <AuthLayout title="Entrar">{null}</AuthLayout>,
+      );
+      const image = container.querySelector("img");
+      if (!image) throw new Error("logo ausente");
+
+      fireEvent.error(image);
+
+      expect(container.querySelector("img")).toBeNull();
+      expect(screen.getByText("L")).toBeInTheDocument();
+    });
+
+    it("mostra a etiqueta Painel administrativo e o aviso de acesso restrito", () => {
+      usePageMock.mockReturnValue({});
+
+      render(<AuthLayout title="Entrar">{null}</AuthLayout>);
+
+      expect(screen.getByText("Painel administrativo")).toBeInTheDocument();
+      expect(
+        screen.getByText("Acesso restrito a administradores da loja."),
+      ).toBeInTheDocument();
+    });
+
+    it("mostra a descrição quando há e o ícone da tela no tile do título", () => {
+      usePageMock.mockReturnValue({});
+
+      const { container } = render(
+        <AuthLayout
+          title="Entrar"
+          description="Acesse o painel administrativo da loja."
+          icon={Lock}
+        >
+          {null}
+        </AuthLayout>,
+      );
+
+      expect(
+        screen.getByText("Acesse o painel administrativo da loja."),
+      ).toBeInTheDocument();
+      expect(container.querySelector("svg.lucide-lock")).not.toBeNull();
+    });
+
+    it("monta o fundo da cena e não expõe o e-mail nem dados da conta na página", () => {
+      usePageMock.mockReturnValue({});
+
+      const { container } = render(
+        <AuthLayout title="Entrar">{null}</AuthLayout>,
+      );
+
+      expect(container.querySelector("[data-scene-background]")).not.toBeNull();
+      expect(container.querySelector("input[type='hidden']")).toBeNull();
     });
   });
 });

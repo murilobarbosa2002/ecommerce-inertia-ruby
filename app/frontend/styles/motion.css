@@ -339,7 +339,7 @@
     mask:
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
-    animation: beam-spin 5s linear infinite;
+    animation: beam-spin var(--beam-duration, 5s) linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {

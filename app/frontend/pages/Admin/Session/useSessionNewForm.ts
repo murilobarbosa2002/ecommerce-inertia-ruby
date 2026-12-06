@@ -1,6 +1,6 @@
 import { router } from "@inertiajs/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 import { admin_session_path } from "@/routes";
 
@@ -17,9 +17,11 @@ export default function useSessionNewForm() {
     defaultValues: { remember_me: false },
   });
 
+  const rememberMe = useWatch({ control, name: "remember_me" });
+
   const onSubmit = handleSubmit((data) => {
     router.post(admin_session_path(), data);
   });
 
-  return { register, control, errors, isSubmitting, onSubmit };
+  return { register, control, errors, rememberMe, isSubmitting, onSubmit };
 }

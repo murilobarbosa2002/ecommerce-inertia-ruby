@@ -138,4 +138,72 @@ describe("FormField", () => {
     expect(input).not.toHaveAttribute("aria-invalid");
     expect(input).not.toHaveAttribute("aria-describedby");
   });
+
+  it("mostra a dica abaixo do campo e a liga a ele por aria-describedby", () => {
+    render(
+      <FormField
+        id="otp_code"
+        label="Código"
+        hint="6 dígitos do app."
+        register={fakeRegister}
+      />,
+    );
+
+    expect(screen.getByText("6 dígitos do app.")).toHaveAttribute(
+      "id",
+      "otp_code-hint",
+    );
+    expect(screen.getByLabelText("Código")).toHaveAttribute(
+      "aria-describedby",
+      "otp_code-hint",
+    );
+  });
+
+  it("com erro e dica, o campo é descrito pelos dois", () => {
+    render(
+      <FormField
+        id="otp_code"
+        label="Código"
+        hint="6 dígitos do app."
+        error="Informe o código"
+        register={fakeRegister}
+      />,
+    );
+
+    expect(screen.getByLabelText("Código")).toHaveAttribute(
+      "aria-describedby",
+      "otp_code-error otp_code-hint",
+    );
+  });
+
+  it("sem dica nem erro, não há aria-describedby", () => {
+    render(<FormField id="otp_code" label="Código" register={fakeRegister} />);
+
+    expect(screen.getByLabelText("Código")).not.toHaveAttribute(
+      "aria-describedby",
+    );
+  });
+
+  it("aplica as classes extras do campo, junto com o recuo do botão de olho na senha", () => {
+    render(
+      <>
+        <FormField
+          id="otp_code"
+          label="Código"
+          inputClassName="h-12 text-center"
+          register={fakeRegister}
+        />
+        <FormField
+          id="password"
+          label="Senha"
+          type="password"
+          inputClassName="font-mono"
+          register={fakeRegister}
+        />
+      </>,
+    );
+
+    expect(screen.getByLabelText("Código")).toHaveClass("h-12", "text-center");
+    expect(screen.getByLabelText("Senha")).toHaveClass("pr-10", "font-mono");
+  });
 });
