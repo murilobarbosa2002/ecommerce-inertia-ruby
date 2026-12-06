@@ -574,3 +574,33 @@ Cada passo de `sign_in_as_admin` (`spec/support/browser_helpers.rb`) espera até
 ### Verificação
 
 Com os 2s antigos, o exemplo novo falha com `expected "/admin/two-factor" to equal "/"` (o erro do CI); com os 30s passa, e os 5 exemplos do arquivo passam.
+
+## Spec de limite de requisições falhava só na suíte completa: o Rack::Attack conta por janela de relógio
+
+- **Data:** 2026-12-06
+- **Severidade:** média
+- **PR:** #158
+
+### O que aconteceu
+
+`searches_spec.rb` ("bloqueia a partir da 61ª busca no mesmo minuto, por IP") passou sozinho, em 3 execuções seguidas e no CI do PR em que nasceu, mas falhou na suíte completa do `pre-push` com `expected :too_many_requests (429) but it was :ok (200)`.
+
+### Causa raiz
+
+O Rack::Attack conta cada throttle por **janela de relógio** (o contador é indexado por `tempo / período`): as 60 requisições permitidas e a de bloqueio precisam cair no mesmo minuto do relógio. O spec fazia 61 requisições mais o login sem fixar o relógio; na suíte completa, mais lenta, elas atravessavam a virada do minuto, o contador zerava e a 61ª voltava 200. A mesma fragilidade existe em qualquer spec de throttle (os de login, por IP e por e-mail, contam por 3 e por 15 minutos e atravessam a virada com menos frequência).
+
+### Como foi encontrado
+
+O `pre-push` barrou o push; o log da suíte completa mostrava a falha, e o mesmo spec isolado passava. Uma sonda com o relógio em 12:00:59 e um `travel 3.seconds` no meio das buscas devolveu 200 na 61ª busca, reproduzindo o mecanismo.
+
+### Impacto
+
+Suíte intermitente conforme o segundo em que o spec começava: qualquer PR podia ser barrado sem ter quebrado nada, e o teste do limite perdia o valor justamente quando a máquina estava lenta.
+
+### Correção
+
+O spec roda dentro de `travel_to Time.zone.local(2026, 12, 1, 12, 0, 5)`, que congela o relógio no começo de uma janela de 1 minuto, e deixou de trocar o `Rack::Attack.cache.store` por conta própria (`spec/support/rack_attack.rb` já dá um `MemoryStore` novo a cada exemplo de request).
+
+### Verificação
+
+Com o relógio atravessando a virada do minuto, a 61ª busca volta 200 (o comportamento que quebrava); com o relógio congelado no começo da janela, o spec passa de forma determinística, e os 19 exemplos de rotas e buscas passam.

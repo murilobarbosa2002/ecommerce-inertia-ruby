@@ -123,24 +123,22 @@ RSpec.describe "Admin::Searches", type: :request do
   end
 
   describe "limite de requisições" do
-    around do |example|
-      original = Rack::Attack.cache.store
-      Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
-      example.run
-      Rack::Attack.cache.store = original
-    end
-
+    # O Rack::Attack conta por janela de relógio de 1 minuto: sem congelar o
+    # relógio, as 61 requisições podem atravessar a virada do minuto e zerar o
+    # contador (a suíte completa, mais lenta, expunha isso).
     it "bloqueia a partir da 61ª busca no mesmo minuto, por IP" do
-      sign_in(admin_with("manage_admins"))
+      travel_to Time.zone.local(2026, 12, 1, 12, 0, 5) do
+        sign_in(admin_with("manage_admins"))
 
-      60.times do
+        60.times do
+          get admin_search_path, params: { q: "marina" }, headers: { "Accept" => "application/json" }
+          expect(response).not_to have_http_status(:too_many_requests)
+        end
+
         get admin_search_path, params: { q: "marina" }, headers: { "Accept" => "application/json" }
-        expect(response).not_to have_http_status(:too_many_requests)
+
+        expect(response).to have_http_status(:too_many_requests)
       end
-
-      get admin_search_path, params: { q: "marina" }, headers: { "Accept" => "application/json" }
-
-      expect(response).to have_http_status(:too_many_requests)
     end
   end
 end

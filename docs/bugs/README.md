@@ -94,6 +94,7 @@ Registro completo e detalhado de todo bug real encontrado neste projeto, organiz
 | 2026-12-01 | Estrutura de código | Cartões do tema escuro usavam a sombra do tema claro (`--shadow-card` em `@theme`) | Baixa | #146 | [code-structure.md](code-structure.md) |
 | 2026-12-05 | Testes e ferramentas | Specs do cursor falhavam na suíte completa: as flags do Chromium só valem na primeira sessão | Média | #155 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-12-06 | Testes e ferramentas | Login nos system specs estourava os 2s do Capybara quando a tela de acesso passou a rodar a cena WebGL | Alta | #157 | [testing-and-tooling.md](testing-and-tooling.md) |
+| 2026-12-06 | Testes e ferramentas | Spec de limite de requisições falhava só na suíte completa: o Rack::Attack conta por janela de relógio | Média | #158 | [testing-and-tooling.md](testing-and-tooling.md) |
 
 ## Categorias
 
