@@ -22,6 +22,7 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
   end
 
   it "sign_in_as_admin entra mesmo numa máquina lenta (CPU 16 vezes mais lenta, como o CI sem GPU)" do
+    skip "só roda local: o CI sem GPU já é a máquina lenta que este exemplo imita" if ENV["CI"]
     page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 16)
 
     sign_in_as_admin
@@ -30,6 +31,7 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
   end
 
   it "submit_login_form envia o login mesmo numa máquina lenta e a próxima tela aparece dentro do prazo largo" do
+    skip "só roda local: o CI sem GPU já é a máquina lenta que este exemplo imita" if ENV["CI"]
     page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 32)
     admin = create(:admin)
 

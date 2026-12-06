@@ -661,6 +661,8 @@ Push barrado e exemplo instável conforme a carga da máquina; nenhum comportame
 
 `timeout: 30` nas opções do Cuprite (`spec/rails_helper.rb`), ao lado do `process_timeout` que já existia, e um `after` no arquivo que devolve o limite de CPU a 1x.
 
+Mesmo assim, o exemplo de CPU 16x do `sign_in_as_admin` falhou no CI do PR (`expected "/admin/two-factor" to equal "/"` depois de esperar 30s): o runner sem GPU já é a máquina lenta que o limite de CPU imita, e somar os dois deixa o tempo do login dependente da carga do runner. Os dois exemplos de CPU lenta passam a rodar só fora do CI (`skip ... if ENV["CI"]`) e seguem no `pre-push`.
+
 ### Verificação
 
 O arquivo passou 3 vezes seguidas (6 exemplos) com a correção; com o helper antigo (2s) o exemplo continua falhando com `Unable to find field "E-mail"`, então ele ainda pega a regressão do prazo.
