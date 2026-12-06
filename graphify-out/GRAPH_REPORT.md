@@ -1,33 +1,33 @@
-# Graph Report - ecommerce-inertia-ruby  (2026-12-05)
+# Graph Report - ecommerce-inertia-ruby  (2026-12-06)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 3947 nodes · 8624 edges · 393 communities (188 shown, 205 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 217 edges (avg confidence: 0.7)
+- 3947 nodes · 8631 edges · 383 communities (183 shown, 200 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 222 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `723730b9`
+- Built from commit: `252cea7b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - groupByDay.ts
-- Reformulação do painel admin: plano de implementação
+- Admins/Index.tsx
 - DesignSystemGallery.tsx
 - with
 - Sidebar.test.tsx
-- ADR 0053 - PanelLayout como layout persistente do Inertia
+- Páginas de erro: ErrorPage, NotFound, Forbidden
 - Hierarquia fixa de componente/arquivo
 - cable
-- docs/adr/README.md - Índice de ADRs
+- ADR 0056 - Paleta de comandos própria sobre o Radix Dialog, sem biblioteca nova
 - QuickActions.tsx
 - DESIGN.md
 - devDependencies
 - admin_routes_spec
-- Odometer.tsx
+- dataEffects.test.tsx
 - radix-ui
 - ADR 0013 Admin auth and audit logging
 - steps
@@ -36,20 +36,20 @@
 - dependencies
 - docs/environment-setup.md
 - AdminPanel::AuditEventsController
-- ADR 0054 - Releases versionadas e tags git
-- Plano de implementação da reformulação do painel admin
+- vite.config.ts
+- Specs de login feito à mão caíam no CI: só `sign_in_as_admin` tinha o prazo largo
 - ActivityFeed.tsx
 - eslint.config.mjs
 - navigation.types.ts
 - .call
-- SegmentedControl.tsx
+- ErrorPage.tsx
 - CustomCursor.tsx
 - compilerOptions
 - records.ts
 - Admin
 - Current
-- ADR 0037 - DataTable responsiva: tabela no desktop, cartões + Drawer no mobile
-- Dashboard/Show.test.tsx
+- docs/bugs/accessibility.md
+- CommandPalette.tsx
 - prism.test.tsx
 - AdminPanel::TwoFactorsController
 - deploy.yml
@@ -60,14 +60,14 @@
 - workers
 - ADR 0021 RBAC role and permission model
 - verification_admin
-- v0.2.0-preview: Autenticação do admin
+- NavigationProgress.tsx
 - DataTable.tsx
-- useFocusOnPageChange.test.tsx
+- useMotionDisabled
 - AdminPanel::PasswordsController
 - Dado de bootstrap do RBAC só existia dentro de uma migration, nunca em `db/seeds.rb`
-- Label
-- quickActions.ts
-- useMotionDisabled
+- FormField
+- app_frontend_routes
+- Magnetic.tsx
 - shortcuts.ts
 - useRolesEditForm.ts
 - production
@@ -90,18 +90,20 @@
 - scripts
 - .update
 - CONTRIBUTING.md
-- Card.test.tsx
-- Admins/Index.tsx
+- useDataTable.ts
+- Dashboard/Show.tsx
 - Sparkline.tsx
 - Timeline.tsx
 - Tabs.tsx
-- CHANGELOG.md
+- ADR 0054 - Releases versionadas e tags git
 - updates
-- ADR 0052 - Versão da aplicação lida do package.json e exibida na barra superior
+- v0.8.0-preview: Acessibilidade e fechamento do painel admin
 - LightRibbons.tsx
 - 0019 - Hierarquia de componentes e organização de arquivo no frontend
+- ref_entrypoints_application_css_raw
+- admin_shortcut_preferences_spec.rb
 - CommandPaletteBody.tsx
-- pr-self-review skill
+- useSidebarState.ts
 - .call
 - local
 - reset
@@ -137,35 +139,35 @@
 - AddQuickActionKeysToAdmins
 - AddCreatedAtIndexToAuditEvents
 - ChangeAuditEventsAdminIdForeignKeyToNullify
-- rails_helper.rb
+- docs/bugs/testing-and-tooling.md
 - SkipLink.tsx
-- v0.1.0-preview: Fundação do projeto e identidade do admin
+- Estados de carregamento
 - vitest
-- v0.22.0-preview: Telas de acesso
+- BrowserHelpers
 - tsconfig.json
 - application_helper.rb
 - bundler-audit.yml
 - initializers/rack_attack.rb
 - pnpm-workspace.yaml
-- Ciclo de vida do Inertia exige system spec
+- CustomCursor.test.tsx
 - admin
-- 0025 - Tipo de prop de página em arquivo próprio, página só compõe
+- ConfirmDialog.tsx
 - call
 - call
 - admin_credentials.rb
-- Tooltip.tsx
+- SidebarItem.tsx
 - GradientBlob.test.tsx
 - contrast.ts
 - v0.19.0-preview: Atalhos de teclado
 - setup.ts
-- tailwind-variants
+- Banner.tsx
 - 400 error page
 - 404 error page
 - 406 unsupported browser page
 - 422 error page
 - 500 error page
 - not_an_image fixture
-- Card
+- surfaceEffects.test.tsx
 - Paleta de comandos própria sobre Radix Dialog
 - App icon: solid red circle (512x512)
 - Default app icon: solid red circle on transparent background (512x512)
@@ -173,12 +175,12 @@
 - 0017 - Motion para animações componentizadas no frontend
 - AdminPanel::AuditEventsController
 - 0018 - js-routes para helpers de rota tipados no frontend
-- v0.23.0-preview: Páginas 404 e 403
+- prism.test.tsx
 - 0026 - Componente `FormField` pro trio label/input/erro repetido
 - FilterPopover.tsx
 - `performed_by_admin` ficava sempre nulo em `password_verified`/`account_unlocked`
 - useRowDrawer
-- graph
+- AdminPanel::SearchesController
 - react-i18next
 - AdminPanel::RolesController
 - 0027 - Ícones agrupados em `components/shared/icons/`
@@ -196,6 +198,7 @@
 - 0035 - react-day-picker como exceção ao primitivo-sempre-radix-ui pro calendário
 - models
 - audit_event
+- roles_spec.rb
 - authentication
 - dashboards_spec
 - index
@@ -208,15 +211,15 @@
 - pr-self-review skill
 - roles
 - admin_custom_cursor_spec.rb
-- desc de rake task nunca usa I18n.t
+- AdminPanel::TwoFactorAuthenticationsController
 - usePanelLayout.ts
 - glass.test.ts
-- motion
-- usePasswordGenerator.ts
+- Dialog.tsx
+- Label
 - 0048 - Telas de acesso e de erro do painel são exclusivas do admin
-- ADR 0022 Test environment credentials committed
-- Backend Conventions
-- skill close-step
+- ActivityFeed.tsx
+- ADR 0057 - Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página
+- Odometer.tsx
 - AddShortcutPreferencesToAdmins
 - Gotcha: botão só de ícone tem nome em aria-label, click_button não enxerga
 - ADR 0042
@@ -224,14 +227,14 @@
 - v0.9.0-preview: Galeria de design e componentes do redesign
 - Movimento por primitivos, respeita prefers-reduced-motion
 - AdminPanel::DesignSystemsController
-- dataTableRow.ts
+- Switch.tsx
 - admin_tabs_and_segmented_spec.rb
-- useErrorSuggestions.ts
-- useDisableTwoFactorForm.ts
+- quickActions.types.ts
+- Button
 - zod
 - inertia.tsx
-- @inertiajs/react
-- ActivityFeed.test.tsx
+- lucide-react
+- usePasswordNewForm.ts
 - SkipLink em layout com navegação
 - InertiaHelpers
 - scene.test.ts
@@ -242,48 +245,41 @@
 - attributes
 - Admins/Edit.test.tsx
 - PanelLayout.tsx
-- v0.22.0-preview: Telas de acesso
+- useTwoFactorAuthenticationNewForm.ts
 - Contraste sobre vidro no pior caso, com fallback sólido
-- persistentLayout.test.tsx
+- useKeyboardShortcuts.test.tsx
 - Permission
-- AuthBrand.tsx
+- Role
 - Campo de usuário oculto em formulário de senha
 - prefers-reduced-motion em duas camadas
 - Atalhos de uma tecla exigem desativar/remapear (WCAG 2.1.4)
 - auditEventColumns.tsx
 - application.html
-- v0.4.0-preview: Painel de administração v1
-- Registro de bugs (README)
-- Password/Edit.test.tsx
-- Popover.tsx
-- Bugs: estrutura de código
+- .call
+- usePasswordEditForm.ts
+- .call
+- Nome/sobrenome do admin logado não chegavam ao menu da conta nem ao avatar (#80)
 - PanelLayout.test.tsx
-- Login nos system specs estourava 2s com a cena WebGL
+- AdminSession
+- ApplicationController
 - v0.5.0-preview: Tokens de design e novo shell do painel
 - v0.6.0-preview: Dashboard, auditoria completa e listas com busca
 - Ordenação por nome só aplicava a direção na segunda coluna (#81)
-- Roles/Edit.test.tsx
-- Roles/Index.test.tsx
+- 0029 - Estado local de componente com lógica não-trivial vai pra hook próprio
+- PageHeader.types.ts
 - v0.7.0-preview: Acesso, sessão e entrada animada
 - ApplicationRecord
 - admin_command_palette_spec.rb
-- SaveBar.test.tsx
+- react
 - QuickActions.test.tsx
 - rake.rb
-- customCursorEntry.test.tsx
-- Trocar o papel de um admin não gerava nenhum registro de auditoria
+- Tooltip do botão da sidebar preso ou reabrindo em flash (#71)
 - Revogar permissão de um papel não deixava rastro, e conceder perdia o motivo
-- v0.20.0-preview: Paleta de comandos
 - Token de `generates_token_for` não-determinístico comparado entre chamadas diferentes no teste
 - request.get? sozinho trata HEAD como mutação (#51)
-- 0020 - Tema claro/escuro via classe, não só `prefers-color-scheme`
 - Busca da DataTable: uma requisição e entrada de histórico por tecla (#116)
 - admin_error_pages_spec.rb
 - on
-- Admins/Index.test.tsx
-- AuditEvents/Index.test.tsx
-- Roles/New.test.tsx
-- mockMobileViewport
 
 ## God Nodes (most connected - your core abstractions)
 1. `vitest` - 153 edges
@@ -294,81 +290,81 @@
 6. `Button()` - 98 edges
 7. `lucide-react` - 81 edges
 8. `DESIGN.md` - 79 edges
-9. `testing` - 71 edges
+9. `testing` - 69 edges
 10. `docs/adr/README.md - Índice de ADRs` - 62 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Consequências` --references--> `useTheme()`  [INFERRED]
-  docs/adr/0020-dark-mode-class-strategy.md → app/frontend/hooks/useTheme.ts
-- `Decisão` --references--> `useTheme()`  [INFERRED]
-  docs/adr/0020-dark-mode-class-strategy.md → app/frontend/hooks/useTheme.ts
 - `Decisão` --references--> `AuditEvent`  [INFERRED]
   docs/adr/0041-admin-account-deletion.md → app/models/audit_event.rb
 - `Consequências` --references--> `Admin`  [INFERRED]
   docs/adr/0041-admin-account-deletion.md → app/models/admin.rb
 - `Contexto` --references--> `Admin`  [INFERRED]
   docs/adr/0041-admin-account-deletion.md → app/models/admin.rb
+- `Decisão` --references--> `filterNavigation()`  [INFERRED]
+  docs/adr/0034-admin-shell-navigation-as-data-with-collapsible-sidebar.md → app/frontend/lib/navigation/filterNavigation.ts
+- `Decisão` --references--> `findActiveNavItem()`  [INFERRED]
+  docs/adr/0034-admin-shell-navigation-as-data-with-collapsible-sidebar.md → app/frontend/lib/navigation/findActiveNavItem.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (393 total, 205 thin omitted)
+## Communities (383 total, 200 thin omitted)
 
 ### Community 0 - "groupByDay.ts"
-Cohesion: 0.16
-Nodes (16): ActivityFeed, DataTable, drawer, FilterChip, FilterPopover, StaggerGroup, StaggerItem, StatCard (+8 more)
+Cohesion: 0.14
+Nodes (18): ActivityFeed, DataTable, drawer, FilterChip, FilterPopover, Odometer, StaggerGroup, StaggerItem (+10 more)
 
-### Community 1 - "Reformulação do painel admin: plano de implementação"
-Cohesion: 0.11
-Nodes (23): ADR 0045 - System specs pros testes de navegador, Playwright MCP pra verificação, ADR 0049 - Galeria de design como rota própria do painel, só em dev e teste, ADR 0050 - Galeria de design disponível também em produção, Dois caminhos de verificação: Playwright MCP (dados de dev) vs spec descartável (dados controlados), Checkbox, Label, Galeria de design renderiza componentes reais, Teste de navegador é system spec, não Playwright Test (+15 more)
+### Community 1 - "Admins/Index.tsx"
+Cohesion: 0.15
+Nodes (15): Pagination(), PaginationProps, DataTableSearchInput(), DataTableSearchInputProps, DataTable(), DataTableColumn, formatPhone(), getAdminColumns() (+7 more)
 
 ### Community 2 - "DesignSystemGallery.tsx"
-Cohesion: 0.26
-Nodes (10): DesignSystemGallery(), GalleryEntry(), GalleryNav(), GalleryNavProps, useDesignSystemGallery(), entryAnchor(), designSystemGroups, DesignSystemEntry (+2 more)
+Cohesion: 0.17
+Nodes (16): DesignSystemGallery(), GalleryControls(), GalleryControlsProps, GalleryEntry(), GalleryNav(), GalleryNavProps, useDesignSystemGallery(), entryAnchor() (+8 more)
 
 ### Community 3 - "with"
 Cohesion: 0.06
 Nodes (49): DEPENDENCIES_HASH, PGHOST, PGPASSWORD, PGUSER, POSTGRES_PASSWORD, RAILS_ENV, RUBOCOP_CACHE_ROOT, jobs (+41 more)
 
 ### Community 4 - "Sidebar.test.tsx"
-Cohesion: 0.15
-Nodes (15): MobileNav(), mobileNav, SidebarBrand(), SidebarBrandProps, sidebarBrand, SidebarNav(), SidebarSearch(), SidebarSearchProps (+7 more)
+Cohesion: 0.18
+Nodes (13): MobileNav(), mobileNav, SidebarBrand(), SidebarBrandProps, sidebarBrand, SidebarNav(), SidebarSearch(), SidebarSearchProps (+5 more)
 
-### Community 5 - "ADR 0053 - PanelLayout como layout persistente do Inertia"
-Cohesion: 0.10
-Nodes (20): BarActionContext, Trocar de página leva foco ao main, ADR 0053 - PanelLayout como layout persistente do Inertia, Inertia 3: função em Page.layout é chamada como componente com props da página; só tupla/componente/array são seguros, Estado de layout agora persiste e precisa de reset explícito (BarActionContext), Layout precisa ser o mesmo componente em todas as páginas (senão React remonta), Teste de fonte impede página de renderizar PanelLayout direto, entries (+12 more)
+### Community 5 - "Páginas de erro: ErrorPage, NotFound, Forbidden"
+Cohesion: 0.33
+Nodes (10): ErrorCode, ErrorPage, Forbidden, NotFound, Parallax, useAutoFocus, useGoBack, withPanelLayout (+2 more)
 
 ### Community 6 - "Hierarquia fixa de componente/arquivo"
-Cohesion: 0.09
-Nodes (22): ADR 0019 - Frontend component hierarchy and file organization, FormField ganha hint e --beam-duration, Button, Card, ConfirmDialog, Dialog, FieldError, FormField (+14 more)
+Cohesion: 0.08
+Nodes (26): FormField ganha hint e --beam-duration, Button, Card, Checkbox, ConfirmDialog, Controller, Dialog, FieldError (+18 more)
 
 ### Community 7 - "cable"
 Cohesion: 0.04
 Nodes (46): adapter, database, encoding, max_connections, migrations_paths, password, username, adapter (+38 more)
 
-### Community 8 - "docs/adr/README.md - Índice de ADRs"
-Cohesion: 0.07
-Nodes (37): ADR 0003: Fully custom admin, no page builder, ADR 0021 - permissoes no backend, ADR 0025 - Page logic extraction, ADR 0026 - FormField component, ADR 0027 - Icons, ADR 0029 - Component hook extraction, ADR 0032 - lucide-react icons, ADR 0033 - Composite component parts (+29 more)
+### Community 8 - "ADR 0056 - Paleta de comandos própria sobre o Radix Dialog, sem biblioteca nova"
+Cohesion: 0.12
+Nodes (18): ADR 0035, ADR 0056 - Paleta de comandos própria sobre o Radix Dialog, sem biblioteca nova, Paleta com padrão ARIA de combobox com lista, Permissão de registros da paleta verificada no servidor, Entrega da paleta em dois PRs (páginas/ações; depois registros no servidor), docs/bugs/testing-and-tooling.md, Paleta de comandos aberta por ⌘K / Ctrl K, filtrada pela permissão, Specs fine_pointer usam sessão própria do Capybara (+10 more)
 
 ### Community 9 - "QuickActions.tsx"
-Cohesion: 0.20
-Nodes (16): QuickActions(), changeLetter(), openDialog(), save(), buildSequence(), conflictingKeys(), effectiveBindings(), formatSequence() (+8 more)
+Cohesion: 0.19
+Nodes (17): QuickActions(), changeLetter(), openDialog(), save(), QuickActionsProps, buildSequence(), conflictingKeys(), effectiveBindings() (+9 more)
 
 ### Community 10 - "DESIGN.md"
-Cohesion: 0.10
-Nodes (33): Acessibilidade é baseline obrigatório, ADR 0020, ADR 0028, ADR 0031, ADR 0046 - Sistema de design do painel admin e DESIGN.md como especificação, ADR 0047 - Fundo 3D do painel em WebGL2 com shader próprio, ADR 0048, FIELD_CONTROLS (+25 more)
+Cohesion: 0.04
+Nodes (97): AdminRowActionsButtons, AdminRowActionsMenu, DataTable, data-table-header-cell, Drawer, SlideFade, Acessibilidade é baseline obrigatório, Telas Admins, Papéis e Auditoria (+89 more)
 
 ### Community 11 - "devDependencies"
-Cohesion: 0.07
-Nodes (30): devDependencies, @commitlint/cli@^21.2.4, @commitlint/config-conventional@^21.2.4, husky@^9.1.7, @inertiajs/core@^3.11.0, jsdom@^30.1.3, lint-staged@^17.6.0, prettier@^3.9.10 (+22 more)
+Cohesion: 0.08
+Nodes (26): devDependencies, @commitlint/cli@^21.2.4, @commitlint/config-conventional@^21.2.4, eslint@9.39.5, @inertiajs/core@^3.11.0, lint-staged@^17.6.0, prettier@^3.9.10, prettier-plugin-tailwindcss@^0.8.1 (+18 more)
 
-### Community 13 - "Odometer.tsx"
-Cohesion: 0.19
-Nodes (8): LightRibbons(), Odometer(), OdometerProps, ODOMETER_DIGITS, OdometerToken, tokenizeOdometer(), FakeIntersectionObserver, renderInHost()
+### Community 13 - "dataEffects.test.tsx"
+Cohesion: 0.28
+Nodes (4): LightRibbons(), LightRibbonsEntry(), FakeIntersectionObserver, renderInHost()
 
 ### Community 14 - "radix-ui"
 Cohesion: 0.06
-Nodes (44): Avatar: contêiner é a imagem acessível, UserMenuProps, UserMenu(), Avatar(), AvatarProps, avatarRoot, CheckboxProps, DropdownMenuContent() (+36 more)
+Nodes (46): Avatar: contêiner é a imagem acessível, UserMenuProps, UserMenu(), Avatar(), AvatarProps, avatarRoot, CardBody(), CardBodyProps (+38 more)
 
 ### Community 15 - "ADR 0013 Admin auth and audit logging"
 Cohesion: 0.14
@@ -379,80 +375,84 @@ Cohesion: 0.12
 Nodes (17): runs-on, steps, AFTER_SHA, BASE_REF, BEFORE_SHA, HEAD_REF, PR_BODY, PR_TITLE (+9 more)
 
 ### Community 17 - "ADR 0010"
-Cohesion: 0.20
-Nodes (12): `login_failed` reusado entre login normal e reautenticação pra desativar 2FA, Job `test` do CI não gerava `app/frontend/routes.js`, quebrando toda página que o importa, Verificação de 2FA não checava bloqueio de conta, Desativar 2FA com senha errada não tinha limite de tentativas, Revisitar a tela de setup do 2FA sobrescrevia o secret ativo, Código TOTP idêntico durante a mesma janela de 30s rejeitado como replay no teste, QR code de configuração do 2FA não aparecia na tela, RecordFailedLoginAttempt (+4 more)
+Cohesion: 0.15
+Nodes (14): Trocar o papel de um admin não gerava nenhum registro de auditoria, Job `test` do CI não gerava `app/frontend/routes.js`, quebrando toda página que o importa, Verificação de 2FA não checava bloqueio de conta, Desativar 2FA com senha errada não tinha limite de tentativas, Revisitar a tela de setup do 2FA sobrescrevia o secret ativo, Código TOTP idêntico durante a mesma janela de 30s rejeitado como replay no teste, QR code de configuração do 2FA não aparecia na tela, Resetar o 2FA de outro admin não validava se o alvo já estava sem 2FA ativo (+6 more)
 
 ### Community 18 - "Bugs: i18n e validação de dado"
 Cohesion: 0.13
 Nodes (19): Bug: trocar senha com password em branco não trocava nada, Bug: dois campos 'Senha atual' com o mesmo label, Bug: gerador de senha não validava a quantidade de caracteres, Bug: rails-i18n não traduz password_too_long, Bug: atributos de Role sem tradução pt-BR, Bug: coluna :string do Postgres sem limite (e-mail do Admin), Bug: teste I18n tautológico com I18n.t(), Admin (model) (+11 more)
 
 ### Community 19 - "dependencies"
-Cohesion: 0.08
-Nodes (26): dependencies, date-fns@^4.4.0, @fontsource-variable/geist@^5.3.0, @fontsource-variable/geist-mono@^5.3.0, @hookform/resolvers@^7.0.1, @inertiajs/react@^3.11.0, lucide-react@^1.77.0, motion@^14.10.0 (+18 more)
+Cohesion: 0.07
+Nodes (30): dependencies, @fontsource-variable/geist@^5.3.0, @fontsource-variable/geist-mono@^5.3.0, i18next@^26.7.2, @inertiajs/react@^3.11.0, @inertiajs/vite@^3.11.0, lucide-react@^1.77.0, motion@^14.10.0 (+22 more)
 
 ### Community 20 - "docs/environment-setup.md"
-Cohesion: 0.06
-Nodes (49): ADR 0005: Native WSL dev environment (no Docker), ADR 0008: Docker allowed for auxiliary tooling, ADR 0009: pnpm as Node package manager, ADR 0011: Tidewave MCP for debugging, rails_helper, docs/environment-setup.md, Pacotes de sistema apt (build-essential, libpq-dev, postgresql), Active Record Encryption (otp_secret do 2FA, credentials) (+41 more)
+Cohesion: 0.05
+Nodes (54): ADR 0005: Native WSL dev environment (no Docker), ADR 0008: Docker allowed for auxiliary tooling, ADR 0009: pnpm as Node package manager, ADR 0011: Tidewave MCP for debugging, ADR 0045 - System specs pros testes de navegador, Playwright MCP pra verificação, Dois caminhos de verificação: Playwright MCP (dados de dev) vs spec descartável (dados controlados), Code Style and Architecture, docs/environment-setup.md (+46 more)
 
 ### Community 21 - "AdminPanel::AuditEventsController"
-Cohesion: 0.10
-Nodes (10): AdminPanel, AdminPanel::DashboardsController, AuditEvent, AuditEvents, AuditEvents::RecentActivity, AuditEvents::RecentActivity::Result, AuditEvents, AuditEvents::Search (+2 more)
+Cohesion: 0.11
+Nodes (9): AdminPanel, AdminPanel::DashboardsController, AuditEvent, AuditEvents, AuditEvents::RecentActivity, AuditEvents::RecentActivity::Result, AuditEvents, AuditEvents::Search (+1 more)
 
-### Community 22 - "ADR 0054 - Releases versionadas e tags git"
-Cohesion: 0.17
-Nodes (15): ADR 0054 - Releases versionadas e tags git, Todas as versões levam sufixo -preview e release de pré-lançamento, Histórico organizado retroativamente em 0.1.0 a 0.16.0-preview, Tag aponta para o commit de squash do último PR da versão, v0.17.0-preview: Cursor personalizado, Cursor personalizado de ponto e anel no painel (só mouse/caneta, fallbacks, fora das telas de acesso e erro), System specs com marcação fine_pointer: true (Chromium headless sem apontador), Entrada Cursor personalizado na galeria de design (+7 more)
+### Community 22 - "vite.config.ts"
+Cohesion: 0.21
+Nodes (11): System specs com marcação fine_pointer: true (Chromium headless sem apontador), cursor.css, tokens.test, Navegador Chromium (snap) pro Chrome DevTools MCP, Gotcha: testes dentro de app/frontend/pages vazam pro build (glob do @inertiajs/vite), RSpec + Capybara/Cuprite e Vitest + RTL, Gotcha: Chromium snap, downloads fora do confinamento e clipboard-read trava, version (+3 more)
 
-### Community 23 - "Plano de implementação da reformulação do painel admin"
-Cohesion: 0.07
-Nodes (31): ADR 0013, ADR 0057 - Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página, Telas de acesso usam fundo 3D Prisma, Ancestral com filter desliga backdrop-filter do vidro, Marca da loja visível nas telas de acesso, AuthLayout, Nenhuma tela de acesso exibe o e-mail da conta, Breadcrumbs (+23 more)
+### Community 23 - "Specs de login feito à mão caíam no CI: só `sign_in_as_admin` tinha o prazo largo"
+Cohesion: 0.19
+Nodes (12): Telas de acesso usam fundo 3D Prisma, Login nos system specs estourava os 2s do Capybara com a cena WebGL, Specs de login feito à mão caíam no CI: só `sign_in_as_admin` tinha o prazo largo, Manutenção: specs de login à mão esperam o prazo largo (submit_login_form), SceneBackground, sign_in_as_admin, sign_in_as_admin, SIGN_IN_WAIT (+4 more)
 
 ### Community 24 - "ActivityFeed.tsx"
-Cohesion: 0.10
-Nodes (28): ActivityFeed(), changeEventTypes(), clearFilters(), reload(), FILTERABLE_EVENT_TYPES, toTimestamp(), Timeline(), Badge() (+20 more)
+Cohesion: 0.09
+Nodes (23): Badge(), BadgeProps, badge, DateRangePicker(), toDate(), DateRangePickerProps, DateRangePickerValue, Popover() (+15 more)
 
 ### Community 25 - "eslint.config.mjs"
 Cohesion: 0.10
 Nodes (21): Gotcha: ESLint fixado em 9.39.5 (10.x quebra plugins react/jsx-a11y), ESLint + Prettier, Gotcha: regras de formatação do better-tailwindcss brigam com Prettier, Markdown e config Ruby fora do Prettier (.prettierignore), Gotcha: TypeScript fixado em 6.0.3 (typescript-eslint não suporta TS 7), eslint-config-prettier@^10.1.8, @eslint/js@9.39.5, eslint-plugin-better-tailwindcss@^4.10.0 (+13 more)
 
 ### Community 26 - "navigation.types.ts"
-Cohesion: 0.14
-Nodes (18): MobileNavProps, SidebarNavProps, SidebarAccount, SidebarProps, filterNavigation(), findActiveNavItem(), matches(), pathOf() (+10 more)
+Cohesion: 0.21
+Nodes (13): MobileNavProps, SidebarNavProps, SidebarAccount, SidebarProps, filterNavigation(), findActiveNavItem(), matches(), pathOf() (+5 more)
 
 ### Community 27 - ".call"
-Cohesion: 0.14
-Nodes (6): AdminAuthentication, AdminAuthentication::AuthenticateWithPassword, AdminAuthentication, AdminAuthentication::ResetFailedLoginAttempts, AuditEvents, AuditEvents::RecordAuditEvent
+Cohesion: 0.11
+Nodes (8): AdminAuthentication, AdminAuthentication::AuthenticateWithPassword, AdminAuthentication, AdminAuthentication::RecordFailedLoginAttempt, AdminAuthentication, AdminAuthentication::ResetFailedLoginAttempts, AuditEvents, AuditEvents::RecordAuditEvent
 
-### Community 28 - "SegmentedControl.tsx"
-Cohesion: 0.42
-Nodes (6): SegmentedControl(), SegmentedControlOption, SegmentedControlProps, segmentedItem, segmentedRoot, segmentedThumb
+### Community 28 - "ErrorPage.tsx"
+Cohesion: 0.17
+Nodes (11): ErrorCode(), ErrorAction(), ErrorPage(), ErrorPageAction, ErrorPageProps, ErrorPageSuggestion, errorPage, ERROR_SUGGESTIONS (+3 more)
 
 ### Community 29 - "CustomCursor.tsx"
-Cohesion: 0.12
-Nodes (12): CustomCursor(), NATIVE_CURSOR_HIDDEN_ATTRIBUTE, useMediaQuery(), CLICKABLE_SELECTOR, CursorPoint, CursorTarget, cursorTargetFor(), RING_INERTIA (+4 more)
+Cohesion: 0.21
+Nodes (10): CustomCursor(), useMediaQuery(), CLICKABLE_SELECTOR, CursorPoint, CursorTarget, cursorTargetFor(), RING_INERTIA, ringStep() (+2 more)
 
 ### Community 30 - "compilerOptions"
 Cohesion: 0.09
 Nodes (21): compilerOptions, allowImportingTsExtensions, composite, isolatedModules, jsx, lib, module, moduleDetection (+13 more)
 
 ### Community 31 - "records.ts"
-Cohesion: 0.15
-Nodes (16): INITIAL, RecordsState, RecordsStatus, useCommandPaletteRecords(), canSearchRecords(), EMPTY_RECORDS, fetchPaletteRecords(), MIN_RECORD_QUERY_LENGTH (+8 more)
+Cohesion: 0.16
+Nodes (15): INITIAL, RecordsState, RecordsStatus, useCommandPaletteRecords(), canSearchRecords(), EMPTY_RECORDS, fetchPaletteRecords(), MIN_RECORD_QUERY_LENGTH (+7 more)
 
 ### Community 32 - "Admin"
 Cohesion: 0.10
 Nodes (10): AdminPanel, AdminPanel::AdminsController, Admin, ChangeReasonRequired, AddNameAndPhoneToAdmins, 0041 - Exclusão de conta de admin, Consequências, Contexto (+2 more)
 
 ### Community 33 - "Current"
-Cohesion: 0.06
-Nodes (17): AdminPanel, AdminPanel::BaseController, AdminPanel, AdminPanel::ErrorsController, AdminPanel, AdminPanel::ProfilesController, ApplicationController, AdminPanel (+9 more)
+Cohesion: 0.07
+Nodes (15): AdminPanel, AdminPanel::BaseController, AdminPanel, AdminPanel::ErrorsController, AdminPanel, AdminPanel::ProfilesController, AdminPanel, AdminPanel::Authorization (+7 more)
 
-### Community 34 - "ADR 0037 - DataTable responsiva: tabela no desktop, cartões + Drawer no mobile"
-Cohesion: 0.06
-Nodes (35): AdminRowActionsButtons, AdminRowActionsMenu, DataTable, data-table-header-cell, Drawer, MultiSelect, ScaleFade, SlideFade (+27 more)
+### Community 34 - "docs/bugs/accessibility.md"
+Cohesion: 0.13
+Nodes (12): MultiSelect, ScaleFade, Contraste calculado; borda de estado 3:1, label for sobrescreve nome de controle custom, application.html.erb, Bug: Dialog sem aria-describedby (#56), Bug: html sem atributo lang (#56), Bug: borda de campo inválido com contraste insuficiente (#56) (+4 more)
+
+### Community 35 - "CommandPalette.tsx"
+Cohesion: 0.30
+Nodes (8): CommandPalette(), commandPalette, CommandPaletteContext, CommandPaletteContextValue, useCommandPalette(), CommandPaletteProvider(), useCommandPaletteState(), CommandPaletteEntry()
 
 ### Community 36 - "prism.test.tsx"
-Cohesion: 0.13
-Nodes (12): SceneBackground(), readIntensity(), SCENE_ACTIVE_ATTRIBUTE, usePrismScene(), compile(), createSceneProgram(), SceneProgram, SceneUniforms (+4 more)
+Cohesion: 0.21
+Nodes (8): SceneBackground(), readIntensity(), SCENE_ACTIVE_ATTRIBUTE, usePrismScene(), compile(), createSceneProgram(), SceneProgram, SceneUniforms
 
 ### Community 37 - "AdminPanel::TwoFactorsController"
 Cohesion: 0.09
@@ -463,20 +463,20 @@ Cohesion: 0.10
 Nodes (19): aliases, console, dbc, logs, shell, asset_path, builder, arch (+11 more)
 
 ### Community 39 - "ADR 0058 - Páginas de erro do painel: rescue_from por tipo e exceptions_app"
-Cohesion: 0.14
-Nodes (20): AdminPanel::BaseController, ADR 0058 - Páginas de erro do painel: rescue_from por tipo e exceptions_app, 403 mostra só a chave da permissão, antes de qualquer busca de registro, Rota catch-all sob /admin renderiza o 404 e herda a autenticação, Em produção, páginas de erro sem detalhe técnico (só request_id no 500), Entrega em dois PRs: 404/403, depois 500 e sessão expirada com exceptions_app, ERROR_SUGGESTIONS, ErrorCode (+12 more)
+Cohesion: 0.11
+Nodes (23): AdminPanel::BaseController, AdminPanel::ErrorPages, ADR 0058 - Páginas de erro do painel: rescue_from por tipo e exceptions_app, 403 mostra só a chave da permissão, antes de qualquer busca de registro, Rota catch-all sob /admin renderiza o 404 e herda a autenticação, Em produção, páginas de erro sem detalhe técnico (só request_id no 500), Entrega em dois PRs: 404/403, depois 500 e sessão expirada com exceptions_app, v0.23.0-preview: Páginas 404 e 403 (+15 more)
 
 ### Community 40 - "AdminPanel::Authentication"
-Cohesion: 0.11
-Nodes (5): AdminPanel, AdminPanel::SessionsController, AdminPanel, AdminPanel::TwoFactorAuthenticationsController, AdminPanel::Authentication
+Cohesion: 0.16
+Nodes (3): AdminPanel, AdminPanel::SessionsController, AdminPanel::Authentication
 
 ### Community 41 - "Drawer.tsx"
-Cohesion: 0.17
-Nodes (12): offsetFor(), SlideFade(), SlideFadeDirection, Drawer(), shouldDismissOnDrag(), DrawerProps, drawerContent, drawerOverlay (+4 more)
+Cohesion: 0.21
+Nodes (10): offsetFor(), SlideFade(), SlideFadeDirection, Drawer(), shouldDismissOnDrag(), DrawerProps, drawerContent, drawerOverlay (+2 more)
 
 ### Community 42 - "Convenções de frontend (React/TypeScript)"
-Cohesion: 0.06
-Nodes (37): PageHeader, ADR 0012: Zod, React Hook Form, Radix UI, tailwind-variants stack, ADR 0018 - js-routes typed path helpers, ADR 0034, sources, sources, application.css, BarActionContext (+29 more)
+Cohesion: 0.03
+Nodes (69): BarActionContext, PageHeader, ADR 0018 - js-routes typed path helpers, ADR 0026 - FormField component, ADR 0027 - Icons, ADR 0029 - Component hook extraction, ADR 0032 - lucide-react icons, ADR 0033 - Composite component parts (+61 more)
 
 ### Community 43 - "workers"
 Cohesion: 0.21
@@ -490,45 +490,45 @@ Nodes (4): ADR 0021 RBAC role and permission model, ADR 0023 Require two-factor 
 Cohesion: 0.17
 Nodes (12): dev, verification_admin, verification_otp, change_reason, description, email, not_development, otp (+4 more)
 
-### Community 46 - "v0.2.0-preview: Autenticação do admin"
-Cohesion: 0.11
-Nodes (18): bin/rails db:seed, v0.2.0-preview: Autenticação do admin, Bloqueio de conta após 5 tentativas, 15 min, Eventos password_verified/login_succeeded/reauthentication_failed, Log de auditoria de eventos de negócio, Correção: verificação de 2FA respeita bloqueio de conta, Correção: desativar 2FA com senha errada conta no limite, Mensagem de erro genérica contra enumeração de contas (+10 more)
+### Community 46 - "NavigationProgress.tsx"
+Cohesion: 0.29
+Nodes (8): NavigationProgress(), NavigationProgressState, NavigationProgressBar(), NavigationProgressBarProps, IDLE, SHOW_DELAY_MS, useNavigationProgress(), { on }
 
 ### Community 47 - "DataTable.tsx"
-Cohesion: 0.09
-Nodes (25): aria-sort=none em coluna ordenável, DataTableHeaderCell(), DataTableHeaderCellProps, dataTableHeaderCell, DataTableColumn, DataTableProps, DataTableSort, DataTableSortDirection (+17 more)
+Cohesion: 0.13
+Nodes (17): aria-sort=none em coluna ordenável, DataTableHeaderCell(), DataTableHeaderCellProps, dataTableHeaderCell, DataTableProps, DataTableSortDirection, dataTable, isRowActivation() (+9 more)
 
-### Community 48 - "useFocusOnPageChange.test.tsx"
-Cohesion: 0.33
-Nodes (4): useFocusOnPageChange(), Hook, Layout(), { usePageMock }
+### Community 48 - "useMotionDisabled"
+Cohesion: 0.22
+Nodes (7): Parallax(), ParallaxProps, ShineSweep(), ShineSweepProps, useMotionDisabled(), mount(), { reducedMock }
 
 ### Community 50 - "AdminPanel::PasswordsController"
 Cohesion: 0.13
 Nodes (5): AdminPanel, AdminPanel::PasswordsController, AdminPanel, AdminPanel::PasswordsMailer, ApplicationMailer
 
 ### Community 51 - "Dado de bootstrap do RBAC só existia dentro de uma migration, nunca em `db/seeds.rb`"
-Cohesion: 0.20
-Nodes (10): ADR 0030 - `StoreSetting` como singleton garantido no banco, com Active Storage pro logo, Dado de bootstrap do RBAC só existia dentro de uma migration, nunca em `db/seeds.rb`, StoreSetting, AddRoleToAdmins, admin_rake_spec, schema, seeds_spec, Active Storage logo (+2 more)
+Cohesion: 0.22
+Nodes (9): ADR 0030 - `StoreSetting` como singleton garantido no banco, com Active Storage pro logo, Dado de bootstrap do RBAC só existia dentro de uma migration, nunca em `db/seeds.rb`, StoreSetting, AddRoleToAdmins, admin_rake_spec, schema, seeds_spec, Active Storage logo (+1 more)
 
-### Community 52 - "Label"
-Cohesion: 0.09
-Nodes (37): FormSection(), QuickActionsProps, Checkbox(), checkbox, FieldError(), FieldErrorProps, fieldError, FormField() (+29 more)
+### Community 52 - "FormField"
+Cohesion: 0.10
+Nodes (23): FieldError(), FieldErrorProps, fieldError, FormField(), FormFieldProps, Input(), InputProps, input (+15 more)
 
-### Community 53 - "quickActions.ts"
-Cohesion: 0.17
-Nodes (5): adminNavigation, { visitMock, pageProps }, QuickActions, Paginação no cliente para catálogo completo no payload, Card Atalhos e teclas por conta
+### Community 53 - "app_frontend_routes"
+Cohesion: 0.08
+Nodes (16): adminNavigation, useErrorSuggestions(), useGoBack(), ErrorsForbidden(), ErrorsForbiddenProps, ErrorsNotFound(), { visitMock, pageProps }, { routerReloadMock, routerPostMock, usePageMock } (+8 more)
 
-### Community 54 - "useMotionDisabled"
-Cohesion: 0.11
-Nodes (23): GlowSurface(), follow(), GlowSurfaceProps, Magnetic(), pull(), MagneticProps, Parallax(), ParallaxProps (+15 more)
+### Community 54 - "Magnetic.tsx"
+Cohesion: 0.18
+Nodes (12): follow(), pull(), MagneticProps, TiltSurface(), tilt(), TiltSurfaceProps, isHoverPointer(), pointerOffset() (+4 more)
 
 ### Community 55 - "shortcuts.ts"
-Cohesion: 0.14
-Nodes (20): ShortcutHintProps, useKeyboardShortcuts(), ShortcutBindings, EDITABLE_SELECTOR, findTarget(), isEditableTarget(), isModalOpen(), isPrefix() (+12 more)
+Cohesion: 0.24
+Nodes (13): useKeyboardShortcuts(), ShortcutBindings, EDITABLE_SELECTOR, findTarget(), isEditableTarget(), isModalOpen(), isPrefix(), SEQUENCE_TIMEOUT_MS (+5 more)
 
 ### Community 56 - "useRolesEditForm.ts"
-Cohesion: 0.16
-Nodes (12): AdminsEditProps, AdminToEdit, ResetTwoFactorButtonProps, AdminsNewProps, RoleOption, RolesEditFormValues, rolesEditSchema, RolesEditProps (+4 more)
+Cohesion: 0.12
+Nodes (15): AdminToEdit, RolesEditFormValues, rolesEditSchema, RolesEditProps, RoleToEdit, RolesNewProps, PermissionOption, permissions (+7 more)
 
 ### Community 57 - "production"
 Cohesion: 0.14
@@ -536,31 +536,31 @@ Nodes (13): database, writing, development, adapter, production, adapter, connec
 
 ### Community 58 - "useCommandPaletteBody.ts"
 Cohesion: 0.11
-Nodes (22): Entry, EntryGroup, GROUPS, isMoveKey(), MOVES, useCommandPaletteBody(), onKeyDown(), ACTION_ORDER (+14 more)
+Nodes (23): Entry, EntryGroup, GROUPS, isMoveKey(), MOVES, useCommandPaletteBody(), onKeyDown(), ACTION_ORDER (+15 more)
 
 ### Community 59 - "package.json"
-Cohesion: 0.13
-Nodes (18): CSS novo testado com ?raw entra em test.css.include, Vitest devolve vazio para .css; liberar em test.css.include, @inertiajs/vite@^3.11.0, @tailwindcss/vite@^4.3.3, @vitejs/plugin-react@^6.2.1, eslint@9.39.5, @testing-library/jest-dom@^7.0.1, vite-plugin-ruby@^5.2.6 (+10 more)
+Cohesion: 0.11
+Nodes (18): date-fns@^4.4.0, react-day-picker@^10.0.2, husky@^9.1.7, jsdom@^30.1.3, typescript@6.0.3, vite@^8.3.5, vite-plugin-ruby@^5.2.6, packageManager (+10 more)
 
 ### Community 60 - "ADR 0038 - Tela de auditoria completa e módulo compartilhado de tipo de evento"
 Cohesion: 0.50
 Nodes (4): ADR 0038 - Tela de auditoria completa e módulo compartilhado de tipo de evento, auditEventTypes, getAuditEventDescription, useAuditEventFilters
 
 ### Community 61 - "CommandPalette.tsx"
-Cohesion: 0.15
-Nodes (17): CommandPalette(), commandPalette, CommandPaletteContext, CommandPaletteContextValue, useCommandPalette(), CommandPaletteProvider(), useCommandPaletteState(), answerWith() (+9 more)
+Cohesion: 0.20
+Nodes (11): answerWith(), combobox(), fetchMock, jsonResponse(), NO_RECORDS, openAndType(), Opener(), pressCtrlK() (+3 more)
 
 ### Community 62 - "Card"
-Cohesion: 0.09
-Nodes (37): ErrorPage(), PageHeader(), PageHeaderMetric, PageHeaderProps, PageHeaderVariant, pageHeader, useBarAction(), withPanelLayout() (+29 more)
+Cohesion: 0.13
+Nodes (28): Layout precisa ser o mesmo componente em todas as páginas (senão React remonta), PageHeader(), pageHeader, useBarAction(), withPanelLayout(), directionOffset, Reveal(), RevealDirection (+20 more)
 
 ### Community 63 - "FileDropzone.tsx"
-Cohesion: 0.17
-Nodes (14): FileDropzone role=presentation, FileDropzone(), handleDrop(), handleFile(), FileDropzoneProps, dropzone, StoreSettingsEditForm(), ALLOWED_LOGO_TYPES (+6 more)
+Cohesion: 0.15
+Nodes (15): FileDropzone role=presentation, FileDropzone(), handleDrop(), handleFile(), FileDropzoneProps, dropzone, FileDropzoneEntry(), StoreSettingsEditForm() (+7 more)
 
 ### Community 64 - "quickActions.ts"
-Cohesion: 0.33
-Nodes (9): KeyboardShortcuts(), ShortcutHint(), quickActions, activeShortcuts(), optionsFor(), ALL_PERMISSIONS, KeyboardShortcutsEntry(), shortcuts (+1 more)
+Cohesion: 0.24
+Nodes (11): KeyboardShortcuts(), ShortcutHint(), ShortcutHintProps, quickActions, activeShortcuts(), optionsFor(), ShortcutTarget, ALL_PERMISSIONS (+3 more)
 
 ### Community 65 - "cache.yml"
 Cohesion: 0.26
@@ -571,16 +571,16 @@ Cohesion: 0.27
 Nodes (9): Select(), SelectOption, SelectProps, selectContent, selectItem, selectTrigger, selectValue, SelectEntry() (+1 more)
 
 ### Community 67 - "useTwoFactorRecoveryCodes.ts"
-Cohesion: 0.16
-Nodes (9): Banner(), BannerProps, banner, downloadRecoveryCodesImage(), downloadTextFile(), BannerEntry(), useTwoFactorRecoveryCodes(), handleDownloadImage() (+1 more)
+Cohesion: 0.29
+Nodes (5): downloadRecoveryCodesImage(), downloadTextFile(), useTwoFactorRecoveryCodes(), handleDownloadImage(), handleDownloadTxt()
 
 ### Community 68 - "command_merge"
-Cohesion: 0.13
-Nodes (9): Job knowledge_graph (CI), Passo 1: bin/graphify-sync-docs pending, Passo 2: reuse para mudança sem alteração de conteúdo, name, on, pull_request, push, branches (+1 more)
+Cohesion: 0.09
+Nodes (13): Job knowledge_graph (CI), Passo 1: bin/graphify-sync-docs pending, Passo 2: reuse para mudança sem alteração de conteúdo, name, on, pull_request, push, branches (+5 more)
 
 ### Community 69 - "useTheme.ts"
-Cohesion: 0.18
-Nodes (18): ThemeToggle(), themeToggle, applyTheme(), getSnapshot(), listeners, subscribe(), Theme, useTheme() (+10 more)
+Cohesion: 0.13
+Nodes (23): ThemeToggle(), themeToggle, applyTheme(), getSnapshot(), listeners, subscribe(), Theme, useTheme() (+15 more)
 
 ### Community 70 - "compilerOptions"
 Cohesion: 0.18
@@ -591,12 +591,12 @@ Cohesion: 0.12
 Nodes (19): DESIGN.md, ADR 0030 - Store settings logo, ADR 0055 - Atalhos de teclado personalizados e guardados por conta, Backend valida só o formato; significado da página fica no frontend, Atalhos, páginas fixadas e interruptor guardados por conta (sem localStorage), Prefixo fixo G (páginas) ou N (criações) mais letra/dígito, Entrega em dois PRs: preferência, depois motor do teclado, WCAG 2.1.4: atalho de tecla de caractere precisa de desativar/remapear (+11 more)
 
 ### Community 72 - "ADR 0022 Test environment credentials committed"
-Cohesion: 0.33
-Nodes (5): ADR 0036 - Nome, sobrenome e celular na conta de admin, Obrigatoriedade do 2FA não bloqueava visualização, só mutação, DashboardsController, require_two_factor_spec, Require 2FA blocks viewing
+Cohesion: 0.17
+Nodes (7): ADR 0022 Test environment credentials committed, ADR 0036 - Nome, sobrenome e celular na conta de admin, PR do Dependabot sempre falhava no job `test` por falta de `RAILS_MASTER_KEY`, Obrigatoriedade do 2FA não bloqueava visualização, só mutação, DashboardsController, require_two_factor_spec, Require 2FA blocks viewing
 
 ### Community 73 - "Scaffold do Inertia Rails nunca removido; root_url dependia dele (#41)"
-Cohesion: 0.15
-Nodes (10): AdminPanel, AdminPanel::SessionsController, app/frontend/assets, InertiaExampleController, spec/requests/root_spec.rb, Namespace Admin:: colidia com o model Admin (#28), namespace com as: prefixa admin_ antes do nome do helper (#39), Remoção do scaffold não incluiu assets estáticos (#57) (+2 more)
+Cohesion: 0.09
+Nodes (20): AdminPanel, AdminPanel::SessionsController, app/frontend/assets, InertiaExampleController, MobileNav, New.test.tsx, SharedProps, SidebarBrand (+12 more)
 
 ### Community 74 - "scripts"
 Cohesion: 0.20
@@ -607,40 +607,40 @@ Cohesion: 0.18
 Nodes (3): AdminPanel, AdminPanel::StoreSettingsController, StoreSetting
 
 ### Community 76 - "CONTRIBUTING.md"
-Cohesion: 0.07
-Nodes (40): Adapting to a new niche, docs/roadmap/admin-redesign-pending-features.md, ADR 0001 - Record architecture decisions, ADR 0002: Single configurable store instance, not multi-tenant, ADR 0004 - Clean Architecture SOLID as baseline, ADR 0006: Open source MIT license, ADR 0007: Digital products only scope, docs-writer (+32 more)
+Cohesion: 0.06
+Nodes (43): Adapting to a new niche, ADR 0001 - Record architecture decisions, ADR 0002: Single configurable store instance, not multi-tenant, ADR 0004 - Clean Architecture SOLID as baseline, ADR 0006: Open source MIT license, ADR 0007: Digital products only scope, ADR 0015 - Organização de registro de bugs e changelog, docs/bugs/accessibility.md (+35 more)
 
-### Community 77 - "Card.test.tsx"
-Cohesion: 0.18
-Nodes (9): CardBody(), CardBodyProps, cardBody, CardFooter(), CardFooterProps, cardFooter, CardHeader(), CardHeaderProps (+1 more)
+### Community 77 - "useDataTable.ts"
+Cohesion: 0.23
+Nodes (11): DataTableSort, ExtraParams, SEARCH_DEBOUNCE_MS, useDataTable(), cancelPendingSearch(), changePage(), changeSearch(), changeSort() (+3 more)
 
-### Community 78 - "Admins/Index.tsx"
-Cohesion: 0.11
-Nodes (26): ErrorCode(), ErrorAction(), errorPage, Pagination(), PaginationProps, ButtonProps, button, DataTableSearchInput() (+18 more)
+### Community 78 - "Dashboard/Show.tsx"
+Cohesion: 0.20
+Nodes (14): ButtonProps, button, ShortcutKey(), useShortcutSequence(), formatLongDate(), GreetingPeriod, greetingPeriod(), DashboardShow() (+6 more)
 
 ### Community 79 - "Sparkline.tsx"
-Cohesion: 0.13
-Nodes (12): Sparkline(), SparklineProps, toneClass, useIsVisible(), buildSparkline(), SparklineGeometry, SparklineOptions, disconnect (+4 more)
+Cohesion: 0.12
+Nodes (14): StatCardDelta, StatCardProps, StatCardTrend, Sparkline(), SparklineProps, SparklineTone, toneClass, useIsVisible() (+6 more)
 
 ### Community 80 - "Timeline.tsx"
-Cohesion: 0.13
-Nodes (14): dayFormat, timeFormat, TimelineItem, TimelineProps, EmptyStateProps, emptyState, DayGroup, dayKey() (+6 more)
+Cohesion: 0.11
+Nodes (19): dayFormat, timeFormat, Timeline(), TimelineItem, TimelineProps, EmptyState(), EmptyStateProps, emptyState (+11 more)
 
 ### Community 81 - "Tabs.tsx"
-Cohesion: 0.25
-Nodes (14): Tabs, TabsContent(), TabsList(), TabsListProps, TabsTrigger(), TabsTriggerProps, tabsContent, tabsCount (+6 more)
-
-### Community 82 - "CHANGELOG.md"
 Cohesion: 0.15
-Nodes (18): ADR 0016 - Índice de changelog na raiz (CHANGELOG.md), conteúdo por release em docs/changelog/, unreleased.md acumula e esvazia ao fechar versão, Regra: PR com mudança visível ganha entrada em unreleased.md, PageHeader, websocket-driver, Cabeçalho do Painel: saudação, data, logins com falha, Novo admin, Changelog: Não lançado, v0.11.0-preview: Cabeçalho de página (+10 more)
+Nodes (22): SegmentedControl(), SegmentedControlOption, SegmentedControlProps, segmentedItem, segmentedRoot, segmentedThumb, Tabs, TabsContent() (+14 more)
+
+### Community 82 - "ADR 0054 - Releases versionadas e tags git"
+Cohesion: 0.03
+Nodes (93): ADR 0016 - Índice de changelog na raiz (CHANGELOG.md), conteúdo por release em docs/changelog/, ADR 0052 - Versão da aplicação lida do package.json e exibida na barra superior, ADR 0054 - Releases versionadas e tags git, Todas as versões levam sufixo -preview e release de pré-lançamento, Histórico organizado retroativamente em 0.1.0 a 0.16.0-preview, Tag aponta para o commit de squash do último PR da versão, unreleased.md acumula e esvazia ao fechar versão, bin/rails admin:create (+85 more)
 
 ### Community 83 - "updates"
 Cohesion: 0.25
 Nodes (7): interval, updates, directory, open-pull-requests-limit, package-ecosystem, schedule, version
 
-### Community 84 - "ADR 0052 - Versão da aplicação lida do package.json e exibida na barra superior"
-Cohesion: 0.12
-Nodes (17): ADR 0052 - Versão da aplicação lida do package.json e exibida na barra superior, Corrigido: rails -T com tradução ausente em admin:create, Foco no conteúdo ao trocar de página, v0.8.0-preview: Acessibilidade e fechamento do painel admin, Busca das listas com debounce, Link Pular para o conteúdo, AppVersion (selo), PanelLayout (+9 more)
+### Community 84 - "v0.8.0-preview: Acessibilidade e fechamento do painel admin"
+Cohesion: 0.29
+Nodes (7): Corrigido: rails -T com tradução ausente em admin:create, Foco no conteúdo ao trocar de página, Grafo de conhecimento graphify versionado, MCP server e CI, v0.8.0-preview: Acessibilidade e fechamento do painel admin, Busca das listas com debounce, Link Pular para o conteúdo, usePanelLayout
 
 ### Community 85 - "LightRibbons.tsx"
 Cohesion: 0.27
@@ -654,9 +654,9 @@ Nodes (9): 0019 - Hierarquia de componentes e organização de arquivo no fronte
 Cohesion: 0.19
 Nodes (11): CommandPaletteBody(), CommandPaletteBodyGroup, CommandPaletteBodyOption, CommandPaletteBodyProps, commandPaletteBody, CommandPaletteGroup(), CommandPaletteGroupProps, commandPaletteGroup (+3 more)
 
-### Community 92 - "pr-self-review skill"
-Cohesion: 0.15
-Nodes (14): pr-self-review skill, Code Style and Architecture, Todo Tree (tags TODO/FIXME/PENDING-FRONTEND), Gotcha: Todo Tree sem vscode-ripgrep e chave todo-tree.ripgrep.ripgrep, Checklist: arquitetura, Checklist: bugs e changelog, Checklist: comentários, Checklist: nomes e strings mágicas (+6 more)
+### Community 92 - "useSidebarState.ts"
+Cohesion: 0.21
+Nodes (10): listeners, readCollapsed(), subscribe(), useSidebarState(), writeCollapsed(), 0034 - Shell do painel admin: navegação como dado e sidebar recolhível, Consequências, Contexto (+2 more)
 
 ### Community 93 - ".call"
 Cohesion: 0.19
@@ -671,16 +671,16 @@ Cohesion: 0.14
 Nodes (14): passwords_mailer, loading, messages, boot, password_too_long, reset, pt-BR, admin_panel (+6 more)
 
 ### Community 97 - "testing"
-Cohesion: 0.05
-Nodes (37): BaseController#user_for_paper_trail, Passo 3: comportamento que pode regredir vira system spec permanente em spec/system/, admin_enable_two_factor_flow_spec, rack_attack, test, tokens.test, CommandPalette, testing (+29 more)
+Cohesion: 0.06
+Nodes (35): Trocar de página leva foco ao main, sources, docs/bugs/code-structure.md, Passo 3: comportamento que pode regredir vira system spec permanente em spec/system/, admin_enable_two_factor_flow_spec, Show.test.tsx, FileDropzone, PanelLayout (+27 more)
 
 ### Community 98 - "i18n"
 Cohesion: 0.22
 Nodes (8): ADR 0014 pt-BR default locale and I18n content separation, auditEventTypes, cli.pt-BR, i18n, i18next.d, shared.commandPalette.empty, i18n, Gotcha: pt-BR usa plural _one para zero
 
 ### Community 100 - "StatCard.tsx"
-Cohesion: 0.24
-Nodes (7): deltaTone, StatCard(), StatCardDelta, StatCardProps, StatCardTrend, SparklineTone, StatCardEntry()
+Cohesion: 0.32
+Nodes (7): deltaTone, StatCard(), Odometer(), Skeleton(), SkeletonProps, skeleton, StatCardEntry()
 
 ### Community 101 - "clear_solid_queue_finished_jobs"
 Cohesion: 0.40
@@ -695,12 +695,12 @@ Cohesion: 0.18
 Nodes (11): create, description, missing_owner_role, prompt_change_reason, prompt_email, prompt_first_name, prompt_last_name, prompt_password (+3 more)
 
 ### Community 106 - "CommandPalette::Search"
-Cohesion: 0.11
-Nodes (8): AdminPanel, AdminPanel::SearchesController, Admins, Admins::Search, Admins::Search::Result, CommandPalette, CommandPalette::Search, CommandPalette::Search::Result
+Cohesion: 0.33
+Nodes (3): CommandPalette, CommandPalette::Search, CommandPalette::Search::Result
 
 ### Community 107 - "graphify-sync-docs"
-Cohesion: 0.17
-Nodes (33): ADR 0043 - Grafo de conhecimento com graphify versionado no git, ADR 0044 - graphify como MCP server do grafo de conhecimento, graphify-extractor agent, graphify-out/cache/semantic, Regra: consultar o grafo antes de mudança não trivial, Gotcha: explain busca por rótulo; id novo pode ganhar prefixo de caminho, Passo 3: extração em paralelo com agents por lote, Passo 4: merge junta ao grafo, poda cache e reconstrói (+25 more)
+Cohesion: 0.12
+Nodes (42): docs/roadmap/admin-redesign-pending-features.md, ADR 0043 - Grafo de conhecimento com graphify versionado no git, ADR 0044 - graphify como MCP server do grafo de conhecimento, docs-writer, graphify-extractor agent, Agente novo só com workflow repetitivo real, Nome de agente/skill sempre em inglês, graphify-out/cache/semantic (+34 more)
 
 ### Community 108 - "Topbar.tsx"
 Cohesion: 0.44
@@ -714,41 +714,37 @@ Nodes (5): 0001 - Registrar decisões de arquitetura em ADRs, Consequências, Co
 Cohesion: 0.33
 Nodes (5): 0004 - Clean Code, Clean Architecture e SOLID como baseline, Consequências, Contexto, Decisão, Status
 
-### Community 131 - "rails_helper.rb"
-Cohesion: 0.22
-Nodes (8): Opções do Cuprite nunca valiam: driven_by re-registra o driver, Specs do cursor falhavam: flags do Chromium só valem na primeira sessão, docs/bugs/testing-and-tooling.md, Opção do Cuprite vai em driven_by, não em register_driver, Chromium headless sem ponteiro fino: fine_pointer: true, cache_store null_store neutraliza Rack::Attack nos testes, Spec de rate limit congela o relógio no início da janela, Cache do Rack::Attack zerado antes de cada exemplo
+### Community 131 - "docs/bugs/testing-and-tooling.md"
+Cohesion: 0.08
+Nodes (27): Opções do Cuprite nunca valiam: `driven_by` re-registra o driver; Chromium frio estourava 10s do Ferrum, Specs do cursor falhavam na suíte completa: flags do Chromium só valem na primeira sessão, Teste da galeria de design estourava o limite de 5s só na suíte completa, Throttle de login do Rack::Attack acumulava entre system specs, `markdownlint` falso positivo de heading duplicado no template de docs/bugs, `window.matchMedia` ausente no jsdom quebrava testes com `Popover`, `params: { chave: [] }` chega no controller como `[""]`, `react/prop-types` falso positivo com `usePage().props` desestruturado (+19 more)
 
 ### Community 132 - "SkipLink.tsx"
 Cohesion: 0.36
 Nodes (4): SkipLink(), SkipLinkProps, skipLink, renderWithTarget()
 
-### Community 134 - "v0.1.0-preview: Fundação do projeto e identidade do admin"
-Cohesion: 0.22
-Nodes (9): bin/rails admin:create, v0.1.0-preview: Fundação do projeto e identidade do admin, Conta de admin login-only via bin/rails admin:create, Senha de admin com has_secure_password/bcrypt, Locale padrão pt-BR com rails-i18n, Ambiente WSL com mise e esqueleto Rails+Inertia+React, Zod, React Hook Form, Radix UI, tailwind-variants, Bloqueio de atribuição de IA por hook e CI (+1 more)
+### Community 134 - "Estados de carregamento"
+Cohesion: 0.29
+Nodes (10): Separator decorativo e Skeleton aria-hidden, _boot_screen.html.erb, boot.css, entryAnchor, navigation-progress, Separator, Skeleton, Spinner (+2 more)
 
 ### Community 135 - "vitest"
-Cohesion: 0.07
-Nodes (16): designSystemEntries, base, defaultProps, fakeRegister, options, options, roles, { routerPostMock } (+8 more)
+Cohesion: 0.06
+Nodes (20): Harness(), options, sections, adminsLayout, rolesLayout, mockUseReducedMotion, defaultProps, fakeRegister (+12 more)
 
-### Community 136 - "v0.22.0-preview: Telas de acesso"
-Cohesion: 0.47
-Nodes (6): CommandPalette::Search, v0.21.0-preview: Busca de registros na paleta, Limite de 60 requisições por minuto por IP na busca da paleta, Busca de admins e papéis na paleta (2+ letras, 5 resultados por tipo, filtrada por permissão), Endpoint GET /admin/search, Estado de busca, falha tolerada, busca antiga descartada e cancelamento ao fechar
-
-### Community 143 - "Ciclo de vida do Inertia exige system spec"
+### Community 143 - "CustomCursor.test.tsx"
 Cohesion: 0.22
-Nodes (9): docs/bugs/code-structure.md, Nunca escrever tag ERB de saída dentro de comentário ERB, click_button não acha botão só com aria-label, Ciclo de vida do Inertia exige system spec, react/prop-types confunde variável local props, System spec com timeout intermitente na suíte completa, application.html.erb, PanelLayout (+1 more)
+Nodes (3): NATIVE_CURSOR_HIDDEN_ATTRIBUTE, FINE, mockMedia()
 
 ### Community 145 - "admin"
 Cohesion: 0.05
 Nodes (48): admins, passwords, profiles, quick_actions, roles, sessions, store_settings, two_factor_authentications (+40 more)
 
-### Community 148 - "0025 - Tipo de prop de página em arquivo próprio, página só compõe"
-Cohesion: 0.40
-Nodes (4): 0025 - Tipo de prop de página em arquivo próprio, página só compõe, Consequências, Decisão, Status
+### Community 148 - "ConfirmDialog.tsx"
+Cohesion: 0.42
+Nodes (5): ConfirmDialog(), ConfirmDialogProps, confirmDialogContent, confirmDialogOverlay, renderConfirmDialog()
 
-### Community 159 - "Tooltip.tsx"
-Cohesion: 0.25
-Nodes (8): Tooltip só complementa nome acessível, SidebarItem(), SidebarItemProps, sidebarItem, sidebarItemCount, Tooltip(), TooltipProps, tooltipContent
+### Community 159 - "SidebarItem.tsx"
+Cohesion: 0.52
+Nodes (4): SidebarItem(), SidebarItemProps, sidebarItem, sidebarItemCount
 
 ### Community 167 - "GradientBlob.test.tsx"
 Cohesion: 0.36
@@ -763,16 +759,16 @@ Cohesion: 0.25
 Nodes (9): Card Atalhos do dashboard, v0.19.0-preview: Atalhos de teclado, Interruptor Atalhos de teclado (WCAG 2.1.4), Entrada Atalhos de teclado na galeria de design, Dica da sequencia por 1,6s no canto inferior esquerdo, Selo da tecla nos botoes Novo admin e Novo papel, Atalhos nunca disparam em campo de texto, dialogo, Ctrl/Cmd/Alt ou tecla segurada, Prop compartilhada keyboard_shortcuts com pinned_keys (+1 more)
 
 ### Community 174 - "setup.ts"
-Cohesion: 0.17
-Nodes (8): MockPage, usePageMock, ResizeObserverStub, @testing-library/react não limpava o DOM entre exemplos, jsdom sem getContext; stub 2d e webgl2 null, afterEach cleanup global do Testing Library, Gotcha: jsdom sem ResizeObserver/Pointer Events/scrollIntoView, polyfills no setup, Zod, React Hook Form, Radix UI e tailwind-variants
+Cohesion: 0.12
+Nodes (8): ResizeObserverStub, drawRibbons, SceneBackground, Gotcha: jsdom sem ResizeObserver/Pointer Events/scrollIntoView, polyfills no setup, Zod, React Hook Form, Radix UI e tailwind-variants, Stub de getContext devolve null para webgl2, jsdom sem canvas getContext; testar função pura de desenho, jsdom sem scrollIntoView; não zerar body em teste de portal Radix
 
-### Community 180 - "tailwind-variants"
-Cohesion: 0.31
-Nodes (6): SkeletonProps, skeleton, Spinner(), SpinnerProps, spinner, tailwind-variants
+### Community 180 - "Banner.tsx"
+Cohesion: 0.43
+Nodes (4): Banner(), BannerProps, banner, BannerEntry()
 
-### Community 193 - "Card"
-Cohesion: 0.21
-Nodes (8): FormSectionProps, Card(), CardProps, card, CardEntry(), GlowSurfaceEntry(), LightRibbonsEntry(), TiltSurfaceEntry()
+### Community 193 - "surfaceEffects.test.tsx"
+Cohesion: 0.29
+Nodes (6): GlowSurface(), GlowSurfaceProps, GlowSurfaceEntry(), buttonWrapper(), RECT, withRect()
 
 ### Community 194 - "Paleta de comandos própria sobre Radix Dialog"
 Cohesion: 0.24
@@ -786,49 +782,37 @@ Nodes (5): 0017 - Motion para animações componentizadas no frontend, Consequê
 Cohesion: 0.33
 Nodes (5): 0018 - js-routes para helpers de rota tipados no frontend, Consequências, Contexto, Decisão, Status
 
-### Community 233 - "v0.23.0-preview: Páginas 404 e 403"
-Cohesion: 0.31
-Nodes (11): AdminPanel::ErrorPages, AdminPanel::ErrorsController, docs/bugs/testing-and-tooling.md (changelog), v0.23.0-preview: Páginas 404 e 403, Página 403 mostra a chave da permissão exigida, Página 404 do painel no visual novo, dentro do layout, Foco no título, movimento reduzido e status HTTP real nas páginas de erro, Entrada Páginas de erro na galeria de design (+3 more)
+### Community 233 - "prism.test.tsx"
+Cohesion: 0.29
+Nodes (4): canvas(), FakeGl, host(), originalGetContext
 
 ### Community 234 - "0026 - Componente `FormField` pro trio label/input/erro repetido"
 Cohesion: 0.33
 Nodes (5): 0026 - Componente `FormField` pro trio label/input/erro repetido, Consequências, Contexto, Decisão, Status
 
 ### Community 235 - "FilterPopover.tsx"
-Cohesion: 0.19
-Nodes (10): FilterChip(), FilterChipProps, filterChip, filterChipCount, FilterPopover(), FilterOption, FilterPopoverProps, FilterPopoverEntry() (+2 more)
+Cohesion: 0.26
+Nodes (8): FilterChip(), FilterChipProps, filterChip, filterChipCount, FilterPopover(), FilterOption, FilterPopoverProps, FilterPopoverEntry()
 
 ### Community 238 - "`performed_by_admin` ficava sempre nulo em `password_verified`/`account_unlocked`"
-Cohesion: 0.16
-Nodes (16): Exigir `change_reason` em todo update do `Admin` quebrava ~35 specs de serviços internos, PaperTrail falhava com `Psych::DisallowedClass` ao reverter uma versão, Logout do admin não gerava evento de auditoria, `login_succeeded` disparado antes da conclusão real do login com 2FA pendente, `performed_by_admin` ficava sempre nulo em `password_verified`/`account_unlocked`, admin_spec, AdminSession, authenticate_with_password_spec (+8 more)
+Cohesion: 0.14
+Nodes (18): Exigir `change_reason` em todo update do `Admin` quebrava ~35 specs de serviços internos, PaperTrail falhava com `Psych::DisallowedClass` ao reverter uma versão, Logout do admin não gerava evento de auditoria, `login_failed` reusado entre login normal e reautenticação pra desativar 2FA, `login_succeeded` disparado antes da conclusão real do login com 2FA pendente, `performed_by_admin` ficava sempre nulo em `password_verified`/`account_unlocked`, admin_spec, AdminSession (+10 more)
 
 ### Community 239 - "useRowDrawer"
-Cohesion: 0.29
-Nodes (3): useRowDrawer(), Row, rows
-
-### Community 240 - "graph"
-Cohesion: 0.30
-Nodes (4): edge(), graph(), MergeFragmentsTest, node()
+Cohesion: 0.18
+Nodes (6): useRowDrawer(), Row, rows, Bug: Drawer de detalhe não devolvia o foco (#139), onCloseAutoFocus, useRowDrawer.restoreFocus
 
 ### Community 241 - "react-i18next"
-Cohesion: 0.08
-Nodes (50): Button(), Skeleton(), GalleryExample(), GalleryExampleProps, GalleryVariant(), GalleryVariantProps, AvatarEntry(), sizes (+42 more)
-
-### Community 242 - "AdminPanel::RolesController"
-Cohesion: 0.13
-Nodes (6): AdminPanel, AdminPanel::RolesController, Role, Roles, Roles::Search, Roles::Search::Result
+Cohesion: 0.07
+Nodes (44): Spinner(), GalleryExample(), GalleryExampleProps, GalleryVariant(), GalleryVariantProps, AvatarEntry(), sizes, BadgeEntry() (+36 more)
 
 ### Community 243 - "0027 - Ícones agrupados em `components/shared/icons/`"
 Cohesion: 0.33
 Nodes (5): 0027 - Ícones agrupados em `components/shared/icons/`, Consequências, Contexto, Decisão, Status
 
 ### Community 244 - "disable_two_factor"
-Cohesion: 0.25
-Nodes (8): disable_two_factor, admin, description, not_enabled, not_found, success, pt-BR, cli
-
-### Community 245 - ".call"
-Cohesion: 0.17
-Nodes (4): AdminAuthentication, AdminAuthentication::RecordFailedLoginAttempt, AdminTwoFactor, AdminTwoFactor::DisableTwoFactor
+Cohesion: 0.12
+Nodes (12): ADR 0014 - Locale padrão e separação de conteúdo, Bug: descrições das rake tasks de admin como Translation missing, disable_two_factor, admin, description, not_enabled, not_found, success (+4 more)
 
 ### Community 247 - "0028 - Acessibilidade como baseline obrigatório"
 Cohesion: 0.33
@@ -843,8 +827,8 @@ Cohesion: 0.33
 Nodes (5): 0032 - lucide-react como fonte de ícones da interface, Consequências, Contexto, Decisão, Status
 
 ### Community 252 - "barAction.test.tsx"
-Cohesion: 0.29
-Nodes (3): Callback, FakeIntersectionObserver, observers
+Cohesion: 0.25
+Nodes (4): Callback, FakeIntersectionObserver, observers, jsdom sem IntersectionObserver nem inert
 
 ### Community 254 - "0033 - Partes de componente composto ficam na pasta do componente pai"
 Cohesion: 0.33
@@ -863,87 +847,91 @@ Cohesion: 0.22
 Nodes (9): errors, attributes, logo, shortcut_bindings, models, admin, store_setting, activerecord (+1 more)
 
 ### Community 269 - "pr-self-review skill"
-Cohesion: 0.27
-Nodes (11): ADR 0010: Security practices as baseline, generatePassword, CommandPalette::Search, security, Busca entre tipos checa permissão no servidor e devolve vazio, dangerouslySetInnerHTML só com conteúdo do servidor, Valor aleatório sensível usa fonte criptográfica, Validação sempre no servidor (+3 more)
+Cohesion: 0.11
+Nodes (22): ADR 0010: Security practices as baseline, pr-self-review skill, generatePassword, CommandPalette::Search, docs/bugs/testing-and-tooling.md, security, Mensagem de erro genérica contra enumeração de contas, Busca entre tipos checa permissão no servidor e devolve vazio (+14 more)
 
 ### Community 271 - "admin_custom_cursor_spec.rb"
-Cohesion: 0.32
-Nodes (4): center_of(), current_center_of(), mouse(), wait_until()
-
-### Community 274 - "desc de rake task nunca usa I18n.t"
-Cohesion: 0.25
-Nodes (4): ADR 0014 - Locale padrão e separação de conteúdo, Bug: descrições das rake tasks de admin como Translation missing, desc de rake task nunca usa I18n.t, Convenção: todo texto visível passa por chave de I18n
+Cohesion: 0.22
+Nodes (7): rails_helper, center_of(), current_center_of(), mouse(), wait_until(), Opção do Cuprite vai em driven_by options, não em register_driver, Chromium headless sem ponteiro; marcar fine_pointer: true
 
 ### Community 275 - "usePanelLayout.ts"
-Cohesion: 0.21
-Nodes (10): TWO_FACTOR_SETUP_PAGES, listeners, readCollapsed(), subscribe(), useSidebarState(), writeCollapsed(), @inertiajs/core, InertiaConfig (+2 more)
+Cohesion: 0.16
+Nodes (11): TWO_FACTOR_SETUP_PAGES, useFlashToast(), usePanelLayout(), useFocusOnPageChange(), Hook, Layout(), { usePageMock }, @inertiajs/core (+3 more)
 
 ### Community 276 - "glass.test.ts"
 Cohesion: 0.25
 Nodes (5): MEASURED_SCENE_BACKDROP, sources, WORST_CASE_BACKDROP, DESIGN.md, Cartões do tema escuro usavam a sombra do tema claro (--shadow-card em @theme) (#146)
 
-### Community 278 - "motion"
-Cohesion: 0.13
-Nodes (15): ScaleFade(), ConfirmDialog(), ConfirmDialogProps, confirmDialogContent, confirmDialogOverlay, Dialog(), DialogProps, dialogContent (+7 more)
+### Community 278 - "Dialog.tsx"
+Cohesion: 0.33
+Nodes (6): ScaleFade(), Dialog(), DialogProps, dialogContent, dialogOverlay, mockUseReducedMotion
 
-### Community 279 - "usePasswordGenerator.ts"
-Cohesion: 0.15
-Nodes (11): MAX_LENGTH, MIN_LENGTH, usePasswordGenerator(), handleGenerate(), generatePassword(), GeneratePasswordOptions, 0029 - Estado local de componente com lógica não-trivial vai pra hook próprio, Consequências (+3 more)
+### Community 279 - "Label"
+Cohesion: 0.09
+Nodes (27): Checkbox(), CheckboxProps, checkbox, Label(), LabelProps, label, MultiSelect(), MultiSelectOption (+19 more)
 
 ### Community 280 - "0048 - Telas de acesso e de erro do painel são exclusivas do admin"
 Cohesion: 0.33
 Nodes (5): 0048 - Telas de acesso e de erro do painel são exclusivas do admin, Consequências, Contexto, Decisão, Status
 
-### Community 283 - "Backend Conventions"
-Cohesion: 0.15
-Nodes (10): Backend Conventions, Anexar arquivo aciona touch e cria versão PaperTrail, Namespace de controller não pode colidir com classe existente (AdminPanel:: vs Admin), PaperTrail só rastreia campo editorial (tracked_by_change_reason), PaperTrail YAML safe_load exige yaml_column_permitted_classes, Coluna string do PostgreSQL sem limite: validar length máximo, has_many through com PaperTrail precisa de dependent: :destroy na through, inherit_gem (+2 more)
+### Community 281 - "ActivityFeed.tsx"
+Cohesion: 0.43
+Nodes (6): ActivityFeed(), changeEventTypes(), clearFilters(), reload(), FILTERABLE_EVENT_TYPES, toTimestamp()
 
-### Community 284 - "skill close-step"
-Cohesion: 0.25
-Nodes (8): skill close-step, close-step: esperar checks aparecerem e terminarem (gh pr checks --watch responde cedo demais), close-step: merge squash e limpeza de branches (gh api DELETE evita pre-push), close-step: corpo do PR com Resumo, Arquivos, Bug, Changelog, Verificações, close-step: passo 1 antes do commit (graphify pending vazio, próximo número de PR, confirmar mensagem), Gotcha: pre-push barrado se investiga, nunca pular o hook; estado compartilhado entre testes, docs/bugs/testing-and-tooling.md, skill pr-self-review
+### Community 283 - "ADR 0057 - Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página"
+Cohesion: 0.07
+Nodes (28): ADR 0013, ADR 0057 - Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página, Ancestral com filter desliga backdrop-filter do vidro, Marca da loja visível nas telas de acesso, AuthLayout, Nenhuma tela de acesso exibe o e-mail da conta, v0.22.0-preview: Telas de acesso, ADR 0057 registra marca da loja e que nenhuma tela de acesso expõe o e-mail (+20 more)
+
+### Community 284 - "Odometer.tsx"
+Cohesion: 0.43
+Nodes (4): OdometerProps, ODOMETER_DIGITS, OdometerToken, tokenizeOdometer()
 
 ### Community 319 - "v0.9.0-preview: Galeria de design e componentes do redesign"
 Cohesion: 0.15
 Nodes (13): Chip de filtro para listas, Corrigido: borda dos campos com contraste 3:1, Corrigido: barra de rolagem unificada, Tipografia Geist e Geist Mono, Superfícies de vidro em cartões, popovers e diálogos, Estados de carregamento (progresso, skeleton, spinner), Cartões de métrica e linha do tempo no dashboard, Efeitos de movimento com respeito a movimento reduzido (+5 more)
 
 ### Community 320 - "Movimento por primitivos, respeita prefers-reduced-motion"
-Cohesion: 0.18
-Nodes (18): ADR 0017, cursor.css, CustomCursor, GlowSurface, LightRibbons, Magnetic, motion.css, MotionProvider (+10 more)
+Cohesion: 0.22
+Nodes (15): CustomCursor, GlowSurface, LightRibbons, Magnetic, motion.css, MotionProvider, ShineSweep, Sparkline (+7 more)
 
-### Community 322 - "dataTableRow.ts"
-Cohesion: 0.48
-Nodes (5): isRowActivation(), isRowKeyActivation(), Row(), react-dom@^19.3.1, react-dom
+### Community 322 - "Switch.tsx"
+Cohesion: 0.52
+Nodes (4): Switch(), SwitchProps, switchRoot, switchThumb
 
-### Community 324 - "useErrorSuggestions.ts"
-Cohesion: 0.27
-Nodes (7): ErrorPageAction, ErrorPageProps, ErrorPageSuggestion, useErrorSuggestions(), filterQuickActions(), QuickAction, actions
+### Community 323 - "admin_tabs_and_segmented_spec.rb"
+Cohesion: 0.29
+Nodes (6): useSlidingIndicator, box(), wait_until_aligned(), jsdom não calcula layout (offsetLeft/Width = 0), Radix RadioGroup/Tabs exige tecla pressionada; hold_key no system spec, System spec que mede posição pós-transição não usa sleep fixo
 
-### Community 325 - "useDisableTwoFactorForm.ts"
-Cohesion: 0.21
-Nodes (8): DisableTwoFactorForm(), DisableTwoFactorFormValues, disableTwoFactorSchema, useDisableTwoFactorForm(), TwoFactorNewForm(), TwoFactorNewFormValues, twoFactorNewSchema, useTwoFactorNewForm()
+### Community 324 - "quickActions.types.ts"
+Cohesion: 0.60
+Nodes (3): filterQuickActions(), QuickAction, actions
+
+### Community 325 - "Button"
+Cohesion: 0.12
+Nodes (17): Magnetic(), Button(), DialogEntry(), DrawerEntry(), MagneticEntry(), ShineSweepEntry(), PasswordNewForm(), usePasswordNewForm() (+9 more)
 
 ### Community 326 - "zod"
-Cohesion: 0.08
-Nodes (25): DeleteAdminDialog(), useDeleteAdminForm(), DeleteAdminFormValues, deleteAdminSchema, AdminsEditFormValues, adminsEditSchema, AdminsNewFormValues, adminsNewSchema (+17 more)
+Cohesion: 0.10
+Nodes (16): AdminsNewFormValues, adminsNewSchema, DisableTwoFactorFormValues, disableTwoFactorSchema, ProfileShowFormValues, profileShowSchema, RolesNewFormValues, rolesNewSchema (+8 more)
 
 ### Community 327 - "inertia.tsx"
-Cohesion: 0.09
-Nodes (24): Separator decorativo e Skeleton aria-hidden, NavigationProgress(), NavigationProgressState, NavigationProgressBar(), NavigationProgressBarProps, IDLE, SHOW_DELAY_MS, useNavigationProgress() (+16 more)
+Cohesion: 0.20
+Nodes (6): MotionProvider(), withApp(), dismissBootScreen(), { createInertiaApp, on, dismissBootScreen }, InertiaOptions, WithApp
 
-### Community 328 - "@inertiajs/react"
-Cohesion: 0.09
-Nodes (27): AuthLayout(), AuthLayoutProps, authLayout, StaggerElement, StaggerGroup(), StaggerItem(), StaggerItemEffect, StaggerItemElement (+19 more)
+### Community 328 - "lucide-react"
+Cohesion: 0.10
+Nodes (21): AuthBrand(), AuthBrandProps, authBrand, AuthLayout(), AuthLayoutProps, authLayout, StaggerElement, StaggerGroup() (+13 more)
 
-### Community 330 - "ActivityFeed.test.tsx"
+### Community 330 - "usePasswordNewForm.ts"
 Cohesion: 0.38
-Nodes (5): activity(), event(), openFilters(), openTypeFilter(), { routerReloadMock }
+Nodes (3): PasswordRequestFormValues, passwordRequestSchema, { routerPostMock }
 
 ### Community 333 - "scene.test.ts"
-Cohesion: 0.38
+Cohesion: 0.32
 Nodes (5): block(), hex(), over(), SCENE_TOKENS, sceneColor()
 
 ### Community 334 - "scrollbar.test.ts"
-Cohesion: 0.33
+Cohesion: 0.40
 Nodes (4): blendedThumb(), sources, themeBlock(), Barra de rolagem temática só em quatro contêineres e regras mortas no Chromium (#128)
 
 ### Community 339 - "attributes"
@@ -951,52 +939,48 @@ Cohesion: 0.12
 Nodes (16): attributes, change_reason, email_address, first_name, last_name, password, password_confirmation, phone (+8 more)
 
 ### Community 340 - "Admins/Edit.test.tsx"
-Cohesion: 0.40
-Nodes (4): admin, defaultPageProps, roles, { routerPatchMock, routerPostMock, usePageMock }
+Cohesion: 0.12
+Nodes (10): useDeleteAdminForm(), DeleteAdminFormValues, deleteAdminSchema, { routerDeleteMock }, admin, { routerPostMock, usePageMock }, admin, defaultPageProps (+2 more)
 
 ### Community 341 - "PanelLayout.tsx"
-Cohesion: 0.14
-Nodes (17): Layout recebe titleKey (chave de I18n tipada) em vez de title, BarActionContext, BarActionContextValue, BarActionState, PanelLayout(), useFlashToast(), usePanelLayout(), TopbarProps (+9 more)
+Cohesion: 0.20
+Nodes (11): Layout recebe titleKey (chave de I18n tipada) em vez de title, BarActionContext, BarActionContextValue, BarActionState, PanelLayout(), TopbarProps, Toast(), ToastProvider() (+3 more)
 
-### Community 342 - "v0.22.0-preview: Telas de acesso"
-Cohesion: 0.29
-Nodes (7): v0.22.0-preview: Telas de acesso, ADR 0057 registra marca da loja e que nenhuma tela de acesso expõe o e-mail, Telas de login, 2FA, esqueci senha e nova senha com visual novo (fundo 3D, cartão de vidro), Aviso do Lembrar de mim muda com a marcação (24h / 30 dias), Login dos system specs espera com prazo largo, Botão de enviar mostra spinner de envio, Campo do código 2FA grande e centralizado com dica
+### Community 342 - "useTwoFactorAuthenticationNewForm.ts"
+Cohesion: 0.38
+Nodes (3): TwoFactorFormValues, twoFactorSchema, { routerPostMock }
+
+### Community 344 - "useKeyboardShortcuts.test.tsx"
+Cohesion: 0.33
+Nodes (5): onNavigate, press(), Probe(), targets, type()
 
 ### Community 345 - "Permission"
-Cohesion: 0.08
-Nodes (8): Permission, GrantResetTwoFactorAndViewAuditLogToOwner, admin_with_audit_permission(), role_with(), admin_with(), admin_with(), admin_with(), BrowserHelpers
-
-### Community 346 - "AuthBrand.tsx"
-Cohesion: 0.53
-Nodes (3): AuthBrand(), AuthBrandProps, authBrand
+Cohesion: 0.17
+Nodes (5): Permission, admin_with_audit_permission(), role_with(), admin_with(), admin_with()
 
 ### Community 350 - "auditEventColumns.tsx"
-Cohesion: 0.06
-Nodes (45): ActivityData, ActivityEvent, ActivityFeedProps, AuditEventRecord, AUDIT_EVENT_ICONS, AUDIT_EVENT_TONES, AUDIT_EVENT_TYPES, AuditEventBadgeTone (+37 more)
+Cohesion: 0.05
+Nodes (50): Tooltip só complementa nome acessível, ActivityData, ActivityEvent, ActivityFeedProps, Tooltip(), TooltipProps, tooltipContent, AuditEventRecord (+42 more)
 
-### Community 353 - "v0.4.0-preview: Painel de administração v1"
-Cohesion: 0.12
-Nodes (13): bin/rails admin:disable_two_factor, Componentes Input, Button, Label, FieldError, v0.4.0-preview: Painel de administração v1, Auditoria de acessibilidade e extrações (FormField), Dashboard e layout do painel autenticado, Correção: revisitar setup do 2FA sobrescrevia o secret, Correção: troca de papel exige motivo e gera versão, Tela de gerenciar papéis com motivo auditável (+5 more)
+### Community 353 - ".call"
+Cohesion: 0.33
+Nodes (3): Admins, Admins::Search, Admins::Search::Result
 
-### Community 354 - "Registro de bugs (README)"
-Cohesion: 0.07
-Nodes (40): ADR 0015 - Organização de registro de bugs e changelog, Teste da galeria de design estourava 5s na suíte completa, markdownlint MD024 falso positivo no template de docs/bugs, window.matchMedia ausente no jsdom quebrava testes de Popover, params chave: [] chega como [""] no controller, react/prop-types falso positivo com usePage().props, Spec de limite de requisições falhava por janela de relógio do Rack::Attack, rack-attack no-op em teste por :null_store (+32 more)
+### Community 355 - "usePasswordEditForm.ts"
+Cohesion: 0.38
+Nodes (3): PasswordResetFormValues, passwordResetSchema, { routerPatchMock }
 
-### Community 356 - "Popover.tsx"
-Cohesion: 0.53
-Nodes (3): PopoverProps, popoverContent, popoverScrollArea
+### Community 356 - ".call"
+Cohesion: 0.33
+Nodes (3): Roles, Roles::Search, Roles::Search::Result
 
-### Community 357 - "Bugs: estrutura de código"
-Cohesion: 0.12
-Nodes (16): Avatar, current_admin_json, MobileNav, New.test.tsx, SharedProps, SidebarBrand, useAdminsNewForm, UserMenu (+8 more)
+### Community 357 - "Nome/sobrenome do admin logado não chegavam ao menu da conta nem ao avatar (#80)"
+Cohesion: 0.40
+Nodes (5): Avatar, current_admin_json, UserMenu, Avatar com delayMs fixo atrasava iniciais sem foto (#68), Nome/sobrenome do admin logado não chegavam ao menu da conta nem ao avatar (#80)
 
 ### Community 358 - "PanelLayout.test.tsx"
-Cohesion: 0.13
-Nodes (6): defaultPage, MockPage, mockPointer(), { routerDeleteMock, usePageMock }, { routerPatchMock, routerDeleteMock }, { routerPostMock }
-
-### Community 361 - "Login nos system specs estourava 2s com a cena WebGL"
-Cohesion: 0.33
-Nodes (4): Login nos system specs estourava 2s com a cena WebGL, SceneBackground, Helpers de system spec (browser_helpers.rb), Login dos system specs espera até SIGN_IN_WAIT (30s)
+Cohesion: 0.15
+Nodes (7): LoginFormValues, loginSchema, defaultPage, MockPage, mockPointer(), { routerDeleteMock, usePageMock }, { routerPostMock }
 
 ### Community 363 - "v0.5.0-preview: Tokens de design e novo shell do painel"
 Cohesion: 0.20
@@ -1010,53 +994,45 @@ Nodes (10): Admin com nome, sobrenome e celular, Tela de log de auditoria comple
 Cohesion: 0.40
 Nodes (4): Admins::Search, Roles::Search, Ordenação por nome só aplicava a direção na segunda coluna (#81), call()
 
-### Community 366 - "Roles/Edit.test.tsx"
+### Community 366 - "0029 - Estado local de componente com lógica não-trivial vai pra hook próprio"
 Cohesion: 0.40
-Nodes (3): permissions, role, { routerPatchMock }
+Nodes (4): 0029 - Estado local de componente com lógica não-trivial vai pra hook próprio, Contexto, Decisão, Status
+
+### Community 367 - "PageHeader.types.ts"
+Cohesion: 0.50
+Nodes (3): PageHeaderMetric, PageHeaderProps, PageHeaderVariant
 
 ### Community 368 - "v0.7.0-preview: Acesso, sessão e entrada animada"
 Cohesion: 0.29
 Nodes (8): Telas de acesso em duas colunas com painel de marca, Exclusão de admin com permissão delete_admin, Primeiro spec de sistema e CONTRIBUTING dividido por área, Corrigido: admin sem 2FA via telas além de dashboard e perfil, Papel owner sempre com toda permissão, v0.7.0-preview: Acesso, sessão e entrada animada, Expiração de sessão: 24h ou 30 dias com Lembrar de mim, delete_admin
 
 ### Community 369 - "ApplicationRecord"
-Cohesion: 0.14
-Nodes (10): AdminRecoveryCode, AdminSession, ApplicationRecord, RolePermission, AddRoleToAdmins, AddRoleToAdmins::MigrationAdmin, AddRoleToAdmins::MigrationPermission, AddRoleToAdmins::MigrationRole (+2 more)
+Cohesion: 0.23
+Nodes (8): AdminRecoveryCode, ApplicationRecord, RolePermission, AddRoleToAdmins, AddRoleToAdmins::MigrationAdmin, AddRoleToAdmins::MigrationPermission, AddRoleToAdmins::MigrationRole, AddRoleToAdmins::MigrationRolePermission
 
 ### Community 370 - "admin_command_palette_spec.rb"
 Cohesion: 0.36
 Nodes (6): keyboard(), open_palette(), option_names(), palette(), press_ctrl_k(), type_in_palette()
 
-### Community 371 - "SaveBar.test.tsx"
-Cohesion: 0.67
-Nodes (3): SaveBar(), SaveBarProps, renderBar()
+### Community 371 - "react"
+Cohesion: 0.20
+Nodes (10): FormSection(), FormSectionProps, SaveBar(), SaveBarProps, card, FormSectionEntry(), FIELDS, SaveBarEntry() (+2 more)
 
 ### Community 372 - "QuickActions.test.tsx"
 Cohesion: 0.40
 Nodes (3): defaultShortcuts, renderActions(), { routerPatchMock }
 
-### Community 373 - "rake.rb"
-Cohesion: 0.40
-Nodes (3): Rake task com exit/abort derrubava o RSpec, Rake task com exit/abort derruba o RSpec (RakeTaskExited), RakeTaskExited
-
-### Community 376 - "Trocar o papel de um admin não gerava nenhum registro de auditoria"
-Cohesion: 0.50
-Nodes (4): Trocar o papel de um admin não gerava nenhum registro de auditoria, Resetar o 2FA de outro admin não validava se o alvo já estava sem 2FA ativo, admins_spec, change_reason_required
+### Community 374 - "Tooltip do botão da sidebar preso ou reabrindo em flash (#71)"
+Cohesion: 0.67
+Nodes (4): SidebarItem, Tooltip, Tooltip do botão da sidebar preso ou reabrindo em flash (#71), Gotcha: Tooltip/Popover condicional remonta Radix
 
 ### Community 377 - "Revogar permissão de um papel não deixava rastro, e conceder perdia o motivo"
 Cohesion: 0.40
 Nodes (5): Revogar permissão de um papel não deixava rastro, e conceder perdia o motivo, role, role_permission, RolePermission, roles_spec
 
-### Community 378 - "v0.20.0-preview: Paleta de comandos"
-Cohesion: 0.29
-Nodes (7): docs/bugs/testing-and-tooling.md, Paleta de comandos aberta por ⌘K / Ctrl K, filtrada pela permissão, Specs fine_pointer usam sessão própria do Capybara, Entrada Paleta de comandos na galeria de design, Busca da paleta sem acento/maiúscula, navegação só por teclado, aviso a leitor de tela, Botão de busca da barra lateral passa a abrir a paleta, v0.20.0-preview: Paleta de comandos
-
 ### Community 379 - "Token de `generates_token_for` não-determinístico comparado entre chamadas diferentes no teste"
 Cohesion: 0.50
 Nodes (4): Unicidade de e-mail do admin não era case-insensitive, Token de `generates_token_for` não-determinístico comparado entre chamadas diferentes no teste, PasswordsMailer, authentication
-
-### Community 381 - "0020 - Tema claro/escuro via classe, não só `prefers-color-scheme`"
-Cohesion: 0.33
-Nodes (5): 0020 - Tema claro/escuro via classe, não só `prefers-color-scheme`, Consequências, Contexto, Decisão, Status
 
 ### Community 382 - "Busca da DataTable: uma requisição e entrada de histórico por tecla (#116)"
 Cohesion: 0.50
@@ -1067,24 +1043,24 @@ Cohesion: 0.40
 Nodes (5): on, pull_request, push, types, branches
 
 ## Knowledge Gaps
-- **392 isolated node(s):** `GITHUB_PERSONAL_ACCESS_TOKEN`, `docker`, `python3`, `@playwright/mcp`, `ADR-0029` (+387 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1384 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **205 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **387 isolated node(s):** `GITHUB_PERSONAL_ACCESS_TOKEN`, `docker`, `python3`, `@playwright/mcp`, `ADR-0029` (+382 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1377 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **200 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Convenções de frontend (React/TypeScript)` connect `Convenções de frontend (React/TypeScript)` to `groupByDay.ts`, `Reformulação do painel admin: plano de implementação`, `ADR 0053 - PanelLayout como layout persistente do Inertia`, `Hierarquia fixa de componente/arquivo`, `docs/adr/README.md - Índice de ADRs`, `DESIGN.md`, `Plano de implementação da reformulação do painel admin`, `ActivityFeed.tsx`, `eslint.config.mjs`, `CustomCursor.tsx`, `Tooltip.tsx`, `ADR 0037 - DataTable responsiva: tabela no desktop, cartões + Drawer no mobile`, `ADR 0058 - Páginas de erro do painel: rescue_from por tipo e exceptions_app`, `contrast.ts`, `ADR 0021 RBAC role and permission model`, `Label`, `quickActions.ts`, `Card`, `Movimento por primitivos, respeita prefers-reduced-motion`, `dataTableRow.ts`, `Paleta de comandos própria sobre Radix Dialog`, `ADR 0055 - Atalhos de teclado personalizados e guardados por conta`, `inertia.tsx`, `@inertiajs/react`, `CONTRIBUTING.md`, `scrollbar.test.ts`, `Timeline.tsx`, `CHANGELOG.md`, `PanelLayout.tsx`, `pr-self-review skill`, `auditEventColumns.tsx`, `v0.4.0-preview: Painel de administração v1`, `testing`, `Popover.tsx`, `Bugs: estrutura de código`, `Fundo Prisma (cena WebGL2 com 7 objetos de vidro)`, `Topbar.tsx`, `Busca da DataTable: uma requisição e entrada de histórico por tecla (#116)`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Why does `Convenções de frontend (React/TypeScript)` connect `Convenções de frontend (React/TypeScript)` to `groupByDay.ts`, `Páginas de erro: ErrorPage, NotFound, Forbidden`, `Hierarquia fixa de componente/arquivo`, `Estados de carregamento`, `ADR 0056 - Paleta de comandos própria sobre o Radix Dialog, sem biblioteca nova`, `QuickActions.tsx`, `DESIGN.md`, `docs/environment-setup.md`, `Label`, `ActivityFeed.tsx`, `ActivityFeed.tsx`, `eslint.config.mjs`, `ADR 0057 - Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página`, `CustomCursor.tsx`, `docs/bugs/accessibility.md`, `ADR 0058 - Páginas de erro do painel: rescue_from por tipo e exceptions_app`, `contrast.ts`, `ADR 0021 RBAC role and permission model`, `DataTable.tsx`, `FormField`, `app_frontend_routes`, `Card`, `Movimento por primitivos, respeita prefers-reduced-motion`, `Paleta de comandos própria sobre Radix Dialog`, `ADR 0055 - Atalhos de teclado personalizados e guardados por conta`, `inertia.tsx`, `Scaffold do Inertia Rails nunca removido; root_url dependia dele (#41)`, `CONTRIBUTING.md`, `Dashboard/Show.tsx`, `scrollbar.test.ts`, `Timeline.tsx`, `ADR 0054 - Releases versionadas e tags git`, `PanelLayout.tsx`, `ref_entrypoints_application_css_raw`, `auditEventColumns.tsx`, `testing`, `Fundo Prisma (cena WebGL2 com 7 objetos de vidro)`, `graphify-sync-docs`, `Topbar.tsx`, `Tooltip do botão da sidebar preso ou reabrindo em flash (#71)`, `Busca da DataTable: uma requisição e entrada de histórico por tecla (#116)`?**
+  _High betweenness centrality (0.155) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Convenções de frontend (React/TypeScript)` (e.g. with `Changelog: Não lançado` and `testing`) actually correct?**
   _`Convenções de frontend (React/TypeScript)` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `GITHUB_PERSONAL_ACCESS_TOKEN`, `docker`, `python3` to the rest of the system?**
-  _392 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Reformulação do painel admin: plano de implementação` be split into smaller, more focused modules?**
-  _Cohesion score 0.11231884057971014 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `vitest` to `DesignSystemGallery.tsx`, `Sidebar.test.tsx`, `SkipLink.tsx`, `Admins/Index.test.tsx`, `AuditEvents/Index.test.tsx`, `Roles/New.test.tsx`, `QuickActions.tsx`, `ADR 0053 - PanelLayout como layout persistente do Inertia`, `DESIGN.md`, `devDependencies`, `Odometer.tsx`, `radix-ui`, `usePanelLayout.ts`, `glass.test.ts`, `motion`, `usePasswordGenerator.ts`, `navigation.types.ts`, `CustomCursor.tsx`, `records.ts`, `Dashboard/Show.test.tsx`, `prism.test.tsx`, `GradientBlob.test.tsx`, `contrast.ts`, `Drawer.tsx`, `Convenções de frontend (React/TypeScript)`, `setup.ts`, `DataTable.tsx`, `useFocusOnPageChange.test.tsx`, `tailwind-variants`, `quickActions.ts`, `useMotionDisabled`, `shortcuts.ts`, `useCommandPaletteBody.ts`, `package.json`, `CommandPalette.tsx`, `Card`, `quickActions.ts`, `Select.tsx`, `dataTableRow.ts`, `useTwoFactorRecoveryCodes.ts`, `useTheme.ts`, `useErrorSuggestions.ts`, `inertia.tsx`, `@inertiajs/react`, `zod`, `ActivityFeed.test.tsx`, `Card.test.tsx`, `scene.test.ts`, `Sparkline.tsx`, `Timeline.tsx`, `Tabs.tsx`, `scrollbar.test.ts`, `Admins/Edit.test.tsx`, `PanelLayout.tsx`, `LightRibbons.tsx`, `ref_entrypoints_application_css_raw`, `persistentLayout.test.tsx`, `auditEventColumns.tsx`, `Password/Edit.test.tsx`, `StatCard.tsx`, `PanelLayout.test.tsx`, `FilterPopover.tsx`, `Topbar.tsx`, `Roles/Edit.test.tsx`, `useRowDrawer`, `Roles/Index.test.tsx`, `react-i18next`, `SaveBar.test.tsx`, `QuickActions.test.tsx`, `customCursorEntry.test.tsx`, `barAction.test.tsx`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _387 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `groupByDay.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `vitest` to `Admins/Index.tsx`, `DesignSystemGallery.tsx`, `Sidebar.test.tsx`, `QuickActions.tsx`, `DESIGN.md`, `devDependencies`, `dataEffects.test.tsx`, `radix-ui`, `CustomCursor.test.tsx`, `usePanelLayout.ts`, `ConfirmDialog.tsx`, `glass.test.ts`, `Dialog.tsx`, `Label`, `ActivityFeed.tsx`, `vite.config.ts`, `navigation.types.ts`, `ErrorPage.tsx`, `CustomCursor.tsx`, `Odometer.tsx`, `records.ts`, `CommandPalette.tsx`, `prism.test.tsx`, `GradientBlob.test.tsx`, `contrast.ts`, `Drawer.tsx`, `Convenções de frontend (React/TypeScript)`, `NavigationProgress.tsx`, `DataTable.tsx`, `useMotionDisabled`, `setup.ts`, `FormField`, `app_frontend_routes`, `Magnetic.tsx`, `shortcuts.ts`, `useRolesEditForm.ts`, `useCommandPaletteBody.ts`, `package.json`, `CommandPalette.tsx`, `Card`, `quickActions.ts`, `surfaceEffects.test.tsx`, `Select.tsx`, `useTwoFactorRecoveryCodes.ts`, `quickActions.types.ts`, `Button`, `useTheme.ts`, `inertia.tsx`, `lucide-react`, `zod`, `usePasswordNewForm.ts`, `useDataTable.ts`, `Dashboard/Show.tsx`, `Sparkline.tsx`, `Timeline.tsx`, `Tabs.tsx`, `scene.test.ts`, `scrollbar.test.ts`, `Admins/Edit.test.tsx`, `PanelLayout.tsx`, `LightRibbons.tsx`, `useTwoFactorAuthenticationNewForm.ts`, `useKeyboardShortcuts.test.tsx`, `ref_entrypoints_application_css_raw`, `useSidebarState.ts`, `auditEventColumns.tsx`, `testing`, `usePasswordEditForm.ts`, `PanelLayout.test.tsx`, `prism.test.tsx`, `Topbar.tsx`, `useRowDrawer`, `react-i18next`, `react`, `QuickActions.test.tsx`, `barAction.test.tsx`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **Should `with` be split into smaller, more focused modules?**
   _Cohesion score 0.05782312925170068 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Sparkline.tsx` to `DesignSystemGallery.tsx`, `Sidebar.test.tsx`, `SkipLink.tsx`, `vitest`, `Odometer.tsx`, `radix-ui`, `usePanelLayout.ts`, `dependencies`, `motion`, `usePasswordGenerator.ts`, `ActivityFeed.tsx`, `SegmentedControl.tsx`, `CustomCursor.tsx`, `records.ts`, `Tooltip.tsx`, `prism.test.tsx`, `Drawer.tsx`, `DataTable.tsx`, `useFocusOnPageChange.test.tsx`, `Label`, `tailwind-variants`, `useMotionDisabled`, `shortcuts.ts`, `useCommandPaletteBody.ts`, `package.json`, `CommandPalette.tsx`, `Card`, `FileDropzone.tsx`, `quickActions.ts`, `Card`, `dataTableRow.ts`, `useTwoFactorRecoveryCodes.ts`, `Select.tsx`, `useTheme.ts`, `inertia.tsx`, `@inertiajs/react`, `Card.test.tsx`, `Admins/Index.tsx`, `Timeline.tsx`, `Tabs.tsx`, `PanelLayout.tsx`, `LightRibbons.tsx`, `persistentLayout.test.tsx`, `AuthBrand.tsx`, `auditEventColumns.tsx`, `Popover.tsx`, `FilterPopover.tsx`, `useRowDrawer`, `react-i18next`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `Admins/Index.tsx`, `DesignSystemGallery.tsx`, `Sidebar.test.tsx`, `SkipLink.tsx`, `vitest`, `QuickActions.tsx`, `dataEffects.test.tsx`, `radix-ui`, `usePanelLayout.ts`, `dependencies`, `Dialog.tsx`, `Label`, `ActivityFeed.tsx`, `ActivityFeed.tsx`, `ErrorPage.tsx`, `CustomCursor.tsx`, `Odometer.tsx`, `records.ts`, `CommandPalette.tsx`, `prism.test.tsx`, `Drawer.tsx`, `NavigationProgress.tsx`, `DataTable.tsx`, `useMotionDisabled`, `Banner.tsx`, `FormField`, `Magnetic.tsx`, `shortcuts.ts`, `useCommandPaletteBody.ts`, `package.json`, `Card`, `FileDropzone.tsx`, `quickActions.ts`, `surfaceEffects.test.tsx`, `Switch.tsx`, `Select.tsx`, `useTwoFactorRecoveryCodes.ts`, `Button`, `useTheme.ts`, `inertia.tsx`, `lucide-react`, `useDataTable.ts`, `Dashboard/Show.tsx`, `Sparkline.tsx`, `Timeline.tsx`, `Tabs.tsx`, `PanelLayout.tsx`, `LightRibbons.tsx`, `useSidebarState.ts`, `auditEventColumns.tsx`, `StatCard.tsx`, `FilterPopover.tsx`, `PageHeader.types.ts`, `useRowDrawer`, `react-i18next`?**
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._

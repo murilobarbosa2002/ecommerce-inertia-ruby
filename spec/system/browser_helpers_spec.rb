@@ -25,6 +25,15 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
     expect(page).to have_current_path(root_path)
   end
 
+  it "submit_login_form envia o login mesmo numa máquina lenta e a próxima tela aparece dentro do prazo largo" do
+    page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 32)
+    admin = create(:admin)
+
+    submit_login_form(admin)
+
+    expect(page).to have_current_path(root_path, wait: BrowserHelpers::SIGN_IN_WAIT)
+  end
+
   it "use_theme troca o tema da página sem recarregar" do
     sign_in_as_admin
 

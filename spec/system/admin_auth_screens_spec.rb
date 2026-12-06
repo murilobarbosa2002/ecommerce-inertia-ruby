@@ -101,12 +101,9 @@ RSpec.describe "Telas de acesso do painel", type: :system do
   describe "verificação em duas etapas" do
     it "mostra o campo de código com a dica e o formato de código de uma vez" do
       admin = create(:admin, :with_two_factor_enabled)
-      visit new_admin_session_path
-      fill_in "E-mail", with: admin.email_address
-      fill_in "Senha", with: AdminCredentials::VALID_PASSWORD
-      click_button "Entrar"
+      submit_login_form(admin)
 
-      expect(page).to have_current_path(new_admin_two_factor_authentication_path, wait: 10)
+      expect(page).to have_current_path(new_admin_two_factor_authentication_path, wait: BrowserHelpers::SIGN_IN_WAIT)
       expect(page).to have_text("6 dígitos do app, ou um código de recuperação.")
       expect(find_field("Código")[:placeholder]).to eq("000000")
       expect(find_field("Código")[:autocomplete]).to eq("one-time-code")

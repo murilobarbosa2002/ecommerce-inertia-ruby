@@ -604,3 +604,33 @@ O spec roda dentro de `travel_to Time.zone.local(2026, 12, 1, 12, 0, 5)`, que co
 ### Verificação
 
 Com o relógio atravessando a virada do minuto, a 61ª busca volta 200 (o comportamento que quebrava); com o relógio congelado no começo da janela, o spec passa de forma determinística, e os 19 exemplos de rotas e buscas passam.
+
+## Specs de login feito à mão caíam no CI: só o helper `sign_in_as_admin` tinha o prazo largo
+
+- **Data:** 2026-12-06
+- **Severidade:** média
+- **PR:** #158
+
+### O que aconteceu
+
+O job `test` do CI do PR das páginas 404 e 403 falhou em 1 de 534 exemplos: `admin_enable_two_factor_flow_spec.rb` ficou na tela de login (`expected to find text "Autenticação de dois fatores obrigatória"` com o texto do formulário de login na página). Localmente e no `pre-push` o spec passava.
+
+### Causa raiz
+
+A correção anterior (`SIGN_IN_WAIT`) cobriu só `sign_in_as_admin`. Três specs de sistema (`admin_enable_two_factor_flow_spec`, `admin_login_flow_spec`, `admin_auth_screens_spec`) repetiam o login à mão, com o prazo padrão de 2s do Capybara, na mesma tela com a cena WebGL em software. O mesmo problema voltou por um caminho que o helper não cobria.
+
+### Como foi encontrado
+
+Lendo o log do job pela API (`gh run view --log-failed` veio vazio; `gh api repos/<dono>/<repo>/actions/jobs/<id>/logs` trouxe a seção `Failures:`).
+
+### Impacto
+
+PR bloqueado pelo CI sem falha de comportamento; 28 minutos de CI perdidos por tentativa.
+
+### Correção
+
+`submit_login_form(admin)` em `spec/support/browser_helpers.rb` (visita o login e envia e-mail e senha com `SIGN_IN_WAIT`); `sign_in_as_admin` e os três specs passam a usá-lo, e as asserções logo depois do login também esperam `SIGN_IN_WAIT`.
+
+### Verificação
+
+O exemplo novo de `spec/system/browser_helpers_spec.rb` faz o login com a CPU 32 vezes mais lenta. Com os 2s antigos no helper ele falha (`Unable to find field "E-mail"`); com `SIGN_IN_WAIT` passa. A 16x o prazo antigo ainda passava, então o exemplo usa 32x.

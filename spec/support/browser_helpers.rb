@@ -21,15 +21,23 @@ module BrowserHelpers
     # A tela de acesso roda a cena WebGL (docs/adr/0057); num Chromium sem GPU
     # (o CI) a página fica lenta e os 2s padrão do Capybara estouram a cada
     # passo, então cada espera do login tem prazo largo.
-    visit new_admin_session_path
-    fill_in "E-mail", with: admin.email_address, wait: SIGN_IN_WAIT
-    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD, wait: SIGN_IN_WAIT
-    click_button "Entrar", wait: SIGN_IN_WAIT
+    submit_login_form(admin)
     fill_in "Código", with: ROTP::TOTP.new(admin.otp_secret).now, wait: SIGN_IN_WAIT
     click_button "Verificar", wait: SIGN_IN_WAIT
     expect(page).to have_current_path(root_path, wait: SIGN_IN_WAIT)
 
     admin
+  end
+
+  # Abre a tela de login e envia e-mail e senha, com o prazo largo de cada
+  # passo (a cena WebGL deixa a página lenta no CI). Os specs que dirigem o
+  # login à mão usam este helper em vez de repetir os três passos com o prazo
+  # padrão do Capybara.
+  def submit_login_form(admin)
+    visit new_admin_session_path
+    fill_in "E-mail", with: admin.email_address, wait: SIGN_IN_WAIT
+    fill_in "Senha", with: AdminCredentials::VALID_PASSWORD, wait: SIGN_IN_WAIT
+    click_button "Entrar", wait: SIGN_IN_WAIT
   end
 
   # Aplica o tema como o app faz (classe .dark no <html> + localStorage),
