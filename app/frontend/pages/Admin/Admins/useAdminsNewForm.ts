@@ -48,18 +48,20 @@ export default function useAdminsNewForm(draft: AdminDraft | null) {
 
   // O rascunho preenche o formulário uma única vez, marcando os campos como
   // alterados (o admin ainda não existe, então tudo é "não salvo"). A senha
-  // nunca vem do rascunho (docs/adr/0060).
-  const draftApplied = useRef(false);
+  // nunca vem do rascunho (docs/adr/0060). Só vale o rascunho que já existia ao
+  // abrir; o que chega depois é a resposta do próprio autosave.
+  const openedWith = useRef(draft);
   useEffect(() => {
-    if (draftApplied.current || !draft) return;
-    draftApplied.current = true;
+    const opened = openedWith.current;
+    if (!opened) return;
+    openedWith.current = null;
     DRAFT_FIELDS.forEach((field) => {
-      const value = draft[field];
+      const value = opened[field];
       if (value !== null) {
         setValue(field, String(value), { shouldDirty: true });
       }
     });
-  }, [draft, setValue]);
+  }, [setValue]);
 
   const { status: draftStatus } = useDraftAutosave({
     values: pickDraftValues(useWatch({ control })),

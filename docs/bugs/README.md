@@ -102,6 +102,9 @@ Registro completo e detalhado de todo bug real encontrado neste projeto, organiz
 | 2026-12-07 | Estrutura de código | Calendário do campo de data mudava de altura entre meses e o popover pulava de lado | Baixa | #162 | [code-structure.md](code-structure.md) |
 | 2026-12-07 | Estrutura de código | Tooltip não animava a saída e sumia de repente | Baixa | #164 | [code-structure.md](code-structure.md) |
 | 2026-12-07 | Estrutura de código | Ctrl+K era ignorado durante a animação de saída do diálogo | Baixa | #164 | [code-structure.md](code-structure.md) |
+| 2026-12-07 | Testes e ferramentas | Clique durante a animação de entrada errava o botão (spec instável só no CI) | Baixa | #170 | [testing-and-tooling.md](testing-and-tooling.md) |
+| 2026-12-07 | Estrutura de código | Rascunho gravado pelo autosave era reaplicado por cima do Descartar | Média | #170 | [code-structure.md](code-structure.md) |
+| 2026-12-07 | Estrutura de código | Lista de papéis estourava a largura a 320px | Baixa | #170 | [code-structure.md](code-structure.md) |
 | 2026-12-07 | Estrutura de código | Abrir um rascunho o regravava na hora, podendo chegar depois de Descartar | Média | #169 | [code-structure.md](code-structure.md) |
 | 2026-12-07 | Estrutura de código | Lista de papéis do formulário abria atrás dos cartões | Média | #169 | [code-structure.md](code-structure.md) |
 | 2026-12-07 | Estrutura de código | Formulário de editar admin ficava "não salvo" depois de Descartar | Baixa | #168 | [code-structure.md](code-structure.md) |

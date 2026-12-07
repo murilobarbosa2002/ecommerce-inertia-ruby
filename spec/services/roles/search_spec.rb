@@ -65,4 +65,17 @@ RSpec.describe Roles::Search do
       expect(result.total_pages).to eq(2)
     end
   end
+
+  describe "contagem de admins por papel" do
+    it "conta os admins de cada papel da página, e papel sem admin fica de fora do hash" do
+      com_dois = create(:role, name: "Com dois")
+      create_list(:admin, 2, role: com_dois)
+      sem_admin = create(:role, name: "Sem admin")
+
+      result = call
+
+      expect(result.admins_count[com_dois.id]).to eq(2)
+      expect(result.admins_count.fetch(sem_admin.id, 0)).to eq(0)
+    end
+  end
 end

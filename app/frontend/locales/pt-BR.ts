@@ -206,6 +206,15 @@ export const ptBR = {
         },
       },
     },
+    permissions: {
+      groups: {
+        admins: "Admins",
+        roles: "Papéis",
+        audit: "Auditoria",
+        store: "Loja",
+        other: "Outras",
+      },
+    },
     auditEvents: {
       // Compartilhado entre o feed resumido do dashboard e a tela de
       // auditoria completa — nenhum dos dois duplica tradução de tipo de
@@ -485,17 +494,34 @@ export const ptBR = {
     roles: {
       index: {
         title: "Papéis",
-        description_one: "{{count}} papel no total",
-        description_other: "{{count}} papéis no total",
+        description:
+          "O que cada papel pode fazer no painel e quantas pessoas o têm.",
+        metricRoles: "papéis",
+        metricPermissions: "permissões",
         newButtonLabel: "Novo papel",
         searchPlaceholder: "Buscar por nome...",
-        nameColumn: "Nome",
-        permissionsColumn: "Permissões",
-        morePermissions_one: "+{{count}}",
-        morePermissions_other: "+{{count}}",
+        listLabel: "Papéis",
+        permissionsCount_one: "{{count}} permissão",
+        permissionsCount_other: "{{count}} permissões",
+        adminsCount_one: "{{count}} admin",
+        adminsCount_other: "{{count}} admins",
         editLink: "Editar",
         emptyTitle: "Nenhum papel encontrado",
         emptyDescription: "Tente outra busca ou crie um papel novo.",
+      },
+      detail: {
+        panelLabel: "Detalhe do papel",
+        selectHint: "Escolha um papel para ver o que ele pode fazer.",
+        immutable: "Imutável",
+        ownerNote:
+          "O papel owner sempre tem toda permissão existente e não pode ser alterado.",
+        permissionsTitle: "Permissões",
+        granted: "Concedida",
+        notGranted: "Não concedida",
+        adminsTitle: "Admins com este papel",
+        adminsEmpty: "Nenhum admin tem este papel.",
+        adminsCountOnly_one: "{{count}} admin tem este papel.",
+        adminsCountOnly_other: "{{count}} admins têm este papel.",
       },
       new: {
         title: "Novo papel",

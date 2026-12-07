@@ -885,3 +885,63 @@ Gravação desnecessária a cada rascunho aberto e, em condição de corrida, er
 ### Verificação
 
 Teste "abrir um rascunho não o regrava sozinho": vermelho sem o `baseline`, verde com ele. Teste de unidade do hook com `baseline` igual aos valores.
+
+## Lista de papéis estourava a largura a 320px
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #170
+
+### O que aconteceu
+
+Na nova lista de papéis em mestre-detalhe, a tela ganhava 22px de rolagem horizontal a 320px quando um papel tinha nome comprido ("Suporte ao cliente nível dois").
+
+### Causa raiz
+
+A coluna da lista era um item de `grid` sem `min-w-0`. Um item de grid tem largura mínima igual ao conteúdo (`min-width: auto`), então o nome, mesmo com `truncate`, empurrava a coluna além da tela.
+
+### Como foi encontrado
+
+Pelo spec de responsividade existente (`admin_responsive_layout_spec`), que visita todas as telas a 320px com dados longos; reprovou no `pre-push`.
+
+### Impacto
+
+Rolagem horizontal no celular na tela de papéis (ainda não lançada).
+
+### Correção
+
+`min-w-0` na coluna da lista e `grid-cols-1` explícito no contêiner.
+
+### Verificação
+
+O mesmo spec de responsividade: vermelho sem o `min-w-0` (22px), verde com ele.
+
+## Rascunho gravado pelo autosave era reaplicado por cima do Descartar
+
+- **Data:** 2026-12-07
+- **Severidade:** média
+- **PR:** #170
+
+### O que aconteceu
+
+No editar admin, alterar um campo, esperar o autosave gravar e clicar em Descartar podia deixar o campo com o valor digitado em vez de voltar ao salvo. Só aparecia no CI, sob carga, quando a gravação do rascunho terminava perto do clique.
+
+### Causa raiz
+
+O formulário aplicava o rascunho assim que a prop `draft` deixava de ser nula. Mas a prop também passa a existir quando é o próprio autosave que cria o rascunho (resposta do `POST`): esse rascunho chegava depois do `reset()` do Descartar e era aplicado de novo por cima, restaurando o valor digitado.
+
+### Como foi encontrado
+
+Pelo CI: `admin_admins_forms_spec` ("alterar mostra 'não salvas' e descartar volta ao que estava salvo") esperava "Carla" e via "Carolina". Localmente passava sempre, porque o autosave (1,5 s) raramente terminava antes do clique.
+
+### Impacto
+
+Descartar não descartava em condição de corrida, e o formulário seguia "não salvo".
+
+### Correção
+
+Os hooks `useAdminsEditForm` e `useAdminsNewForm` guardam o rascunho presente na abertura (`useRef`) e aplicam só esse; um rascunho que chega depois (resposta do autosave) não é aplicado.
+
+### Verificação
+
+Teste "um rascunho que chega depois de aberto não desfaz o Descartar": vermelho com a aplicação reativa à prop, verde com a correção. (A primeira versão do teste, com Descartar depois do rascunho tardio, passava mesmo com o bug; a ordem foi invertida para reproduzir a corrida.)

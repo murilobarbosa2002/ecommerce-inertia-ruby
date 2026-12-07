@@ -135,7 +135,7 @@ RSpec.describe "Formulários de admin", type: :system do
     it "resetar o 2FA pede confirmação e desativa o 2FA do alvo" do
       open_edit(alvo)
       click_button "Resetar 2FA"
-      within("[role=alertdialog]") { click_button "Resetar 2FA" }
+      within("[role=alertdialog]") { click_button_when_stable "Resetar 2FA" }
 
       expect(page).to have_text("Resetar 2FA", wait: 10)
       expect(page).to have_css("[data-security-action=reset-two-factor] button[disabled]", wait: 10)

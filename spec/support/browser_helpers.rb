@@ -49,6 +49,24 @@ module BrowserHelpers
     JS
   end
 
+  # Clica no botão só depois de ele parar de se mover. A página e os diálogos
+  # entram com animação (docs/adr/0059); o Cuprite calcula o ponto do clique
+  # antes de clicar, então um clique no meio da animação cai ao lado do botão
+  # e o spec reprova só sob carga (CI).
+  def click_button_when_stable(locator, within: page, timeout: 5)
+    button = within.find_button(locator)
+    previous = nil
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout
+    loop do
+      rect = button.evaluate_script("(() => { const r = this.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
+      break if rect == previous || Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      previous = rect
+      sleep 0.1
+    end
+    button.click
+  end
+
   def resize_viewport(width, height = DEFAULT_SIZE.last)
     page.current_window.resize_to(width, height)
   end

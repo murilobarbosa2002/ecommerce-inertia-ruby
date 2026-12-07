@@ -65,3 +65,5 @@ pnpm dlx markdownlint-cli2 "**/*.md"  # lint de markdown
 ```
 
 - **A checagem de tipos é `pnpm check` (`tsc -p tsconfig.app.json`), não `tsc --noEmit`.** O `tsconfig.json` da raiz não inclui os arquivos de teste; `tsc --noEmit` passa limpo mesmo com um teste quebrado por uma prop nova obrigatória, e só o CI (que roda `pnpm check`) reprova. Rode `pnpm check` antes do push, junto com ESLint e Vitest.
+
+- **System spec que clica num botão logo depois de a tela ou o diálogo aparecer usa `click_button_when_stable`, não `click_button`.** A entrada animada (`PageTransition`, `BlurPop`) move o botão por centenas de milissegundos e o Cuprite calcula o ponto do clique antes de clicar; no meio da animação o clique erra, sem erro nenhum, e o spec só reprova sob carga (`docs/bugs/testing-and-tooling.md`). `have_text`/`have_field` não esperam a animação acabar.
