@@ -7,6 +7,8 @@ module AdminPanel
     RECENT_ACTIVITY_LIMIT = 5
 
     def index
+      return index_drafts if params[:admins_status] == "draft"
+
       result = Admins::Search.call(
         query: params[:admins_search],
         sort: params[:admins_sort],
@@ -17,10 +19,12 @@ module AdminPanel
         status: params[:admins_status]
       )
       opened = opened_admin
+      drafted_ids = AdminDraft.where(admin_id: result.admins.map(&:id)).pluck(:admin_id).to_set
 
       render inertia: "Admin/Admins/Index", props: {
         admins: {
-          records: result.admins.map { |admin| admin_list_json(admin, result.last_login_at) },
+          kind: "admins",
+          records: result.admins.map { |admin| admin_list_json(admin, result.last_login_at, drafted_ids) },
           page: result.page,
           total_pages: result.total_pages,
           total_count: result.total_count
@@ -33,13 +37,14 @@ module AdminPanel
     end
 
     def new
-      render inertia: "Admin/Admins/New", props: { roles: roles_json }
+      render inertia: "Admin/Admins/New", props: { roles: roles_json, draft: draft_json(new_admin_draft) }
     end
 
     def create
       admin = Admin.new(admin_create_params)
 
       if admin.save
+        publish_draft(AdminDraft.for_new_admin.find_by(id: params[:draft_id]))
         redirect_to admin_admins_path, notice: I18n.t("admin.admins.create.success")
       else
         # alert genérico, não erro por campo (inertia: { errors: ... }) — o
@@ -53,13 +58,18 @@ module AdminPanel
 
     def edit
       admin = Admin.find(params[:id])
-      render inertia: "Admin/Admins/Edit", props: { admin: edit_admin_json(admin), roles: roles_json }
+      render inertia: "Admin/Admins/Edit", props: {
+        admin: edit_admin_json(admin),
+        roles: roles_json,
+        draft: draft_json(AdminDraft.find_by(admin_id: admin.id))
+      }
     end
 
     def update
       admin = Admin.find(params[:id])
 
       if admin.update(admin_update_params)
+        publish_draft(AdminDraft.find_by(admin_id: admin.id))
         redirect_to admin_admins_path, notice: I18n.t("admin.admins.update.success")
       else
         redirect_to edit_admin_admin_path(admin), alert: admin.errors.full_messages.to_sentence
@@ -176,12 +186,70 @@ module AdminPanel
       params[key].to_s.split(",")
     end
 
-    def admin_list_json(admin, last_login_at)
+    def admin_list_json(admin, last_login_at, drafted_ids)
       admin_json(admin).merge(
         two_factor_enabled: admin.otp_required_for_login,
         locked: admin.locked_now?,
+        has_draft: drafted_ids.include?(admin.id),
         last_login_at: last_login_at[admin.id]&.iso8601
       )
+    end
+
+    # Aba "Rascunhos": as linhas são rascunhos, não admins (docs/adr/0060).
+    def index_drafts
+      result = AdminDrafts::Search.call(query: params[:admins_search], page: params[:admins_page])
+
+      render inertia: "Admin/Admins/Index", props: {
+        admins: {
+          kind: "drafts",
+          records: result.drafts.map { |draft| draft_list_json(draft) },
+          page: result.page,
+          total_pages: result.total_pages,
+          total_count: result.total_count
+        },
+        counts: Admins::Search.counts,
+        roles: roles_json,
+        open_admin_id: nil,
+        activity: nil
+      }
+    end
+
+    def draft_list_json(draft)
+      draft_json(draft).merge(
+        role_name: draft.role&.name,
+        admin_email: draft.admin&.email_address
+      )
+    end
+
+    # Rascunho de "novo admin" a mostrar: o pedido por ?draft=ID (continuar o de
+    # outra pessoa, vindo da lista) ou, sem isso, o do próprio admin logado.
+    def new_admin_draft
+      scope = AdminDraft.for_new_admin
+      return scope.find_by(id: params[:draft]) if params[:draft].present?
+
+      scope.find_by(author_id: Current.admin.id)
+    end
+
+    def draft_json(draft)
+      return nil unless draft
+
+      {
+        id: draft.id,
+        kind: draft.kind,
+        admin_id: draft.admin_id,
+        first_name: draft.first_name,
+        last_name: draft.last_name,
+        email_address: draft.email_address,
+        phone: draft.phone,
+        role_id: draft.role_id,
+        change_reason: draft.change_reason,
+        author_name: draft.author&.then { |author| "#{author.first_name} #{author.last_name}".strip },
+        updated_at: draft.updated_at.iso8601
+      }
+    end
+
+    def publish_draft(draft)
+      AdminDrafts::Remove.call(draft: draft, reason: :published, request: request) if draft
     end
 
     # Detalhe aberto pela URL (?admins_open=ID): a atividade só sai para

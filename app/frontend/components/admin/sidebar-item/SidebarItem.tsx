@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 
+import IconNudge from "@/components/motion/IconNudge";
 import Tooltip from "@/components/shared/tooltip/Tooltip";
 
 import { type SidebarItemProps } from "./SidebarItem.types";
@@ -21,7 +22,9 @@ export default function SidebarItem({
       onClick={onNavigate}
       className={sidebarItem({ active, collapsed })}
     >
-      <Icon className="size-[17px] shrink-0" aria-hidden="true" />
+      <IconNudge selected={active}>
+        <Icon className="size-[17px]" aria-hidden="true" />
+      </IconNudge>
       {collapsed ? (
         <span className="sr-only">{label}</span>
       ) : (

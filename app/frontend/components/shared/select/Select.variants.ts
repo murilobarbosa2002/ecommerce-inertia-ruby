@@ -9,7 +9,7 @@ export const selectValue = tv({
 });
 
 export const selectContent = tv({
-  base: "glass-surface overflow-hidden rounded-control border border-line shadow-popover",
+  base: "z-50 min-w-(--radix-select-trigger-width) glass-surface overflow-hidden rounded-control border border-line shadow-popover",
 });
 
 export const selectItem = tv({

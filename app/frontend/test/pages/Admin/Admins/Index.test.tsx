@@ -4,25 +4,35 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { type AdminsIndexProps } from "@/pages/Admin/Admins/Index.types";
 import AdminsIndex from "@/pages/Admin/Admins/Index";
-import { edit_admin_admin_path, new_admin_admin_path } from "@/routes";
+import {
+  admin_admin_draft_path,
+  edit_admin_admin_path,
+  new_admin_admin_path,
+} from "@/routes";
 
-const { routerReloadMock, routerPostMock, usePageMock } = vi.hoisted(() => ({
-  routerReloadMock: vi.fn(),
-  routerPostMock: vi.fn(),
-  usePageMock: vi.fn(() => ({
-    props: {
-      current_admin_permissions: ["manage_admins", "reset_two_factor"],
-      current_admin_two_factor_enabled: true,
-      current_admin_id: 999,
-    },
-    component: "test",
-  })),
-}));
+const { routerReloadMock, routerPostMock, routerDeleteMock, usePageMock } =
+  vi.hoisted(() => ({
+    routerReloadMock: vi.fn(),
+    routerDeleteMock: vi.fn(),
+    routerPostMock: vi.fn(),
+    usePageMock: vi.fn(() => ({
+      props: {
+        current_admin_permissions: ["manage_admins", "reset_two_factor"],
+        current_admin_two_factor_enabled: true,
+        current_admin_id: 999,
+      },
+      component: "test",
+    })),
+  }));
 
 vi.mock("@inertiajs/react", () => ({
   Head: () => null,
   Link: "a",
-  router: { delete: vi.fn(), post: routerPostMock, reload: routerReloadMock },
+  router: {
+    delete: routerDeleteMock,
+    post: routerPostMock,
+    reload: routerReloadMock,
+  },
   usePage: usePageMock,
 }));
 
@@ -32,6 +42,7 @@ function desktopTable() {
 
 const baseProps: AdminsIndexProps = {
   admins: {
+    kind: "admins",
     records: [
       {
         id: 1,
@@ -43,6 +54,7 @@ const baseProps: AdminsIndexProps = {
         role_name: "owner",
         two_factor_enabled: true,
         locked: false,
+        has_draft: true,
         last_login_at: new Date(Date.now() - 2 * 3_600_000).toISOString(),
       },
       {
@@ -55,6 +67,7 @@ const baseProps: AdminsIndexProps = {
         role_name: "suporte",
         two_factor_enabled: false,
         locked: true,
+        has_draft: false,
         last_login_at: null,
       },
     ],
@@ -62,7 +75,14 @@ const baseProps: AdminsIndexProps = {
     total_pages: 1,
     total_count: 2,
   },
-  counts: { all: 5, active: 4, blocked: 1, no_two_factor: 2, two_factor: 3 },
+  counts: {
+    all: 5,
+    active: 4,
+    blocked: 1,
+    no_two_factor: 2,
+    two_factor: 3,
+    drafts: 2,
+  },
   roles: [
     { id: 1, name: "owner" },
     { id: 2, name: "suporte" },
@@ -128,10 +148,15 @@ describe("Admin/Admins/Index", () => {
     ).toBeNull();
   });
 
-  it("mostra o total de todos os admins na descrição e na faixa de métricas", () => {
+  it("mostra uma frase de descrição sob o título e o total na faixa de métricas", () => {
     renderIndex();
 
-    expect(screen.getByText("5 admins no total")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Quem acessa o painel, com qual papel e se a conta tem verificação em duas etapas.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText("total")).toBeInTheDocument();
     expect(screen.getByText("com 2FA")).toBeInTheDocument();
     expect(screen.getByText("bloqueados")).toBeInTheDocument();
   });
@@ -228,17 +253,19 @@ describe("Admin/Admins/Index", () => {
     expect(screen.queryByRole("button", { name: "Limpar filtros" })).toBeNull();
   });
 
-  it("linka pra edição de um admin pelo menu de ações da linha", async () => {
+  it("a tabela não tem menu de ações; as ações ficam no detalhe aberto pela linha", async () => {
     const user = userEvent.setup();
     renderIndex();
 
-    const actionButtons = within(desktopTable()).getAllByRole("button", {
-      name: "Ações",
-    });
-    await user.click(actionButtons[0]);
+    expect(
+      within(desktopTable()).queryByRole("button", { name: "Ações" }),
+    ).toBeNull();
+
+    await user.click(within(desktopTable()).getAllByRole("row")[1]);
+    const drawer = await screen.findByRole("dialog");
 
     expect(
-      await screen.findByRole("menuitem", { name: "Editar" }),
+      within(drawer).getByRole("link", { name: "Editar" }),
     ).toHaveAttribute("href", edit_admin_admin_path(1));
   });
 
@@ -338,6 +365,147 @@ describe("Admin/Admins/Index", () => {
 
       expect(routerReloadMock).toHaveBeenCalledWith(
         expect.objectContaining({ data: { admins_open: "" } }),
+      );
+    });
+  });
+
+  describe("rascunhos", () => {
+    const draftsPage: AdminsIndexProps["admins"] = {
+      kind: "drafts",
+      records: [
+        {
+          id: 10,
+          kind: "new",
+          admin_id: null,
+          first_name: "Carla",
+          last_name: "Nova",
+          email_address: "carla@example.com",
+          phone: null,
+          role_id: 2,
+          change_reason: null,
+          author_name: "Ana Dona",
+          updated_at: new Date(Date.now() - 3 * 3_600_000).toISOString(),
+          role_name: "suporte",
+          admin_email: null,
+        },
+        {
+          id: 11,
+          kind: "edit",
+          admin_id: 2,
+          first_name: null,
+          last_name: null,
+          email_address: null,
+          phone: null,
+          role_id: null,
+          change_reason: "troca de função",
+          author_name: null,
+          updated_at: new Date().toISOString(),
+          role_name: null,
+          admin_email: "suporte@example.com",
+        },
+      ],
+      page: 1,
+      total_pages: 1,
+      total_count: 2,
+    };
+
+    beforeEach(() => {
+      routerDeleteMock.mockReset();
+    });
+
+    it("a linha de um admin com rascunho mostra o selo Rascunho", () => {
+      renderIndex();
+
+      const anaRow = within(desktopTable())
+        .getByText("Ana Dona")
+        .closest("tr") as HTMLElement;
+      expect(within(anaRow).getByText("Rascunho")).toBeInTheDocument();
+      const brunoRow = within(desktopTable())
+        .getByText("Bruno Suporte")
+        .closest("tr") as HTMLElement;
+      expect(within(brunoRow).queryByText("Rascunho")).toBeNull();
+    });
+
+    it("a aba Rascunhos mostra a contagem e pede admins_status=draft ao servidor", async () => {
+      const user = userEvent.setup();
+      renderIndex();
+
+      const tab = screen.getByRole("tab", { name: /Rascunhos/ });
+      expect(tab).toHaveTextContent("2");
+      await user.click(tab);
+
+      expect(routerReloadMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            admins_status: "draft",
+          }) as Record<string, unknown>,
+        }),
+      );
+    });
+
+    it("lista os rascunhos com nome, e-mail, tipo, papel, autor e quando", () => {
+      renderIndex({ admins: draftsPage });
+
+      const table = within(desktopTable());
+      expect(table.getByText("Carla Nova")).toBeInTheDocument();
+      expect(table.getByText("carla@example.com")).toBeInTheDocument();
+      expect(table.getByText("Novo admin")).toBeInTheDocument();
+      expect(table.getByText("suporte")).toBeInTheDocument();
+      expect(table.getByText("Ana Dona")).toBeInTheDocument();
+      expect(table.getByText("há 3 h")).toBeInTheDocument();
+      // Rascunho de edição sem nada preenchido: sem nome, e-mail do admin.
+      expect(table.getByText("Sem nome")).toBeInTheDocument();
+      expect(table.getByText("Edição")).toBeInTheDocument();
+      expect(table.getByText("suporte@example.com")).toBeInTheDocument();
+      expect(table.getByText("Conta removida")).toBeInTheDocument();
+    });
+
+    it("sem filtros de papel/2FA na aba Rascunhos", () => {
+      renderIndex({ admins: draftsPage });
+
+      expect(screen.queryByRole("button", { name: /^Papel/ })).toBeNull();
+    });
+
+    it("Continuar abre o formulário certo: novo com ?draft=, edição do admin", async () => {
+      const user = userEvent.setup();
+      renderIndex({ admins: draftsPage });
+
+      await user.click(within(desktopTable()).getAllByRole("row")[1]);
+      let drawer = await screen.findByRole("dialog");
+      expect(
+        within(drawer).getByRole("link", { name: "Continuar" }),
+      ).toHaveAttribute("href", new_admin_admin_path({ draft: 10 }));
+      await user.keyboard("{Escape}");
+
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).toBeNull();
+      });
+      await user.click(within(desktopTable()).getAllByRole("row")[2]);
+      drawer = await screen.findByRole("dialog");
+      expect(
+        within(drawer).getByRole("link", { name: "Continuar" }),
+      ).toHaveAttribute("href", edit_admin_admin_path(2));
+    });
+
+    it("Descartar pede confirmação e só então apaga o rascunho", async () => {
+      const user = userEvent.setup();
+      renderIndex({ admins: draftsPage });
+
+      await user.click(within(desktopTable()).getAllByRole("row")[1]);
+      const drawer = await screen.findByRole("dialog");
+      await user.click(
+        within(drawer).getByRole("button", { name: "Descartar" }),
+      );
+
+      expect(routerDeleteMock).not.toHaveBeenCalled();
+      const confirm = await screen.findByRole("alertdialog");
+      await user.click(
+        within(confirm).getByRole("button", { name: "Descartar" }),
+      );
+
+      expect(routerDeleteMock).toHaveBeenCalledWith(
+        admin_admin_draft_path(10),
+        expect.anything(),
       );
     });
   });

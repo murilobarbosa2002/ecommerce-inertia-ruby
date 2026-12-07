@@ -16,7 +16,6 @@ import { new_admin_role_path } from "@/routes";
 import { type RolesIndexProps } from "./Index.types";
 import getRoleColumns from "./roleColumns";
 import RoleRowActionsButton from "./components/RoleRowActionsButton";
-import RoleRowActionsMenu from "./components/RoleRowActionsMenu";
 
 export default function RolesIndex({ roles }: RolesIndexProps) {
   const { t } = useTranslation();
@@ -71,13 +70,7 @@ export default function RolesIndex({ roles }: RolesIndexProps) {
         isLoading={isLoading}
         emptyTitle={t("admin.roles.index.emptyTitle")}
         emptyDescription={t("admin.roles.index.emptyDescription")}
-        rowActions={(role, context) =>
-          context === "table" ? (
-            <RoleRowActionsMenu role={role} />
-          ) : (
-            <RoleRowActionsButton role={role} />
-          )
-        }
+        rowActions={(role) => <RoleRowActionsButton role={role} />}
       />
 
       <Pagination

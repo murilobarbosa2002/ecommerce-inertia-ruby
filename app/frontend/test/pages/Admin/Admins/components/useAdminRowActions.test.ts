@@ -24,6 +24,7 @@ const admin = {
   role_name: "owner",
   two_factor_enabled: true,
   locked: false,
+  has_draft: false,
   last_login_at: null,
 };
 

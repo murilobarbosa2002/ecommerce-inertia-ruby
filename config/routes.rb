@@ -69,6 +69,10 @@ Rails.application.routes.draw do
       end
     end
 
+    # Rascunhos de novo admin e de editar admin (docs/adr/0060) — gated por
+    # require_permission :manage_admins. O create faz upsert (admin_id opcional).
+    resources :admin_drafts, only: %i[create update destroy]
+
     # Gerenciar papéis e quais permissões cada um tem — gated por
     # require_permission :manage_roles (docs/adr/0021). Toda permissão
     # nova (reset_two_factor, manage_store_settings, etc.) só é atribuível

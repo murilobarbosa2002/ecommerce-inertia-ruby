@@ -51,10 +51,11 @@ RSpec.describe "Detalhe da linha na tabela", type: :system do
     expect(page).to have_css("[role=dialog]", wait: 5)
   end
 
-  it "o botão de ações da linha não abre o detalhe" do
-    row_for("maria@example.com").find("button[aria-haspopup=menu]").click
+  it "a linha não tem botão de menu de ações; as ações ficam no detalhe" do
+    expect(row_for("maria@example.com")).to have_no_css("button[aria-haspopup=menu]")
 
-    expect(page).to have_css("[role=menu]", wait: 5)
-    expect(page).to have_no_css("[role=dialog]")
+    row_for("maria@example.com").click
+
+    expect(page).to have_css("[role=dialog] a", text: "Editar", wait: 5)
   end
 end

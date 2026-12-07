@@ -23,6 +23,35 @@ RSpec.describe "Formulários de admin", type: :system do
       expect(page).to have_text("Todos os campos, exceto celular, são obrigatórios")
     end
 
+    it "a lista de papéis abre acima do layout (z-index maior que o do painel), não atrás dos cartões" do
+      find("#role_id").click
+      expect(page).to have_css("[role=option]", text: "suporte")
+
+      # O Radix copia o z-index do conteúdo para o wrapper num efeito depois de
+      # montar; sob carga a medição podia vir antes, com "auto" (NaN).
+      Timeout.timeout(10) do
+        sleep 0.1 until page.evaluate_script(
+          "getComputedStyle(document.querySelector('[data-radix-popper-content-wrapper]')).zIndex"
+        ) != "auto"
+      end
+
+      stacking = page.evaluate_script(<<~JS)
+        (() => {
+          const wrapper = document.querySelector("[data-radix-popper-content-wrapper]");
+          const layout = document.querySelector("aside").closest("div.relative");
+          return {
+            popup: parseInt(getComputedStyle(wrapper).zIndex, 10),
+            layout: parseInt(getComputedStyle(layout).zIndex, 10),
+            width: Math.round(wrapper.getBoundingClientRect().width),
+            trigger: Math.round(document.querySelector("#role_id").getBoundingClientRect().width)
+          };
+        })()
+      JS
+
+      expect(stacking["popup"]).to be > stacking["layout"]
+      expect(stacking["width"]).to be >= stacking["trigger"]
+    end
+
     it "cria o admin e volta para a lista com ele" do
       fill_in "Nome", with: "Helena"
       fill_in "Sobrenome", with: "Prado"

@@ -204,7 +204,7 @@ RSpec.describe Admins::Search do
 
       result = call(query: "Ana", status: "blocked")
 
-      expect(result.counts).to eq(all: 3, active: 2, blocked: 1, no_two_factor: 2, two_factor: 1)
+      expect(result.counts).to eq(all: 3, active: 2, blocked: 1, no_two_factor: 2, two_factor: 1, drafts: 0)
     end
   end
 

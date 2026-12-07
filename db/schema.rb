@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_090000) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index [ "blob_id", "variation_digest" ], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "admin_drafts", force: :cascade do |t|
+    t.bigint "admin_id"
+    t.bigint "author_id"
+    t.bigint "role_id"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email_address"
+    t.string "phone"
+    t.string "change_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index [ "admin_id" ], name: "index_admin_drafts_on_admin_id_unique", unique: true, where: "(admin_id IS NOT NULL)"
+    t.index [ "author_id" ], name: "index_admin_drafts_on_author_id_new_unique", unique: true, where: "(admin_id IS NULL)"
+    t.index [ "role_id" ], name: "index_admin_drafts_on_role_id"
   end
 
   create_table "admin_recovery_codes", force: :cascade do |t|
@@ -144,6 +160,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_090000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "admin_drafts", "admins", column: "author_id", on_delete: :nullify
+  add_foreign_key "admin_drafts", "admins", on_delete: :cascade
+  add_foreign_key "admin_drafts", "roles", on_delete: :nullify
   add_foreign_key "admin_recovery_codes", "admins"
   add_foreign_key "admin_sessions", "admins"
   add_foreign_key "admins", "roles"

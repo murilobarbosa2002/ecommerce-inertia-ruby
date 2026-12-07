@@ -8,6 +8,9 @@ import {
   ShieldAlert,
   ShieldCheck,
   ShieldOff,
+  FilePen,
+  FileX,
+  FileCheck,
   Store,
   Unlock,
   UserX,
@@ -15,7 +18,7 @@ import {
 } from "lucide-react";
 
 // Mesma ordem do enum AuditEvent#event_type (app/models/audit_event.rb) —
-// os 18 tipos reais que existem hoje. Reusado pelo ActivityFeed (dashboard,
+// os 21 tipos reais que existem hoje. Reusado pelo ActivityFeed (dashboard,
 // que só mostra um subconjunto curado) e pela tela de auditoria completa,
 // pra não duplicar ícone/tom/tradução em dois lugares.
 export const AUDIT_EVENT_TYPES = [
@@ -37,6 +40,9 @@ export const AUDIT_EVENT_TYPES = [
   "two_factor_reset_by_admin",
   "store_settings_updated",
   "admin_deleted",
+  "admin_draft_created",
+  "admin_draft_discarded",
+  "admin_draft_published",
 ] as const;
 
 export type AuditEventType = (typeof AUDIT_EVENT_TYPES)[number];
@@ -60,6 +66,9 @@ export const AUDIT_EVENT_ICONS: Record<AuditEventType, LucideIcon> = {
   two_factor_reset_by_admin: ShieldCheck,
   store_settings_updated: Store,
   admin_deleted: UserX,
+  admin_draft_created: FilePen,
+  admin_draft_discarded: FileX,
+  admin_draft_published: FileCheck,
 };
 
 export const AUDIT_EVENT_TONES: Record<AuditEventType, string> = {
@@ -81,6 +90,9 @@ export const AUDIT_EVENT_TONES: Record<AuditEventType, string> = {
   two_factor_reset_by_admin: "bg-warning-soft text-warning-text",
   store_settings_updated: "bg-info-soft text-info-text",
   admin_deleted: "bg-danger-soft text-danger-text",
+  admin_draft_created: "bg-info-soft text-info-text",
+  admin_draft_discarded: "bg-warning-soft text-warning-text",
+  admin_draft_published: "bg-success-soft text-success-text",
 };
 
 export function isAuditEventType(value: string): value is AuditEventType {
@@ -111,7 +123,7 @@ export type AuditEventBadgeTone =
 
 // Deriva o tone do Badge (components/shared/badge/) a partir da mesma
 // classe Tailwind já usada no círculo do ícone (AUDIT_EVENT_TONES) — evita
-// um terceiro mapa com os mesmos 17 tipos só pra outra representação da
+// um terceiro mapa com os mesmos tipos só pra outra representação da
 // mesma informação (qual "cor semântica" o evento tem).
 export function getAuditEventBadgeTone(eventType: string): AuditEventBadgeTone {
   const rawTone = getAuditEventTone(eventType);

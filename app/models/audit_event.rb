@@ -52,7 +52,13 @@ class AuditEvent < ApplicationRecord
     # (on_delete: :nullify) logo depois do destroy, inclusive neste evento;
     # metadata guarda e-mail/papel de quem foi excluído, único jeito de a
     # tela de auditoria continuar identificando o alvo depois disso.
-    admin_deleted: 17
+    admin_deleted: 17,
+    # Rascunho de admin (docs/adr/0060): criado na primeira gravação, descartado
+    # por alguém, ou publicado quando o admin foi salvo de verdade. O autosave
+    # não gera evento. metadata guarda draft_id e se era "new" ou "edit".
+    admin_draft_created: 18,
+    admin_draft_discarded: 19,
+    admin_draft_published: 20
   }
 
   validates :event_type, presence: true

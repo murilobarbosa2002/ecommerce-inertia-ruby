@@ -1,4 +1,4 @@
-import { type RoleOption } from "./types";
+import { type AdminDraft, type RoleOption } from "./types";
 
 export interface AdminToEdit {
   id: number;
@@ -21,4 +21,6 @@ export interface AdminToEdit {
 export interface AdminsEditProps {
   admin: AdminToEdit;
   roles: RoleOption[];
+  // Rascunho de edição deste admin; nulo sem rascunho.
+  draft: AdminDraft | null;
 }

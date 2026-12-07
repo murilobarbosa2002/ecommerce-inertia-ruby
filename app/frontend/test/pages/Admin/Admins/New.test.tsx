@@ -29,7 +29,7 @@ describe("Admin/Admins/New", () => {
 
   it("cria um admin com os dados digitados, incluindo a senha gerada", async () => {
     const user = userEvent.setup();
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     await user.type(screen.getByLabelText("Nome"), "Novo");
     await user.type(screen.getByLabelText("Sobrenome"), "Admin");
@@ -65,7 +65,7 @@ describe("Admin/Admins/New", () => {
 
   it("aceita um celular no formato brasileiro e envia junto", async () => {
     const user = userEvent.setup();
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     await user.type(screen.getByLabelText("Nome"), "Novo");
     await user.type(screen.getByLabelText("Sobrenome"), "Admin");
@@ -90,7 +90,7 @@ describe("Admin/Admins/New", () => {
 
   it("mostra erro quando o celular informado não tem o formato esperado", async () => {
     const user = userEvent.setup();
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     await user.type(screen.getByLabelText("Celular (opcional)"), "123");
     await user.click(screen.getByRole("button", { name: "Criar admin" }));
@@ -103,7 +103,7 @@ describe("Admin/Admins/New", () => {
 
   it("não envia e mostra erro quando os campos obrigatórios estão vazios", async () => {
     const user = userEvent.setup();
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     await user.type(screen.getByLabelText("Celular (opcional)"), "1");
     await user.click(screen.getByRole("button", { name: "Criar admin" }));
@@ -118,7 +118,7 @@ describe("Admin/Admins/New", () => {
   });
 
   it("o botão de criar começa desabilitado, com a regra dos campos à vista", () => {
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     expect(screen.getByRole("button", { name: "Criar admin" })).toBeDisabled();
     expect(
@@ -127,14 +127,14 @@ describe("Admin/Admins/New", () => {
   });
 
   it("não mostra o selo de rascunho enquanto não existe rascunho de verdade", () => {
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     expect(screen.queryByText("Rascunho")).not.toBeInTheDocument();
   });
 
   it("limpar apaga o que foi digitado e volta ao estado inicial", async () => {
     const user = userEvent.setup();
-    render(<AdminsNew roles={roles} />);
+    render(<AdminsNew draft={null} roles={roles} />);
 
     await user.type(screen.getByLabelText("Nome"), "Ana");
 

@@ -9,12 +9,25 @@ import Label from "@/components/shared/label/Label";
 import Select from "@/components/shared/select/Select";
 
 import { type AdminsEditProps } from "../Edit.types";
+import AdminDraftBanner from "./AdminDraftBanner";
 import useAdminsEditForm from "../useAdminsEditForm";
 
-export default function AdminsEditForm({ admin, roles }: AdminsEditProps) {
+export default function AdminsEditForm({
+  admin,
+  roles,
+  draft,
+}: AdminsEditProps) {
   const { t } = useTranslation();
-  const { register, errors, isSubmitting, isDirty, onSubmit, control, reset } =
-    useAdminsEditForm(admin);
+  const {
+    register,
+    errors,
+    isSubmitting,
+    isDirty,
+    onSubmit,
+    control,
+    discard,
+    draftStatus,
+  } = useAdminsEditForm(admin, draft);
 
   const roleOptions = roles.map((role) => ({
     value: String(role.id),
@@ -29,6 +42,8 @@ export default function AdminsEditForm({ admin, roles }: AdminsEditProps) {
       className="space-y-4"
       noValidate
     >
+      {draft && <AdminDraftBanner draft={draft} onDiscard={discard} />}
+
       <FormSection
         title={t("admin.admins.edit.identityTitle")}
         description={t("admin.admins.edit.identityHint")}
@@ -128,14 +143,18 @@ export default function AdminsEditForm({ admin, roles }: AdminsEditProps) {
         label={t("admin.admins.edit.saveBarLabel")}
         dirty={isDirty}
         saving={isSubmitting}
-        dirtyLabel={t("admin.admins.edit.dirtyLabel")}
+        dirtyLabel={
+          draftStatus === "saving"
+            ? t("admin.admins.draft.saving")
+            : draftStatus === "saved"
+              ? t("admin.admins.draft.saved")
+              : t("admin.admins.edit.dirtyLabel")
+        }
         cleanLabel={t("admin.admins.edit.cleanLabel")}
         submitLabel={t("admin.admins.edit.submit")}
         savingLabel={t("admin.admins.edit.submitting")}
         discardLabel={t("admin.admins.edit.discard")}
-        onDiscard={() => {
-          reset();
-        }}
+        onDiscard={discard}
       />
     </form>
   );

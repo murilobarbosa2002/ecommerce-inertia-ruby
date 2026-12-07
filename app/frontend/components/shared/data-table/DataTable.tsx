@@ -83,7 +83,6 @@ export default function DataTable<Row>({
                   onSortToggle={() => onSortChange?.(column.key)}
                 />
               ))}
-              {rowActions && <th scope="col" className={slots.td()} />}
               <th scope="col" className="w-10">
                 <span className="sr-only">
                   {t("shared.dataTable.detailColumn")}
@@ -100,7 +99,6 @@ export default function DataTable<Row>({
                       <Skeleton className="h-4 w-full max-w-40" />
                     </td>
                   ))}
-                  {rowActions && <td className={slots.td()} />}
                   <td className="w-10" />
                 </tr>
               ))}
@@ -138,11 +136,6 @@ export default function DataTable<Row>({
                       {column.render(row)}
                     </td>
                   ))}
-                  {rowActions && (
-                    <td className={`${slots.td()} text-right`}>
-                      {rowActions(row, "table")}
-                    </td>
-                  )}
                   <td className="w-10 pr-3 text-right">
                     <ChevronRight
                       className={slots.arrow()}
@@ -240,7 +233,7 @@ export default function DataTable<Row>({
             {renderDetail?.(openRow)}
             {rowActions && (
               <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4">
-                {rowActions(openRow, "drawer")}
+                {rowActions(openRow)}
               </div>
             )}
           </>
