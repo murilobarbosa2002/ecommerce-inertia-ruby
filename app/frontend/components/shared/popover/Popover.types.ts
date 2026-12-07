@@ -13,4 +13,8 @@ export interface PopoverProps {
   // `title` (o Drawer sempre mostra um título).
   drawerOnMobile?: boolean;
   title?: ReactNode;
+  // Opcional: quem precisa fechar o popover por conta própria (ex. ao escolher
+  // uma data) controla `open`; sem eles o popover cuida do próprio estado.
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }

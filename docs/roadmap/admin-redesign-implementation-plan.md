@@ -86,6 +86,7 @@ Dependências principais: a fase 1 não depende de nada; a fase 2 usa os primiti
 | PR-21A | Concluído (#149) |
 | PR-21B | Concluído (#160) |
 | PR-21D | Em revisão |
+| PR-21E | Concluído (#162) |
 | PR-02 | Concluído (#128) |
 
 ## 4. Fases e PRs
@@ -158,6 +159,7 @@ Cada tela entra completa (cabeçalho, listas, formulários, estados vazios e de 
 | PR-20B | `feat/admin-error-pages-fullscreen` | Páginas 500 e sessão expirada em tela cheia: `config.exceptions_app`, `request_id` como código do erro copiável e no log, token CSRF vencido (419) levando ao login com o destino. | System spec que provoca cada erro, nenhum detalhe técnico em produção, código copiável, destino preservado só se for do painel. | M |
 | PR-21A | `feat/dashboard-hero-header` | Cabeçalho hero do dashboard adiantado do PR-21, só com o que tem dado real: saudação pelo nome e pela hora, data no eyebrow, subtítulo com os logins com falha da última semana (só com `view_audit_log`) e botão "Novo admin" (só com `manage_admins`). Seletor de período, exportar, disponibilidade, "sistema saudável" e "atualizado há" ficam de fora (`admin-redesign-pending-features.md`). | Saudação por faixa de horário, subtítulo nas três situações, permissão do botão e da contagem. | P |
 | PR-21B | `feat/dashboard-activity-redesign` | Atividade recente no visual novo: chip de filtros com popover (período Hoje e Ontem, tipo de evento e intervalo personalizado), linha do tempo agrupada por dia e estado vazio com "Limpar filtros". Os tipos de evento continuam os três de hoje. | Filtros no servidor, Hoje e Ontem pelo relógio do navegador, vazio com e sem filtro, contagem de filtros. | P |
+| PR-21E | `fix/activity-pagination-and-complete-graph` | Atividade recente com 6 eventos por página e paginação; campo de data do design system (`DateField`, calendário em popover de altura fixa) no período personalizado; grafo de conhecimento completo. | Paginação no servidor, escolher data desmarca o período, calendário sem pular entre meses. | P |
 | PR-21C | (cancelado) | Os atalhos já estavam no visual novo (cartão, diálogo e teclas por conta); a única diferença com o protótipo, a permissão em mono em cada linha do diálogo, entra no PR-22A. Escopo original: atalhos no visual novo: card, diálogo de configurar atalhos (caixas de seleção, só o que a conta pode usar, estado vazio) e teclas por conta. | Specs do dashboard; permissão por atalho. | M |
 | PR-21D | `feat/dashboard-activity-card-parity` | Card de atividade recente igual ao protótipo: linha com o e-mail em destaque e a data em mono, círculo de 30px ligado por uma linha, 5 eventos sem paginação; filtros com Hoje, Ontem, 1 semana, 1 mês, datas personalizadas e tipo em seleção múltipla. | Filtros no servidor, fuso do navegador, vazio com e sem filtro. | P |
 | PR-22A | `feat/admins-list-redesign` | Lista de admins com busca, filtros, abas e drawer de detalhe. | Filtros no servidor, vazio, 320px. | G |

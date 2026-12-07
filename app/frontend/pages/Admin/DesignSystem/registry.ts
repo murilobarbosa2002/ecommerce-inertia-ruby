@@ -29,6 +29,7 @@ import TooltipEntry from "./entries/components/TooltipEntry";
 import ToastEntry from "./entries/components/ToastEntry";
 import MultiSelectEntry from "./entries/components/MultiSelectEntry";
 import TimeInputEntry from "./entries/components/TimeInputEntry";
+import DateFieldEntry from "./entries/components/DateFieldEntry";
 import DateRangePickerEntry from "./entries/components/DateRangePickerEntry";
 import PasswordGeneratorEntry from "./entries/components/PasswordGeneratorEntry";
 import FileDropzoneEntry from "./entries/components/FileDropzoneEntry";
@@ -314,6 +315,13 @@ export const designSystemEntries: DesignSystemEntry[] = [
     titleKey: "admin.designSystem.entries.dateRangePicker.title",
     descriptionKey: "admin.designSystem.entries.dateRangePicker.description",
     component: DateRangePickerEntry,
+  },
+  {
+    id: "date-field",
+    group: "components",
+    titleKey: "admin.designSystem.entries.dateField.title",
+    descriptionKey: "admin.designSystem.entries.dateField.description",
+    component: DateFieldEntry,
   },
   {
     id: "password-generator",

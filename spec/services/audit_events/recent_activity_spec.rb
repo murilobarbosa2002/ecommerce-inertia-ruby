@@ -88,10 +88,10 @@ RSpec.describe AuditEvents::RecentActivity do
     end
 
     describe "paginação" do
-      it "usa per_page de 5 por padrão" do
+      it "usa per_page de 6 por padrão" do
         create_list(:audit_event, 15, event_type: :account_locked)
 
-        expect(described_class.call.events.size).to eq(5)
+        expect(described_class.call.events.size).to eq(6)
       end
 
       it "respeita per_page e page informados" do

@@ -229,16 +229,16 @@ RSpec.describe "Admin::Dashboards", type: :request do
       expect(event["metadata"]).to eq("change_reason" => "Atualização de marca")
     end
 
-    it "mostra 5 por vez e pagina os resultados, expondo page/per_page/total_count/total_pages" do
-      create_list(:audit_event, 12, event_type: :account_locked)
+    it "mostra 6 por vez e pagina os resultados, expondo page/per_page/total_count/total_pages" do
+      create_list(:audit_event, 14, event_type: :account_locked)
       sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
 
       props = inertia_props(activity_page: 3)
 
-      expect(props.dig("activity", "events").size).to eq(2) # 12 no total, 5 por página, página 3 de 3
+      expect(props.dig("activity", "events").size).to eq(2) # 14 no total, 6 por página, página 3 de 3
       expect(props.dig("activity", "page")).to eq(3)
-      expect(props.dig("activity", "per_page")).to eq(5)
-      expect(props.dig("activity", "total_count")).to eq(12)
+      expect(props.dig("activity", "per_page")).to eq(6)
+      expect(props.dig("activity", "total_count")).to eq(14)
       expect(props.dig("activity", "total_pages")).to eq(3)
     end
 
