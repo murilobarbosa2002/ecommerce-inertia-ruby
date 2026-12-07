@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.27.0-preview](docs/changelog/v0.27.0-preview.md) | 2026-12-07 | #162 | atividade recente com 6 eventos por página e paginação, e campo de data do design system no período personalizado. |
 | [0.26.0-preview](docs/changelog/v0.26.0-preview.md) | 2026-12-07 | #161 | atividade recente igual ao protótipo: eventos em linha com a data em mono, filtros com 1 semana, 1 mês e datas personalizadas, e tipo em seleção múltipla. |
 | [0.25.0-preview](docs/changelog/v0.25.0-preview.md) | 2026-12-06 | #160 | atividade recente do painel: filtros com "Hoje" e "Ontem", tipo de evento e intervalo, e vazio com "Limpar filtros". |
 | [0.24.0-preview](docs/changelog/v0.24.0-preview.md) | 2026-12-06 | #159 | páginas 500 e sessão expirada: erro do servidor e token vencido em tela cheia, com o código do erro copiável. |

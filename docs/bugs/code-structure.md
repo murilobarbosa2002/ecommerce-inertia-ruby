@@ -705,3 +705,33 @@ Os dois tokens saíram do `@theme` e vivem em `:root`/`.dark`; `styles/glass.css
 ### Verificação
 
 `test/styles/glass.test.ts` (grupo "elevação") confere que os tokens não estão em `@theme`, que têm valores diferentes no claro e no escuro e que o utilitário lê a variável; fica vermelho se `--shadow-card` voltar para o `@theme`. No navegador, o `box-shadow` computado do cartão no escuro passou a ser `0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px -12px rgba(0,0,0,.6)`, igual ao protótipo.
+
+## Calendário do campo de data mudava de altura entre meses e o popover pulava de lado
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #162
+
+### O que aconteceu
+
+Ao avançar os meses no calendário do campo de data do filtro de atividade, em alguns meses o popover subia ou descia (virava para o outro lado do campo), em vez de ficar parado.
+
+### Causa raiz
+
+A altura do calendário variava com o número de semanas do mês (4 a 6), e o Radix reposiciona o popover (colisão com a borda da tela) quando a altura muda. `fixedWeeks` do `react-day-picker` gera a 6ª linha, mas com células vazias sem botão, e uma célula sem conteúdo não tem altura: o calendário continuou variando.
+
+### Como foi encontrado
+
+Pelo uso real no navegador. O primeiro conserto (`fixedWeeks`) passou num teste de unidade que só contava as linhas (`tbody tr` = 6), o que não prova altura; a captura de tela mostrou só 5 linhas visíveis em dezembro de 2026.
+
+### Impacto
+
+Painel do filtro de atividade recente: o calendário mudava de lugar a cada mês, atrapalhando a escolha do dia.
+
+### Correção
+
+Célula do dia com `h-9` em `dayPickerClassNames`, somada a `fixedWeeks`: toda linha, vazia ou não, tem a mesma altura.
+
+### Verificação
+
+System spec "o calendário tem a mesma altura em todos os meses" mede a altura da tabela em 4 meses seguidos no Chromium real: vermelho sem o `h-9`, verde com ele.

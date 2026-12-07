@@ -20,8 +20,15 @@ export default function Popover({
   align = "end",
   drawerOnMobile = false,
   title,
+  open: controlledOpen,
+  onOpenChange,
 }: PopoverProps) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean) => {
+    setInternalOpen(next);
+    onOpenChange?.(next);
+  };
   const isMobile = useMediaQuery("(max-width: 1023px)");
 
   if (drawerOnMobile && isMobile) {

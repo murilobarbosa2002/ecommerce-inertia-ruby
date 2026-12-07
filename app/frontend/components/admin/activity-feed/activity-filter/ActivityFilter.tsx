@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import FilterChip from "@/components/admin/filter-chip/FilterChip";
 import Button from "@/components/shared/button/Button";
-import Input from "@/components/shared/input/Input";
+import DateField from "@/components/shared/date-field/DateField";
 import Label from "@/components/shared/label/Label";
 import MultiSelect from "@/components/shared/multi-select/MultiSelect";
 import Popover from "@/components/shared/popover/Popover";
@@ -98,17 +98,16 @@ export default function ActivityFilter({
               <Label htmlFor={`${idPrefix}-from`}>
                 {t("admin.auditEvents.filters.fromLabel")}
               </Label>
-              <Input
+              <DateField
                 id={`${idPrefix}-from`}
-                type="date"
+                label={t("admin.auditEvents.filters.fromLabel")}
+                placeholder={t(
+                  "admin.dashboard.show.activity.filters.datePlaceholder",
+                )}
                 value={value.from}
                 max={value.to || undefined}
-                onChange={(event) => {
-                  onChange({
-                    ...value,
-                    period: null,
-                    from: event.target.value,
-                  });
+                onChange={(from) => {
+                  onChange({ ...value, period: null, from });
                 }}
               />
             </div>
@@ -116,17 +115,16 @@ export default function ActivityFilter({
               <Label htmlFor={`${idPrefix}-to`}>
                 {t("admin.auditEvents.filters.toLabel")}
               </Label>
-              <Input
+              <DateField
                 id={`${idPrefix}-to`}
-                type="date"
+                label={t("admin.auditEvents.filters.toLabel")}
+                placeholder={t(
+                  "admin.dashboard.show.activity.filters.datePlaceholder",
+                )}
                 value={value.to}
                 min={value.from || undefined}
-                onChange={(event) => {
-                  onChange({
-                    ...value,
-                    period: null,
-                    to: event.target.value,
-                  });
+                onChange={(to) => {
+                  onChange({ ...value, period: null, to });
                 }}
               />
             </div>

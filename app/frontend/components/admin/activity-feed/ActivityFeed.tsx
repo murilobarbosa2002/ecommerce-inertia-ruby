@@ -1,6 +1,7 @@
 import { type ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
 
+import Pagination from "@/components/admin/pagination/Pagination";
 import Reveal from "@/components/motion/Reveal";
 import Button from "@/components/shared/button/Button";
 import Card from "@/components/shared/card/Card";
@@ -85,6 +86,19 @@ export default function ActivityFeed({ activity }: ActivityFeedProps) {
           />
         </Reveal>
       )}
+
+      <div className="px-4 pb-4 empty:hidden">
+        <Pagination
+          page={activity.page}
+          totalPages={activity.total_pages}
+          onPrevious={() => {
+            feed.goToPage(activity.page - 1);
+          }}
+          onNext={() => {
+            feed.goToPage(activity.page + 1);
+          }}
+        />
+      </div>
     </Card>
   );
 }

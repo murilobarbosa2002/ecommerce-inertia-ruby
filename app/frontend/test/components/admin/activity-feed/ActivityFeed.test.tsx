@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -159,12 +159,65 @@ describe("ActivityFeed", () => {
     );
   });
 
-  it("não tem paginação: a atividade mostra só os eventos mais recentes", () => {
-    render(<ActivityFeed activity={activity({ total_pages: 3 })} />);
+  it("com uma página só não mostra a paginação", () => {
+    render(<ActivityFeed activity={activity({ total_pages: 1 })} />);
 
     expect(
       screen.queryByRole("button", { name: "Próxima" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("com várias páginas mostra a paginação e recarrega a próxima página", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity({ page: 1, total_pages: 3 })} />);
+
+    expect(screen.getByText("Página 1 de 3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Anterior" })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "Próxima" }));
+
+    expect(routerReloadMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        only: ["activity"],
+        data: expect.objectContaining({ activity_page: 2 }) as Record<
+          string,
+          unknown
+        >,
+      }),
+    );
+  });
+
+  it("a página anterior volta uma página", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity({ page: 3, total_pages: 3 })} />);
+
+    expect(screen.getByRole("button", { name: "Próxima" })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "Anterior" }));
+
+    expect(routerReloadMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ activity_page: 2 }) as Record<
+          string,
+          unknown
+        >,
+      }),
+    );
+  });
+
+  it("trocar de página mantém os filtros, e mudar um filtro volta à página 1", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity({ page: 2, total_pages: 3 })} />);
+
+    await user.click(screen.getByRole("button", { name: "Filtros" }));
+    await user.click(screen.getByRole("button", { name: "Hoje" }));
+    expect(lastReloadPage()).toBe(1);
+
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Próxima" }));
+
+    expect(lastReloadPage()).toBe(3);
+    expect(localTime(lastReloadData().activity_from)).toBe("00:00");
   });
 
   async function openFilters(user: ReturnType<typeof userEvent.setup>) {
@@ -183,6 +236,10 @@ describe("ActivityFeed", () => {
       routerReloadMock.mock.calls.length - 1
     ] as [{ data: Record<string, unknown> }];
     return call.data;
+  }
+
+  function lastReloadPage(): unknown {
+    return lastReloadData().activity_page;
   }
 
   function localTime(timestamp: unknown): string {
@@ -209,8 +266,12 @@ describe("ActivityFeed", () => {
         "false",
       );
     }
-    expect(screen.getByLabelText("De")).toHaveValue("");
-    expect(screen.getByLabelText("Até")).toHaveValue("");
+    expect(
+      screen.getByRole("button", { name: "De: dd/mm/aaaa" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Até: dd/mm/aaaa" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Tipo de evento: Todos os tipos" }),
     ).toBeInTheDocument();
@@ -320,23 +381,68 @@ describe("ActivityFeed", () => {
     expect(lastReloadData().activity_to).toBe("");
   });
 
+  function currentMonthDay(dayOfMonth: number): string {
+    const now = new Date();
+    const pad = (value: number) => String(value).padStart(2, "0");
+    return `${String(now.getFullYear())}-${pad(now.getMonth() + 1)}-${pad(dayOfMonth)}`;
+  }
+
+  async function pickDate(
+    user: ReturnType<typeof userEvent.setup>,
+    fieldName: RegExp,
+    iso: string,
+  ) {
+    await user.click(screen.getByRole("button", { name: fieldName }));
+    const button = document.querySelector<HTMLButtonElement>(
+      `td[data-day="${iso}"] button`,
+    );
+    if (!button) throw new Error(`dia ${iso} não está no calendário`);
+    await user.click(button);
+    await waitFor(() => {
+      expect(document.querySelector("td[data-day]")).toBeNull();
+    });
+  }
+
+  it("as datas abrem o calendário do painel, não o seletor nativo do navegador", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    await openFilters(user);
+
+    expect(document.querySelector('input[type="date"]')).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: /^De:/ }));
+
+    expect(document.querySelector("td[data-day]")).not.toBeNull();
+  });
+
   it("datas escolhidas viram um período personalizado, do começo ao fim dos dias", async () => {
     const user = userEvent.setup();
     render(<ActivityFeed activity={activity()} />);
 
     await openFilters(user);
-    await user.click(screen.getByRole("button", { name: "Hoje" }));
-    fireEvent.change(screen.getByLabelText("De"), {
-      target: { value: "2026-11-10" },
-    });
-    fireEvent.change(screen.getByLabelText("Até"), {
-      target: { value: "2026-11-12" },
-    });
+    await pickDate(user, /^De:/, currentMonthDay(10));
+    await pickDate(user, /^Até:/, currentMonthDay(12));
 
-    expect(localDay(lastReloadData().activity_from)).toBe("2026-11-10");
+    expect(localDay(lastReloadData().activity_from)).toBe(currentMonthDay(10));
     expect(localTime(lastReloadData().activity_from)).toBe("00:00");
-    expect(localDay(lastReloadData().activity_to)).toBe("2026-11-12");
+    expect(localDay(lastReloadData().activity_to)).toBe(currentMonthDay(12));
     expect(localTime(lastReloadData().activity_to)).toBe("23:59");
+  });
+
+  it("escolher uma data desmarca o período já selecionado", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    await openFilters(user);
+    await user.click(screen.getByRole("button", { name: "Hoje" }));
+    expect(screen.getByRole("button", { name: "Hoje" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+
+    await pickDate(user, /^De:/, currentMonthDay(10));
+
     expect(screen.getByRole("button", { name: "Hoje" })).toHaveAttribute(
       "aria-pressed",
       "false",
@@ -348,12 +454,12 @@ describe("ActivityFeed", () => {
     render(<ActivityFeed activity={activity()} />);
 
     await openFilters(user);
-    fireEvent.change(screen.getByLabelText("De"), {
-      target: { value: "2026-11-10" },
-    });
+    await pickDate(user, /^De:/, currentMonthDay(10));
     await user.click(screen.getByRole("button", { name: "Hoje" }));
 
-    expect(screen.getByLabelText("De")).toHaveValue("");
+    expect(
+      screen.getByRole("button", { name: "De: dd/mm/aaaa" }),
+    ).toBeInTheDocument();
   });
 
   it("o chip conta o período como um filtro e cada tipo marcado", async () => {

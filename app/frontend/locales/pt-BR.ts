@@ -178,6 +178,7 @@ export const ptBR = {
             week: "1 semana",
             month: "1 mês",
             customRange: "Período personalizado",
+            datePlaceholder: "dd/mm/aaaa",
             clear: "Limpar",
           },
         },
@@ -872,6 +873,11 @@ export const ptBR = {
         timeInput: {
           title: "Campo de hora",
           description: "Escolha de horário em HH:mm.",
+        },
+        dateField: {
+          title: "Campo de data",
+          description:
+            "Gatilho com a data escolhida que abre o calendário do painel; escolher a data marcada de novo a desmarca.",
         },
         dateRangePicker: {
           title: "Intervalo de datas",

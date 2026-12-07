@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
 import Popover from "@/components/shared/popover/Popover";
@@ -126,5 +127,45 @@ describe("Popover", () => {
         screen.queryByRole("button", { name: "Fechar" }),
       ).not.toBeInTheDocument();
     });
+  });
+
+  it("com open controlado, quem usa decide quando fecha", async () => {
+    const user = userEvent.setup();
+    const changes: boolean[] = [];
+
+    function Controlled() {
+      const [open, setOpen] = useState(false);
+
+      return (
+        <Popover
+          open={open}
+          onOpenChange={(next) => {
+            changes.push(next);
+            setOpen(next);
+          }}
+          trigger={<button type="button">Abrir</button>}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+            }}
+          >
+            Fechar já
+          </button>
+        </Popover>
+      );
+    }
+
+    render(<Controlled />);
+    await user.click(screen.getByRole("button", { name: "Abrir" }));
+    await user.click(screen.getByRole("button", { name: "Fechar já" }));
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("button", { name: "Fechar já" }),
+      ).not.toBeInTheDocument();
+    });
+    expect(changes[0]).toBe(true);
   });
 });
