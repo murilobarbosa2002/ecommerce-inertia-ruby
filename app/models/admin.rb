@@ -34,6 +34,11 @@ class Admin < ApplicationRecord
       .where(locked_at: AdminAuthentication::AuthenticateWithPassword::LOCKOUT_DURATION.ago..)
   }
 
+  # Mesma regra do scope currently_locked, para uma instância já carregada.
+  def locked_now?
+    locked_at.present? && locked_at > AdminAuthentication::AuthenticateWithPassword::LOCKOUT_DURATION.ago
+  end
+
   normalizes :email_address, with: ->(email_address) { email_address.strip.downcase }
   # Guarda só dígitos (remove DDD entre parênteses, hífen, espaço etc. que o
   # formulário aceitar) — a validação de formato abaixo já exige o formato

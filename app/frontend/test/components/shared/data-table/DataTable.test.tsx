@@ -374,4 +374,133 @@ describe("DataTable", () => {
       );
     });
   });
+
+  describe("detalhe, ação do vazio e seleção controlada", () => {
+    const firstRow = () => within(desktopTable()).getAllByRole("row")[1];
+
+    it("renderDetail aparece no Drawer da linha aberta, antes das ações", async () => {
+      const user = userEvent.setup();
+      render(
+        <DataTable
+          columns={columns}
+          rows={rows}
+          getRowKey={(row) => row.id}
+          emptyTitle="Nenhum admin"
+          renderDetail={(row) => <p>detalhe de {row.email}</p>}
+        />,
+      );
+
+      await user.click(firstRow());
+
+      expect(
+        within(await screen.findByRole("dialog")).getByText(
+          "detalhe de ana@example.com",
+        ),
+      ).toBeInTheDocument();
+    });
+
+    it("emptyAction aparece no estado vazio", () => {
+      render(
+        <DataTable
+          columns={columns}
+          rows={[]}
+          getRowKey={(row: Row) => row.id}
+          emptyTitle="Nenhum admin"
+          emptyAction={<button type="button">Limpar filtros</button>}
+        />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Limpar filtros" }),
+      ).toBeInTheDocument();
+    });
+
+    it("no modo controlado abre já na linha indicada e avisa ao abrir e ao fechar", async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(
+        <DataTable
+          columns={columns}
+          rows={rows}
+          getRowKey={(row) => row.id}
+          emptyTitle="Nenhum admin"
+          selectedRowKey={2}
+          onSelectedRowKeyChange={onChange}
+        />,
+      );
+
+      const dialog = await screen.findByRole("dialog");
+      expect(within(dialog).getByText("bruno@example.com")).toBeInTheDocument();
+
+      await user.keyboard("{Escape}");
+      expect(onChange).toHaveBeenLastCalledWith(null);
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).toBeNull();
+      });
+
+      await user.click(firstRow());
+      expect(onChange).toHaveBeenLastCalledWith(1);
+    });
+
+    it("no modo controlado acompanha a chave quando ela muda por fora (ex. o voltar do navegador)", async () => {
+      const { rerender } = render(
+        <DataTable
+          columns={columns}
+          rows={rows}
+          getRowKey={(row) => row.id}
+          emptyTitle="Nenhum admin"
+          selectedRowKey={1}
+          onSelectedRowKeyChange={vi.fn()}
+        />,
+      );
+      expect(await screen.findByRole("dialog")).toBeInTheDocument();
+
+      rerender(
+        <DataTable
+          columns={columns}
+          rows={rows}
+          getRowKey={(row) => row.id}
+          emptyTitle="Nenhum admin"
+          selectedRowKey={null}
+          onSelectedRowKeyChange={vi.fn()}
+        />,
+      );
+
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).toBeNull();
+      });
+    });
+  });
+
+  describe("coluna com renderDetail", () => {
+    it("usa renderDetail no Drawer e render na tabela", async () => {
+      const user = userEvent.setup();
+      const detailColumns: DataTableColumn<Row>[] = [
+        columns[0],
+        {
+          key: "note",
+          header: "Nota",
+          render: () => <span className="truncate">na tabela</span>,
+          renderDetail: () => <span>completo no detalhe</span>,
+        },
+      ];
+      render(
+        <DataTable
+          columns={detailColumns}
+          rows={rows}
+          getRowKey={(row) => row.id}
+          emptyTitle="Nenhum admin"
+        />,
+      );
+      expect(within(desktopTable()).getAllByText("na tabela")).toHaveLength(2);
+
+      await user.click(within(desktopTable()).getAllByRole("row")[1]);
+
+      const dialog = await screen.findByRole("dialog");
+      expect(
+        within(dialog).getByText("completo no detalhe"),
+      ).toBeInTheDocument();
+      expect(within(dialog).queryByText("na tabela")).toBeNull();
+    });
+  });
 });

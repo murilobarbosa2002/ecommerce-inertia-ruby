@@ -287,4 +287,28 @@ describe("useDataTable", () => {
     });
     expect(result.current.isLoading).toBe(false);
   });
+
+  it("reload com search novo atualiza o texto da busca (ex. Limpar filtros esvazia o campo)", () => {
+    const { result } = renderHook(() =>
+      useDataTable({ only: ["admins"], paramPrefix: "admins" }),
+    );
+    act(() => {
+      result.current.changeSearch("ana");
+    });
+    expect(result.current.search).toBe("ana");
+
+    act(() => {
+      result.current.reload({ page: 1, search: "" });
+    });
+
+    expect(result.current.search).toBe("");
+    expect(routerReloadMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ admins_search: "" }) as Record<
+          string,
+          unknown
+        >,
+      }),
+    );
+  });
 });

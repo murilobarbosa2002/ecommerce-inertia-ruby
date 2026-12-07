@@ -1,7 +1,8 @@
 import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { type AdminsIndexProps } from "@/pages/Admin/Admins/Index.types";
 import AdminsIndex from "@/pages/Admin/Admins/Index";
 import { edit_admin_admin_path, new_admin_admin_path } from "@/routes";
 
@@ -29,8 +30,8 @@ function desktopTable() {
   return screen.getByRole("table");
 }
 
-describe("Admin/Admins/Index", () => {
-  const admins = {
+const baseProps: AdminsIndexProps = {
+  admins: {
     records: [
       {
         id: 1,
@@ -40,6 +41,9 @@ describe("Admin/Admins/Index", () => {
         phone: "11988887777",
         role_id: 1,
         role_name: "owner",
+        two_factor_enabled: true,
+        locked: false,
+        last_login_at: new Date(Date.now() - 2 * 3_600_000).toISOString(),
       },
       {
         id: 2,
@@ -49,25 +53,51 @@ describe("Admin/Admins/Index", () => {
         phone: null,
         role_id: 2,
         role_name: "suporte",
+        two_factor_enabled: false,
+        locked: true,
+        last_login_at: null,
       },
     ],
     page: 1,
     total_pages: 1,
     total_count: 2,
-  };
+  },
+  counts: { all: 5, active: 4, blocked: 1, no_two_factor: 2, two_factor: 3 },
+  roles: [
+    { id: 1, name: "owner" },
+    { id: 2, name: "suporte" },
+  ],
+  open_admin_id: null,
+  activity: null,
+};
 
-  it("lista os admins com nome, e-mail, papel e celular", () => {
-    render(<AdminsIndex admins={admins} />);
+function renderIndex(overrides: Partial<AdminsIndexProps> = {}) {
+  return render(<AdminsIndex {...baseProps} {...overrides} />);
+}
+
+describe("Admin/Admins/Index", () => {
+  beforeEach(() => {
+    routerReloadMock.mockReset();
+    routerReloadMock.mockImplementation(
+      (options: { onFinish?: () => void }) => {
+        options.onFinish?.();
+      },
+    );
+  });
+
+  it("lista os admins com nome, e-mail, papel, 2FA, bloqueio e último acesso", () => {
+    renderIndex();
 
     const table = within(desktopTable());
     expect(table.getByText("Ana Dona")).toBeInTheDocument();
     expect(table.getByText("dono@example.com")).toBeInTheDocument();
     expect(table.getByText("owner")).toBeInTheDocument();
-    expect(table.getByText("(11) 98888-7777")).toBeInTheDocument();
+    expect(table.getByText("Ativo")).toBeInTheDocument();
+    expect(table.getByText("há 2 h")).toBeInTheDocument();
     expect(table.getByText("Bruno Suporte")).toBeInTheDocument();
-    expect(table.getByText("suporte@example.com")).toBeInTheDocument();
-    expect(table.getByText("suporte")).toBeInTheDocument();
-    expect(table.getByText("—")).toBeInTheDocument();
+    expect(table.getByText("Pendente")).toBeInTheDocument();
+    expect(table.getByText("Bloqueada")).toBeInTheDocument();
+    expect(table.getByText("Nunca")).toBeInTheDocument();
   });
 
   it("o botão Novo admin mostra a tecla do atalho da conta, e some com os atalhos desligados", () => {
@@ -81,7 +111,7 @@ describe("Admin/Admins/Index", () => {
       component: "test",
     });
     usePageMock.mockReturnValue(withShortcuts(true));
-    const { unmount } = render(<AdminsIndex admins={admins} />);
+    const { unmount } = renderIndex();
     expect(
       screen
         .getByRole("link", { name: "Novo admin" })
@@ -90,7 +120,7 @@ describe("Admin/Admins/Index", () => {
     unmount();
 
     usePageMock.mockReturnValue(withShortcuts(false));
-    render(<AdminsIndex admins={admins} />);
+    renderIndex();
     expect(
       screen
         .getByRole("link", { name: "Novo admin" })
@@ -98,15 +128,109 @@ describe("Admin/Admins/Index", () => {
     ).toBeNull();
   });
 
-  it("mostra quantos admins existem no total na descrição", () => {
-    render(<AdminsIndex admins={admins} />);
+  it("mostra o total de todos os admins na descrição e na faixa de métricas", () => {
+    renderIndex();
 
-    expect(screen.getByText("2 admins no total")).toBeInTheDocument();
+    expect(screen.getByText("5 admins no total")).toBeInTheDocument();
+    expect(screen.getByText("com 2FA")).toBeInTheDocument();
+    expect(screen.getByText("bloqueados")).toBeInTheDocument();
+  });
+
+  it("mostra quantos aparecem do total, no rodapé da lista", () => {
+    renderIndex();
+
+    expect(screen.getByText("2 de 5")).toBeInTheDocument();
+  });
+
+  it("as abas mostram a contagem sobre todos os admins", () => {
+    renderIndex();
+
+    const tabs = screen.getByRole("tablist", { name: "Situação dos admins" });
+    expect(within(tabs).getByRole("tab", { name: /Todos/ })).toHaveTextContent(
+      "5",
+    );
+    expect(within(tabs).getByRole("tab", { name: /Ativos/ })).toHaveTextContent(
+      "4",
+    );
+    expect(
+      within(tabs).getByRole("tab", { name: /Bloqueados/ }),
+    ).toHaveTextContent("1");
+    expect(
+      within(tabs).getByRole("tab", { name: /Sem 2FA/ }),
+    ).toHaveTextContent("2");
+  });
+
+  it("escolher uma aba recarrega no servidor com admins_status e volta à página 1", async () => {
+    const user = userEvent.setup();
+    renderIndex();
+
+    await user.click(screen.getByRole("tab", { name: /Bloqueados/ }));
+
+    expect(routerReloadMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          admins_page: 1,
+          admins_status: "blocked",
+          admins_open: "",
+        }) as Record<string, unknown>,
+      }),
+    );
+  });
+
+  it("filtrar por papel e por 2FA manda listas separadas por vírgula ao servidor", async () => {
+    const user = userEvent.setup();
+    renderIndex();
+
+    await user.click(
+      screen.getByRole("button", { name: /^Papel/, expanded: false }),
+    );
+    await user.click(await screen.findByRole("checkbox", { name: "suporte" }));
+
+    expect(routerReloadMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ admins_roles: "2" }) as Record<
+          string,
+          unknown
+        >,
+      }),
+    );
+  });
+
+  it("sem resultado e com filtro ativo, o vazio oferece Limpar filtros, que zera tudo", async () => {
+    const user = userEvent.setup();
+    renderIndex({
+      admins: { ...baseProps.admins, records: [], total_count: 0 },
+    });
+    await user.click(screen.getByRole("tab", { name: /Bloqueados/ }));
+    routerReloadMock.mockClear();
+
+    await user.click(
+      await screen.findByRole("button", { name: "Limpar filtros" }),
+    );
+
+    expect(routerReloadMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          admins_search: "",
+          admins_roles: "",
+          admins_two_factor: "",
+          admins_status: "",
+        }) as Record<string, unknown>,
+      }),
+    );
+  });
+
+  it("sem filtro nem busca, o vazio não mostra Limpar filtros", () => {
+    renderIndex({
+      admins: { ...baseProps.admins, records: [], total_count: 0 },
+    });
+
+    expect(screen.queryByRole("button", { name: "Limpar filtros" })).toBeNull();
   });
 
   it("linka pra edição de um admin pelo menu de ações da linha", async () => {
     const user = userEvent.setup();
-    render(<AdminsIndex admins={admins} />);
+    renderIndex();
 
     const actionButtons = within(desktopTable()).getAllByRole("button", {
       name: "Ações",
@@ -119,7 +243,7 @@ describe("Admin/Admins/Index", () => {
   });
 
   it("linka pra criar um admin novo", () => {
-    render(<AdminsIndex admins={admins} />);
+    renderIndex();
 
     expect(screen.getByRole("link", { name: "Novo admin" })).toHaveAttribute(
       "href",
@@ -127,9 +251,9 @@ describe("Admin/Admins/Index", () => {
     );
   });
 
-  it("busca dispara um reload com a prop admins e o termo digitado", async () => {
+  it("busca dispara um reload com as props da lista e o termo digitado", async () => {
     const user = userEvent.setup();
-    render(<AdminsIndex admins={admins} />);
+    renderIndex();
 
     await user.type(
       screen.getByPlaceholderText("Buscar por nome, e-mail ou papel..."),
@@ -139,7 +263,7 @@ describe("Admin/Admins/Index", () => {
     await waitFor(() => {
       expect(routerReloadMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          only: ["admins"],
+          only: ["admins", "counts", "open_admin_id", "activity"],
           data: expect.objectContaining({ admins_search: "ana" }) as Record<
             string,
             unknown
@@ -148,5 +272,73 @@ describe("Admin/Admins/Index", () => {
       );
     });
     expect(routerReloadMock).toHaveBeenCalledTimes(1);
+  });
+
+  describe("detalhe do admin", () => {
+    it("abrir o detalhe de uma linha pede ao servidor admins_open com o id", async () => {
+      const user = userEvent.setup();
+      renderIndex();
+
+      await user.click(within(desktopTable()).getByText("Ana Dona"));
+
+      expect(routerReloadMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          only: ["open_admin_id", "activity"],
+          data: { admins_open: 1 },
+        }),
+      );
+      const drawer = await screen.findByRole("dialog");
+      expect(within(drawer).getByText("Conta")).toBeInTheDocument();
+      expect(within(drawer).getByText("Ativa")).toBeInTheDocument();
+    });
+
+    it("abre já no admin indicado pela URL e mostra a atividade recente quando ela vem do servidor", async () => {
+      renderIndex({
+        open_admin_id: 1,
+        activity: [
+          {
+            id: 10,
+            event_type: "login_succeeded",
+            happened_at: new Date().toISOString(),
+          },
+          {
+            id: 11,
+            event_type: "logout",
+            happened_at: new Date().toISOString(),
+          },
+        ],
+      });
+
+      const drawer = await screen.findByRole("dialog");
+      expect(within(drawer).getByText("Atividade")).toBeInTheDocument();
+      expect(within(drawer).getAllByRole("listitem")).toHaveLength(2);
+    });
+
+    it("sem atividade do servidor (sem view_audit_log), o bloco de atividade não aparece", async () => {
+      renderIndex({ open_admin_id: 1, activity: null });
+
+      const drawer = await screen.findByRole("dialog");
+      expect(within(drawer).queryByText("Atividade")).toBeNull();
+    });
+
+    it("avisa quando a pessoa não tem atividade registrada", async () => {
+      renderIndex({ open_admin_id: 1, activity: [] });
+
+      expect(
+        await screen.findByText("Nenhuma atividade registrada."),
+      ).toBeInTheDocument();
+    });
+
+    it("fechar o detalhe limpa admins_open", async () => {
+      const user = userEvent.setup();
+      renderIndex({ open_admin_id: 1, activity: [] });
+      await screen.findByRole("dialog");
+
+      await user.keyboard("{Escape}");
+
+      expect(routerReloadMock).toHaveBeenCalledWith(
+        expect.objectContaining({ data: { admins_open: "" } }),
+      );
+    });
   });
 });

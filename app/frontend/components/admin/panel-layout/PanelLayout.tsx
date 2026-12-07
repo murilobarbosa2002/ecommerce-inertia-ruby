@@ -12,6 +12,7 @@ import Sidebar from "@/components/admin/sidebar/Sidebar";
 import Topbar from "@/components/admin/topbar/Topbar";
 import UserMenu from "@/components/admin/user-menu/UserMenu";
 import CustomCursor from "@/components/motion/CustomCursor";
+import PageTransition from "@/components/motion/PageTransition";
 import Button from "@/components/shared/button/Button";
 import Link from "@/components/shared/link/Link";
 import SkipLink from "@/components/shared/skip-link/SkipLink";
@@ -33,7 +34,7 @@ export default function PanelLayout({
 }) {
   const { t } = useTranslation();
   const title = t(titleKey);
-  const { mainRef, sidebar, navigation, brand, account, toasts } =
+  const { mainRef, pageKey, sidebar, navigation, brand, account, toasts } =
     usePanelLayout(title);
 
   const [barAction, setBarAction] = useState<BarActionState>({
@@ -117,7 +118,7 @@ export default function PanelLayout({
                 tabIndex={-1}
                 className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-12 outline-none sm:px-7"
               >
-                {children}
+                <PageTransition pageKey={pageKey}>{children}</PageTransition>
               </main>
             </BarActionContext.Provider>
           </div>

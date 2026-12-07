@@ -1,7 +1,8 @@
 import { AnimatePresence } from "motion/react";
 import { AlertDialog as RadixAlertDialog } from "radix-ui";
 
-import ScaleFade from "@/components/motion/ScaleFade";
+import BackdropFade from "@/components/motion/BackdropFade";
+import BlurPop from "@/components/motion/BlurPop";
 import Button from "@/components/shared/button/Button";
 
 import { type ConfirmDialogProps } from "./ConfirmDialog.types";
@@ -26,14 +27,18 @@ export default function ConfirmDialog({
         {open && (
           <RadixAlertDialog.Portal forceMount>
             <RadixAlertDialog.Overlay asChild forceMount>
-              <ScaleFade
-                scale={1}
-                duration={0.2}
-                className={confirmDialogOverlay()}
-              />
+              <BackdropFade className={confirmDialogOverlay()} />
             </RadixAlertDialog.Overlay>
             <RadixAlertDialog.Content asChild forceMount>
-              <ScaleFade duration={0.2} className={confirmDialogContent()}>
+              <BlurPop
+                side="top"
+                scale={0.94}
+                distance={14}
+                blur={8}
+                enterDuration={0.34}
+                exitDuration={0.2}
+                className={confirmDialogContent()}
+              >
                 <RadixAlertDialog.Title className="mb-2 text-lg font-semibold text-fg">
                   {title}
                 </RadixAlertDialog.Title>
@@ -56,7 +61,7 @@ export default function ConfirmDialog({
                     </Button>
                   </RadixAlertDialog.Action>
                 </div>
-              </ScaleFade>
+              </BlurPop>
             </RadixAlertDialog.Content>
           </RadixAlertDialog.Portal>
         )}

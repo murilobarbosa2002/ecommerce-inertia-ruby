@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -63,7 +63,9 @@ describe("Tooltip", () => {
 
     await user.keyboard("{Escape}");
 
-    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    });
   });
 
   // Reproduz o flash reportado pelo mantenedor: content nasce vazio (ex. a
@@ -96,5 +98,23 @@ describe("Tooltip", () => {
     );
 
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("ao sair o tooltip continua na tela enquanto a animação de saída roda, e depois some", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip content="Dica">
+        <button type="button">Botão</button>
+      </Tooltip>,
+    );
+    await user.tab();
+    expect(await screen.findByRole("tooltip")).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    });
   });
 });

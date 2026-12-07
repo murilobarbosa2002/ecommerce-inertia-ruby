@@ -17,6 +17,7 @@ export default function useAdminRowActions(admin: AdminRow) {
 
   const canResetTwoFactor =
     current_admin_permissions.includes("reset_two_factor") &&
+    admin.two_factor_enabled &&
     admin.id !== current_admin_id;
 
   const canDelete =

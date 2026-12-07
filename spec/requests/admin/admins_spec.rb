@@ -75,6 +75,97 @@ RSpec.describe "Admin::Admins", type: :request do
     end
   end
 
+  describe "GET /admin/admins (filtros, abas e detalhe)" do
+    def inertia_props(params = {})
+      get admin_admins_path, params: params,
+                              headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+      JSON.parse(response.body).fetch("props")
+    end
+
+    let(:view_audit_log) { Permission.find_by(key: "view_audit_log") || create(:permission, key: "view_audit_log") }
+    let(:viewer) { create(:admin, :with_two_factor_enabled, role: role_with_permission) }
+
+    before { sign_in(viewer) }
+
+    it "expõe 2FA, bloqueio e último acesso de cada admin" do
+      alvo = create(:admin, email_address: "alvo@example.com", locked_at: Time.current, role: role_without_permission)
+      create(:audit_event, event_type: :login_succeeded, admin: alvo, created_at: 2.hours.ago)
+
+      record = inertia_props(admins_search: "alvo").dig("admins", "records").first
+
+      expect(record).to include("two_factor_enabled" => false, "locked" => true)
+      expect(Time.zone.parse(record["last_login_at"])).to be_within(1.second).of(2.hours.ago)
+    end
+
+    it "last_login_at é nulo quando a pessoa nunca entrou" do
+      create(:admin, email_address: "nunca@example.com", role: role_without_permission)
+
+      record = inertia_props(admins_search: "nunca").dig("admins", "records").first
+
+      expect(record["last_login_at"]).to be_nil
+    end
+
+    it "filtra pela aba, por papel e por 2FA (parâmetros separados por vírgula)" do
+      suporte = create(:role, name: "Suporte")
+      ana = create(:admin, email_address: "ana@example.com", role: suporte)
+      create(:admin, email_address: "bia@example.com", role: suporte, locked_at: Time.current)
+      create(:admin, email_address: "caio@example.com", role: role_without_permission)
+
+      expect(inertia_props(admins_status: "blocked").dig("admins", "records").pluck("email_address")).to eq([ "bia@example.com" ])
+      expect(inertia_props(admins_roles: suporte.id.to_s, admins_status: "active").dig("admins", "records").pluck("email_address")).to eq([ ana.email_address ])
+      expect(inertia_props(admins_two_factor: "on").dig("admins", "records").pluck("email_address")).to eq([ viewer.email_address ])
+    end
+
+    it "devolve as contagens das abas sobre todos os admins e a lista de papéis" do
+      create(:admin, locked_at: Time.current, role: role_without_permission)
+
+      props = inertia_props(admins_status: "blocked")
+
+      expect(props["counts"]).to eq("all" => 2, "active" => 1, "blocked" => 1, "no_two_factor" => 1, "two_factor" => 1)
+      expect(props["roles"].pluck("id")).to include(role_with_permission.id, role_without_permission.id)
+    end
+
+    context "com admins_open" do
+      let!(:alvo) { create(:admin, email_address: "alvo@example.com", role: role_without_permission) }
+
+      before do
+        create(:audit_event, event_type: :login_succeeded, admin: alvo, created_at: 1.hour.ago)
+        create(:audit_event, event_type: :logout, admin: alvo, created_at: 30.minutes.ago)
+      end
+
+      it "devolve o id aberto, mas sem atividade, para quem não tem view_audit_log" do
+        props = inertia_props(admins_open: alvo.id)
+
+        expect(props["open_admin_id"]).to eq(alvo.id)
+        expect(props["activity"]).to be_nil
+      end
+
+      it "devolve a atividade recente do admin (mais nova primeiro) para quem tem view_audit_log" do
+        role_with_permission.permissions << view_audit_log
+
+        props = inertia_props(admins_open: alvo.id)
+
+        expect(props["activity"].pluck("event_type")).to eq(%w[logout login_succeeded])
+      end
+
+      it "limita a atividade aos 5 eventos mais recentes" do
+        role_with_permission.permissions << view_audit_log
+        6.times { |n| create(:audit_event, event_type: :login_succeeded, admin: alvo, created_at: (n + 2).days.ago) }
+
+        expect(inertia_props(admins_open: alvo.id)["activity"].size).to eq(5)
+      end
+
+      it "ignora um id inexistente" do
+        role_with_permission.permissions << view_audit_log
+
+        props = inertia_props(admins_open: 0)
+
+        expect(props["open_admin_id"]).to be_nil
+        expect(props["activity"]).to be_nil
+      end
+    end
+  end
+
   describe "POST /admin/admins" do
     it "cria um admin novo com os dados enviados" do
       admin = create(:admin, :with_two_factor_enabled, role: role_with_permission)

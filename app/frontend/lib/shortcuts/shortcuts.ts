@@ -76,8 +76,14 @@ export function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 // Com um diálogo aberto, navegar para outra página por trás dele confunde.
+// Diálogo já fechando (data-state="closed", ainda no DOM só pela animação de
+// saída) não conta: senão o atalho some durante esses ~200ms.
 export function isModalOpen(doc: Document): boolean {
-  return doc.querySelector("[role='dialog'], [aria-modal='true']") !== null;
+  return (
+    doc.querySelector(
+      "[role='dialog']:not([data-state='closed']), [aria-modal='true']:not([data-state='closed'])",
+    ) !== null
+  );
 }
 
 export interface ShortcutKeyEvent {

@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const drawerOverlay = tv({
-  base: "fixed inset-0 z-50 bg-black/50 backdrop-blur-[6px]",
+  base: "fixed inset-0 z-50 bg-black/50",
 });
 
 export const drawerContent = tv({

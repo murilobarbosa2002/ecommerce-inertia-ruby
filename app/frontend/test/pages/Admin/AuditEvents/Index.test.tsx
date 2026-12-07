@@ -189,4 +189,19 @@ describe("Admin/AuditEvents/Index", () => {
       screen.getByRole("heading", { name: "Nenhum evento encontrado" }),
     ).toBeInTheDocument();
   });
+
+  it("no detalhe da linha a descrição aparece inteira, em várias linhas, sem truncar", async () => {
+    const user = userEvent.setup();
+    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
+
+    await user.click(
+      within(desktopTable()).getByText("ana@example.com fez login"),
+    );
+
+    const drawer = await screen.findByRole("dialog");
+    const description = within(drawer).getByText("ana@example.com fez login");
+    expect(description).toHaveClass("wrap-break-word");
+    expect(description).not.toHaveClass("truncate");
+    expect(description).not.toHaveClass("max-w-xs");
+  });
 });

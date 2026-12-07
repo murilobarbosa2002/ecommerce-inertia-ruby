@@ -75,6 +75,7 @@ export default function useDataTable({
       : extraParams;
 
     if (overrides.extra) setExtraParams(nextExtra);
+    if (overrides.search !== undefined) setSearch(overrides.search);
 
     setIsLoading(true);
     router.reload({

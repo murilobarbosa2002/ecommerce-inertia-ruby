@@ -51,6 +51,11 @@ export default function getAuditEventColumns(
           </Tooltip>
         );
       },
+      renderDetail: (event) => (
+        <span className="wrap-break-word">
+          {getAuditEventDescription(event, t)}
+        </span>
+      ),
     },
     {
       key: "performed_by_admin_email",

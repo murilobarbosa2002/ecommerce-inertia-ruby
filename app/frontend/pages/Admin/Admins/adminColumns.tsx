@@ -3,12 +3,13 @@ import { type TFunction } from "i18next";
 import Avatar from "@/components/shared/avatar/Avatar";
 import Badge from "@/components/shared/badge/Badge";
 import { type DataTableColumn } from "@/components/shared/data-table/DataTable.types";
-import formatPhone from "@/lib/formatPhone";
+import lastAccessLabel from "@/lib/admins/lastAccessLabel";
 
 import { type AdminRow } from "./Index.types";
 
 export default function getAdminColumns(
   t: TFunction,
+  now: Date,
 ): DataTableColumn<AdminRow>[] {
   return [
     {
@@ -19,10 +20,13 @@ export default function getAdminColumns(
         <div className="flex items-center gap-3">
           <Avatar name={`${admin.first_name} ${admin.last_name}`} size="sm" />
           <div className="min-w-0">
-            <p className="truncate font-medium text-fg">
+            <p className="flex items-center gap-1.5 truncate font-medium text-fg">
               {admin.first_name} {admin.last_name}
+              {admin.locked && (
+                <Badge tone="danger">{t("admin.admins.index.blocked")}</Badge>
+              )}
             </p>
-            <p className="truncate text-xs text-fg-subtle">
+            <p className="truncate font-mono text-xs text-fg-subtle">
               {admin.email_address}
             </p>
           </div>
@@ -36,11 +40,23 @@ export default function getAdminColumns(
       render: (admin) => <Badge tone="brand">{admin.role_name}</Badge>,
     },
     {
-      key: "phone",
-      header: t("admin.admins.index.phoneColumn"),
+      key: "two_factor",
+      header: t("admin.admins.index.twoFactorColumn"),
+      render: (admin) =>
+        admin.two_factor_enabled ? (
+          <Badge tone="success">{t("admin.admins.index.twoFactorOn")}</Badge>
+        ) : (
+          <Badge tone="warning">{t("admin.admins.index.twoFactorOff")}</Badge>
+        ),
+    },
+    {
+      key: "last_login_at",
+      header: t("admin.admins.index.lastAccessColumn"),
       render: (admin) => (
-        <span className={admin.phone ? "text-fg" : "text-fg-subtle"}>
-          {formatPhone(admin.phone)}
+        <span className="font-mono text-fg-muted">
+          {admin.last_login_at
+            ? lastAccessLabel(admin.last_login_at, now, t)
+            : t("admin.admins.index.neverAccessed")}
         </span>
       ),
     },

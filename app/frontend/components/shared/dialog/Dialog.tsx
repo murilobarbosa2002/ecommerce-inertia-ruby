@@ -3,7 +3,8 @@ import { X } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
 import { useTranslation } from "react-i18next";
 
-import ScaleFade from "@/components/motion/ScaleFade";
+import BackdropFade from "@/components/motion/BackdropFade";
+import BlurPop from "@/components/motion/BlurPop";
 
 import { type DialogProps } from "./Dialog.types";
 import { dialogContent, dialogOverlay } from "./Dialog.variants";
@@ -24,7 +25,7 @@ export default function Dialog({
         {open && (
           <RadixDialog.Portal forceMount>
             <RadixDialog.Overlay asChild forceMount>
-              <ScaleFade scale={1} duration={0.2} className={dialogOverlay()} />
+              <BackdropFade className={dialogOverlay()} />
             </RadixDialog.Overlay>
             <RadixDialog.Content
               asChild
@@ -36,7 +37,15 @@ export default function Dialog({
                 if (!closable) event.preventDefault();
               }}
             >
-              <ScaleFade duration={0.2} className={dialogContent()}>
+              <BlurPop
+                side="top"
+                scale={0.94}
+                distance={14}
+                blur={8}
+                enterDuration={0.34}
+                exitDuration={0.2}
+                className={dialogContent()}
+              >
                 {closable && (
                   <RadixDialog.Close
                     aria-label={t("shared.dialog.close")}
@@ -54,7 +63,7 @@ export default function Dialog({
                   </RadixDialog.Description>
                 )}
                 {children}
-              </ScaleFade>
+              </BlurPop>
             </RadixDialog.Content>
           </RadixDialog.Portal>
         )}

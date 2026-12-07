@@ -128,4 +128,98 @@ RSpec.describe Admins::Search do
       expect(result.page).to eq(1)
     end
   end
+
+  describe "filtros" do
+    let!(:locked_role) { create(:role, name: "Suporte") }
+
+    def locked_admin(**)
+      create(:admin, locked_at: Time.current, failed_login_attempts: 5, **)
+    end
+
+    it "filtra por papel (vários ao mesmo tempo)" do
+      owner = create(:role, name: "Owner")
+      auditor = create(:role, name: "Auditor")
+      a = create(:admin, role: owner)
+      b = create(:admin, role: auditor)
+      create(:admin, role: locked_role)
+
+      result = call(role_ids: [ owner.id.to_s, auditor.id.to_s ])
+
+      expect(result.admins).to contain_exactly(a, b)
+    end
+
+    it "filtra por 2FA ativo e por 2FA pendente" do
+      com = create(:admin, :with_two_factor_enabled)
+      sem = create(:admin)
+
+      expect(call(two_factor: [ "on" ]).admins).to contain_exactly(com)
+      expect(call(two_factor: [ "off" ]).admins).to contain_exactly(sem)
+      expect(call(two_factor: %w[on off]).admins).to contain_exactly(com, sem)
+    end
+
+    it "aba Ativos exclui conta bloqueada; aba Bloqueados só traz bloqueada" do
+      ativo = create(:admin)
+      bloqueado = locked_admin
+
+      expect(call(status: "active").admins).to contain_exactly(ativo)
+      expect(call(status: "blocked").admins).to contain_exactly(bloqueado)
+    end
+
+    it "bloqueio que já expirou não conta como bloqueado" do
+      expirado = create(:admin, locked_at: (AdminAuthentication::AuthenticateWithPassword::LOCKOUT_DURATION + 1.minute).ago)
+
+      expect(call(status: "blocked").admins).to be_empty
+      expect(call(status: "active").admins).to contain_exactly(expirado)
+    end
+
+    it "aba Sem 2FA traz só quem não tem 2FA" do
+      create(:admin, :with_two_factor_enabled)
+      sem = create(:admin)
+
+      expect(call(status: "no_two_factor").admins).to contain_exactly(sem)
+    end
+
+    it "status desconhecido é ignorado (equivale a Todos)" do
+      create_list(:admin, 2)
+
+      expect(call(status: "qualquer").total_count).to eq(2)
+    end
+
+    it "combina aba, filtros e busca" do
+      alvo = create(:admin, first_name: "Marina", role: locked_role)
+      create(:admin, first_name: "Marina", role: create(:role, name: "Outro"))
+      locked_admin(first_name: "Marina", role: locked_role)
+
+      result = call(query: "Marina", role_ids: [ locked_role.id.to_s ], status: "active")
+
+      expect(result.admins).to contain_exactly(alvo)
+    end
+  end
+
+  describe "contagens das abas" do
+    it "conta sobre todos os admins, ignorando busca, filtros e a aba atual" do
+      create(:admin, :with_two_factor_enabled, first_name: "Ana")
+      create(:admin, first_name: "Bruno")
+      create(:admin, first_name: "Caio", locked_at: Time.current)
+
+      result = call(query: "Ana", status: "blocked")
+
+      expect(result.counts).to eq(all: 3, active: 2, blocked: 1, no_two_factor: 2, two_factor: 1)
+    end
+  end
+
+  describe "último acesso" do
+    it "devolve o login_succeeded mais recente de cada admin (uma consulta só)" do
+      ana = create(:admin)
+      bruno = create(:admin)
+      create(:audit_event, event_type: :login_succeeded, admin: ana, created_at: 3.days.ago)
+      recente = create(:audit_event, event_type: :login_succeeded, admin: ana, created_at: 1.hour.ago)
+      create(:audit_event, event_type: :login_failed, admin: bruno, created_at: 1.minute.ago)
+
+      result = call
+
+      expect(result.last_login_at[ana.id]).to be_within(1.second).of(recente.created_at)
+      expect(result.last_login_at).not_to have_key(bruno.id)
+    end
+  end
 end

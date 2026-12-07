@@ -7,7 +7,7 @@ import {
 import { AnimatePresence } from "motion/react";
 import { Popover as RadixPopover } from "radix-ui";
 
-import ScaleFade from "@/components/motion/ScaleFade";
+import BlurPop from "@/components/motion/BlurPop";
 import Drawer from "@/components/shared/drawer/Drawer";
 import useMediaQuery from "@/hooks/useMediaQuery";
 
@@ -62,9 +62,17 @@ export default function Popover({
               sideOffset={8}
               forceMount
             >
-              <ScaleFade className={popoverContent()}>
+              <BlurPop
+                side="bottom"
+                scale={0.95}
+                distance={8}
+                blur={6}
+                enterDuration={0.28}
+                exitDuration={0.16}
+                className={popoverContent()}
+              >
                 <div className={popoverScrollArea()}>{children}</div>
-              </ScaleFade>
+              </BlurPop>
             </RadixPopover.Content>
           </RadixPopover.Portal>
         )}

@@ -3,7 +3,8 @@ import { Dialog as RadixDialog } from "radix-ui";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import ScaleFade from "@/components/motion/ScaleFade";
+import BackdropFade from "@/components/motion/BackdropFade";
+import BlurPop from "@/components/motion/BlurPop";
 
 import { commandPalette } from "./CommandPalette.variants";
 import CommandPaletteBody from "./command-palette-body/CommandPaletteBody";
@@ -21,7 +22,7 @@ export default function CommandPalette() {
         {open && (
           <RadixDialog.Portal forceMount>
             <RadixDialog.Overlay asChild forceMount>
-              <ScaleFade scale={1} duration={0.2} className={slots.overlay()} />
+              <BackdropFade className={slots.overlay()} />
             </RadixDialog.Overlay>
             <RadixDialog.Content
               asChild
@@ -38,7 +39,15 @@ export default function CommandPalette() {
                 returnFocusTo.current?.focus();
               }}
             >
-              <ScaleFade duration={0.2} className={slots.content()}>
+              <BlurPop
+                side="top"
+                scale={0.96}
+                distance={12}
+                blur={8}
+                enterDuration={0.32}
+                exitDuration={0.18}
+                className={slots.content()}
+              >
                 <RadixDialog.Title className="sr-only">
                   {t("shared.commandPalette.label")}
                 </RadixDialog.Title>
@@ -47,7 +56,7 @@ export default function CommandPalette() {
                     setOpen(false);
                   }}
                 />
-              </ScaleFade>
+              </BlurPop>
             </RadixDialog.Content>
           </RadixDialog.Portal>
         )}

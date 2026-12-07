@@ -735,3 +735,63 @@ Célula do dia com `h-9` em `dayPickerClassNames`, somada a `fixedWeeks`: toda l
 ### Verificação
 
 System spec "o calendário tem a mesma altura em todos os meses" mede a altura da tabela em 4 meses seguidos no Chromium real: vermelho sem o `h-9`, verde com ele. A altura é lida com `offsetHeight`, não `getBoundingClientRect`: este inclui o `transform` da animação de abertura do popover e, na suíte completa, a leitura caía numa escala intermediária (falso vermelho que barrou o `pre-push`).
+
+## Tooltip não animava a saída e sumia de repente
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #164
+
+### O que aconteceu
+
+O tooltip aparecia com animação, mas ao sair sumia de uma vez, sem o efeito de saída.
+
+### Causa raiz
+
+O `Portal` do Radix não tinha `forceMount`: ao fechar, o Radix desmontava o conteúdo no mesmo instante, antes de o `AnimatePresence` (Motion) rodar a saída.
+
+### Como foi encontrado
+
+Pelo uso real: o mantenedor percebeu que a entrada estava boa e a saída não. Amostrando a opacidade quadro a quadro no navegador, ela ficava em 1 até o elemento desaparecer.
+
+### Impacto
+
+Todo tooltip do painel (e, por tabela, o menu de itens, que tinha o mesmo desenho).
+
+### Correção
+
+`Portal forceMount` dentro do `AnimatePresence`, e a saída redesenhada (`BlurPop`). O `DropdownMenu` passou a guardar o estado de aberto num contexto para o conteúdo saber que fechou.
+
+### Verificação
+
+Teste "ao sair o tooltip continua na tela enquanto a animação de saída roda, e depois some": vermelho sem o `forceMount`, verde com ele.
+
+## Ctrl+K era ignorado durante a animação de saída do diálogo
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #164
+
+### O que aconteceu
+
+Apertar Ctrl+K logo depois de fechar a paleta de comandos não abria nada; o system spec da paleta falhava de forma intermitente, só quando rodava depois de outro spec.
+
+### Causa raiz
+
+`isModalOpen` procurava qualquer `[role=dialog]` no DOM, e o diálogo que acabou de fechar continua lá (com `data-state="closed"`) durante a animação de saída. O atalho entendia que ainda havia modal aberto.
+
+### Como foi encontrado
+
+Pelo spec da paleta, que reproduzia a corrida (Esc e depois Ctrl+K sem pausa). Um registro dos eventos de teclado mostrou o diálogo ainda no DOM no instante da tecla.
+
+### Impacto
+
+Janela de ~200ms em que o atalho global de busca e os atalhos de navegação eram engolidos após fechar um diálogo.
+
+### Correção
+
+`isModalOpen` ignora elementos com `data-state="closed"`.
+
+### Verificação
+
+Teste de unidade "diálogo já fechando (só pela animação de saída) não conta como aberto": vermelho sem o filtro, verde com ele. O spec da paleta passou 3 vezes seguidas após o conserto.
