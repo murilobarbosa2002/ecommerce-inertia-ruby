@@ -27,6 +27,14 @@ RSpec.describe "Formulários de admin", type: :system do
       find("#role_id").click
       expect(page).to have_css("[role=option]", text: "suporte")
 
+      # O Radix copia o z-index do conteúdo para o wrapper num efeito depois de
+      # montar; sob carga a medição podia vir antes, com "auto" (NaN).
+      Timeout.timeout(10) do
+        sleep 0.1 until page.evaluate_script(
+          "getComputedStyle(document.querySelector('[data-radix-popper-content-wrapper]')).zIndex"
+        ) != "auto"
+      end
+
       stacking = page.evaluate_script(<<~JS)
         (() => {
           const wrapper = document.querySelector("[data-radix-popper-content-wrapper]");
