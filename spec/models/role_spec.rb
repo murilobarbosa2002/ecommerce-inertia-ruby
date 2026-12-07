@@ -38,5 +38,20 @@ RSpec.describe Role, type: :model do
       expect { role.destroy }.not_to change(Role, :count)
       expect(role.errors[:base]).to be_present
     end
+
+    it "impede apagar o papel owner mesmo sem admins" do
+      owner = create(:role, name: "owner")
+      owner.change_reason = "Teste"
+
+      expect { owner.destroy }.not_to change(Role, :count)
+      expect(owner.errors[:base]).to include("O papel owner não pode ser alterado nem excluído")
+    end
+  end
+
+  describe "#owner?" do
+    it "é verdadeiro só para o papel owner" do
+      expect(build(:role, name: "owner")).to be_owner
+      expect(build(:role, name: "suporte")).not_to be_owner
+    end
   end
 end

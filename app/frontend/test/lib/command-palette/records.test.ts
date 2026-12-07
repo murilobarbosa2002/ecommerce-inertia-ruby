@@ -7,7 +7,7 @@ import {
   recordItems,
   shouldSearchRecords,
 } from "@/lib/command-palette/records";
-import { edit_admin_admin_path, edit_admin_role_path } from "@/routes";
+import { admin_roles_path, edit_admin_admin_path } from "@/routes";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -78,7 +78,7 @@ describe("recordItems", () => {
         group: "roles",
         label: "Marinheiro",
         hint: "",
-        href: edit_admin_role_path(3),
+        href: admin_roles_path({ roles_open: 3 }),
       },
     ]);
   });

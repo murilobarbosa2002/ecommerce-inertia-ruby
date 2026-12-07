@@ -6,6 +6,7 @@ export interface RoleRow {
   permission_ids: number[];
   permission_keys: string[];
   admins_count: number;
+  immutable: boolean;
 }
 
 export interface RoleMember {
@@ -22,6 +23,7 @@ export interface OpenRole {
   permission_ids: number[];
   permission_keys: string[];
   admins_count: number;
+  immutable: boolean;
   admins: RoleMember[] | null;
 }
 
@@ -34,5 +36,6 @@ export interface RolesIndexProps {
   };
   counts: { roles: number; permissions: number };
   permissions: PermissionOption[];
+  creating: boolean;
   open_role: OpenRole | null;
 }

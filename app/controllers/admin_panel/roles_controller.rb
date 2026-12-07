@@ -22,41 +22,52 @@ module AdminPanel
           total_count: result.total_count
         },
         counts: { roles: Role.count, permissions: Permission.count },
+        creating: params[:roles_open] == "new",
         permissions: permissions_json,
         open_role: opened_role_json(opened)
       }
-    end
-
-    def new
-      render inertia: "Admin/Roles/New", props: { permissions: permissions_json }
     end
 
     def create
       role = Role.new(role_params)
 
       if role.save
-        redirect_to admin_roles_path, notice: I18n.t("admin.roles.create.success")
+        redirect_to admin_roles_path(roles_open: role.id), notice: I18n.t("admin.roles.create.success")
       else
-        redirect_to new_admin_role_path, alert: role.errors.full_messages.to_sentence
+        redirect_to admin_roles_path(roles_open: "new"), alert: role.errors.full_messages.to_sentence
       end
-    end
-
-    def edit
-      role = Role.includes(:permissions).find(params[:id])
-      render inertia: "Admin/Roles/Edit", props: { role: role_json(role), permissions: permissions_json }
     end
 
     def update
       role = Role.find(params[:id])
+      return reject_owner(role) if role.owner?
 
       if role.update(role_params)
-        redirect_to admin_roles_path, notice: I18n.t("admin.roles.update.success")
+        redirect_to admin_roles_path(roles_open: role.id), notice: I18n.t("admin.roles.update.success")
       else
-        redirect_to edit_admin_role_path(role), alert: role.errors.full_messages.to_sentence
+        redirect_to admin_roles_path(roles_open: role.id), alert: role.errors.full_messages.to_sentence
+      end
+    end
+
+    def destroy
+      role = Role.find(params[:id])
+      return reject_owner(role) if role.owner?
+
+      role.change_reason = params[:change_reason]
+      if role.destroy
+        redirect_to admin_roles_path, notice: I18n.t("admin.roles.destroy.success")
+      else
+        redirect_to admin_roles_path(roles_open: role.id), alert: role.errors.full_messages.to_sentence
       end
     end
 
     private
+
+    # O owner nunca é alterado nem excluído, nem por requisição direta
+    # (docs/adr/0061): a interface esconde as ações, mas a regra é do servidor.
+    def reject_owner(role)
+      redirect_to admin_roles_path(roles_open: role.id), alert: I18n.t("admin.roles.owner_immutable")
+    end
 
     # Detalhe aberto pela URL (?roles_open=ID). Os admins do papel só saem para
     # quem também pode gerenciar admins (manage_admins); sem a permissão vai só
@@ -87,7 +98,8 @@ module AdminPanel
         id: role.id,
         name: role.name,
         permission_ids: role.permissions.map(&:id),
-        permission_keys: role.permissions.map(&:key)
+        permission_keys: role.permissions.map(&:key),
+        immutable: role.owner?
       }
     end
 

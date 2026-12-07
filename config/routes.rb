@@ -77,7 +77,7 @@ Rails.application.routes.draw do
     # require_permission :manage_roles (docs/adr/0021). Toda permissão
     # nova (reset_two_factor, manage_store_settings, etc.) só é atribuível
     # a um papel através desta tela, nunca hardcoded/por rails console.
-    resources :roles, only: %i[index new create edit update]
+    resources :roles, only: %i[index create update destroy]
 
     # Log de auditoria completo (todos os 17 tipos de AuditEvent#event_type,
     # não só o resumo curado do dashboard) — gated por require_permission

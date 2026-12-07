@@ -17,7 +17,6 @@ import {
   admin_roles_path,
   edit_admin_store_setting_path,
   new_admin_admin_path,
-  new_admin_role_path,
   root_path,
 } from "@/routes";
 
@@ -42,7 +41,7 @@ const quickActions: QuickAction[] = [
     key: "new_role",
     labelKey: "admin.dashboard.show.quickActions.newRole",
     icon: ShieldPlus,
-    href: new_admin_role_path,
+    href: () => admin_roles_path({ roles_open: "new" }),
     permission: "manage_roles",
     kind: "new",
     defaultKey: "p",

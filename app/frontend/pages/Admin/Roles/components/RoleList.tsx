@@ -1,4 +1,4 @@
-import { ShieldCheck, Users } from "lucide-react";
+import { Lock, ShieldCheck, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { type RoleRow } from "../Index.types";
@@ -43,8 +43,14 @@ export default function RoleList({
                 <ShieldCheck className="size-4" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium text-fg">
-                  {role.name}
+                <span className="flex items-center gap-1.5 font-medium text-fg">
+                  <span className="truncate">{role.name}</span>
+                  {role.immutable && (
+                    <Lock
+                      className="size-3 shrink-0 text-fg-subtle"
+                      aria-label={t("admin.roles.detail.immutable")}
+                    />
+                  )}
                 </span>
                 <span className="block font-mono text-xs text-fg-subtle">
                   {t("admin.roles.index.permissionsCount", {

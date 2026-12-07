@@ -131,8 +131,8 @@ RSpec.describe "Admin::Roles", type: :request do
         }
       end.to change(Role, :count).by(1)
 
-      expect(response).to redirect_to(admin_roles_path)
       created_role = Role.find_by(name: "gerente")
+      expect(response).to redirect_to(admin_roles_path(roles_open: created_role.id))
       expect(created_role.permissions).to contain_exactly(manage_roles, extra_permission)
       version = created_role.versions.last
       expect(version.event).to eq("create")
@@ -153,7 +153,7 @@ RSpec.describe "Admin::Roles", type: :request do
         }
       end.not_to change(Role, :count)
 
-      expect(response).to redirect_to(new_admin_role_path)
+      expect(response).to redirect_to(admin_roles_path(roles_open: "new"))
     end
 
     it "não cria sem motivo da alteração" do
@@ -168,19 +168,7 @@ RSpec.describe "Admin::Roles", type: :request do
         }
       end.not_to change(Role, :count)
 
-      expect(response).to redirect_to(new_admin_role_path)
-    end
-  end
-
-  describe "GET /admin/roles/:id/edit" do
-    it "renderiza o formulário de edição do papel" do
-      admin = create(:admin, :with_two_factor_enabled, role: role_with_permission)
-      sign_in(admin)
-      target = create(:role, name: "editar-papel")
-
-      get edit_admin_role_path(target)
-
-      expect(response).to have_http_status(:ok)
+      expect(response).to redirect_to(admin_roles_path(roles_open: "new"))
     end
   end
 
@@ -199,7 +187,7 @@ RSpec.describe "Admin::Roles", type: :request do
         }
       end.to change { target.reload.permissions.to_a }.from([]).to([ extra_permission ])
 
-      expect(response).to redirect_to(admin_roles_path)
+      expect(response).to redirect_to(admin_roles_path(roles_open: target.id))
     end
 
     it "exige motivo da alteração mesmo quando só a lista de permissões muda (nome igual)" do
@@ -215,7 +203,7 @@ RSpec.describe "Admin::Roles", type: :request do
       }
 
       expect(target.reload.permissions).to be_empty
-      expect(response).to redirect_to(edit_admin_role_path(target))
+      expect(response).to redirect_to(admin_roles_path(roles_open: target.id))
       expect(flash[:alert]).to eq("Motivo da alteração não pode ficar em branco")
     end
 
@@ -249,7 +237,7 @@ RSpec.describe "Admin::Roles", type: :request do
         change_reason: "Corrigindo o nome do papel"
       }
 
-      expect(response).to redirect_to(admin_roles_path)
+      expect(response).to redirect_to(admin_roles_path(roles_open: target.id))
       expect(target.reload.name).to eq("nome-novo")
       version = target.versions.last
       expect(version.whodunnit).to eq(admin.id.to_s)
@@ -274,6 +262,122 @@ RSpec.describe "Admin::Roles", type: :request do
       version = PaperTrail::Version.where(item_type: "RolePermission", event: "destroy").last
       expect(version.whodunnit).to eq(admin.id.to_s)
       expect(version.change_reason).to eq("Revogando acesso indevido")
+    end
+  end
+
+  describe "papel owner" do
+    let(:admin) { create(:admin, :with_two_factor_enabled, role: role_with_permission) }
+    let(:owner_role) { create(:role, name: "owner") }
+
+    before { sign_in(admin) }
+
+    it "recusa editar o owner, sem alterar nome nem permissões" do
+      extra_permission = create(:permission, key: "manage_store_settings")
+
+      patch admin_role_path(owner_role), params: {
+        name: "renomeado",
+        permission_ids: [ extra_permission.id ],
+        change_reason: "Tentando editar o owner"
+      }
+
+      expect(response).to redirect_to(admin_roles_path(roles_open: owner_role.id))
+      expect(flash[:alert]).to eq("O papel owner não pode ser alterado nem excluído")
+      expect(owner_role.reload.name).to eq("owner")
+      expect(owner_role.permissions).to be_empty
+    end
+
+    it "recusa excluir o owner" do
+      owner_role
+
+      expect do
+        delete admin_role_path(owner_role), params: { change_reason: "Tentando excluir o owner" }
+      end.not_to change(Role, :count)
+
+      expect(response).to redirect_to(admin_roles_path(roles_open: owner_role.id))
+      expect(flash[:alert]).to eq("O papel owner não pode ser alterado nem excluído")
+    end
+
+    it "marca o owner como imutável nos dados enviados à lista" do
+      owner_role
+      create(:role, name: "comum")
+
+      get admin_roles_path, headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+
+      records = response.parsed_body.dig("props", "roles", "records")
+      expect(records.to_h { |r| [ r["name"], r["immutable"] ] }).to include("owner" => true, "comum" => false)
+    end
+  end
+
+  describe "GET /admin/roles?roles_open=new" do
+    it "sinaliza que o editor de papel novo está aberto" do
+      sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+
+      get admin_roles_path(roles_open: "new"),
+          headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+
+      expect(response.parsed_body.dig("props", "creating")).to be(true)
+      expect(response.parsed_body.dig("props", "open_role")).to be_nil
+    end
+
+    it "não sinaliza criação por padrão" do
+      sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+
+      get admin_roles_path,
+          headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+
+      expect(response.parsed_body.dig("props", "creating")).to be(false)
+    end
+  end
+
+  describe "DELETE /admin/roles/:id" do
+    let(:admin) { create(:admin, :with_two_factor_enabled, role: role_with_permission) }
+
+    before { sign_in(admin) }
+
+    it "exclui o papel registrando versão no PaperTrail com motivo e quem excluiu" do
+      target = create(:role, name: "temporario")
+
+      expect do
+        delete admin_role_path(target), params: { change_reason: "Papel não é mais usado" }
+      end.to change(Role, :count).by(-1)
+
+      expect(response).to redirect_to(admin_roles_path)
+      expect(flash[:notice]).to eq("Papel excluído com sucesso")
+      version = PaperTrail::Version.where(item_type: "Role", item_id: target.id, event: "destroy").last
+      expect(version.whodunnit).to eq(admin.id.to_s)
+      expect(version.change_reason).to eq("Papel não é mais usado")
+    end
+
+    it "não exclui sem motivo" do
+      target = create(:role, name: "sem-motivo-excluir")
+
+      expect do
+        delete admin_role_path(target), params: { change_reason: "" }
+      end.not_to change(Role, :count)
+
+      expect(response).to redirect_to(admin_roles_path(roles_open: target.id))
+      expect(flash[:alert]).to be_present
+    end
+
+    it "não exclui um papel que ainda tem admins" do
+      target = create(:role, name: "em-uso")
+      create(:admin, role: target)
+
+      expect do
+        delete admin_role_path(target), params: { change_reason: "Limpeza" }
+      end.not_to change(Role, :count)
+
+      expect(response).to redirect_to(admin_roles_path(roles_open: target.id))
+      expect(flash[:alert]).to be_present
+    end
+
+    it "bloqueia a exclusão pra admin sem a permissão manage_roles" do
+      sign_in(create(:admin, :with_two_factor_enabled, role: role_without_permission))
+      target = create(:role, name: "protegido")
+
+      expect do
+        delete admin_role_path(target), params: { change_reason: "Teste" }
+      end.not_to change(Role, :count)
     end
   end
 end

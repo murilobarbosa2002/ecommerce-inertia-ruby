@@ -52,10 +52,11 @@ RSpec.describe "Atalhos de teclado do painel", type: :system do
     expect(page).to have_current_path(new_admin_admin_path, wait: 10)
   end
 
-  it "N P abre o formulário de novo papel" do
+  it "N P abre o editor de novo papel" do
     type_keys("n", "p")
 
-    expect(page).to have_current_path(new_admin_role_path, wait: 10)
+    expect(page).to have_current_path(admin_roles_path(roles_open: "new"), wait: 10)
+    expect(page).to have_css("[data-role-editor=new]", wait: 10)
   end
 
   it "mostra a dica com as páginas do prefixo enquanto espera a segunda tecla" do

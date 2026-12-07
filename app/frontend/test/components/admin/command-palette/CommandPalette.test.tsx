@@ -7,7 +7,7 @@ import { useCommandPalette } from "@/components/admin/command-palette/CommandPal
 import {
   admin_admins_path,
   edit_admin_admin_path,
-  edit_admin_role_path,
+  admin_roles_path,
   root_path,
 } from "@/routes";
 
@@ -499,13 +499,13 @@ describe("CommandPalette: busca de registros", () => {
     });
   });
 
-  it("clicar no papel abre a edição dele", async () => {
+  it("clicar no papel abre ele no editor da lista de papéis", async () => {
     answerWith(RECORDS);
     const user = await openAndType("marin");
 
     await user.click(await screen.findByRole("option", { name: "Marinheiro" }));
 
-    expect(visitMock).toHaveBeenCalledWith(edit_admin_role_path(3));
+    expect(visitMock).toHaveBeenCalledWith(admin_roles_path({ roles_open: 3 }));
   });
 
   it("busca no servidor com o texto digitado, em JSON, e espera a pausa da digitação (uma só requisição)", async () => {
