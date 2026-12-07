@@ -4,21 +4,31 @@ module AdminPanel
     require_permission :reset_two_factor, only: :reset_two_factor
     require_permission :delete_admin, only: :destroy
 
+    RECENT_ACTIVITY_LIMIT = 5
+
     def index
       result = Admins::Search.call(
         query: params[:admins_search],
         sort: params[:admins_sort],
         direction: params[:admins_direction],
-        page: params[:admins_page]
+        page: params[:admins_page],
+        role_ids: csv_param(:admins_roles),
+        two_factor: csv_param(:admins_two_factor),
+        status: params[:admins_status]
       )
+      opened = opened_admin
 
       render inertia: "Admin/Admins/Index", props: {
         admins: {
-          records: result.admins.map { |admin| admin_json(admin) },
+          records: result.admins.map { |admin| admin_list_json(admin, result.last_login_at) },
           page: result.page,
           total_pages: result.total_pages,
           total_count: result.total_count
-        }
+        },
+        counts: result.counts,
+        roles: roles_json,
+        open_admin_id: opened&.id,
+        activity: opened_activity(opened)
       }
     end
 
@@ -146,6 +156,35 @@ module AdminPanel
         role_id: admin.role_id,
         role_name: admin.role.name
       }
+    end
+
+    # Mesmo racional de activity_event_types_param em DashboardsController:
+    # lista separada por vírgula, não array (o qs do Inertia descarta array
+    # vazio, indistinguível de "nenhum filtro").
+    def csv_param(key)
+      params[key].to_s.split(",")
+    end
+
+    def admin_list_json(admin, last_login_at)
+      admin_json(admin).merge(
+        two_factor_enabled: admin.otp_required_for_login,
+        locked: admin.locked_now?,
+        last_login_at: last_login_at[admin.id]&.iso8601
+      )
+    end
+
+    # Detalhe aberto pela URL (?admins_open=ID): a atividade só sai para
+    # quem já pode ver a Auditoria (view_audit_log), pra o drawer não abrir
+    # dado de auditoria a quem não tem a permissão.
+    def opened_admin
+      Admin.find_by(id: params[:admins_open]) if params[:admins_open].present?
+    end
+
+    def opened_activity(opened)
+      return nil unless opened && Current.admin.role.permission?("view_audit_log")
+
+      AuditEvent.where(admin_id: opened.id).order(created_at: :desc, id: :desc).limit(RECENT_ACTIVITY_LIMIT)
+        .map { |event| { id: event.id, event_type: event.event_type, happened_at: event.created_at.iso8601 } }
     end
 
     def roles_json

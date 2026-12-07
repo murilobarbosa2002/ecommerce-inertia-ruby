@@ -34,8 +34,8 @@ Legenda da coluna **Hoje**:
 | Sessões ativas | Cabeçalho do dashboard | Dado existe | Contagem de `AdminSession` não expiradas (`docs/adr/0039`); definir se é global ou só da própria pessoa. |
 | "Sistema saudável" / "Ao vivo" | Cabeçalho e barra superior | Manter, pendente | Não há health check nem fonte de verdade para "saudável". Definir o que significa (banco, fila, e-mail) e expor por um endpoint de saúde. |
 | "Atualizado há X min" com botão de recarregar | Cabeçalho do dashboard e das listas | Não existe | Carimbo de geração dos dados na resposta e `router.reload` no botão. Simples, mas precisa de decisão de onde aparece. |
-| Coluna "Último acesso" na lista de admins | Lista de admins e drawer | Dado existe | Não há coluna `last_sign_in_at`; derivar do último `login_succeeded` por admin. Atenção a consulta N+1 e índice (`audit_events` já indexa `admin_id` e `created_at`). |
-| Coluna "2FA" e selo "Bloqueada" na lista de admins | Lista de admins | Dado existe | `otp_required_for_login` e `locked_at` já estão na tabela `admins`; expor nas props da lista. |
+| Coluna "Último acesso" na lista de admins | Lista de admins e drawer | Existe | Implementada (`docs/adr/0059`): último `login_succeeded` por admin, em uma consulta agrupada para a página. Atenção a consulta N+1 e índice (`audit_events` já indexa `admin_id` e `created_at`). |
+| Coluna "2FA" e selo "Bloqueada" na lista de admins | Lista de admins | Existe | Implementada (`docs/adr/0059`): `two_factor_enabled` e `locked` nas props da lista. |
 | Contadores no menu lateral (admins, papéis) | Sidebar | Dado existe | Props compartilhadas respeitando permissão (nunca revelar contagem de algo que a pessoa não pode ver). |
 | Contagem de admins por papel | Tela de papéis | Dado existe | Contagem agregada na listagem de papéis. |
 | Saudação "Bom dia, {nome}" | Cabeçalho do dashboard | Existe | Implementada: usa `first_name` e a hora do navegador (o servidor não tem fuso configurado), com as chaves de I18n manhã, tarde e noite. A data por extenso do eyebrow segue a mesma regra. |

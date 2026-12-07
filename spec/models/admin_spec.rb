@@ -290,4 +290,26 @@ RSpec.describe Admin, type: :model do
       expect(admin.admin_sessions.count).to eq(1)
     end
   end
+
+  describe "#locked_now?" do
+    let(:lockout) { AdminAuthentication::AuthenticateWithPassword::LOCKOUT_DURATION }
+
+    it "é verdadeiro com bloqueio dentro da duração" do
+      expect(build(:admin, locked_at: 1.minute.ago).locked_now?).to be true
+    end
+
+    it "é falso com bloqueio já expirado ou sem bloqueio" do
+      expect(build(:admin, locked_at: (lockout + 1.minute).ago).locked_now?).to be false
+      expect(build(:admin, locked_at: nil).locked_now?).to be false
+    end
+
+    it "concorda com o scope currently_locked" do
+      locked = create(:admin, locked_at: 1.minute.ago)
+      expired = create(:admin, locked_at: (lockout + 1.minute).ago)
+
+      expect(described_class.currently_locked).to contain_exactly(locked)
+      expect(locked.locked_now?).to be true
+      expect(expired.locked_now?).to be false
+    end
+  end
 end

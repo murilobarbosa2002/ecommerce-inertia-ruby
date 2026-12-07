@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -63,7 +63,52 @@ describe("DropdownMenu", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Editar" }));
 
     expect(onSelect).toHaveBeenCalledOnce();
-    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+  });
+
+  it("ao fechar o menu continua na tela durante a animação de saída, e depois some", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await user.click(screen.getByRole("button", { name: "Abrir" }));
+    await screen.findByRole("menu");
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+  });
+
+  it("aceita open controlado", async () => {
+    const { rerender } = render(
+      <DropdownMenu open>
+        <DropdownMenuTrigger>
+          <button type="button">Abrir</button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Editar</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    expect(await screen.findByRole("menu")).toBeInTheDocument();
+
+    rerender(
+      <DropdownMenu open={false}>
+        <DropdownMenuTrigger>
+          <button type="button">Abrir</button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Editar</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
   });
 
   it("item desabilitado não dispara onSelect", async () => {

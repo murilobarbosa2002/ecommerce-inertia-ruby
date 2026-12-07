@@ -181,6 +181,14 @@ describe("isModalOpen", () => {
     expect(isModalOpen(document)).toBe(true);
   });
 
+  it("diálogo já fechando (só pela animação de saída) não conta como aberto", () => {
+    document.body.innerHTML =
+      "<div role='dialog' data-state='closed'></div><div aria-modal='true' data-state='closed'></div>";
+    expect(isModalOpen(document)).toBe(false);
+    document.body.innerHTML = "<div role='dialog' data-state='open'></div>";
+    expect(isModalOpen(document)).toBe(true);
+  });
+
   it("sem diálogo, devolve falso", () => {
     document.body.innerHTML = "<main></main>";
     expect(isModalOpen(document)).toBe(false);

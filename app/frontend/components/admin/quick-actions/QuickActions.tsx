@@ -3,6 +3,7 @@ import { router } from "@inertiajs/react";
 import { Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import DirectionalSwap from "@/components/motion/DirectionalSwap";
 import Pagination from "@/components/admin/pagination/Pagination";
 import Button from "@/components/shared/button/Button";
 import Card from "@/components/shared/card/Card";
@@ -41,6 +42,7 @@ export default function QuickActions({
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [page, setPage] = useState(1);
+  const [direction, setDirection] = useState<1 | -1>(1);
 
   const allowed = filterQuickActions(quickActionsCatalog, permissions);
   const effectiveKeys = pinnedKeys(allowed, quickActionKeys);
@@ -141,30 +143,32 @@ export default function QuickActions({
           />
         </div>
       ) : (
-        <ul className="grid gap-0.5 p-2">
-          {pageItems.map((action) => (
-            <li key={action.key}>
-              <Link
-                href={action.href()}
-                className="flex items-center gap-2.5 rounded-control p-2 text-[13.5px] text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
-              >
-                <action.icon className="size-4 shrink-0" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">
-                  {t(action.labelKey)}
-                </span>
-                {shortcuts.enabled && bindings[action.key] ? (
-                  <kbd
-                    aria-hidden="true"
-                    data-shortcut-key=""
-                    className="font-mono text-[11px] font-normal text-fg-subtle"
-                  >
-                    {formatSequence(bindings[action.key])}
-                  </kbd>
-                ) : null}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <DirectionalSwap swapKey={safePage} direction={direction}>
+          <ul className="grid gap-0.5 p-2">
+            {pageItems.map((action) => (
+              <li key={action.key}>
+                <Link
+                  href={action.href()}
+                  className="flex items-center gap-2.5 rounded-control p-2 text-[13.5px] text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+                >
+                  <action.icon className="size-4 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate">
+                    {t(action.labelKey)}
+                  </span>
+                  {shortcuts.enabled && bindings[action.key] ? (
+                    <kbd
+                      aria-hidden="true"
+                      data-shortcut-key=""
+                      className="font-mono text-[11px] font-normal text-fg-subtle"
+                    >
+                      {formatSequence(bindings[action.key])}
+                    </kbd>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </DirectionalSwap>
       )}
 
       <div className="px-2 pb-2 empty:hidden">
@@ -172,9 +176,11 @@ export default function QuickActions({
           page={safePage}
           totalPages={totalPages}
           onPrevious={() => {
+            setDirection(-1);
             setPage(safePage - 1);
           }}
           onNext={() => {
+            setDirection(1);
             setPage(safePage + 1);
           }}
         />
@@ -226,6 +232,14 @@ export default function QuickActions({
                 >
                   {t(action.labelKey)}
                 </Label>
+                {action.permission ? (
+                  <code
+                    data-permission-badge=""
+                    className="shrink-0 font-mono text-[11px] text-fg-subtle"
+                  >
+                    {action.permission}
+                  </code>
+                ) : null}
                 {selected && enabled ? (
                   <span className="flex shrink-0 items-center gap-1">
                     <kbd className="rounded-sm border border-line-strong px-[5px] font-mono text-[11px] text-fg-muted uppercase">

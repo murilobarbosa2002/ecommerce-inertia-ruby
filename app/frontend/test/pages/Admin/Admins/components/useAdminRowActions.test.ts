@@ -22,6 +22,9 @@ const admin = {
   phone: null,
   role_id: 1,
   role_name: "owner",
+  two_factor_enabled: true,
+  locked: false,
+  last_login_at: null,
 };
 
 function mockCurrentAdmin(props: {
@@ -52,6 +55,16 @@ describe("useAdminRowActions", () => {
     });
 
     const { result } = renderHook(() => useAdminRowActions(admin));
+
+    expect(result.current.canResetTwoFactor).toBe(false);
+  });
+
+  it("não oferece resetar o 2FA de quem não tem 2FA ativo (o servidor recusaria)", () => {
+    mockCurrentAdmin({ permissions: ["reset_two_factor"], currentAdminId: 1 });
+
+    const { result } = renderHook(() =>
+      useAdminRowActions({ ...admin, two_factor_enabled: false }),
+    );
 
     expect(result.current.canResetTwoFactor).toBe(false);
   });

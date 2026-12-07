@@ -24,12 +24,22 @@ export default function DataTable<Row>({
   emptyTitle,
   emptyDescription,
   rowActions,
+  renderDetail,
+  emptyAction,
+  selectedRowKey,
+  onSelectedRowKeyChange,
 }: DataTableProps<Row>) {
   const slots = dataTable();
   const { t } = useTranslation();
   const { openRow, openDrawer, closeDrawer, restoreFocus } = useRowDrawer(
     rows,
     getRowKey,
+    onSelectedRowKeyChange
+      ? {
+          selectedKey: selectedRowKey,
+          onSelectedKeyChange: onSelectedRowKeyChange,
+        }
+      : undefined,
   );
 
   if (!isLoading && rows.length === 0) {
@@ -38,7 +48,9 @@ export default function DataTable<Row>({
         titleAs="h3"
         title={emptyTitle}
         description={emptyDescription}
-      />
+      >
+        {emptyAction}
+      </EmptyState>
     );
   }
 
@@ -219,12 +231,13 @@ export default function DataTable<Row>({
                         {column.header}
                       </dt>
                       <dd className="text-sm text-fg">
-                        {column.render(openRow)}
+                        {(column.renderDetail ?? column.render)(openRow)}
                       </dd>
                     </dl>
                   </StaggerItem>
                 ))}
             </StaggerGroup>
+            {renderDetail?.(openRow)}
             {rowActions && (
               <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4">
                 {rowActions(openRow, "drawer")}

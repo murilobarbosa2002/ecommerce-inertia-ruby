@@ -78,6 +78,7 @@ export default function usePanelLayout(title: string) {
 
   return {
     mainRef,
+    pageKey: component,
     sidebar: { collapsed, toggleCollapsed },
     navigation: {
       sections,

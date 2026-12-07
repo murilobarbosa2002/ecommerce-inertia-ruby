@@ -244,6 +244,19 @@ describe("QuickActions", () => {
     ).toBeInTheDocument();
   });
 
+  it("no diálogo, cada página que exige permissão mostra a permissão em mono", async () => {
+    const user = userEvent.setup();
+    renderActions();
+    await openDialog(user);
+
+    const badges = Array.from(
+      document.querySelectorAll("[data-permission-badge]"),
+    ).map((badge) => badge.textContent);
+
+    expect(badges).toContain("manage_admins");
+    expect(badges).toContain("manage_store_settings");
+  });
+
   it("no diálogo, cada página escolhida mostra o prefixo e a tecla atual", async () => {
     const user = userEvent.setup();
     renderActions();

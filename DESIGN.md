@@ -312,6 +312,11 @@ Todo componente com comportamento parte de um primitivo do pacote `radix-ui` (`d
 | Cartão de métrica | Rótulo, valor mono com odômetro, variação, mini-gráfico com área em gradiente e ponto pulsante no valor atual. |
 | Estado vazio | Título curto, uma frase de orientação e a ação que resolve. |
 | Menu de usuário / ações | Popover de itens de 36px; item destrutivo avermelha no hover; separador de 1px. |
+| Tooltip | Superfície diferente por tema: no claro, vidro fosco branco (93%) com borda e sombra tingidas de acento; no escuro, vidro profundo (88%) com borda clara, brilho de acento, fio de luz de acento no topo e de ciano embaixo. Seta do mesmo tom, texto `fg`, máximo de `max-w-xs`. Entra do lado do gatilho (`BlurPop`): desliza 8px, cresce de 90% a 100% e o desfoque de 6px se dissipa em 280ms; sai em 200ms (o mesmo caminho de volta). Atraso de 200ms ao passar o mouse; abre também com foco e fecha com Esc. |
+| Popovers e modais (efeito de abrir e fechar) | Todo popover (`Popover`, filtros, calendário), modal (`Dialog`, `ConfirmDialog`), paleta de comandos e menu de itens entram e saem pelo `BlurPop`: sobem a partir do gatilho (ou 12px a 14px, nos modais), crescem de ~94% a 100% e o desfoque de 6px a 8px se dissipa; a saída é o mesmo caminho de volta, mais curta. O fundo escurecido de modais e drawer (`BackdropFade`) ganha desfoque de 0 a 6px na abertura e volta a 0 ao fechar. O menu de itens entra com os itens em cascata. Reduced motion: só opacidade, sem duração. |
+| Troca de página do painel | A tela nova sobe 14px, desfoca (8px) e se firma em 420ms (`PageTransition`, chaveado pelo componente da tela, então filtrar ou paginar na mesma tela não repete). Menu lateral e barra superior ficam fixos. Só a entrada anima. |
+| Troca de página dentro de um cartão (Atalhos) | A lista atual sai desfocando para o lado de onde veio (140ms) e a nova entra pelo lado oposto (320ms); voltar inverte o sentido (`DirectionalSwap`). |
+| Lista de admins | Abas com contagem (Todos, Ativos, Bloqueados, Sem 2FA, sobre todos os admins), busca, filtros de papel e 2FA, colunas Admin (selo Bloqueada), Papel, 2FA e Último acesso (mono), rodapé "N de M" e vazio com "Limpar filtros". O detalhe abre em drawer, endereçável por `?admins_open=ID`, e mostra a atividade recente só para quem tem `view_audit_log`. |
 | Paleta de comandos | 560px, vidro, campo grande, grupos "Ir para" e "Ações", navegação por ↑ ↓ Enter, item ativo desliza. |
 
 ## 8. Fundo Prisma
@@ -341,6 +346,10 @@ Animação sempre por primitivo de `components/motion/` (`docs/adr/0017`), nunca
 | Entrada de página e de seção | 600ms a 700ms, escalonada de 70ms | `cubic-bezier(.2,.8,.2,1)`: sobe 14px, escala de .985 a 1, desfoque de 8px a 0 |
 | Mola (pílula do menu, indicador de aba, polegar, modal) | 280ms a 450ms | `cubic-bezier(.3,1.35,.5,1)` (leve ultrapassagem) |
 | Drawer | 500ms | `cubic-bezier(.16,1,.3,1)` |
+| Modal e popover (`BlurPop`) | entra 280ms a 340ms, sai 160ms a 200ms | mesmas curvas do tooltip |
+| Fundo de modal (`BackdropFade`) | entra 300ms, sai 200ms | mesmas curvas do tooltip |
+| Troca de página (`PageTransition`) | 420ms | `cubic-bezier(.16,1,.3,1)` |
+| Tooltip (`BlurPop`) | entra 280ms, sai 200ms | `cubic-bezier(.16,1,.3,1)` na entrada, `cubic-bezier(.4,0,.2,1)` na saída: desliza 8px do gatilho, escala de .9 a 1, desfoque de 6px a 0 |
 | Odômetro | 1300ms, 90ms entre dígitos | `cubic-bezier(.16,1,.3,1)` |
 
 Efeitos assinatura (todos como primitivos reutilizáveis, previstos): brilho que segue o cursor e borda acesa, inclinação 3D do cartão, botão magnético com brilho varrendo, odômetro, mini-gráfico que se revela com área e ponto pulsante, fitas de luz do cabeçalho, indicador deslizante, entrada escalonada.

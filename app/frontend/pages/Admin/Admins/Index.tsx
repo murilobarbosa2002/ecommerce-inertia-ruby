@@ -1,7 +1,8 @@
-import { Head, Link } from "@inertiajs/react";
+import { Head, Link, router } from "@inertiajs/react";
 import { UserPlus, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import Button from "@/components/shared/button/Button";
 import Pagination from "@/components/admin/pagination/Pagination";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
@@ -16,15 +17,43 @@ import { new_admin_admin_path } from "@/routes";
 import getAdminColumns from "./adminColumns";
 import AdminRowActionsButtons from "./components/AdminRowActionsButtons";
 import AdminRowActionsMenu from "./components/AdminRowActionsMenu";
+import AdminActivity from "./components/AdminActivity";
+import AdminFilters from "./components/AdminFilters";
+import AdminStatusTabs from "./components/AdminStatusTabs";
+import useAdminFilters from "./components/useAdminFilters";
 import { type AdminsIndexProps } from "./Index.types";
 
-export default function AdminsIndex({ admins }: AdminsIndexProps) {
+export default function AdminsIndex({
+  admins,
+  counts,
+  roles,
+  open_admin_id: openAdminId,
+  activity,
+}: AdminsIndexProps) {
   const { t } = useTranslation();
   const newAdminSequence = useShortcutSequence("new_admin");
-  const { search, sort, isLoading, changeSearch, changeSort, changePage } =
-    useDataTable({ only: ["admins"], paramPrefix: "admins" });
+  const {
+    search,
+    sort,
+    isLoading,
+    changeSearch,
+    changeSort,
+    changePage,
+    reload,
+  } = useDataTable({
+    only: ["admins", "counts", "open_admin_id", "activity"],
+    paramPrefix: "admins",
+  });
+  const filters = useAdminFilters({ reload });
 
-  const columns = getAdminColumns(t);
+  const columns = getAdminColumns(t, new Date());
+
+  const syncOpenAdmin = (key: string | number | null) => {
+    router.reload({
+      only: ["open_admin_id", "activity"],
+      data: { admins_open: key ?? "" },
+    });
+  };
 
   return (
     <>
@@ -40,8 +69,27 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
         }}
         title={t("admin.admins.index.title")}
         description={t("admin.admins.index.description", {
-          count: admins.total_count,
+          count: counts.all,
         })}
+        metrics={[
+          { value: counts.all, label: t("admin.admins.index.metricTotal") },
+          {
+            value: counts.two_factor,
+            label: t("admin.admins.index.metricTwoFactor"),
+            live: true,
+          },
+          {
+            value: counts.blocked,
+            label: t("admin.admins.index.metricBlocked"),
+          },
+        ]}
+        tabs={
+          <AdminStatusTabs
+            value={filters.status}
+            counts={counts}
+            onChange={filters.changeStatus}
+          />
+        }
         action={
           <Link
             href={new_admin_admin_path()}
@@ -56,11 +104,21 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
         }
       />
 
-      <DataTableSearchInput
-        value={search}
-        onChange={changeSearch}
-        placeholder={t("admin.admins.index.searchPlaceholder")}
-      />
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <DataTableSearchInput
+          value={search}
+          onChange={changeSearch}
+          placeholder={t("admin.admins.index.searchPlaceholder")}
+          className="max-w-sm min-w-48 flex-1"
+        />
+        <AdminFilters
+          roles={roles}
+          roleIds={filters.roleIds}
+          twoFactor={filters.twoFactor}
+          onRolesChange={filters.changeRoles}
+          onTwoFactorChange={filters.changeTwoFactor}
+        />
+      </div>
 
       <DataTable
         columns={columns}
@@ -71,6 +129,37 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
         isLoading={isLoading}
         emptyTitle={t("admin.admins.index.emptyTitle")}
         emptyDescription={t("admin.admins.index.emptyDescription")}
+        emptyAction={
+          filters.activeFilterCount > 0 || search ? (
+            <Button
+              type="button"
+              intent="outline"
+              size="sm"
+              onClick={filters.clearFilters}
+            >
+              {t("admin.admins.filters.clearAll")}
+            </Button>
+          ) : null
+        }
+        selectedRowKey={openAdminId}
+        onSelectedRowKeyChange={syncOpenAdmin}
+        renderDetail={(admin) => (
+          <>
+            <dl className="border-t border-line py-3">
+              <dt className="mb-1.5 text-xs font-medium tracking-wide text-fg-subtle uppercase">
+                {t("admin.admins.index.accountColumn")}
+              </dt>
+              <dd className="text-sm text-fg">
+                {admin.locked
+                  ? t("admin.admins.index.accountBlocked")
+                  : t("admin.admins.index.accountActive")}
+              </dd>
+            </dl>
+            {activity !== null && openAdminId === admin.id ? (
+              <AdminActivity events={activity} />
+            ) : null}
+          </>
+        )}
         rowActions={(admin, context) =>
           context === "table" ? (
             <AdminRowActionsMenu admin={admin} />
@@ -79,6 +168,13 @@ export default function AdminsIndex({ admins }: AdminsIndexProps) {
           )
         }
       />
+
+      <p className="mt-3 font-mono text-xs text-fg-subtle">
+        {t("admin.admins.index.shownOfTotal", {
+          shown: admins.total_count,
+          total: counts.all,
+        })}
+      </p>
 
       <Pagination
         page={admins.page}

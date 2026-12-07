@@ -1,0 +1,58 @@
+/* Itens de menu entram em cascata (um depois do outro, 40ms de intervalo),
+   subindo 5px e saindo do desfoque. O atraso vem de --menu-i, definido por
+   posição; menus têm poucos itens, então 8 posições bastam (do nono em diante
+   entra junto com o oitavo). Movimento reduzido: sem animação. */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@utility menu-stagger {
+  & > * {
+    animation: menu-item-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--menu-i, 7) * 40ms + 70ms);
+  }
+
+  & > :nth-child(1) {
+    --menu-i: 0;
+  }
+
+  & > :nth-child(2) {
+    --menu-i: 1;
+  }
+
+  & > :nth-child(3) {
+    --menu-i: 2;
+  }
+
+  & > :nth-child(4) {
+    --menu-i: 3;
+  }
+
+  & > :nth-child(5) {
+    --menu-i: 4;
+  }
+
+  & > :nth-child(6) {
+    --menu-i: 5;
+  }
+
+  & > :nth-child(7) {
+    --menu-i: 6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & > * {
+      animation: none;
+    }
+  }
+}

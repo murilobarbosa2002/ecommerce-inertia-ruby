@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
 import { useTranslation } from "react-i18next";
 
-import ScaleFade from "@/components/motion/ScaleFade";
+import BackdropFade from "@/components/motion/BackdropFade";
 import SlideFade from "@/components/motion/SlideFade";
 import useMediaQuery from "@/hooks/useMediaQuery";
 
@@ -35,7 +35,7 @@ export default function Drawer({
         {open && (
           <RadixDialog.Portal forceMount>
             <RadixDialog.Overlay asChild forceMount>
-              <ScaleFade scale={1} duration={0.2} className={drawerOverlay()} />
+              <BackdropFade className={drawerOverlay()} />
             </RadixDialog.Overlay>
             <RadixDialog.Content
               asChild
