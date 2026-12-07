@@ -68,7 +68,7 @@ RSpec.describe "Atividade recente do Painel", type: :system do
     click_button "Filtros"
     find("button[aria-label^='De:']").click
     heights = 4.times.map do
-      height = page.evaluate_script("document.querySelector('[data-radix-popper-content-wrapper] table').getBoundingClientRect().height").round
+      height = page.evaluate_script("document.querySelector('[data-radix-popper-content-wrapper] table').offsetHeight")
       find("button[aria-label='Go to the Next Month'], button[aria-label*='róximo']", match: :first).click
       height
     end

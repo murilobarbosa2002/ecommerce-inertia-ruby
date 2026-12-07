@@ -734,4 +734,4 @@ Célula do dia com `h-9` em `dayPickerClassNames`, somada a `fixedWeeks`: toda l
 
 ### Verificação
 
-System spec "o calendário tem a mesma altura em todos os meses" mede a altura da tabela em 4 meses seguidos no Chromium real: vermelho sem o `h-9`, verde com ele.
+System spec "o calendário tem a mesma altura em todos os meses" mede a altura da tabela em 4 meses seguidos no Chromium real: vermelho sem o `h-9`, verde com ele. A altura é lida com `offsetHeight`, não `getBoundingClientRect`: este inclui o `transform` da animação de abertura do popover e, na suíte completa, a leitura caía numa escala intermediária (falso vermelho que barrou o `pre-push`).
