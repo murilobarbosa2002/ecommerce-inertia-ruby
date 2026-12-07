@@ -24,7 +24,7 @@ O prompt que te chama informa duas coisas: **a lista de arquivos** e **o caminho
 
 Ids estáveis evitam nós duplicados entre extrações:
 
-- ADR: `adr` + número com 4 dígitos (`adr0023`), rótulo `ADR 0023 - <título>`.
+- ADR: `adr` + número com 4 dígitos (`adr0023`), rótulo `ADR 0023 - <título>` com o título exatamente como no H1 do arquivo em `docs/adr/` (leia o arquivo do ADR; nunca invente o título pelo nome do arquivo). Nunca use outra forma de id para ADR (`adr_0023`, `docref_adr_0023`, `doc_0023-...`): o `normalize` as funde, mas o id certo evita o trabalho.
 - Docs de convenção: `doc_code_style`, `doc_backend_conventions`, `doc_frontend_conventions`, `doc_i18n`, `doc_accessibility`, `doc_testing`, `doc_security`, `kg_doc` (`knowledge-graph.md`), `doc_contributing_index` (`docs/contributing/README.md`).
 - Outros docs: `doc_contributing` (`CONTRIBUTING.md`), `doc_claude_md` (`CLAUDE.md`), `doc_adr_index` (`docs/adr/README.md`), `doc_bugs_readme` (`docs/bugs/README.md`), `doc_changelog_unreleased`, `doc_environment_setup`.
 - graphify: `graphify`, `graph_json`, `graph_report`, `cache_semantic`, `husky_pre_commit`, `graphify_mcp_server`.

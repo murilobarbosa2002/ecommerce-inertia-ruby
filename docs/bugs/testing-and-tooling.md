@@ -726,3 +726,33 @@ Exemplo que falhava conforme a posição dos elementos na tela; nenhum comportam
 ### Verificação
 
 `spec/system/admin_dashboard_activity_filter_spec.rb` passa em execuções seguidas com o vazio dos filtros; com `find("body").send_keys` de volta, o exemplo do vazio falha.
+
+## Grafo com ADRs faltando, rótulos divergentes e ids duplicados
+
+- **Data:** 2026-12-07
+- **Severidade:** média
+- **PR:** #163
+
+### O que aconteceu
+
+O grafo de conhecimento não estava completo: 12 dos 58 ADRs não tinham o nó canônico `adrNNNN` (só existiam com ids `adr_NNNN`), 36 nós de ADR tinham rótulo diferente do título do ADR (em inglês, só "ADR 0013", ou um resumo) e havia ids duplicados do mesmo ADR. Consultas como `graphify explain "ADR 0023"` não achavam o ADR certo ou devolviam só uma parte das conexões.
+
+### Causa raiz
+
+`merge_fragments` mantém o nó que já existe no grafo (para preservar a origem de ids reaproveitados), então um rótulo ruim de uma extração antiga nunca era corrigido por uma extração nova. Os extratores também inventavam ids (`adr_0023`, `doc_0023-...`) e títulos quando não liam o ADR, e o `graphify update` recria `docref_adr_NNNN` a partir de menções "ADR-NNNN" nos docs. Nada no fluxo nem no CI conferia a completude dos ADRs.
+
+### Como foi encontrado
+
+Pelo mantenedor, ao pedir que o grafo estivesse sempre completo; a verificação por script do `graph.json` mostrou os 12 ausentes e os 36 rótulos divergentes.
+
+### Impacto
+
+Consulta de impacto e navegação por ADR incompletas ou enganosas, justamente o uso para o qual o grafo existe (`docs/adr/0043`, `docs/adr/0044`).
+
+### Correção
+
+`bin/graphify-sync-docs` ganhou `normalize` (um nó canônico por ADR com rótulo e origem lidos do arquivo, ids duplicados fundidos com as arestas redirecionadas), executado no `merge` e no `pre-commit` depois do `graphify update`, e `pending` passou a falhar (no CI também) se algum ADR estiver faltando, com rótulo divergente ou duplicado. O agente `graphify-extractor` passou a exigir o título do H1 do ADR.
+
+### Verificação
+
+Testes de unidade em `spec/scripts/graphify_sync_docs_test.py` (criação do nó faltante, rótulo, fusão de ids, arestas sem duplicata e sem laço, idempotência, detecção dos problemas); vermelhos antes da implementação. No grafo real: 58 ADRs canônicos, 0 problemas, e o resultado continua estável depois de `graphify update`.

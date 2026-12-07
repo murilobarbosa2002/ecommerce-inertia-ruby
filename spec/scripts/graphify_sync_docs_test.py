@@ -108,5 +108,96 @@ class MergeFragmentsTest(unittest.TestCase):
         self.assertEqual(stats["edges"], 2)
 
 
+ADR_FILES = {
+    "0042": ("docs/adr/0042-owner.md", "Papel owner sempre tem toda permissão"),
+    "0043": ("docs/adr/0043-grafo.md", "Grafo de conhecimento com graphify"),
+}
+
+
+def adr_graph():
+    return {
+        "directed": False,
+        "multigraph": False,
+        "graph": {},
+        "nodes": [
+            {"id": "adr0042", "label": "ADR 0042", "source_file": "docs/contributing/testing.md"},
+            {"id": "adr_0042", "label": "ADR 0042", "source_file": ""},
+            {"id": "docref_adr_0042", "label": "ADR-0042", "source_file": "docs/x.md"},
+            {"id": "doc_0042-owner", "label": "ADR 0042 Owner role", "source_file": "docs/adr/0042-owner.md"},
+            node("component_x", "app/frontend/X.tsx"),
+        ],
+        "links": [
+            edge("adr_0042", "component_x"),
+            edge("docref_adr_0042", "component_x"),
+            edge("doc_0042-owner", "adr0042"),
+            edge("adr0042", "component_x"),
+        ],
+    }
+
+
+class NormalizeAdrsTest(unittest.TestCase):
+    def normalized(self):
+        return sync.normalize_adrs(adr_graph(), ADR_FILES)
+
+    def test_cria_o_no_canonico_que_falta(self):
+        merged = self.normalized()
+
+        adr = next(n for n in merged["nodes"] if n["id"] == "adr0043")
+        self.assertEqual(adr["label"], "ADR 0043 - Grafo de conhecimento com graphify")
+        self.assertEqual(adr["source_file"], "docs/adr/0043-grafo.md")
+
+    def test_corrige_rotulo_e_origem_do_no_canonico(self):
+        merged = self.normalized()
+
+        adr = next(n for n in merged["nodes"] if n["id"] == "adr0042")
+        self.assertEqual(adr["label"], "ADR 0042 - Papel owner sempre tem toda permissão")
+        self.assertEqual(adr["source_file"], "docs/adr/0042-owner.md")
+
+    def test_funde_os_ids_duplicados_no_canonico(self):
+        merged = self.normalized()
+
+        ids = {n["id"] for n in merged["nodes"]}
+        self.assertEqual(ids & {"adr_0042", "docref_adr_0042", "doc_0042-owner"}, set())
+        self.assertIn("component_x", ids)
+
+    def test_redireciona_as_arestas_sem_duplicar_nem_laco(self):
+        merged = self.normalized()
+
+        pairs = [(l["source"], l["target"]) for l in merged["links"]]
+        self.assertEqual(pairs, [("adr0042", "component_x")])
+
+    def test_e_idempotente(self):
+        once = self.normalized()
+        twice = sync.normalize_adrs(once, ADR_FILES)
+
+        self.assertEqual(once, twice)
+
+
+class AdrProblemsTest(unittest.TestCase):
+    def test_aponta_no_faltando_rotulo_divergente_e_duplicado(self):
+        problems = sync.adr_problems(adr_graph(), ADR_FILES)
+
+        text = "\n".join(problems)
+        self.assertIn("adr0043", text)
+        self.assertIn("adr0042", text)
+        self.assertIn("adr_0042", text)
+
+    def test_grafo_normalizado_nao_tem_problema(self):
+        merged = sync.normalize_adrs(adr_graph(), ADR_FILES)
+
+        self.assertEqual(sync.adr_problems(merged, ADR_FILES), [])
+
+
+class AdrFilesTest(unittest.TestCase):
+    def test_le_numero_e_titulo_do_h1_de_cada_adr(self):
+        files = sync.adr_files(Path(__file__).resolve().parents[2] / "docs" / "adr")
+
+        self.assertEqual(
+            files["0043"][1],
+            "Grafo de conhecimento do repositório com graphify, versionado no git",
+        )
+        self.assertNotIn("README", "".join(files))
+
+
 if __name__ == "__main__":
     unittest.main()
