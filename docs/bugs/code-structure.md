@@ -915,3 +915,33 @@ Rolagem horizontal no celular na tela de papéis (ainda não lançada).
 ### Verificação
 
 O mesmo spec de responsividade: vermelho sem o `min-w-0` (22px), verde com ele.
+
+## Rascunho gravado pelo autosave era reaplicado por cima do Descartar
+
+- **Data:** 2026-12-07
+- **Severidade:** média
+- **PR:** #170
+
+### O que aconteceu
+
+No editar admin, alterar um campo, esperar o autosave gravar e clicar em Descartar podia deixar o campo com o valor digitado em vez de voltar ao salvo. Só aparecia no CI, sob carga, quando a gravação do rascunho terminava perto do clique.
+
+### Causa raiz
+
+O formulário aplicava o rascunho assim que a prop `draft` deixava de ser nula. Mas a prop também passa a existir quando é o próprio autosave que cria o rascunho (resposta do `POST`): esse rascunho chegava depois do `reset()` do Descartar e era aplicado de novo por cima, restaurando o valor digitado.
+
+### Como foi encontrado
+
+Pelo CI: `admin_admins_forms_spec` ("alterar mostra 'não salvas' e descartar volta ao que estava salvo") esperava "Carla" e via "Carolina". Localmente passava sempre, porque o autosave (1,5 s) raramente terminava antes do clique.
+
+### Impacto
+
+Descartar não descartava em condição de corrida, e o formulário seguia "não salvo".
+
+### Correção
+
+Os hooks `useAdminsEditForm` e `useAdminsNewForm` guardam o rascunho presente na abertura (`useRef`) e aplicam só esse; um rascunho que chega depois (resposta do autosave) não é aplicado.
+
+### Verificação
+
+Teste "um rascunho que chega depois de aberto não desfaz o Descartar": vermelho com a aplicação reativa à prop, verde com a correção. (A primeira versão do teste, com Descartar depois do rascunho tardio, passava mesmo com o bug; a ordem foi invertida para reproduzir a corrida.)

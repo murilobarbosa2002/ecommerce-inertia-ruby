@@ -43,18 +43,21 @@ export default function useAdminsEditForm(
 
   // O rascunho vale por cima dos dados salvos, mas o padrão do formulário
   // continua sendo o admin salvo: assim "alterações não salvas" e Descartar
-  // comparam com o que está de fato gravado.
-  const draftApplied = useRef(false);
+  // comparam com o que está de fato gravado. Só vale o rascunho que já existia
+  // ao abrir: o que chega depois é a resposta do próprio autosave e aplicá-lo
+  // desfaria o que a pessoa fez (ex. Descartar).
+  const openedWith = useRef(draft);
   useEffect(() => {
-    if (draftApplied.current || !draft) return;
-    draftApplied.current = true;
+    const opened = openedWith.current;
+    if (!opened) return;
+    openedWith.current = null;
     DRAFT_FIELDS.forEach((field) => {
-      const value = draft[field];
+      const value = opened[field];
       if (value !== null) {
         setValue(field, String(value), { shouldDirty: true });
       }
     });
-  }, [draft, setValue]);
+  }, [setValue]);
 
   const { status: draftStatus } = useDraftAutosave({
     values: pickDraftValues(useWatch({ control })),

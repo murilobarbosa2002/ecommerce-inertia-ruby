@@ -756,3 +756,33 @@ Consulta de impacto e navegação por ADR incompletas ou enganosas, justamente o
 ### Verificação
 
 Testes de unidade em `spec/scripts/graphify_sync_docs_test.py` (criação do nó faltante, rótulo, fusão de ids, arestas sem duplicata e sem laço, idempotência, detecção dos problemas); vermelhos antes da implementação. No grafo real: 58 ADRs canônicos, 0 problemas, e o resultado continua estável depois de `graphify update`.
+
+## Clique durante a animação de entrada errava o botão (spec instável só no CI)
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #170
+
+### O que aconteceu
+
+Specs de sistema que clicam num botão logo depois de a tela ou o diálogo aparecer reprovavam de vez em quando, só no CI e no `pre-push` (suíte completa): o clique não fazia nada, nenhuma requisição saía e o spec esperava um estado que nunca vinha. Passava sozinho, quase sempre.
+
+### Causa raiz
+
+A página (`PageTransition`) e os diálogos entram com animação de 300ms a 500ms que desloca o conteúdo. O Cuprite calcula o ponto do clique antes de clicar; um clique no meio da animação cai ao lado do botão. `have_field` e `have_text` passam assim que o elemento existe, sem esperar a animação acabar.
+
+### Como foi encontrado
+
+Pelo CI (`admin_drafts_spec` ao descartar um rascunho). Rodando o exemplo em laço, reprovou na 10ª vez; o log do servidor não mostrava nenhum `DELETE`, e a captura de tela mostrava o aviso ainda na tela.
+
+### Impacto
+
+Falhas intermitentes no `pre-push` e no CI sem defeito no código.
+
+### Correção
+
+Helper `click_button_when_stable` (`spec/support/browser_helpers.rb`): espera a posição do botão ficar igual em duas leituras seguidas antes de clicar. Usado nos specs de descartar rascunho e de resetar o 2FA.
+
+### Verificação
+
+O exemplo de descartar rascunho, que reprovou na 10ª repetição antes, passou 12 vezes seguidas com o helper.

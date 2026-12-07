@@ -216,6 +216,35 @@ describe("rascunho em Editar admin", () => {
     expect(routerPostMock).not.toHaveBeenCalled();
   });
 
+  it("um rascunho que chega depois de aberto (resposta do autosave) não desfaz o Descartar", async () => {
+    const { rerender } = render(
+      <AdminsEdit admin={admin} roles={roles} draft={null} />,
+    );
+    const user = userEvent.setup();
+    await user.clear(screen.getByLabelText("Nome"));
+    await user.type(screen.getByLabelText("Nome"), "Carolina");
+    await user.click(screen.getByRole("button", { name: "Descartar" }));
+    await waitFor(() => {
+      expect(screen.getByLabelText("Nome")).toHaveValue("Carla");
+    });
+
+    rerender(
+      <AdminsEdit
+        admin={admin}
+        roles={roles}
+        draft={makeDraft({
+          kind: "edit",
+          admin_id: 7,
+          first_name: "Carolina",
+        })}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByLabelText("Nome")).toHaveValue("Carla");
+    });
+  });
+
   it("Descartar rascunho volta aos dados salvos e apaga o rascunho", async () => {
     const user = userEvent.setup();
     render(

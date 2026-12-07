@@ -74,7 +74,7 @@ RSpec.describe "Rascunhos de admin", type: :system do
       expect(page).to have_field("Nome", with: "Carla Editada", wait: 10)
       expect(page).to have_text("Rascunho não salvo")
 
-      click_button "Descartar rascunho"
+      click_button_when_stable "Descartar rascunho"
 
       expect(page).to have_field("Nome", with: "Carla", wait: 10)
       wait_for_draft(0)
