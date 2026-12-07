@@ -85,6 +85,8 @@ RSpec.configure do |config|
   # driven_by do Rails registra o driver :cuprite de novo a cada exemplo e
   # descartaria qualquer registro feito antes (docs/bugs/testing-and-tooling.md).
   # process_timeout: o Chromium frio do CI passa dos 10s padrão do Ferrum.
+  # timeout: cada comando do navegador espera até 30s (o padrão é 5s): com a CPU
+  # do Chromium limitada, ou no CI sem GPU, uma só chamada passa de 5s.
   #
   # `fine_pointer: true` no exemplo faz o Chromium se declarar com mouse
   # (`pointer: fine`, `hover: hover`): o headless se declara sem dispositivo
@@ -94,13 +96,22 @@ RSpec.configure do |config|
   # sessão: por isso esses exemplos usam uma sessão do Capybara própria
   # (`:fine_pointer`, com o seu navegador), e não dependem da ordem em que a
   # suíte roda (docs/bugs/testing-and-tooling.md).
+  #
+  # `webgl: true` liga a GPU virtual (SwiftShader) do Chromium. Por padrão os
+  # exemplos sobem o navegador sem WebGL (`disable-3d-apis`): a cena do painel
+  # cai no fundo em CSS (docs/adr/0047) e o login não depende de um shader
+  # rodando em software, que no CI sem GPU deixava a página tão lenta que o
+  # login estourava o prazo. Só os exemplos que provam a cena pedem `webgl: true`
+  # e, pelo mesmo motivo das flags, usam uma sessão própria (`:webgl`).
   config.before(:each, type: :system) do |example|
-    options = { process_timeout: 30 }
+    browser_options = {}
+    browser_options["disable-3d-apis"] = nil unless example.metadata[:webgl]
     if example.metadata[:fine_pointer]
-      options[:browser_options] = { "blink-settings" => "primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2" }
-      Capybara.session_name = :fine_pointer
+      browser_options["blink-settings"] = "primaryPointerType=4,availablePointerTypes=4,primaryHoverType=2,availableHoverTypes=2"
     end
-    driven_by :cuprite, options: options
+    flags = %i[fine_pointer webgl].select { |flag| example.metadata[flag] }
+    Capybara.session_name = flags.join("_").to_sym unless flags.empty?
+    driven_by :cuprite, options: { process_timeout: 30, timeout: 30, browser_options: browser_options }
   end
 
   config.after(:each, type: :system) do

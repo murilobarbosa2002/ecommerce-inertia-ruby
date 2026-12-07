@@ -9,6 +9,12 @@ export interface ErrorPageSuggestion {
   href: string;
 }
 
+export interface ErrorPageMeta {
+  label: string;
+  value: string;
+  copy?: { label: string; copiedLabel: string };
+}
+
 export interface ErrorPageProps {
   // Numeral grande (404, 403...), decorativo: o título é quem diz o que houve.
   code: string;
@@ -16,7 +22,7 @@ export interface ErrorPageProps {
   title: string;
   text: string;
   // Linha de apoio com um código (a permissão exigida, o código do erro).
-  meta?: { label: string; value: string };
+  meta?: ErrorPageMeta;
   suggestionsLabel?: string;
   suggestions?: ErrorPageSuggestion[];
   primary: ErrorPageAction;

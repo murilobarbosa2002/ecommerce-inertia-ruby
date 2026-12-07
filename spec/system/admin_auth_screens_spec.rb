@@ -30,7 +30,7 @@ RSpec.describe "Telas de acesso do painel", type: :system do
       expect(page).to have_text("Acesse o painel administrativo da loja.")
     end
 
-    it "mostra o fundo 3D da cena atrás do cartão" do
+    it "mostra o fundo 3D da cena atrás do cartão", webgl: true do
       expect(page).to have_css("[data-scene-background][data-scene-webgl]", visible: :all, wait: 10)
     end
 

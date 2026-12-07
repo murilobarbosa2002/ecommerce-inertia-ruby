@@ -91,3 +91,36 @@ describe("ErrorPage", () => {
     expect(screen.queryByText("Talvez você procure:")).toBeNull();
   });
 });
+
+describe("ErrorPage, código copiável", () => {
+  const meta = {
+    label: "Código do erro",
+    value: "req-1234",
+    copy: { label: "Copiar código", copiedLabel: "Código copiado" },
+  };
+
+  it("o botão copia o código e avisa que copiou, para o leitor de tela", async () => {
+    const user = userEvent.setup({ writeToClipboard: false });
+    const writeText = vi
+      .spyOn(navigator.clipboard, "writeText")
+      .mockResolvedValue(undefined);
+    render(<ErrorPage {...base} meta={meta} />);
+
+    await user.click(screen.getByRole("button", { name: "Copiar código" }));
+
+    expect(writeText).toHaveBeenCalledWith("req-1234");
+    expect(
+      screen.getByRole("button", { name: "Código copiado" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Código copiado");
+  });
+
+  it("sem a opção de copiar, não desenha o botão", () => {
+    render(
+      <ErrorPage {...base} meta={{ label: meta.label, value: meta.value }} />,
+    );
+
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+});

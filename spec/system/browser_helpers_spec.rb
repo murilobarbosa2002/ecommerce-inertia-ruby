@@ -9,6 +9,10 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
 
   after { FileUtils.rm_rf(dir) }
 
+  # O limite de CPU fica no navegador, que os exemplos seguintes reaproveitam:
+  # sem voltar ao normal, o exemplo lento deixaria os outros lentos também.
+  after { page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 1) }
+
   it "sign_in_as_admin entra no painel com 2FA e aplica as permissões pedidas" do
     admin = sign_in_as_admin(permissions: %w[manage_admins])
 
@@ -18,6 +22,7 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
   end
 
   it "sign_in_as_admin entra mesmo numa máquina lenta (CPU 16 vezes mais lenta, como o CI sem GPU)" do
+    skip "só roda local: o CI sem GPU já é a máquina lenta que este exemplo imita" if ENV["CI"]
     page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 16)
 
     sign_in_as_admin
@@ -26,6 +31,7 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
   end
 
   it "submit_login_form envia o login mesmo numa máquina lenta e a próxima tela aparece dentro do prazo largo" do
+    skip "só roda local: o CI sem GPU já é a máquina lenta que este exemplo imita" if ENV["CI"]
     page.driver.browser.page.command("Emulation.setCPUThrottlingRate", rate: 32)
     admin = create(:admin)
 
@@ -61,5 +67,23 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
     emulate_media(reduced_motion: true)
 
     expect(page.evaluate_script("matchMedia('(prefers-reduced-motion: reduce)').matches")).to be(true)
+  end
+
+  describe "WebGL do navegador" do
+    def webgl2_available?
+      page.evaluate_script("!!document.createElement('canvas').getContext('webgl2')")
+    end
+
+    it "fica desligado por padrão, para o login não depender de shader em software" do
+      visit new_admin_session_path
+
+      expect(webgl2_available?).to be(false)
+    end
+
+    it "liga com webgl: true", webgl: true do
+      visit new_admin_session_path
+
+      expect(webgl2_available?).to be(true)
+    end
   end
 end

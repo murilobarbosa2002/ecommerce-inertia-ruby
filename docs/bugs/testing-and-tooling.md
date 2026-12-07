@@ -634,3 +634,65 @@ PR bloqueado pelo CI sem falha de comportamento; 28 minutos de CI perdidos por t
 ### Verificação
 
 O exemplo novo de `spec/system/browser_helpers_spec.rb` faz o login com a CPU 32 vezes mais lenta. Com os 2s antigos no helper ele falha (`Unable to find field "E-mail"`); com `SIGN_IN_WAIT` passa. A 16x o prazo antigo ainda passava, então o exemplo usa 32x.
+
+## Exemplo de CPU lenta estourava o timeout de 5s dos comandos do navegador
+
+- **Data:** 2026-12-06
+- **Severidade:** baixa
+- **PR:** #159
+
+### O que aconteceu
+
+O exemplo de `spec/system/browser_helpers_spec.rb` que faz o login com a CPU do Chromium 32 vezes mais lenta passou várias vezes na máquina de desenvolvimento e depois falhou no `pre-push` (e em seguida, sozinho) com `Ferrum::TimeoutError: Timed out waiting for a response to Runtime.callFunctionOn`, sem nenhuma asserção do spec falhando.
+
+### Causa raiz
+
+O Ferrum espera no máximo 5 segundos (`timeout`) pela resposta de cada comando do navegador. Com a CPU limitada a 32x, uma única chamada (`fill_in`) já passa disso quando a máquina está um pouco mais ocupada, então a espera de 30s do helper (`SIGN_IN_WAIT`) nem chegava a valer: o erro vinha do protocolo, antes. O limite de CPU também não voltava ao normal depois do exemplo, e o navegador é reaproveitado pelos exemplos seguintes.
+
+### Como foi encontrado
+
+O `pre-push` do PR-20B barrou o push e a falha reproduziu rodando o arquivo sozinho (`Ferrum::TimeoutError`, não `Unable to find field`).
+
+### Impacto
+
+Push barrado e exemplo instável conforme a carga da máquina; nenhum comportamento do app afetado.
+
+### Correção
+
+`timeout: 30` nas opções do Cuprite (`spec/rails_helper.rb`), ao lado do `process_timeout` que já existia, e um `after` no arquivo que devolve o limite de CPU a 1x.
+
+Mesmo assim, o exemplo de CPU 16x do `sign_in_as_admin` falhou no CI do PR (`expected "/admin/two-factor" to equal "/"` depois de esperar 30s): o runner sem GPU já é a máquina lenta que o limite de CPU imita, e somar os dois deixa o tempo do login dependente da carga do runner. Os dois exemplos de CPU lenta passam a rodar só fora do CI (`skip ... if ENV["CI"]`) e seguem no `pre-push`.
+
+### Verificação
+
+O arquivo passou 3 vezes seguidas (6 exemplos) com a correção; com o helper antigo (2s) o exemplo continua falhando com `Unable to find field "E-mail"`, então ele ainda pega a regressão do prazo.
+
+## System specs do CI estouravam o prazo do login por causa da cena WebGL em software
+
+- **Data:** 2026-12-06
+- **Severidade:** baixa
+- **PR:** #159
+
+### O que aconteceu
+
+Em três rodadas seguidas do CI do PR, o job `test` falhou em system specs sem relação entre si (galeria do design system, navegação por teclado, layout persistente, barra de salvar): depois de enviar o login, a página ficava em `/admin/two-factor` até o prazo de 30s acabar. O job passou de 24 para 36 minutos.
+
+### Causa raiz
+
+O runner do CI não tem GPU: o Chromium renderiza o WebGL2 por software (SwiftShader), e a cena Prisma do painel (e das telas de acesso) deixa a thread principal em poucos quadros por segundo. Cada passo do login (e tudo que vem depois) fica lento e depende da carga do runner; aumentar prazos só adiava a falha.
+
+### Como foi encontrado
+
+Lendo o log das três falhas do CI (`gh run view --log-failed`): sempre a mesma assinatura de login lento, em arquivos diferentes, sem nenhuma asserção do comportamento testado falhando.
+
+### Impacto
+
+CI vermelho de forma intermitente e suíte mais lenta; nenhum comportamento do app afetado.
+
+### Correção
+
+`spec/rails_helper.rb` sobe o Chromium dos system specs com `--disable-3d-apis` por padrão, e a cena cai no fundo em CSS (fallback do ADR 0047). Os exemplos que provam a cena pedem `webgl: true` (`admin_scene_background_spec.rb` e o exemplo do fundo 3D de `admin_auth_screens_spec.rb`), numa sessão do Capybara própria (`:webgl`), porque as flags só valem quando o navegador sobe.
+
+### Verificação
+
+`spec/system/browser_helpers_spec.rb` ganhou dois exemplos: sem a marca, `getContext("webgl2")` é nulo; com `webgl: true`, existe. Com a flag desligada de propósito o primeiro exemplo fica vermelho; restaurada, fica verde. Os specs da cena, das telas de acesso e do cursor passam.

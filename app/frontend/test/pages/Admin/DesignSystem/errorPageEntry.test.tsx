@@ -14,7 +14,7 @@ describe("entrada das páginas de erro na galeria", () => {
     expect(entry?.component).toBe(ErrorPageEntry);
   });
 
-  it("mostra o 404 com as sugestões e o 403 com a permissão exigida", () => {
+  it("mostra o 404 com as sugestões, o 403 com a permissão e o 500 com o código copiável", () => {
     const { container } = render(<ErrorPageEntry />);
 
     expect(
@@ -25,9 +25,15 @@ describe("entrada das páginas de erro na galeria", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("manage_roles")).toBeInTheDocument();
     expect(
+      screen.getByRole("heading", { name: "Algo deu errado do nosso lado" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Copiar código do erro" }),
+    ).toBeInTheDocument();
+    expect(
       [...container.querySelectorAll(".error-numeral")].map(
         (n) => n.textContent,
       ),
-    ).toEqual(["404", "403"]);
+    ).toEqual(["404", "403", "500"]);
   });
 });
