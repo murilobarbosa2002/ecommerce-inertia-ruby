@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.30.0-preview](docs/changelog/v0.30.0-preview.md) | 2026-12-07 | #169 | rascunhos de admin no servidor, com autosave, aba na lista e descartar; tabelas sem a coluna de três pontinhos. |
 | [0.29.0-preview](docs/changelog/v0.29.0-preview.md) | 2026-12-07 | #168 | novo admin e editar admin em seções, com barra de salvar e a seção Segurança. |
 | [0.28.0-preview](docs/changelog/v0.28.0-preview.md) | 2026-12-07 | #164 | lista de admins com busca, filtros, abas e detalhe, e efeitos de abrir e fechar em popovers, modais, menus, tooltips e troca de página. |
 | [0.27.0-preview](docs/changelog/v0.27.0-preview.md) | 2026-12-07 | #162 | atividade recente com 6 eventos por página e paginação, e campo de data do design system no período personalizado. |

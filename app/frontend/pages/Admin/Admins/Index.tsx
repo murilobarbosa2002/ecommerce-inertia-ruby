@@ -15,8 +15,9 @@ import useShortcutSequence from "@/hooks/useShortcutSequence";
 import { new_admin_admin_path } from "@/routes";
 
 import getAdminColumns from "./adminColumns";
+import getAdminDraftColumns from "./adminDraftColumns";
+import AdminDraftRowActions from "./components/AdminDraftRowActions";
 import AdminRowActionsButtons from "./components/AdminRowActionsButtons";
-import AdminRowActionsMenu from "./components/AdminRowActionsMenu";
 import AdminActivity from "./components/AdminActivity";
 import AdminFilters from "./components/AdminFilters";
 import AdminStatusTabs from "./components/AdminStatusTabs";
@@ -68,9 +69,7 @@ export default function AdminsIndex({
           }),
         }}
         title={t("admin.admins.index.title")}
-        description={t("admin.admins.index.description", {
-          count: counts.all,
-        })}
+        description={t("admin.admins.index.description")}
         metrics={[
           { value: counts.all, label: t("admin.admins.index.metricTotal") },
           {
@@ -111,68 +110,76 @@ export default function AdminsIndex({
           placeholder={t("admin.admins.index.searchPlaceholder")}
           className="max-w-sm min-w-48 flex-1"
         />
-        <AdminFilters
-          roles={roles}
-          roleIds={filters.roleIds}
-          twoFactor={filters.twoFactor}
-          onRolesChange={filters.changeRoles}
-          onTwoFactorChange={filters.changeTwoFactor}
-        />
+        {admins.kind === "admins" && (
+          <AdminFilters
+            roles={roles}
+            roleIds={filters.roleIds}
+            twoFactor={filters.twoFactor}
+            onRolesChange={filters.changeRoles}
+            onTwoFactorChange={filters.changeTwoFactor}
+          />
+        )}
       </div>
 
-      <DataTable
-        columns={columns}
-        rows={admins.records}
-        getRowKey={(admin) => admin.id}
-        sort={sort}
-        onSortChange={changeSort}
-        isLoading={isLoading}
-        emptyTitle={t("admin.admins.index.emptyTitle")}
-        emptyDescription={t("admin.admins.index.emptyDescription")}
-        emptyAction={
-          filters.activeFilterCount > 0 || search ? (
-            <Button
-              type="button"
-              intent="outline"
-              size="sm"
-              onClick={filters.clearFilters}
-            >
-              {t("admin.admins.filters.clearAll")}
-            </Button>
-          ) : null
-        }
-        selectedRowKey={openAdminId}
-        onSelectedRowKeyChange={syncOpenAdmin}
-        renderDetail={(admin) => (
-          <>
-            <dl className="border-t border-line py-3">
-              <dt className="mb-1.5 text-xs font-medium tracking-wide text-fg-subtle uppercase">
-                {t("admin.admins.index.accountColumn")}
-              </dt>
-              <dd className="text-sm text-fg">
-                {admin.locked
-                  ? t("admin.admins.index.accountBlocked")
-                  : t("admin.admins.index.accountActive")}
-              </dd>
-            </dl>
-            {activity !== null && openAdminId === admin.id ? (
-              <AdminActivity events={activity} />
-            ) : null}
-          </>
-        )}
-        rowActions={(admin, context) =>
-          context === "table" ? (
-            <AdminRowActionsMenu admin={admin} />
-          ) : (
-            <AdminRowActionsButtons admin={admin} />
-          )
-        }
-      />
+      {admins.kind === "drafts" ? (
+        <DataTable
+          columns={getAdminDraftColumns(t, new Date())}
+          rows={admins.records}
+          getRowKey={(draft) => draft.id}
+          isLoading={isLoading}
+          emptyTitle={t("admin.admins.draft.emptyTitle")}
+          emptyDescription={t("admin.admins.draft.emptyDescription")}
+          rowActions={(draft) => <AdminDraftRowActions draft={draft} />}
+        />
+      ) : (
+        <DataTable
+          columns={columns}
+          rows={admins.records}
+          getRowKey={(admin) => admin.id}
+          sort={sort}
+          onSortChange={changeSort}
+          isLoading={isLoading}
+          emptyTitle={t("admin.admins.index.emptyTitle")}
+          emptyDescription={t("admin.admins.index.emptyDescription")}
+          emptyAction={
+            filters.activeFilterCount > 0 || search ? (
+              <Button
+                type="button"
+                intent="outline"
+                size="sm"
+                onClick={filters.clearFilters}
+              >
+                {t("admin.admins.filters.clearAll")}
+              </Button>
+            ) : null
+          }
+          selectedRowKey={openAdminId}
+          onSelectedRowKeyChange={syncOpenAdmin}
+          renderDetail={(admin) => (
+            <>
+              <dl className="border-t border-line py-3">
+                <dt className="mb-1.5 text-xs font-medium tracking-wide text-fg-subtle uppercase">
+                  {t("admin.admins.index.accountColumn")}
+                </dt>
+                <dd className="text-sm text-fg">
+                  {admin.locked
+                    ? t("admin.admins.index.accountBlocked")
+                    : t("admin.admins.index.accountActive")}
+                </dd>
+              </dl>
+              {activity !== null && openAdminId === admin.id ? (
+                <AdminActivity events={activity} />
+              ) : null}
+            </>
+          )}
+          rowActions={(admin) => <AdminRowActionsButtons admin={admin} />}
+        />
+      )}
 
       <p className="mt-3 font-mono text-xs text-fg-subtle">
         {t("admin.admins.index.shownOfTotal", {
           shown: admins.total_count,
-          total: counts.all,
+          total: admins.kind === "drafts" ? counts.drafts : counts.all,
         })}
       </p>
 

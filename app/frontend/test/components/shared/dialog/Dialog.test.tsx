@@ -102,4 +102,21 @@ describe("Dialog", () => {
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
   });
+
+  it("usa a largura padrão, e a larga só quando pedida", () => {
+    const { rerender } = render(
+      <Dialog open title="Título do aviso">
+        <p>Conteúdo</p>
+      </Dialog>,
+    );
+    expect(screen.getByRole("dialog")).toHaveClass("max-w-sm");
+
+    rerender(
+      <Dialog open title="Título do aviso" width="wide">
+        <p>Conteúdo</p>
+      </Dialog>,
+    );
+    expect(screen.getByRole("dialog")).toHaveClass("max-w-lg");
+    expect(screen.getByRole("dialog")).not.toHaveClass("max-w-sm");
+  });
 });

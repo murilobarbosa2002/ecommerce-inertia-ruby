@@ -67,3 +67,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0057](0057-auth-screens-brand-3d-background-no-email.md) | Telas de acesso: marca da loja, fundo 3D e nenhum dado da conta na página | Aceito |
 | [0058](0058-admin-error-pages-rescue-from-and-exceptions-app.md) | Páginas de erro do painel: `rescue_from` por tipo e `exceptions_app` para o resto | Aceito |
 | [0059](0059-admins-list-url-detail-and-unified-overlay-motion.md) | Lista de admins com detalhe na URL e efeitos de abrir e fechar unificados | Aceito |
+| [0060](0060-admin-drafts-stored-on-server.md) | Rascunhos de admin guardados no servidor, sem a senha | Aceito |

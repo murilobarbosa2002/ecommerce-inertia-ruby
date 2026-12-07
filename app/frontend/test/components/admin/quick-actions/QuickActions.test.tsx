@@ -428,4 +428,12 @@ describe("QuickActions", () => {
       screen.getByRole("switch", { name: "Atalhos de teclado" }),
     ).not.toBeChecked();
   });
+
+  it("o diálogo de atalhos usa a largura larga, pra o nome e o selo caberem lado a lado", async () => {
+    const user = userEvent.setup();
+    renderActions();
+    await openDialog(user);
+
+    expect(await screen.findByRole("dialog")).toHaveClass("max-w-lg");
+  });
 });

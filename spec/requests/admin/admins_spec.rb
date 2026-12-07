@@ -121,7 +121,7 @@ RSpec.describe "Admin::Admins", type: :request do
 
       props = inertia_props(admins_status: "blocked")
 
-      expect(props["counts"]).to eq("all" => 2, "active" => 1, "blocked" => 1, "no_two_factor" => 1, "two_factor" => 1)
+      expect(props["counts"]).to eq("all" => 2, "active" => 1, "blocked" => 1, "no_two_factor" => 1, "two_factor" => 1, "drafts" => 0)
       expect(props["roles"].pluck("id")).to include(role_with_permission.id, role_without_permission.id)
     end
 

@@ -234,7 +234,7 @@ describe("DataTable", () => {
     expect(card).toHaveFocus();
   });
 
-  it("mostra rowActions na tabela (desktop) e dentro do Drawer (mobile), avisando o context de cada um", async () => {
+  it("mostra rowActions só dentro do Drawer, sem coluna de ações na tabela", async () => {
     const user = userEvent.setup();
     render(
       <DataTable
@@ -242,17 +242,17 @@ describe("DataTable", () => {
         rows={rows}
         getRowKey={(row) => row.id}
         emptyTitle="Nenhum admin"
-        rowActions={(row, context) => (
-          <button type="button">{`Editar ${row.email} (${context})`}</button>
+        rowActions={(row) => (
+          <button type="button">{`Editar ${row.email}`}</button>
         )}
       />,
     );
 
     expect(
-      within(desktopTable()).getByRole("button", {
-        name: "Editar ana@example.com (table)",
+      within(desktopTable()).queryByRole("button", {
+        name: "Editar ana@example.com",
       }),
-    ).toBeInTheDocument();
+    ).toBeNull();
 
     await user.click(
       screen.getByRole("button", { name: "ana@example.com owner" }),
@@ -261,7 +261,7 @@ describe("DataTable", () => {
 
     expect(
       within(drawer).getByRole("button", {
-        name: "Editar ana@example.com (drawer)",
+        name: "Editar ana@example.com",
       }),
     ).toBeInTheDocument();
   });
@@ -327,16 +327,22 @@ describe("DataTable", () => {
       expect(bodyRows[1]).toHaveAttribute("data-selected", "false");
     });
 
-    it("clicar numa ação da linha não abre o detalhe", async () => {
+    it("clicar num botão dentro da linha não abre o detalhe", async () => {
       const user = userEvent.setup();
       const onEdit = vi.fn();
       renderTable({
-        rowActions: (_row, context) =>
-          context === "table" ? (
-            <button type="button" onClick={onEdit}>
-              Editar
-            </button>
-          ) : null,
+        columns: [
+          ...columns,
+          {
+            key: "inline",
+            header: "Inline",
+            render: () => (
+              <button type="button" onClick={onEdit}>
+                Editar
+              </button>
+            ),
+          },
+        ],
       });
 
       await user.click(

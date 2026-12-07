@@ -9,9 +9,16 @@ const STATUS_COUNT_KEY: Record<AdminStatus, keyof AdminCounts> = {
   active: "active",
   blocked: "blocked",
   no_two_factor: "no_two_factor",
+  draft: "drafts",
 };
 
-const STATUSES: AdminStatus[] = ["all", "active", "blocked", "no_two_factor"];
+const STATUSES: AdminStatus[] = [
+  "all",
+  "active",
+  "blocked",
+  "no_two_factor",
+  "draft",
+];
 
 export default function AdminStatusTabs({
   value,

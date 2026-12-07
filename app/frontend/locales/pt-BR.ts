@@ -245,6 +245,9 @@ export const ptBR = {
         two_factor_reset_by_admin: "2FA resetado por outro admin",
         store_settings_updated: "Configurações da loja alteradas",
         admin_deleted: "Admin excluído",
+        admin_draft_created: "Rascunho de admin criado",
+        admin_draft_discarded: "Rascunho de admin descartado",
+        admin_draft_published: "Rascunho de admin publicado",
       },
       descriptions: {
         loginSucceeded: "{{email}} fez login",
@@ -268,6 +271,18 @@ export const ptBR = {
         twoFactorResetByAdmin: "{{actorEmail}} resetou o 2FA de {{email}}",
         storeSettingsUpdated: "{{actorEmail}} alterou as configurações da loja",
         adminDeleted: "{{actorEmail}} excluiu a conta de {{email}}",
+        adminDraftCreatedNew:
+          "{{actorEmail}} começou um rascunho de novo admin",
+        adminDraftCreatedEdit:
+          "{{actorEmail}} começou um rascunho de edição de {{email}}",
+        adminDraftDiscardedNew:
+          "{{actorEmail}} descartou um rascunho de novo admin",
+        adminDraftDiscardedEdit:
+          "{{actorEmail}} descartou o rascunho de edição de {{email}}",
+        adminDraftPublishedNew:
+          "{{actorEmail}} salvou um rascunho como novo admin",
+        adminDraftPublishedEdit:
+          "{{actorEmail}} salvou o rascunho de edição de {{email}}",
       },
       index: {
         title: "Log de auditoria",
@@ -285,8 +300,8 @@ export const ptBR = {
     admins: {
       index: {
         title: "Admins",
-        description_one: "{{count}} admin no total",
-        description_other: "{{count}} admins no total",
+        description:
+          "Quem acessa o painel, com qual papel e se a conta tem verificação em duas etapas.",
         newButtonLabel: "Novo admin",
         searchPlaceholder: "Buscar por nome, e-mail ou papel...",
         nameColumn: "Nome",
@@ -311,12 +326,12 @@ export const ptBR = {
           active: "Ativos",
           blocked: "Bloqueados",
           no_two_factor: "Sem 2FA",
+          draft: "Rascunhos",
         },
         shownOfTotal: "{{shown}} de {{total}}",
         activityTitle: "Atividade",
         activityEmpty: "Nenhuma atividade registrada.",
         editLink: "Editar",
-        rowActionsLabel: "Ações",
         emptyTitle: "Nenhum admin encontrado",
         emptyDescription: "Tente outra busca ou crie um admin novo.",
       },
@@ -340,6 +355,31 @@ export const ptBR = {
         clear: "Limpar",
         clearAll: "Limpar filtros",
         noRoles: "Nenhuma opção disponível",
+      },
+      draft: {
+        badge: "Rascunho",
+        saving: "Salvando rascunho…",
+        saved: "Rascunho salvo",
+        bannerTitle: "Rascunho não salvo",
+        bannerDetail: "{{author}} · {{when}}",
+        authorUnknown: "Conta removida",
+        bannerHint:
+          "O que está na tela vem do rascunho; só vale depois de salvar.",
+        discard: "Descartar rascunho",
+        kindNew: "Novo admin",
+        kindEdit: "Edição",
+        untitled: "Sem nome",
+        authorColumn: "Autor",
+        updatedColumn: "Atualizado",
+        continue: "Continuar",
+        discardConfirmTitle: "Descartar este rascunho?",
+        discardConfirmDescription:
+          "O que foi digitado nele será perdido. Se for a edição de um admin, os dados salvos continuam como estão.",
+        discardConfirmButton: "Descartar",
+        cancel: "Cancelar",
+        emptyTitle: "Nenhum rascunho",
+        emptyDescription:
+          "Os formulários de admin salvam o que você digita sozinhos; o que não for salvo de vez aparece aqui.",
       },
       new: {
         title: "Novo admin",
@@ -454,7 +494,6 @@ export const ptBR = {
         morePermissions_one: "+{{count}}",
         morePermissions_other: "+{{count}}",
         editLink: "Editar",
-        rowActionsLabel: "Ações",
         emptyTitle: "Nenhum papel encontrado",
         emptyDescription: "Tente outra busca ou crie um papel novo.",
       },

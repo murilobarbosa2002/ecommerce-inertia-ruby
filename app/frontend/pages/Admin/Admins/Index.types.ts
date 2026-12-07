@@ -1,4 +1,4 @@
-import { type RoleOption } from "./types";
+import { type AdminDraft, type RoleOption } from "./types";
 
 export interface AdminRow {
   id: number;
@@ -10,11 +10,21 @@ export interface AdminRow {
   role_name: string;
   two_factor_enabled: boolean;
   locked: boolean;
+  // Tem rascunho não publicado deste admin (docs/adr/0060).
+  has_draft: boolean;
   // Instante ISO do último login bem-sucedido; nulo se a pessoa nunca entrou.
   last_login_at: string | null;
 }
 
-export type AdminStatus = "all" | "active" | "blocked" | "no_two_factor";
+// Linha da aba "Rascunhos": o rascunho em si, com o papel e (se for edição)
+// o e-mail do admin a que ele se refere.
+export interface AdminDraftRow extends AdminDraft {
+  role_name: string | null;
+  admin_email: string | null;
+}
+
+export type AdminStatus =
+  "all" | "active" | "blocked" | "no_two_factor" | "draft";
 
 // Contagem de cada aba sobre todos os admins (ignora busca e filtros).
 export interface AdminCounts {
@@ -23,6 +33,7 @@ export interface AdminCounts {
   blocked: number;
   no_two_factor: number;
   two_factor: number;
+  drafts: number;
 }
 
 export interface AdminActivityEvent {
@@ -31,13 +42,20 @@ export interface AdminActivityEvent {
   happened_at: string;
 }
 
+interface Page {
+  page: number;
+  total_pages: number;
+  total_count: number;
+}
+
+// "kind" diz o que há em records: admins (abas normais) ou rascunhos (aba
+// "Rascunhos").
+export type AdminsPage =
+  | (Page & { kind: "admins"; records: AdminRow[] })
+  | (Page & { kind: "drafts"; records: AdminDraftRow[] });
+
 export interface AdminsIndexProps {
-  admins: {
-    records: AdminRow[];
-    page: number;
-    total_pages: number;
-    total_count: number;
-  };
+  admins: AdminsPage;
   counts: AdminCounts;
   roles: RoleOption[];
   // Admin cujo detalhe está aberto (?admins_open=ID); nulo se nenhum.

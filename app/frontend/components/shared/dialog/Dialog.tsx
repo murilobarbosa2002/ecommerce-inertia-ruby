@@ -15,6 +15,7 @@ export default function Dialog({
   description,
   children,
   onOpenChange,
+  width,
 }: DialogProps) {
   const { t } = useTranslation();
   const closable = Boolean(onOpenChange);
@@ -44,7 +45,7 @@ export default function Dialog({
                 blur={8}
                 enterDuration={0.34}
                 exitDuration={0.2}
-                className={dialogContent()}
+                className={dialogContent({ width })}
               >
                 {closable && (
                   <RadixDialog.Close

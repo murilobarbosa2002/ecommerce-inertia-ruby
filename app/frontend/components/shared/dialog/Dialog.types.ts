@@ -12,4 +12,7 @@ export interface DialogProps {
   // pro aviso obrigatório de 2FA) — Esc/clique fora/X ficam desabilitados.
   // Com onOpenChange, o diálogo vira fechável por qualquer um dos três.
   onOpenChange?: (open: boolean) => void;
+  // "wide" para conteúdo que não cabe em 24rem (ex. lista com rótulo e selo
+  // lado a lado); o padrão serve aos diálogos curtos de confirmação/senha.
+  width?: "default" | "wide";
 }

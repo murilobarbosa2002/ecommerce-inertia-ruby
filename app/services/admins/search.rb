@@ -24,6 +24,19 @@ module Admins
       new(...).call
     end
 
+    # Contagem de cada aba sobre todos os admins, sem busca nem filtros: o
+    # número da aba descreve a categoria, não o resultado atual da lista.
+    # "drafts" conta os rascunhos de admin (docs/adr/0060), que não são admins.
+    def self.counts
+      locked = Admin.currently_locked.count
+      total = Admin.count
+      without_two_factor = Admin.where(otp_required_for_login: false).count
+
+      { all: total, active: total - locked, blocked: locked,
+        no_two_factor: without_two_factor, two_factor: total - without_two_factor,
+        drafts: AdminDraft.count }
+    end
+
     def initialize(query: nil, sort: nil, direction: nil, page: 1, per_page: DEFAULT_PER_PAGE,
                    role_ids: nil, two_factor: nil, status: nil)
       @query = query.presence
@@ -52,23 +65,12 @@ module Admins
         per_page: @per_page,
         total_count: total_count,
         total_pages: total_count.zero? ? 1 : (total_count.to_f / @per_page).ceil,
-        counts: counts,
+        counts: self.class.counts,
         last_login_at: last_login_at(admins)
       )
     end
 
     private
-
-    # Contagem de cada aba sobre todos os admins, sem busca nem filtros: o
-    # número da aba descreve a categoria, não o resultado atual da lista.
-    def counts
-      locked = Admin.currently_locked.count
-      total = Admin.count
-      without_two_factor = Admin.where(otp_required_for_login: false).count
-
-      { all: total, active: total - locked, blocked: locked,
-        no_two_factor: without_two_factor, two_factor: total - without_two_factor }
-    end
 
     # Um login_succeeded mais recente por admin da página, numa consulta só.
     def last_login_at(admins)

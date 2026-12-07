@@ -25,6 +25,9 @@ export default function getAdminColumns(
               {admin.locked && (
                 <Badge tone="danger">{t("admin.admins.index.blocked")}</Badge>
               )}
+              {admin.has_draft && (
+                <Badge tone="warning">{t("admin.admins.draft.badge")}</Badge>
+              )}
             </p>
             <p className="truncate font-mono text-xs text-fg-subtle">
               {admin.email_address}

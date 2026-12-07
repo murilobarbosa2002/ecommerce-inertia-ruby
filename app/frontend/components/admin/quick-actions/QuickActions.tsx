@@ -189,6 +189,7 @@ export default function QuickActions({
       <Dialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
+        width="wide"
         title={t("admin.dashboard.show.quickActions.dialogTitle")}
         description={t("admin.dashboard.show.quickActions.dialogDescription")}
       >

@@ -130,6 +130,54 @@ describe("getAuditEventDescription", () => {
     ).toBe("owner@example.com excluiu a conta de ana@example.com");
   });
 
+  it.each([
+    [
+      "admin_draft_created",
+      "new",
+      "owner@example.com começou um rascunho de novo admin",
+    ],
+    [
+      "admin_draft_created",
+      "edit",
+      "owner@example.com começou um rascunho de edição de ana@example.com",
+    ],
+    [
+      "admin_draft_discarded",
+      "new",
+      "owner@example.com descartou um rascunho de novo admin",
+    ],
+    [
+      "admin_draft_discarded",
+      "edit",
+      "owner@example.com descartou o rascunho de edição de ana@example.com",
+    ],
+    [
+      "admin_draft_published",
+      "new",
+      "owner@example.com salvou um rascunho como novo admin",
+    ],
+    [
+      "admin_draft_published",
+      "edit",
+      "owner@example.com salvou o rascunho de edição de ana@example.com",
+    ],
+  ])(
+    "%s (%s) descreve quem fez e de quem é o rascunho",
+    (type, kind, expected) => {
+      expect(
+        getAuditEventDescription(
+          event({
+            event_type: type,
+            admin_email: kind === "edit" ? "ana@example.com" : null,
+            performed_by_admin_email: "owner@example.com",
+            metadata: { kind },
+          }),
+          t,
+        ),
+      ).toBe(expected);
+    },
+  );
+
   it("devolve a chave crua pra um tipo desconhecido", () => {
     expect(
       getAuditEventDescription(event({ event_type: "tipo_que_nao_existe" }), t),

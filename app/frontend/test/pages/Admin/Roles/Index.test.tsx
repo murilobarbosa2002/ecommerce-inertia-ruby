@@ -94,20 +94,21 @@ describe("Admin/Roles/Index", () => {
     expect(screen.getByText("2 papéis no total")).toBeInTheDocument();
   });
 
-  it("linka pra edição de um papel pelo menu de ações da linha", async () => {
+  it("a tabela não tem menu de ações; Editar fica no detalhe aberto pela linha", async () => {
     const user = userEvent.setup();
     render(<RolesIndex roles={roles} />);
 
-    const actionButtons = within(desktopTable()).getAllByRole("button", {
-      name: "Ações",
-    });
-    await user.click(actionButtons[0]);
+    expect(
+      within(desktopTable()).queryByRole("button", { name: "Ações" }),
+    ).toBeNull();
+
+    await user.click(within(desktopTable()).getAllByRole("row")[1]);
+    const drawer = await screen.findByRole("dialog");
 
     expect(
-      await screen.findByRole("menuitem", { name: "Editar" }),
+      within(drawer).getByRole("link", { name: "Editar" }),
     ).toHaveAttribute("href", edit_admin_role_path(1));
   });
-
   it("linka pra criar um papel novo", () => {
     render(<RolesIndex roles={roles} />);
 

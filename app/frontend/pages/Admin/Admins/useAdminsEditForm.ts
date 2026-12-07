@@ -1,16 +1,26 @@
+import { useEffect, useRef } from "react";
 import { router } from "@inertiajs/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
-import { admin_admin_path } from "@/routes";
+import { admin_admin_draft_path, admin_admin_path } from "@/routes";
 
 import { adminsEditSchema, type AdminsEditFormValues } from "./Edit.schema";
 import { type AdminToEdit } from "./Edit.types";
+import { type AdminDraft } from "./types";
+import useDraftAutosave, {
+  DRAFT_FIELDS,
+  pickDraftValues,
+} from "./useDraftAutosave";
 
-export default function useAdminsEditForm(admin: AdminToEdit) {
+export default function useAdminsEditForm(
+  admin: AdminToEdit,
+  draft: AdminDraft | null,
+) {
   const {
     register,
     handleSubmit,
+    setValue,
     control,
     reset,
     formState: { errors, isSubmitting, isDirty },
@@ -26,9 +36,39 @@ export default function useAdminsEditForm(admin: AdminToEdit) {
     },
   });
 
+  // O rascunho vale por cima dos dados salvos, mas o padrão do formulário
+  // continua sendo o admin salvo: assim "alterações não salvas" e Descartar
+  // comparam com o que está de fato gravado.
+  const draftApplied = useRef(false);
+  useEffect(() => {
+    if (draftApplied.current || !draft) return;
+    draftApplied.current = true;
+    DRAFT_FIELDS.forEach((field) => {
+      const value = draft[field];
+      if (value !== null) {
+        setValue(field, String(value), { shouldDirty: true });
+      }
+    });
+  }, [draft, setValue]);
+
+  const { status: draftStatus } = useDraftAutosave({
+    values: pickDraftValues(useWatch({ control })),
+    dirty: isDirty,
+    draft,
+    adminId: admin.id,
+  });
+
   const onSubmit = handleSubmit((data) => {
     router.patch(admin_admin_path(admin.id), data);
   });
+
+  // Descartar volta aos dados salvos e apaga o rascunho gravado.
+  const discard = () => {
+    reset();
+    if (draft) {
+      router.delete(admin_admin_draft_path(draft.id), { preserveScroll: true });
+    }
+  };
 
   return {
     register,
@@ -37,6 +77,7 @@ export default function useAdminsEditForm(admin: AdminToEdit) {
     isDirty,
     onSubmit,
     control,
-    reset,
+    discard,
+    draftStatus,
   };
 }

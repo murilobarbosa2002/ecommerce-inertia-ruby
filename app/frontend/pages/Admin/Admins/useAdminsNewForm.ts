@@ -1,12 +1,18 @@
+import { useEffect, useRef } from "react";
 import { router } from "@inertiajs/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
-import { admin_admins_path } from "@/routes";
+import { admin_admin_draft_path, admin_admins_path } from "@/routes";
 
 import { adminsNewSchema, type AdminsNewFormValues } from "./New.schema";
+import { type AdminDraft } from "./types";
+import useDraftAutosave, {
+  DRAFT_FIELDS,
+  pickDraftValues,
+} from "./useDraftAutosave";
 
-export default function useAdminsNewForm() {
+export default function useAdminsNewForm(draft: AdminDraft | null) {
   const {
     register,
     handleSubmit,
@@ -32,9 +38,41 @@ export default function useAdminsNewForm() {
     },
   });
 
-  const onSubmit = handleSubmit((data) => {
-    router.post(admin_admins_path(), data);
+  // O rascunho preenche o formulário uma única vez, marcando os campos como
+  // alterados (o admin ainda não existe, então tudo é "não salvo"). A senha
+  // nunca vem do rascunho (docs/adr/0060).
+  const draftApplied = useRef(false);
+  useEffect(() => {
+    if (draftApplied.current || !draft) return;
+    draftApplied.current = true;
+    DRAFT_FIELDS.forEach((field) => {
+      const value = draft[field];
+      if (value !== null) {
+        setValue(field, String(value), { shouldDirty: true });
+      }
+    });
+  }, [draft, setValue]);
+
+  const { status: draftStatus } = useDraftAutosave({
+    values: pickDraftValues(useWatch({ control })),
+    dirty: isDirty,
+    draft,
   });
+
+  const onSubmit = handleSubmit((data) => {
+    router.post(
+      admin_admins_path(),
+      draft ? { ...data, draft_id: draft.id } : data,
+    );
+  });
+
+  // Limpar o formulário também descarta o rascunho gravado.
+  const discard = () => {
+    reset();
+    if (draft) {
+      router.delete(admin_admin_draft_path(draft.id), { preserveScroll: true });
+    }
+  };
 
   return {
     register,
@@ -44,6 +82,7 @@ export default function useAdminsNewForm() {
     onSubmit,
     setValue,
     control,
-    reset,
+    discard,
+    draftStatus,
   };
 }

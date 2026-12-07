@@ -825,3 +825,33 @@ A barra de salvar do editar admin não voltava ao estado limpo depois de descart
 ### Verificação
 
 Teste "mostra alterações não salvas e descartar volta ao que estava salvo": vermelho sem o valor padrão, verde com ele. O system spec do editar repete o fluxo no Chromium real.
+
+## Lista de papéis do formulário abria atrás dos cartões
+
+- **Data:** 2026-12-07
+- **Severidade:** média
+- **PR:** #169
+
+### O que aconteceu
+
+Ao abrir a lista de papéis em novo admin e editar admin, as opções apareciam atrás do cartão da seção, parcialmente cobertas, no tema escuro principalmente.
+
+### Causa raiz
+
+O conteúdo do `Select` (Radix) renderiza num portal, mas o Radix copia o `z-index` do conteúdo para o elemento que o posiciona (`data-radix-popper-content-wrapper`). O conteúdo não declarava `z-index`, então o wrapper ficava com `auto`, e o contêiner do layout do painel (`relative z-10`) empilhava os cartões de vidro por cima dele.
+
+### Como foi encontrado
+
+Pelo mantenedor, ao usar a tela. Uma captura em tema escuro reproduziu; o primeiro teste de sistema (`elementFromPoint` sobre a opção) não pegava o defeito, então foi trocado por uma comparação do `z-index` do wrapper com o do layout.
+
+### Impacto
+
+Opções de papel parcialmente ilegíveis e difíceis de clicar nos formulários de admin.
+
+### Correção
+
+`z-50` no `selectContent` (`Select.variants.ts`), igual aos demais conteúdos flutuantes.
+
+### Verificação
+
+System spec "a lista de papéis abre acima do layout": vermelho sem o `z-50` (o wrapper vinha sem `z-index`), verde com ele.

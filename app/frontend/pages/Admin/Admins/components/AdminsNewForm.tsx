@@ -12,7 +12,7 @@ import Select from "@/components/shared/select/Select";
 import { type AdminsNewProps } from "../New.types";
 import useAdminsNewForm from "../useAdminsNewForm";
 
-export default function AdminsNewForm({ roles }: AdminsNewProps) {
+export default function AdminsNewForm({ roles, draft }: AdminsNewProps) {
   const { t } = useTranslation();
   const {
     register,
@@ -22,8 +22,9 @@ export default function AdminsNewForm({ roles }: AdminsNewProps) {
     onSubmit,
     setValue,
     control,
-    reset,
-  } = useAdminsNewForm();
+    discard,
+    draftStatus,
+  } = useAdminsNewForm(draft);
 
   const roleOptions = roles.map((role) => ({
     value: String(role.id),
@@ -175,14 +176,18 @@ export default function AdminsNewForm({ roles }: AdminsNewProps) {
         label={t("admin.admins.new.saveBarLabel")}
         dirty={isDirty}
         saving={isSubmitting}
-        dirtyLabel={t("admin.admins.new.dirtyLabel")}
+        dirtyLabel={
+          draftStatus === "saving"
+            ? t("admin.admins.draft.saving")
+            : draftStatus === "saved"
+              ? t("admin.admins.draft.saved")
+              : t("admin.admins.new.dirtyLabel")
+        }
         cleanLabel={t("admin.admins.new.cleanLabel")}
         submitLabel={t("admin.admins.new.submit")}
         savingLabel={t("admin.admins.new.submitting")}
         discardLabel={t("admin.admins.new.discard")}
-        onDiscard={() => {
-          reset();
-        }}
+        onDiscard={discard}
       />
     </form>
   );

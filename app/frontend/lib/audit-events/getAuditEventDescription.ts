@@ -11,7 +11,7 @@ function emailOrFallback(value: unknown): string {
 }
 
 // Reusado pelo ActivityFeed (dashboard) e pela tela de auditoria completa —
-// cobre os 18 tipos reais de AuditEvent#event_type, não só o subconjunto
+// cobre os 21 tipos reais de AuditEvent#event_type, não só o subconjunto
 // curado que o dashboard mostra.
 export default function getAuditEventDescription(
   event: AuditEventRecord,
@@ -87,6 +87,21 @@ export default function getAuditEventDescription(
       );
       return t("admin.auditEvents.descriptions.adminDeleted", {
         email: deletedEmail,
+        actorEmail,
+      });
+    }
+    case "admin_draft_created":
+    case "admin_draft_discarded":
+    case "admin_draft_published": {
+      // admin é o dono do rascunho de edição; em rascunho de novo admin não há.
+      const key = {
+        admin_draft_created: "adminDraftCreated",
+        admin_draft_discarded: "adminDraftDiscarded",
+        admin_draft_published: "adminDraftPublished",
+      }[event.event_type];
+      const target = event.metadata.kind === "edit" ? "Edit" : "New";
+      return t(`admin.auditEvents.descriptions.${key}${target}`, {
+        email,
         actorEmail,
       });
     }
