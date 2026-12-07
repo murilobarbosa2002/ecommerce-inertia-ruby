@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import useDraftAutosave, {
   DRAFT_AUTOSAVE_DELAY_MS,
   DRAFT_FIELDS,
+  mergeDraftValues,
   pickDraftValues,
 } from "@/pages/Admin/Admins/useDraftAutosave";
 import { type AdminDraft } from "@/pages/Admin/Admins/types";
@@ -140,6 +141,27 @@ describe("useDraftAutosave", () => {
       options.onSuccess();
     });
     expect(result.current.status).toBe("saved");
+  });
+
+  it("conteúdo igual ao que o servidor já tem (baseline) não é regravado", () => {
+    renderHook(() =>
+      useDraftAutosave({ values, dirty: true, draft, baseline: values }),
+    );
+    vi.advanceTimersByTime(DRAFT_AUTOSAVE_DELAY_MS * 2);
+
+    expect(routerPatchMock).not.toHaveBeenCalled();
+    expect(routerPostMock).not.toHaveBeenCalled();
+  });
+
+  it("mergeDraftValues aplica o rascunho por cima do padrão, sem apagar o que ele não tem", () => {
+    const merged = mergeDraftValues(
+      { ...values, last_name: "Salvo" },
+      { ...draft, first_name: "Do rascunho", role_id: 9 },
+    );
+
+    expect(merged.first_name).toBe("Do rascunho");
+    expect(merged.role_id).toBe("9");
+    expect(merged.last_name).toBe("Salvo");
   });
 
   it("não regrava o mesmo conteúdo", () => {

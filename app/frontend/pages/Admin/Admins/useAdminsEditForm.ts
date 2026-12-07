@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { router } from "@inertiajs/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
@@ -10,6 +10,7 @@ import { type AdminToEdit } from "./Edit.types";
 import { type AdminDraft } from "./types";
 import useDraftAutosave, {
   DRAFT_FIELDS,
+  mergeDraftValues,
   pickDraftValues,
 } from "./useDraftAutosave";
 
@@ -17,6 +18,14 @@ export default function useAdminsEditForm(
   admin: AdminToEdit,
   draft: AdminDraft | null,
 ) {
+  const defaultValues: AdminsEditFormValues = {
+    email_address: admin.email_address,
+    first_name: admin.first_name,
+    last_name: admin.last_name,
+    phone: admin.phone ?? "",
+    role_id: String(admin.role_id),
+    change_reason: "",
+  };
   const {
     register,
     handleSubmit,
@@ -26,15 +35,11 @@ export default function useAdminsEditForm(
     formState: { errors, isSubmitting, isDirty },
   } = useForm<AdminsEditFormValues>({
     resolver: zodResolver(adminsEditSchema),
-    defaultValues: {
-      email_address: admin.email_address,
-      first_name: admin.first_name,
-      last_name: admin.last_name,
-      phone: admin.phone ?? "",
-      role_id: String(admin.role_id),
-      change_reason: "",
-    },
+    defaultValues,
   });
+  const [baseline] = useState(() =>
+    draft ? mergeDraftValues(defaultValues, draft) : null,
+  );
 
   // O rascunho vale por cima dos dados salvos, mas o padrão do formulário
   // continua sendo o admin salvo: assim "alterações não salvas" e Descartar
@@ -56,6 +61,7 @@ export default function useAdminsEditForm(
     dirty: isDirty,
     draft,
     adminId: admin.id,
+    baseline,
   });
 
   const onSubmit = handleSubmit((data) => {

@@ -33,6 +33,20 @@ export function pickDraftValues(values: Record<string, unknown>): DraftValues {
   ) as DraftValues;
 }
 
+// Valores do formulário depois de aplicar o rascunho por cima do padrão: o que
+// o rascunho já tem gravado, e que por isso não precisa ser gravado de novo.
+export function mergeDraftValues(
+  base: Record<string, unknown>,
+  draft: AdminDraft,
+): DraftValues {
+  const merged: Record<string, unknown> = { ...base };
+  DRAFT_FIELDS.forEach((field) => {
+    const value = draft[field];
+    if (value !== null) merged[field] = String(value);
+  });
+  return pickDraftValues(merged);
+}
+
 // Grava o rascunho sozinho depois de uma pausa na digitação, enquanto o
 // formulário tem alteração não salva. Atualiza só a prop `draft` da página
 // (partial reload), sem recarregar nem perder o que está na tela.
@@ -41,15 +55,22 @@ export default function useDraftAutosave({
   dirty,
   draft,
   adminId,
+  baseline = null,
 }: {
   values: DraftValues;
   dirty: boolean;
   draft: AdminDraft | null;
   adminId?: number;
+  // O que o servidor já tem: igual a isso, não há o que gravar. Sem isso,
+  // abrir um rascunho o regravaria na hora (e uma gravação atrasada podia
+  // chegar depois de Descartar).
+  baseline?: DraftValues | null;
 }) {
   const [status, setStatus] = useState<DraftSaveStatus>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastSent = useRef<string | null>(null);
+  const lastSent = useRef<string | null>(
+    baseline ? JSON.stringify(baseline) : null,
+  );
   const serialized = JSON.stringify(values);
   const draftId = draft?.id ?? null;
 

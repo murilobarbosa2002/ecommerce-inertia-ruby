@@ -94,16 +94,21 @@ export default function getAuditEventDescription(
     case "admin_draft_discarded":
     case "admin_draft_published": {
       // admin é o dono do rascunho de edição; em rascunho de novo admin não há.
-      const key = {
-        admin_draft_created: "adminDraftCreated",
-        admin_draft_discarded: "adminDraftDiscarded",
-        admin_draft_published: "adminDraftPublished",
-      }[event.event_type];
-      const target = event.metadata.kind === "edit" ? "Edit" : "New";
-      return t(`admin.auditEvents.descriptions.${key}${target}`, {
-        email,
-        actorEmail,
-      });
+      const isEdit = event.metadata.kind === "edit";
+      const params = { email, actorEmail };
+      if (event.event_type === "admin_draft_created") {
+        return isEdit
+          ? t("admin.auditEvents.descriptions.adminDraftCreatedEdit", params)
+          : t("admin.auditEvents.descriptions.adminDraftCreatedNew", params);
+      }
+      if (event.event_type === "admin_draft_discarded") {
+        return isEdit
+          ? t("admin.auditEvents.descriptions.adminDraftDiscardedEdit", params)
+          : t("admin.auditEvents.descriptions.adminDraftDiscardedNew", params);
+      }
+      return isEdit
+        ? t("admin.auditEvents.descriptions.adminDraftPublishedEdit", params)
+        : t("admin.auditEvents.descriptions.adminDraftPublishedNew", params);
     }
     default:
       return event.event_type;

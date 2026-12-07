@@ -191,6 +191,31 @@ describe("rascunho em Editar admin", () => {
     ).toBeInTheDocument();
   });
 
+  it("abrir um rascunho não o regrava sozinho (nada mudou desde a última gravação)", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(
+      <AdminsEdit
+        admin={admin}
+        roles={roles}
+        draft={makeDraft({
+          kind: "edit",
+          admin_id: 7,
+          first_name: "Carla Rascunho",
+        })}
+      />,
+    );
+    await waitFor(() => {
+      expect(screen.getByLabelText("Nome")).toHaveValue("Carla Rascunho");
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(DRAFT_AUTOSAVE_DELAY_MS * 2);
+    });
+    vi.useRealTimers();
+
+    expect(routerPatchMock).not.toHaveBeenCalled();
+    expect(routerPostMock).not.toHaveBeenCalled();
+  });
+
   it("Descartar rascunho volta aos dados salvos e apaga o rascunho", async () => {
     const user = userEvent.setup();
     render(

@@ -63,3 +63,5 @@ bundle exec rubocop              # lint Ruby
 bundle exec brakeman             # análise de segurança
 pnpm dlx markdownlint-cli2 "**/*.md"  # lint de markdown
 ```
+
+- **A checagem de tipos é `pnpm check` (`tsc -p tsconfig.app.json`), não `tsc --noEmit`.** O `tsconfig.json` da raiz não inclui os arquivos de teste; `tsc --noEmit` passa limpo mesmo com um teste quebrado por uma prop nova obrigatória, e só o CI (que roda `pnpm check`) reprova. Rode `pnpm check` antes do push, junto com ESLint e Vitest.

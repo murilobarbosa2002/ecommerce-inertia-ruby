@@ -60,7 +60,7 @@ describe("Admin/Admins/Edit", () => {
   });
 
   it("vem preenchido com o nome, e-mail e papel atuais do admin", () => {
-    render(<AdminsEdit admin={admin} roles={roles} />);
+    render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
     expect(screen.getByLabelText("Nome")).toHaveValue("Carla");
     expect(screen.getByLabelText("Sobrenome")).toHaveValue("Editada");
@@ -70,7 +70,11 @@ describe("Admin/Admins/Edit", () => {
 
   it("vem com o celular preenchido quando o admin já tem um salvo", () => {
     render(
-      <AdminsEdit admin={{ ...admin, phone: "11988887777" }} roles={roles} />,
+      <AdminsEdit
+        draft={null}
+        admin={{ ...admin, phone: "11988887777" }}
+        roles={roles}
+      />,
     );
 
     expect(screen.getByLabelText("Celular (opcional)")).toHaveValue(
@@ -80,7 +84,7 @@ describe("Admin/Admins/Edit", () => {
 
   it("atualiza o e-mail e o motivo, enviando pro admin correto", async () => {
     const user = userEvent.setup();
-    render(<AdminsEdit admin={admin} roles={roles} />);
+    render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
     const emailInput = screen.getByLabelText("E-mail");
     await user.clear(emailInput);
@@ -105,7 +109,7 @@ describe("Admin/Admins/Edit", () => {
 
   it("permite trocar o papel selecionado", async () => {
     const user = userEvent.setup();
-    render(<AdminsEdit admin={admin} roles={roles} />);
+    render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
     await user.click(screen.getByRole("combobox"));
     await user.click(await screen.findByRole("option", { name: "suporte" }));
@@ -129,7 +133,7 @@ describe("Admin/Admins/Edit", () => {
 
   it("não envia e mostra erro quando o motivo está vazio", async () => {
     const user = userEvent.setup();
-    render(<AdminsEdit admin={admin} roles={roles} />);
+    render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
     await user.type(screen.getByLabelText("Nome"), "x");
     await user.click(screen.getByRole("button", { name: "Salvar alterações" }));
@@ -142,7 +146,7 @@ describe("Admin/Admins/Edit", () => {
 
   describe("botão de resetar 2FA", () => {
     it("não aparece sem a permissão reset_two_factor", () => {
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
       expect(
         screen.queryByRole("button", { name: "Resetar 2FA" }),
@@ -159,7 +163,13 @@ describe("Admin/Admins/Edit", () => {
         },
       });
 
-      render(<AdminsEdit admin={{ ...admin, is_self: true }} roles={roles} />);
+      render(
+        <AdminsEdit
+          draft={null}
+          admin={{ ...admin, is_self: true }}
+          roles={roles}
+        />,
+      );
 
       expect(
         screen.getByRole("button", { name: "Resetar 2FA" }),
@@ -180,6 +190,7 @@ describe("Admin/Admins/Edit", () => {
 
       render(
         <AdminsEdit
+          draft={null}
           admin={{ ...admin, two_factor_enabled: false }}
           roles={roles}
         />,
@@ -202,7 +213,7 @@ describe("Admin/Admins/Edit", () => {
         },
       });
 
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
       expect(
         screen.getByRole("button", { name: "Resetar 2FA" }),
@@ -219,7 +230,7 @@ describe("Admin/Admins/Edit", () => {
         },
       });
 
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
       await user.click(screen.getByRole("button", { name: "Resetar 2FA" }));
 
       expect(
@@ -238,7 +249,7 @@ describe("Admin/Admins/Edit", () => {
         },
       });
 
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
       await user.click(screen.getByRole("button", { name: "Resetar 2FA" }));
 
       const dialog = screen.getByRole("alertdialog");
@@ -261,7 +272,7 @@ describe("Admin/Admins/Edit", () => {
         },
       });
 
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
       await user.click(screen.getByRole("button", { name: "Resetar 2FA" }));
 
       const dialog = screen.getByRole("alertdialog");
@@ -288,7 +299,7 @@ describe("Admin/Admins/Edit", () => {
     };
 
     it("não aparece sem a permissão delete_admin", () => {
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
       expect(
         screen.queryByRole("button", { name: "Excluir" }),
@@ -298,7 +309,7 @@ describe("Admin/Admins/Edit", () => {
     it("abre o diálogo que pede senha e motivo", async () => {
       const user = userEvent.setup();
       withDelete();
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
       await user.click(screen.getByRole("button", { name: "Excluir" }));
 
@@ -309,7 +320,13 @@ describe("Admin/Admins/Edit", () => {
 
     it("na própria conta fica desabilitado e explica o porquê", () => {
       withDelete();
-      render(<AdminsEdit admin={{ ...admin, is_self: true }} roles={roles} />);
+      render(
+        <AdminsEdit
+          draft={null}
+          admin={{ ...admin, is_self: true }}
+          roles={roles}
+        />,
+      );
 
       expect(screen.getByRole("button", { name: "Excluir" })).toBeDisabled();
       expect(
@@ -320,7 +337,11 @@ describe("Admin/Admins/Edit", () => {
     it("no último owner fica desabilitado e explica o porquê", () => {
       withDelete();
       render(
-        <AdminsEdit admin={{ ...admin, last_owner: true }} roles={roles} />,
+        <AdminsEdit
+          draft={null}
+          admin={{ ...admin, last_owner: true }}
+          roles={roles}
+        />,
       );
 
       expect(screen.getByRole("button", { name: "Excluir" })).toBeDisabled();
@@ -334,7 +355,7 @@ describe("Admin/Admins/Edit", () => {
 
   describe("barra de salvar", () => {
     it("começa sem alteração pendente e com o botão desabilitado", () => {
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
       expect(
         screen.getByText("Nenhuma alteração pendente"),
@@ -346,7 +367,7 @@ describe("Admin/Admins/Edit", () => {
 
     it("mostra alterações não salvas e descartar volta ao que estava salvo", async () => {
       const user = userEvent.setup();
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit draft={null} admin={admin} roles={roles} />);
 
       await user.type(screen.getByLabelText("Nome"), "zzz");
 
@@ -362,7 +383,13 @@ describe("Admin/Admins/Edit", () => {
   });
 
   it("mostra o e-mail e a nota da própria conta no cabeçalho", () => {
-    render(<AdminsEdit admin={{ ...admin, is_self: true }} roles={roles} />);
+    render(
+      <AdminsEdit
+        draft={null}
+        admin={{ ...admin, is_self: true }}
+        roles={roles}
+      />,
+    );
 
     expect(screen.getByText("editar@example.com")).toBeInTheDocument();
     expect(screen.getByText(/esta é a sua conta/)).toBeInTheDocument();

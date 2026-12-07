@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { router } from "@inertiajs/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
@@ -9,10 +9,24 @@ import { adminsNewSchema, type AdminsNewFormValues } from "./New.schema";
 import { type AdminDraft } from "./types";
 import useDraftAutosave, {
   DRAFT_FIELDS,
+  mergeDraftValues,
   pickDraftValues,
 } from "./useDraftAutosave";
 
 export default function useAdminsNewForm(draft: AdminDraft | null) {
+  // role_id precisa de valor inicial definido (string vazia, não undefined):
+  // sem isso o Select (Radix) começa "uncontrolled" e vira "controlled" ao
+  // escolher uma opção, gerando o warning real do React.
+  const defaultValues: AdminsNewFormValues = {
+    email_address: "",
+    first_name: "",
+    last_name: "",
+    phone: "",
+    password: "",
+    password_confirmation: "",
+    role_id: "",
+    change_reason: "",
+  };
   const {
     register,
     handleSubmit,
@@ -26,17 +40,11 @@ export default function useAdminsNewForm(draft: AdminDraft | null) {
     // undefined) — sem isso, o Select (Radix) começa "uncontrolled" e vira
     // "controlled" assim que uma opção é escolhida, gerando o warning real
     // do React de componente trocando de modo no meio da vida.
-    defaultValues: {
-      email_address: "",
-      first_name: "",
-      last_name: "",
-      phone: "",
-      password: "",
-      password_confirmation: "",
-      role_id: "",
-      change_reason: "",
-    },
+    defaultValues,
   });
+  const [baseline] = useState(() =>
+    draft ? mergeDraftValues(defaultValues, draft) : null,
+  );
 
   // O rascunho preenche o formulário uma única vez, marcando os campos como
   // alterados (o admin ainda não existe, então tudo é "não salvo"). A senha
@@ -57,6 +65,7 @@ export default function useAdminsNewForm(draft: AdminDraft | null) {
     values: pickDraftValues(useWatch({ control })),
     dirty: isDirty,
     draft,
+    baseline,
   });
 
   const onSubmit = handleSubmit((data) => {
