@@ -12,7 +12,8 @@ export default function useAdminsEditForm(admin: AdminToEdit) {
     register,
     handleSubmit,
     control,
-    formState: { errors, isSubmitting },
+    reset,
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<AdminsEditFormValues>({
     resolver: zodResolver(adminsEditSchema),
     defaultValues: {
@@ -21,6 +22,7 @@ export default function useAdminsEditForm(admin: AdminToEdit) {
       last_name: admin.last_name,
       phone: admin.phone ?? "",
       role_id: String(admin.role_id),
+      change_reason: "",
     },
   });
 
@@ -28,5 +30,13 @@ export default function useAdminsEditForm(admin: AdminToEdit) {
     router.patch(admin_admin_path(admin.id), data);
   });
 
-  return { register, errors, isSubmitting, onSubmit, control };
+  return {
+    register,
+    errors,
+    isSubmitting,
+    isDirty,
+    onSubmit,
+    control,
+    reset,
+  };
 }

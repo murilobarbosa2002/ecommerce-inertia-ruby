@@ -795,3 +795,33 @@ Janela de ~200ms em que o atalho global de busca e os atalhos de navegação era
 ### Verificação
 
 Teste de unidade "diálogo já fechando (só pela animação de saída) não conta como aberto": vermelho sem o filtro, verde com ele. O spec da paleta passou 3 vezes seguidas após o conserto.
+
+## Formulário de editar admin ficava "não salvo" depois de Descartar
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #168
+
+### O que aconteceu
+
+Na barra de salvar do editar admin, depois de alterar um campo e clicar em Descartar, os campos voltavam ao que estava salvo, mas a barra continuava dizendo "Alterações não salvas" e o botão de salvar seguia habilitado.
+
+### Causa raiz
+
+`change_reason` não tinha valor padrão no formulário (`undefined`), e o campo registrado começa com `""`. Para o React Hook Form `undefined` e `""` são valores diferentes, então o campo contava como alterado e `isDirty` voltava a `true` logo depois do `reset()`.
+
+### Como foi encontrado
+
+Pelo teste do fluxo de descartar, que esperava "Nenhuma alteração pendente". Um registro de `isDirty` e `dirtyFields` a cada renderização mostrou `change_reason` como alterado sem ninguém ter tocado nele.
+
+### Impacto
+
+A barra de salvar do editar admin não voltava ao estado limpo depois de descartar.
+
+### Correção
+
+`change_reason: ""` nos `defaultValues` de `useAdminsEditForm`.
+
+### Verificação
+
+Teste "mostra alterações não salvas e descartar volta ao que estava salvo": vermelho sem o valor padrão, verde com ele. O system spec do editar repete o fluxo no Chromium real.

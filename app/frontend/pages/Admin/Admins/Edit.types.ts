@@ -8,16 +8,17 @@ export interface AdminToEdit {
   // null: celular é opcional (docs/adr/0010, criptografado em repouso).
   phone: string | null;
   role_id: number;
+  // Vêm do backend (mesmas guardas de reset_two_factor e destroy) para a seção
+  // Segurança desabilitar cada ação com o motivo certo.
+  two_factor_enabled: boolean;
+  is_self: boolean;
+  last_owner: boolean;
 }
 
 // Props completas da página — reusadas também por components/AdminsEditForm
-// e components/ResetTwoFactorButton, que recebem exatamente o mesmo formato
+// e components/AdminSecurity, que recebem exatamente o mesmo formato
 // (docs/adr/0025).
 export interface AdminsEditProps {
   admin: AdminToEdit;
   roles: RoleOption[];
-}
-
-export interface ResetTwoFactorButtonProps {
-  adminId: number;
 }

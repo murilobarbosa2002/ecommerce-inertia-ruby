@@ -12,7 +12,8 @@ export default function useAdminsNewForm() {
     handleSubmit,
     setValue,
     control,
-    formState: { errors, isSubmitting },
+    reset,
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<AdminsNewFormValues>({
     resolver: zodResolver(adminsNewSchema),
     // role_id precisa de valor inicial definido (string vazia, não
@@ -35,5 +36,14 @@ export default function useAdminsNewForm() {
     router.post(admin_admins_path(), data);
   });
 
-  return { register, errors, isSubmitting, onSubmit, setValue, control };
+  return {
+    register,
+    errors,
+    isSubmitting,
+    isDirty,
+    onSubmit,
+    setValue,
+    control,
+    reset,
+  };
 }

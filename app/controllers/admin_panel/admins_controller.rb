@@ -53,7 +53,7 @@ module AdminPanel
 
     def edit
       admin = Admin.find(params[:id])
-      render inertia: "Admin/Admins/Edit", props: { admin: admin_json(admin), roles: roles_json }
+      render inertia: "Admin/Admins/Edit", props: { admin: edit_admin_json(admin), roles: roles_json }
     end
 
     def update
@@ -144,6 +144,17 @@ module AdminPanel
 
     def last_owner?(target)
       target.role.name == "owner" && Admin.joins(:role).where(roles: { name: "owner" }).count <= 1
+    end
+
+    # Além dos campos do formulário, o que a seção "Segurança" precisa para
+    # desabilitar as ações com o motivo certo (as mesmas guardas que o
+    # backend aplica em reset_two_factor e destroy).
+    def edit_admin_json(admin)
+      admin_json(admin).merge(
+        two_factor_enabled: admin.otp_required_for_login?,
+        is_self: admin == Current.admin,
+        last_owner: last_owner?(admin)
+      )
     end
 
     def admin_json(admin)

@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
-import Card from "@/components/shared/card/Card";
 import Link from "@/components/shared/link/Link";
 import { admin_admins_path } from "@/routes";
 
@@ -23,12 +22,11 @@ export default function AdminsNew({ roles }: AdminsNewProps) {
         backHref={admin_admins_path()}
         eyebrow={{ section: t("shared.panelLayout.sections.administration") }}
         title={t("admin.admins.new.title")}
+        description={t("admin.admins.new.description")}
       />
 
       <Reveal direction="up" duration={0.4}>
-        <Card>
-          <AdminsNewForm roles={roles} />
-        </Card>
+        <AdminsNewForm roles={roles} />
       </Reveal>
 
       <p className="mt-6 text-sm">

@@ -105,6 +105,7 @@ describe("Admin/Admins/New", () => {
     const user = userEvent.setup();
     render(<AdminsNew roles={roles} />);
 
+    await user.type(screen.getByLabelText("Celular (opcional)"), "1");
     await user.click(screen.getByRole("button", { name: "Criar admin" }));
 
     expect(await screen.findByText("Informe o nome")).toBeInTheDocument();
@@ -114,5 +115,33 @@ describe("Admin/Admins/New", () => {
     expect(screen.getByText("O papel é obrigatório")).toBeInTheDocument();
     expect(screen.getByText("Informe o motivo da criação")).toBeInTheDocument();
     expect(routerPostMock).not.toHaveBeenCalled();
+  });
+
+  it("o botão de criar começa desabilitado, com a regra dos campos à vista", () => {
+    render(<AdminsNew roles={roles} />);
+
+    expect(screen.getByRole("button", { name: "Criar admin" })).toBeDisabled();
+    expect(
+      screen.getByText("Todos os campos, exceto celular, são obrigatórios"),
+    ).toBeInTheDocument();
+  });
+
+  it("não mostra o selo de rascunho enquanto não existe rascunho de verdade", () => {
+    render(<AdminsNew roles={roles} />);
+
+    expect(screen.queryByText("Rascunho")).not.toBeInTheDocument();
+  });
+
+  it("limpar apaga o que foi digitado e volta ao estado inicial", async () => {
+    const user = userEvent.setup();
+    render(<AdminsNew roles={roles} />);
+
+    await user.type(screen.getByLabelText("Nome"), "Ana");
+
+    expect(screen.getByText("Novo admin ainda não criado")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Limpar" }));
+
+    expect(screen.getByLabelText("Nome")).toHaveValue("");
   });
 });
