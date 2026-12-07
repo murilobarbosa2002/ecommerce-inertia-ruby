@@ -169,6 +169,14 @@ export const ptBR = {
           emptyTitle: "Nenhum evento recente",
           emptyDescription:
             "Eventos de segurança (login, bloqueio de conta, etc.) aparecem aqui.",
+          filteredEmptyTitle: "Nenhuma atividade com esses filtros",
+          filteredEmptyDescription: "Tente outro período ou tipo de evento.",
+          filters: {
+            period: "Período",
+            today: "Hoje",
+            yesterday: "Ontem",
+            customRange: "Intervalo personalizado",
+          },
         },
         quickActions: {
           title: "Atalhos",

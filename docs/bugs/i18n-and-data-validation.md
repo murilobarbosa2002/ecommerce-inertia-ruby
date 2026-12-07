@@ -271,3 +271,33 @@ As descrições são lidas direto de `config/locales/cli.pt-BR.yml` com `YAML.lo
 ### Verificação
 
 `spec/tasks/admin_rake_descriptions_spec.rb` roda `bin/rails -T admin` e `-D admin` como processo separado (dentro do RSpec o app já está inicializado e o bug não aparece): vermelho com o código antigo nas duas verificações, verde com a correção.
+
+## Filtro de período da atividade recente interpretava data e hora no fuso do servidor
+
+- **Data:** 2026-12-06
+- **Severidade:** baixa
+- **PR:** #160
+
+### O que aconteceu
+
+O filtro de período da atividade recente do dashboard (intervalo de datas e horas) enviava `2026-12-06T00:00` e `2026-12-06T23:59`, sem fuso. Quem usa o painel em UTC-3 escolhendo "6 de dezembro" via os eventos das 21h de 5 de dezembro às 20h59 de 6 de dezembro (hora local), e os eventos da noite de 6 de dezembro ficavam de fora.
+
+### Causa raiz
+
+O navegador monta a data pelo relógio da pessoa, mas o servidor (`Time.zone.parse`) lê texto sem fuso no fuso do Rails, que é UTC. O horário digitado nunca era convertido.
+
+### Como foi encontrado
+
+Ao escrever o system spec dos atalhos "Hoje" e "Ontem" do PR-21B, numa máquina em UTC-3 perto da meia-noite: o evento de "hoje" (hora local) caía no dia seguinte em UTC e o filtro devolvia o evento errado.
+
+### Impacto
+
+Eventos fora da janela escolhida (ou ausentes dela) para quem não está em UTC; nenhum dado perdido.
+
+### Correção
+
+`lib/activity/localTimestamp.ts` converte o horário escolhido (data, hora e padrão do início ou do fim do dia) para o instante UTC (`toISOString()`) antes de enviar. O servidor já lê ISO 8601 com fuso, então nada mudou no backend.
+
+### Verificação
+
+`test/lib/activity/localTimestamp.test.ts` confere o instante UTC e o `Z` no fim; com o envio sem conversão de volta, 3 exemplos ficam vermelhos. `spec/system/admin_dashboard_activity_filter_spec.rb` cobre Hoje e Ontem no navegador.

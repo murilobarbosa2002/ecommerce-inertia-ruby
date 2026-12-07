@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.25.0-preview](docs/changelog/v0.25.0-preview.md) | 2026-12-06 | #160 | atividade recente do painel: filtros com "Hoje" e "Ontem", tipo de evento e intervalo, e vazio com "Limpar filtros". |
 | [0.24.0-preview](docs/changelog/v0.24.0-preview.md) | 2026-12-06 | #159 | páginas 500 e sessão expirada: erro do servidor e token vencido em tela cheia, com o código do erro copiável. |
 | [0.23.0-preview](docs/changelog/v0.23.0-preview.md) | 2026-12-06 | #158 | páginas 404 e 403: "não encontrado" e "sem permissão" no visual do painel, dentro do layout do painel. |
 | [0.22.0-preview](docs/changelog/v0.22.0-preview.md) | 2026-12-05 | #157 | telas de acesso: login, verificação em duas etapas, esqueci minha senha e nova senha com o visual novo. |
