@@ -19,6 +19,7 @@ RSpec.describe AuditEvent, type: :model do
         password_verified reauthentication_failed password_changed two_factor_reset_by_admin
         store_settings_updated admin_deleted
         admin_draft_created admin_draft_discarded admin_draft_published
+        role_draft_created role_draft_discarded role_draft_published
       ]
     end
 

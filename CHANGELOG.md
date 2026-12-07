@@ -7,6 +7,7 @@
 | Versão | Data | PRs | Resumo |
 | --- | --- | --- | --- |
 | [Não lançado](docs/changelog/unreleased.md) | — | — | Mudanças desde a última versão |
+| [0.33.0-preview](docs/changelog/v0.33.0-preview.md) | 2026-12-08 | #172 | rascunhos de papel: o editor grava sozinho, com aba Rascunhos na lista e selo no papel. |
 | [0.32.0-preview](docs/changelog/v0.32.0-preview.md) | 2026-12-07 | #171 | papéis editados, criados e excluídos na própria lista, com o `owner` protegido também no servidor. |
 | [0.31.0-preview](docs/changelog/v0.31.0-preview.md) | 2026-12-07 | #170 | lista de papéis com detalhe ao lado: permissões agrupadas, admins do papel e `owner` imutável. |
 | [0.30.0-preview](docs/changelog/v0.30.0-preview.md) | 2026-12-07 | #169 | rascunhos de admin no servidor, com autosave, aba na lista e descartar; tabelas sem a coluna de três pontinhos. |

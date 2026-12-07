@@ -70,7 +70,7 @@ RSpec.describe "Admin::Roles", type: :request do
       props = inertia_props(roles_search: "Suporte")
 
       expect(props.dig("roles", "records").first).to include("name" => "Suporte", "admins_count" => 2)
-      expect(props["counts"]).to eq("roles" => Role.count, "permissions" => Permission.count)
+      expect(props["counts"]).to eq("roles" => Role.count, "permissions" => Permission.count, "drafts" => 0)
       expect(props["permissions"].pluck("key")).to include("manage_roles")
       expect(props["open_role"]).to be_nil
     end

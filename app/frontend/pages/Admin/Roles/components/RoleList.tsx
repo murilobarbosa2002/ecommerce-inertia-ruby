@@ -1,6 +1,8 @@
 import { Lock, ShieldCheck, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import Badge from "@/components/shared/badge/Badge";
+
 import { type RoleRow } from "../Index.types";
 
 export default function RoleList({
@@ -45,6 +47,9 @@ export default function RoleList({
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 font-medium text-fg">
                   <span className="truncate">{role.name}</span>
+                  {role.has_draft && (
+                    <Badge tone="warning">{t("admin.roles.draft.badge")}</Badge>
+                  )}
                   {role.immutable && (
                     <Lock
                       className="size-3 shrink-0 text-fg-subtle"

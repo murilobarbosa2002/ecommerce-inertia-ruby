@@ -11,7 +11,7 @@ function emailOrFallback(value: unknown): string {
 }
 
 // Reusado pelo ActivityFeed (dashboard) e pela tela de auditoria completa —
-// cobre os 21 tipos reais de AuditEvent#event_type, não só o subconjunto
+// cobre os 24 tipos reais de AuditEvent#event_type, não só o subconjunto
 // curado que o dashboard mostra.
 export default function getAuditEventDescription(
   event: AuditEventRecord,
@@ -109,6 +109,29 @@ export default function getAuditEventDescription(
       return isEdit
         ? t("admin.auditEvents.descriptions.adminDraftPublishedEdit", params)
         : t("admin.auditEvents.descriptions.adminDraftPublishedNew", params);
+    }
+    case "role_draft_created":
+    case "role_draft_discarded":
+    case "role_draft_published": {
+      const isEdit = event.metadata.kind === "edit";
+      const role =
+        typeof event.metadata.role_name === "string"
+          ? event.metadata.role_name
+          : "—";
+      const params = { role, actorEmail };
+      if (event.event_type === "role_draft_created") {
+        return isEdit
+          ? t("admin.auditEvents.descriptions.roleDraftCreatedEdit", params)
+          : t("admin.auditEvents.descriptions.roleDraftCreatedNew", params);
+      }
+      if (event.event_type === "role_draft_discarded") {
+        return isEdit
+          ? t("admin.auditEvents.descriptions.roleDraftDiscardedEdit", params)
+          : t("admin.auditEvents.descriptions.roleDraftDiscardedNew", params);
+      }
+      return isEdit
+        ? t("admin.auditEvents.descriptions.roleDraftPublishedEdit", params)
+        : t("admin.auditEvents.descriptions.roleDraftPublishedNew", params);
     }
     default:
       return event.event_type;

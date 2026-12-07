@@ -257,6 +257,9 @@ export const ptBR = {
         admin_draft_created: "Rascunho de admin criado",
         admin_draft_discarded: "Rascunho de admin descartado",
         admin_draft_published: "Rascunho de admin publicado",
+        role_draft_created: "Rascunho de papel criado",
+        role_draft_discarded: "Rascunho de papel descartado",
+        role_draft_published: "Rascunho de papel publicado",
       },
       descriptions: {
         loginSucceeded: "{{email}} fez login",
@@ -292,6 +295,18 @@ export const ptBR = {
           "{{actorEmail}} salvou um rascunho como novo admin",
         adminDraftPublishedEdit:
           "{{actorEmail}} salvou o rascunho de edição de {{email}}",
+        roleDraftCreatedNew:
+          "{{actorEmail}} começou um rascunho de papel novo ({{role}})",
+        roleDraftCreatedEdit:
+          "{{actorEmail}} começou um rascunho de edição do papel {{role}}",
+        roleDraftDiscardedNew:
+          "{{actorEmail}} descartou um rascunho de papel novo ({{role}})",
+        roleDraftDiscardedEdit:
+          "{{actorEmail}} descartou o rascunho de edição do papel {{role}}",
+        roleDraftPublishedNew:
+          "{{actorEmail}} salvou um rascunho como papel novo ({{role}})",
+        roleDraftPublishedEdit:
+          "{{actorEmail}} salvou o rascunho de edição do papel {{role}}",
       },
       index: {
         title: "Log de auditoria",
@@ -501,6 +516,8 @@ export const ptBR = {
         newButtonLabel: "Novo papel",
         searchPlaceholder: "Buscar por nome...",
         listLabel: "Papéis",
+        tabsLabel: "Papéis e rascunhos",
+        tabs: { all: "Papéis", draft: "Rascunhos" },
         permissionsCount_one: "{{count}} permissão",
         permissionsCount_other: "{{count}} permissões",
         adminsCount_one: "{{count}} admin",
@@ -521,6 +538,30 @@ export const ptBR = {
         adminsEmpty: "Nenhum admin tem este papel.",
         adminsCountOnly_one: "{{count}} admin tem este papel.",
         adminsCountOnly_other: "{{count}} admins têm este papel.",
+      },
+      draft: {
+        badge: "Rascunho",
+        saving: "Salvando rascunho…",
+        saved: "Rascunho salvo",
+        bannerTitle: "Rascunho não salvo",
+        bannerDetail: "{{author}} · {{when}}",
+        bannerHint:
+          "O que está na tela vem do rascunho; só vale depois de salvar.",
+        authorUnknown: "Conta removida",
+        discard: "Descartar rascunho",
+        untitled: "Papel sem nome",
+        kindNew: "Papel novo",
+        kindEdit: "Edição",
+        continue: "Continuar",
+        listLabel: "Rascunhos de papel",
+        emptyTitle: "Nenhum rascunho",
+        emptyDescription:
+          "O que for digitado no editor de papel e não for salvo aparece aqui.",
+        discardConfirmTitle: "Descartar este rascunho?",
+        discardConfirmDescription:
+          "O que foi digitado será apagado. O papel salvo não muda.",
+        discardConfirmButton: "Descartar",
+        cancel: "Cancelar",
       },
       editor: {
         newTitle: "Novo papel",

@@ -10,11 +10,13 @@ import DataTableSearchInput from "@/components/shared/data-table/data-table-sear
 import useDataTable from "@/components/shared/data-table/useDataTable";
 import Drawer from "@/components/shared/drawer/Drawer";
 import EmptyState from "@/components/shared/empty-state/EmptyState";
+import { Tabs, TabsList, TabsTrigger } from "@/components/shared/tabs/Tabs";
 import ShortcutKey from "@/components/shared/shortcut-key/ShortcutKey";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import useShortcutSequence from "@/hooks/useShortcutSequence";
 
 import RoleDetail from "./components/RoleDetail";
+import RoleDraftList from "./components/RoleDraftList";
 import RoleEditor from "./components/RoleEditor";
 import RoleList from "./components/RoleList";
 import { type RolesIndexProps } from "./Index.types";
@@ -27,25 +29,41 @@ export default function RolesIndex({
   permissions,
   creating,
   open_role: openRole,
+  draft,
 }: RolesIndexProps) {
   const { t } = useTranslation();
   const newRoleSequence = useShortcutSequence("new_role");
   const sidePanel = useMediaQuery(SIDE_PANEL_QUERY);
-  const { search, isLoading, changeSearch, changePage } = useDataTable({
-    only: ["roles", "counts", "open_role"],
+  const { search, isLoading, changeSearch, changePage, reload } = useDataTable({
+    only: ["roles", "counts", "open_role", "creating", "draft"],
     paramPrefix: "roles",
   });
 
   const syncOpenRole = (id: number | "new" | null) => {
     router.reload({
-      only: ["open_role", "creating"],
+      only: ["open_role", "creating", "draft"],
       data: { roles_open: id ?? "" },
+    });
+  };
+
+  const showingDrafts = roles.kind === "drafts";
+  const changeTab = (next: string) => {
+    reload({
+      page: 1,
+      extra: { roles_status: next === "draft" ? "draft" : "", roles_open: "" },
     });
   };
 
   let detail = null;
   if (creating) {
-    detail = <RoleEditor key="new" record={null} permissions={permissions} />;
+    detail = (
+      <RoleEditor
+        key="new"
+        record={null}
+        permissions={permissions}
+        draft={draft}
+      />
+    );
   } else if (openRole?.immutable) {
     detail = <RoleDetail role={openRole} permissions={permissions} />;
   } else if (openRole) {
@@ -54,6 +72,7 @@ export default function RolesIndex({
         key={openRole.id}
         record={openRole}
         permissions={permissions}
+        draft={draft}
       />
     );
   }
@@ -80,6 +99,21 @@ export default function RolesIndex({
             label: t("admin.roles.index.metricPermissions"),
           },
         ]}
+        tabs={
+          <Tabs
+            value={showingDrafts ? "draft" : "all"}
+            onValueChange={changeTab}
+          >
+            <TabsList aria-label={t("admin.roles.index.tabsLabel")}>
+              <TabsTrigger value="all" count={counts.roles}>
+                {t("admin.roles.index.tabs.all")}
+              </TabsTrigger>
+              <TabsTrigger value="draft" count={counts.drafts}>
+                {t("admin.roles.index.tabs.draft")}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        }
         action={
           <button
             type="button"
@@ -98,7 +132,7 @@ export default function RolesIndex({
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div className="min-w-0">
+        <div className={`min-w-0 ${showingDrafts ? "lg:col-span-2" : ""}`}>
           <DataTableSearchInput
             value={search}
             onChange={changeSearch}
@@ -108,9 +142,19 @@ export default function RolesIndex({
 
           {roles.records.length === 0 ? (
             <EmptyState
-              title={t("admin.roles.index.emptyTitle")}
-              description={t("admin.roles.index.emptyDescription")}
+              title={
+                roles.kind === "drafts"
+                  ? t("admin.roles.draft.emptyTitle")
+                  : t("admin.roles.index.emptyTitle")
+              }
+              description={
+                roles.kind === "drafts"
+                  ? t("admin.roles.draft.emptyDescription")
+                  : t("admin.roles.index.emptyDescription")
+              }
             />
+          ) : roles.kind === "drafts" ? (
+            <RoleDraftList drafts={roles.records} isLoading={isLoading} />
           ) : (
             <RoleList
               roles={roles.records}
@@ -133,7 +177,7 @@ export default function RolesIndex({
           />
         </div>
 
-        {sidePanel && (
+        {sidePanel && !showingDrafts && (
           <aside
             aria-label={t("admin.roles.detail.panelLabel")}
             className="h-fit rounded-card border border-line glass-surface p-5 lg:sticky lg:top-4"
@@ -147,7 +191,7 @@ export default function RolesIndex({
         )}
       </div>
 
-      {!sidePanel && (
+      {!sidePanel && !showingDrafts && (
         <Drawer
           open={drawerOpen}
           onOpenChange={(next) => {

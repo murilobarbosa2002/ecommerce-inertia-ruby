@@ -5,6 +5,8 @@ module AdminPanel
     OPEN_ROLE_ADMINS_LIMIT = 20
 
     def index
+      return index_drafts if params[:roles_status] == "draft"
+
       result = Roles::Search.call(
         query: params[:roles_search],
         sort: params[:roles_sort],
@@ -13,18 +15,22 @@ module AdminPanel
       )
 
       opened = opened_role
+      drafted_ids = RoleDraft.where(role_id: result.roles.map(&:id)).pluck(:role_id).to_set
+      creating = params[:roles_open] == "new"
 
       render inertia: "Admin/Roles/Index", props: {
         roles: {
-          records: result.roles.map { |role| role_json(role).merge(admins_count: result.admins_count.fetch(role.id, 0)) },
+          kind: "roles",
+          records: result.roles.map { |role| role_list_json(role, result.admins_count, drafted_ids) },
           page: result.page,
           total_pages: result.total_pages,
           total_count: result.total_count
         },
-        counts: { roles: Role.count, permissions: Permission.count },
-        creating: params[:roles_open] == "new",
+        counts: counts_json,
+        creating: creating,
         permissions: permissions_json,
-        open_role: opened_role_json(opened)
+        open_role: opened_role_json(opened),
+        draft: draft_json(open_draft(opened, creating))
       }
     end
 
@@ -32,6 +38,7 @@ module AdminPanel
       role = Role.new(role_params)
 
       if role.save
+        publish_draft(RoleDraft.for_new_role.find_by(id: params[:draft_id]))
         redirect_to admin_roles_path(roles_open: role.id), notice: I18n.t("admin.roles.create.success")
       else
         redirect_to admin_roles_path(roles_open: "new"), alert: role.errors.full_messages.to_sentence
@@ -43,6 +50,7 @@ module AdminPanel
       return reject_owner(role) if role.owner?
 
       if role.update(role_params)
+        publish_draft(RoleDraft.find_by(role_id: role.id))
         redirect_to admin_roles_path(roles_open: role.id), notice: I18n.t("admin.roles.update.success")
       else
         redirect_to admin_roles_path(roles_open: role.id), alert: role.errors.full_messages.to_sentence
@@ -62,6 +70,67 @@ module AdminPanel
     end
 
     private
+
+    def role_list_json(role, admins_count, drafted_ids)
+      role_json(role).merge(admins_count: admins_count.fetch(role.id, 0), has_draft: drafted_ids.include?(role.id))
+    end
+
+    def counts_json
+      { roles: Role.count, permissions: Permission.count, drafts: RoleDraft.count }
+    end
+
+    # Aba "Rascunhos": as linhas são rascunhos, não papéis (docs/adr/0062).
+    def index_drafts
+      result = RoleDrafts::Search.call(query: params[:roles_search], page: params[:roles_page])
+
+      render inertia: "Admin/Roles/Index", props: {
+        roles: {
+          kind: "drafts",
+          records: result.drafts.map { |draft| draft_json(draft) },
+          page: result.page,
+          total_pages: result.total_pages,
+          total_count: result.total_count
+        },
+        counts: counts_json,
+        creating: false,
+        permissions: permissions_json,
+        open_role: nil,
+        draft: nil
+      }
+    end
+
+    # Rascunho a mostrar no editor: o do papel aberto, ou, no papel novo, o
+    # pedido por ?draft=ID (continuar o de outra pessoa, vindo da aba) ou o do
+    # próprio admin logado.
+    def open_draft(opened, creating)
+      return RoleDraft.find_by(role_id: opened.id) if opened && !opened.owner?
+      return nil unless creating
+
+      scope = RoleDraft.for_new_role
+      return scope.find_by(id: params[:draft]) if params[:draft].present?
+
+      scope.find_by(author_id: Current.admin.id)
+    end
+
+    def draft_json(draft)
+      return nil unless draft
+
+      {
+        id: draft.id,
+        kind: draft.kind,
+        role_id: draft.role_id,
+        role_name: draft.role&.name,
+        name: draft.name,
+        permission_ids: draft.permission_ids,
+        change_reason: draft.change_reason,
+        author_name: draft.author&.then { |author| "#{author.first_name} #{author.last_name}".strip },
+        updated_at: draft.updated_at.iso8601
+      }
+    end
+
+    def publish_draft(draft)
+      RoleDrafts::Remove.call(draft: draft, reason: :published, request: request) if draft
+    end
 
     # O owner nunca é alterado nem excluído, nem por requisição direta
     # (docs/adr/0061): a interface esconde as ações, mas a regra é do servidor.
