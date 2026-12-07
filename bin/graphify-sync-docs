@@ -7,10 +7,15 @@ semântica nova, nem poda o cache. Este script cobre essa parte do fluxo
 descrito em docs/contributing/knowledge-graph.md:
 
   pending              lista docs/imagens sem extração em cache (mudaram);
-                       sai com erro se houver algum (usado pelo CI)
+                       sai com erro se houver algum (usado pelo CI); também
+                       falha se algum ADR estiver faltando, com rótulo
+                       divergente ou duplicado no grafo
   reuse ARQUIVO...     reaproveita a extração da versão do HEAD pra um doc
                        cuja mudança não altera o conteúdo semântico (ex. só
                        um link trocado) — evita uma nova extração por IA
+  normalize            deixa os ADRs do grafo canônicos: um nó adrNNNN por ADR,
+                       com rótulo "ADR NNNN - <título>" lido do próprio arquivo,
+                       e funde ids duplicados (adr_NNNN, docref_adr_NNNN...)
   merge FRAGMENTO...   grava fragmentos (JSON do agent graphify-extractor) no
                        cache, poda entradas órfãs, troca os nós dos docs
                        alterados no graph.json, roda `graphify update` e
@@ -22,6 +27,7 @@ graphify/networkx, pra ser testada no CI (spec/scripts/).
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -29,6 +35,8 @@ from pathlib import Path
 
 GRAPH = Path("graphify-out/graph.json")
 SEMANTIC_CACHE = Path("graphify-out/cache/semantic")
+ADR_DIR = Path("docs/adr")
+ADR_ALIAS = re.compile(r"^(?:docref_)?adr_(\d{4})$|^doc_(\d{4})-")
 
 
 def valid_edges(fragment):
@@ -87,6 +95,70 @@ def merge_fragments(graph, fragments):
     return merged, {"removed": len(stale), "added": added, "edges": len(new_edges)}
 
 
+def adr_files(directory=ADR_DIR):
+    """{"0043": (caminho, título)} lido do H1 ("# 0043 - Título") de cada ADR."""
+    files = {}
+    for path in sorted(Path(directory).glob("[0-9][0-9][0-9][0-9]-*.md")):
+        number = path.name[:4]
+        title = path.read_text().splitlines()[0].lstrip("# ").strip()
+        title = re.sub(r"^\d{4}\s*-\s*", "", title)
+        files[number] = (path.as_posix(), title)
+    return files
+
+
+def adr_alias_number(node_id):
+    match = ADR_ALIAS.match(node_id)
+    return (match.group(1) or match.group(2)) if match else None
+
+
+def normalize_adrs(graph, files):
+    """Um nó canônico `adrNNNN` por ADR, com rótulo e origem do próprio arquivo;
+    ids duplicados do mesmo ADR (adr_NNNN, docref_adr_NNNN, doc_NNNN-...) são
+    fundidos nele, com as arestas redirecionadas (sem duplicata nem laço)."""
+    redirect = {}
+    for node in graph["nodes"]:
+        number = adr_alias_number(node["id"])
+        if number in files:
+            redirect[node["id"]] = f"adr{number}"
+
+    nodes = [n for n in graph["nodes"] if n["id"] not in redirect]
+    by_id = {n["id"]: n for n in nodes}
+    for number, (path, title) in files.items():
+        node = by_id.get(f"adr{number}")
+        if node is None:
+            node = {"id": f"adr{number}", "file_type": "document"}
+            nodes.append(node)
+        node.update(label=f"ADR {number} - {title}", source_file=path)
+
+    links, seen = [], set()
+    for link in graph["links"]:
+        source = redirect.get(link["source"], link["source"])
+        target = redirect.get(link["target"], link["target"])
+        key = (source, target, link.get("relation"))
+        if source == target or key in seen:
+            continue
+        seen.add(key)
+        links.append(dict(link, source=source, target=target))
+    return dict(graph, nodes=nodes, links=links)
+
+
+def adr_problems(graph, files):
+    problems = []
+    by_id = {n["id"]: n for n in graph["nodes"]}
+    for number, (path, title) in files.items():
+        node = by_id.get(f"adr{number}")
+        if node is None:
+            problems.append(f"adr{number}: nó canônico ausente ({path})")
+        elif node.get("label") != f"ADR {number} - {title}":
+            problems.append(f"adr{number}: rótulo {node.get('label')!r} diverge do título do ADR")
+        elif node.get("source_file") != path:
+            problems.append(f"adr{number}: origem {node.get('source_file')!r} diverge de {path}")
+    for node_id in by_id:
+        if adr_alias_number(node_id) in files:
+            problems.append(f"{node_id}: id duplicado de ADR (use adr{adr_alias_number(node_id)})")
+    return problems
+
+
 def corpus_files():
     from graphify.detect import detect
 
@@ -122,8 +194,18 @@ def command_pending(_args):
     for path in pending:
         print(path)
     print(f"{len(pending)} doc(s)/imagem(ns) sem extração em cache", file=sys.stderr)
-    if pending:
+    problems = adr_problems(json.loads(GRAPH.read_text()), adr_files())
+    for problem in problems:
+        print(problem)
+    print(f"{len(problems)} problema(s) de ADR no grafo (rode `normalize`)", file=sys.stderr)
+    if pending or problems:
         sys.exit(1)
+
+
+def command_normalize(_args):
+    graph = json.loads(GRAPH.read_text())
+    GRAPH.write_text(json.dumps(normalize_adrs(graph, adr_files())))
+    print(f"{len(adr_files())} ADRs canônicos no grafo")
 
 
 def command_reuse(paths):
@@ -164,6 +246,7 @@ def command_merge(paths):
     GRAPH.write_text(json.dumps(merged))
 
     run("graphify", "update", ".", "--force")
+    command_normalize([])
     run("graphify", "cluster-only", ".")
 
     final = json.loads(GRAPH.read_text())
@@ -178,7 +261,12 @@ def command_merge(paths):
         sys.exit(1)
 
 
-COMMANDS = {"pending": command_pending, "reuse": command_reuse, "merge": command_merge}
+COMMANDS = {
+    "pending": command_pending,
+    "reuse": command_reuse,
+    "merge": command_merge,
+    "normalize": command_normalize,
+}
 
 
 def main(argv):
