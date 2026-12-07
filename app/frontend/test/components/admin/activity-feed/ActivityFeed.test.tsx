@@ -37,6 +37,12 @@ function activity(overrides: Partial<ActivityData> = {}): ActivityData {
   };
 }
 
+function byDescription(text: string) {
+  return screen.getByText(
+    (_, element) => element?.tagName === "P" && element.textContent === text,
+  );
+}
+
 describe("ActivityFeed", () => {
   it("mostra o estado vazio quando não há eventos", () => {
     render(
@@ -55,7 +61,7 @@ describe("ActivityFeed", () => {
       />,
     );
 
-    expect(screen.getByText("admin@example.com fez login")).toBeInTheDocument();
+    expect(byDescription("admin@example.com fez login")).toBeInTheDocument();
   });
 
   it("descreve login_failed usando o e-mail da conta quando existe", () => {
@@ -73,7 +79,7 @@ describe("ActivityFeed", () => {
     );
 
     expect(
-      screen.getByText("Tentativa de login falhou para vitima@example.com"),
+      byDescription("Tentativa de login falhou para vitima@example.com"),
     ).toBeInTheDocument();
   });
 
@@ -93,9 +99,7 @@ describe("ActivityFeed", () => {
     );
 
     expect(
-      screen.getByText(
-        "Tentativa de login falhou para inexistente@example.com",
-      ),
+      byDescription("Tentativa de login falhou para inexistente@example.com"),
     ).toBeInTheDocument();
   });
 
@@ -115,7 +119,7 @@ describe("ActivityFeed", () => {
     );
 
     expect(
-      screen.getByText("owner@example.com resetou o 2FA de alvo@example.com"),
+      byDescription("owner@example.com resetou o 2FA de alvo@example.com"),
     ).toBeInTheDocument();
   });
 
@@ -135,37 +139,43 @@ describe("ActivityFeed", () => {
     );
 
     expect(
-      screen.getByText("owner@example.com alterou as configurações da loja"),
+      byDescription("owner@example.com alterou as configurações da loja"),
     ).toBeInTheDocument();
   });
 
-  it("mostra a data/hora de cada evento", () => {
+  it("mostra a data e a hora de cada evento em mono, no formato do protótipo", () => {
     const { container } = render(<ActivityFeed activity={activity()} />);
 
-    expect(container.querySelector("time")).toHaveAttribute(
-      "datetime",
-      "2026-11-22T10:00:00Z",
+    const time = container.querySelector("time");
+    expect(time).toHaveAttribute("datetime", "2026-11-22T10:00:00Z");
+    expect(time?.textContent).toMatch(/ · \d{2}:\d{2}$/);
+  });
+
+  it("destaca o e-mail que abre a frase do evento", () => {
+    const { container } = render(<ActivityFeed activity={activity()} />);
+
+    expect(container.querySelector("li b")).toHaveTextContent(
+      "admin@example.com",
     );
+  });
+
+  it("não tem paginação: a atividade mostra só os eventos mais recentes", () => {
+    render(<ActivityFeed activity={activity({ total_pages: 3 })} />);
+
+    expect(
+      screen.queryByRole("button", { name: "Próxima" }),
+    ).not.toBeInTheDocument();
   });
 
   async function openFilters(user: ReturnType<typeof userEvent.setup>) {
     await user.click(screen.getByRole("button", { name: "Filtros" }));
   }
 
-  // O calendário renderiza dentro de um Portal do Radix Popover, fora do
-  // container local de render(): precisa buscar no document inteiro.
-  function clickFirstCalendarDay() {
-    const button = document.querySelector<HTMLButtonElement>(
-      "td[data-day] button",
+  async function openTypeSelect(user: ReturnType<typeof userEvent.setup>) {
+    await openFilters(user);
+    await user.click(
+      screen.getByRole("button", { name: "Tipo de evento: Todos os tipos" }),
     );
-    if (!button) throw new Error("nenhum dia encontrado no calendário");
-    fireEvent.click(button);
-  }
-
-  function localTime(timestamp: unknown): string {
-    const date = new Date(timestamp as string);
-    const pad = (value: number) => String(value).padStart(2, "0");
-    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
   }
 
   function lastReloadData(): Record<string, unknown> {
@@ -175,54 +185,81 @@ describe("ActivityFeed", () => {
     return call.data;
   }
 
-  it("abre o popover com as seções Período e Tipo de evento, todos os tipos marcados", async () => {
+  function localTime(timestamp: unknown): string {
+    const date = new Date(timestamp as string);
+    const pad = (value: number) => String(value).padStart(2, "0");
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function localDay(timestamp: unknown): string {
+    const date = new Date(timestamp as string);
+    const pad = (value: number) => String(value).padStart(2, "0");
+    return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  }
+
+  it("abre o popover com os quatro períodos, as datas e o tipo de evento", async () => {
     const user = userEvent.setup();
     render(<ActivityFeed activity={activity()} />);
 
     await openFilters(user);
 
-    expect(screen.getByText("Período")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Hoje" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ontem" })).toBeInTheDocument();
+    for (const name of ["Hoje", "Ontem", "1 semana", "1 mês"]) {
+      expect(screen.getByRole("button", { name })).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
+    }
+    expect(screen.getByLabelText("De")).toHaveValue("");
+    expect(screen.getByLabelText("Até")).toHaveValue("");
     expect(
-      screen.getByRole("checkbox", { name: "Conta bloqueada" }),
-    ).toBeChecked();
-    expect(
-      screen.getByRole("checkbox", { name: "Conta desbloqueada" }),
-    ).toBeChecked();
+      screen.getByRole("button", { name: "Tipo de evento: Todos os tipos" }),
+    ).toBeInTheDocument();
   });
 
-  it("recarrega só a prop activity ao desmarcar um tipo de evento, voltando pra página 1", async () => {
+  it("o tipo é um campo de seleção múltipla com busca", async () => {
     const user = userEvent.setup();
-    render(<ActivityFeed activity={activity({ page: 2 })} />);
+    render(<ActivityFeed activity={activity()} />);
 
-    await openFilters(user);
+    await openTypeSelect(user);
+    await user.type(
+      screen.getByPlaceholderText("Buscar tipo..."),
+      "desbloqueada",
+    );
+
+    expect(
+      screen.getByRole("checkbox", { name: "Conta desbloqueada" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("checkbox", { name: "Conta bloqueada" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("marcar um tipo recarrega só a prop activity filtrando por ele", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    await openTypeSelect(user);
     await user.click(screen.getByRole("checkbox", { name: "Conta bloqueada" }));
 
     expect(routerReloadMock).toHaveBeenCalledWith(
       expect.objectContaining({
         only: ["activity"],
         data: expect.objectContaining({
-          activity_page: 1,
-          activity_event_types: expect.not.stringContaining(
-            "account_locked",
-          ) as string,
+          activity_event_types: "account_locked",
         }) as Record<string, unknown>,
       }),
     );
   });
 
-  it("mostra o número de filtros ativos no chip Filtros", async () => {
+  it("sem nenhum tipo marcado não filtra por tipo (todos os tipos)", async () => {
     const user = userEvent.setup();
     render(<ActivityFeed activity={activity()} />);
 
-    const trigger = screen.getByRole("button", { name: /Filtros/ });
-    expect(within(trigger).queryByText("1")).not.toBeInTheDocument();
-
-    await openFilters(user);
+    await openTypeSelect(user);
+    await user.click(screen.getByRole("checkbox", { name: "Conta bloqueada" }));
     await user.click(screen.getByRole("checkbox", { name: "Conta bloqueada" }));
 
-    expect(within(trigger).getByText("1")).toBeInTheDocument();
+    expect(lastReloadData().activity_event_types).toBeUndefined();
   });
 
   it("Hoje filtra o dia de hoje inteiro e marca o botão", async () => {
@@ -234,28 +271,44 @@ describe("ActivityFeed", () => {
 
     expect(localTime(lastReloadData().activity_from)).toBe("00:00");
     expect(localTime(lastReloadData().activity_to)).toBe("23:59");
+    expect(localDay(lastReloadData().activity_from)).toBe(
+      localDay(lastReloadData().activity_to),
+    );
     expect(screen.getByRole("button", { name: "Hoje" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    expect(screen.getByRole("button", { name: "Ontem" })).toHaveAttribute(
+  });
+
+  it("1 semana cobre 7 dias e 1 mês cobre de um mês atrás até hoje", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    await openFilters(user);
+    await user.click(screen.getByRole("button", { name: "1 semana" }));
+    const weekDays =
+      (new Date(lastReloadData().activity_to as string).getTime() -
+        new Date(lastReloadData().activity_from as string).getTime()) /
+      86_400_000;
+    expect(Math.round(weekDays)).toBe(7);
+
+    await user.click(screen.getByRole("button", { name: "1 mês" }));
+    const monthDays =
+      (new Date(lastReloadData().activity_to as string).getTime() -
+        new Date(lastReloadData().activity_from as string).getTime()) /
+      86_400_000;
+    expect(Math.round(monthDays)).toBeGreaterThanOrEqual(28);
+    expect(screen.getByRole("button", { name: "1 mês" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: "1 semana" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
   });
 
-  it("um período escolhido conta como um filtro só, mesmo com início e fim", async () => {
-    const user = userEvent.setup();
-    render(<ActivityFeed activity={activity()} />);
-
-    await openFilters(user);
-    await user.click(screen.getByRole("button", { name: "Hoje" }));
-
-    const trigger = screen.getByRole("button", { name: /Filtros/ });
-    expect(within(trigger).getByText("1")).toBeInTheDocument();
-  });
-
-  it("clicar de novo no período marcado tira o filtro de período", async () => {
+  it("clicar de novo no período marcado tira o filtro de data", async () => {
     const user = userEvent.setup();
     render(<ActivityFeed activity={activity()} />);
 
@@ -264,51 +317,76 @@ describe("ActivityFeed", () => {
     await user.click(screen.getByRole("button", { name: "Ontem" }));
 
     expect(lastReloadData().activity_from).toBe("");
-    expect(screen.getByRole("button", { name: "Ontem" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
+    expect(lastReloadData().activity_to).toBe("");
   });
 
-  it("recarrega com a data escolhida no calendário", async () => {
+  it("datas escolhidas viram um período personalizado, do começo ao fim dos dias", async () => {
     const user = userEvent.setup();
     render(<ActivityFeed activity={activity()} />);
 
     await openFilters(user);
-    clickFirstCalendarDay();
-
-    expect(localTime(lastReloadData().activity_from)).toBe("00:00");
-  });
-
-  it("recarrega usando a hora escolhida em vez do padrão, quando a data já foi escolhida", async () => {
-    const user = userEvent.setup();
-    render(<ActivityFeed activity={activity()} />);
-
-    await openFilters(user);
-    clickFirstCalendarDay();
-    await user.click(screen.getByLabelText("Hora de"));
-    await user.click(screen.getByRole("button", { name: "08" }));
-    await user.click(screen.getByRole("button", { name: "30" }));
-
-    expect(localTime(lastReloadData().activity_from)).toBe("08:30");
-  });
-
-  it("limpar filtros restaura todos os tipos e o período", async () => {
-    const user = userEvent.setup();
-    render(<ActivityFeed activity={activity()} />);
-
-    await openFilters(user);
-    await user.click(screen.getByRole("checkbox", { name: "Conta bloqueada" }));
     await user.click(screen.getByRole("button", { name: "Hoje" }));
-    await user.click(screen.getByRole("button", { name: "Limpar filtros" }));
+    fireEvent.change(screen.getByLabelText("De"), {
+      target: { value: "2026-11-10" },
+    });
+    fireEvent.change(screen.getByLabelText("Até"), {
+      target: { value: "2026-11-12" },
+    });
 
-    expect(
-      screen.getByRole("checkbox", { name: "Conta bloqueada" }),
-    ).toBeChecked();
+    expect(localDay(lastReloadData().activity_from)).toBe("2026-11-10");
+    expect(localTime(lastReloadData().activity_from)).toBe("00:00");
+    expect(localDay(lastReloadData().activity_to)).toBe("2026-11-12");
+    expect(localTime(lastReloadData().activity_to)).toBe("23:59");
     expect(screen.getByRole("button", { name: "Hoje" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
+  });
+
+  it("escolher um período pronto limpa as datas personalizadas", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    await openFilters(user);
+    fireEvent.change(screen.getByLabelText("De"), {
+      target: { value: "2026-11-10" },
+    });
+    await user.click(screen.getByRole("button", { name: "Hoje" }));
+
+    expect(screen.getByLabelText("De")).toHaveValue("");
+  });
+
+  it("o chip conta o período como um filtro e cada tipo marcado", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    const trigger = screen.getByRole("button", { name: /Filtros/ });
+    expect(within(trigger).queryByText("1")).not.toBeInTheDocument();
+
+    await openFilters(user);
+    await user.click(screen.getByRole("button", { name: "1 semana" }));
+    expect(within(trigger).getByText("1")).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: "Tipo de evento: Todos os tipos" }),
+    );
+    await user.click(screen.getByRole("checkbox", { name: "Conta bloqueada" }));
+    expect(within(trigger).getByText("2")).toBeInTheDocument();
+  });
+
+  it("Limpar zera período, datas e tipos", async () => {
+    const user = userEvent.setup();
+    render(<ActivityFeed activity={activity()} />);
+
+    await openFilters(user);
+    await user.click(screen.getByRole("button", { name: "Hoje" }));
+    await user.click(screen.getByRole("button", { name: "Limpar" }));
+
+    expect(screen.getByRole("button", { name: "Hoje" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(lastReloadData().activity_event_types).toBeUndefined();
     expect(lastReloadData().activity_from).toBe("");
   });
 
@@ -330,7 +408,7 @@ describe("ActivityFeed", () => {
     );
 
     await openFilters(user);
-    await user.click(screen.getByRole("checkbox", { name: "Conta bloqueada" }));
+    await user.click(screen.getByRole("button", { name: "Ontem" }));
     await user.keyboard("{Escape}");
 
     expect(
@@ -338,26 +416,8 @@ describe("ActivityFeed", () => {
     ).toBeInTheDocument();
 
     routerReloadMock.mockClear();
-    await user.click(
-      screen.getAllByRole("button", { name: "Limpar filtros" })[0],
-    );
+    await user.click(screen.getByRole("button", { name: "Limpar filtros" }));
 
-    expect(lastReloadData().activity_event_types).toContain("account_locked");
-  });
-
-  it("navega de página recarregando com activity_page", async () => {
-    const user = userEvent.setup();
-    render(<ActivityFeed activity={activity({ page: 1, total_pages: 2 })} />);
-
-    await user.click(screen.getByRole("button", { name: "Próxima" }));
-
-    expect(routerReloadMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({ activity_page: 2 }) as Record<
-          string,
-          unknown
-        >,
-      }),
-    );
+    expect(lastReloadData().activity_event_types).toBeUndefined();
   });
 });

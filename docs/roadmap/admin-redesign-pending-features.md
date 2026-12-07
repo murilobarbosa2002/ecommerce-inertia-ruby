@@ -64,7 +64,7 @@ Legenda da coluna **Hoje**:
 | Criar e editar papel, atribuir permissões | Papéis e novo papel | Telas atuais são páginas separadas; o desenho une lista e matriz de permissões. Definir se a edição vira inline (com "Descartar" e proteção contra sair com alterações não salvas) ou continua em página própria. |
 | `owner` com todas as permissões e imutável | Papéis | Já é regra de backend (`docs/adr/0042`); apenas refletir no estado desabilitado da interface. |
 | Filtros da auditoria (tipo de evento, usuário, período) | Auditoria | Existem em `AuditEventFilters`; religar ao popover novo. |
-| Filtro de período da atividade recente | Dashboard | Existe: chip de filtros com popover (Hoje, Ontem, tipo de evento e intervalo personalizado), enviado ao servidor com o fuso do navegador (`ActivityFilter`). |
+| Filtro de período da atividade recente | Dashboard | Existe: chip de filtros com popover (Hoje, Ontem, 1 semana, 1 mês, datas personalizadas e tipo de evento em seleção múltipla), enviado ao servidor com o fuso do navegador (`ActivityFilter`). |
 | Busca, ordenação e paginação das listas | Admins, papéis, auditoria | Existem em `useDataTable`; manter o debounce e o `replace` no histórico. |
 | Configurações da loja (nome, logo) | Configurações | Reaproveitar o formulário e o `FileDropzone` (`docs/adr/0030`). |
 | Toasts de sucesso e erro | Global | Reaproveitar `Toast` e o fluxo de flash. |

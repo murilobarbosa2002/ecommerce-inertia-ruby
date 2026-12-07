@@ -17,8 +17,6 @@ export interface TimelineProps {
   items: TimelineItem[];
   emptyTitle: string;
   emptyDescription?: string;
-  // Ação do estado vazio (ex. um botão "Limpar filtros").
-  emptyAction?: ReactNode;
   // Nível do título de cada dia: 3 por padrão (sob um h2 da tela); 4 quando
   // a linha do tempo fica dentro de um bloco que já tem um h3.
   headingLevel?: 3 | 4;

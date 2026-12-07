@@ -1,23 +1,15 @@
+import { type PeriodPreset } from "@/lib/activity/periodPreset";
+
 export interface ActivityFilterValue {
-  eventTypes: string[];
+  period: PeriodPreset | null;
+  // yyyy-MM-dd, "" quando não escolhido: o período personalizado.
   from: string;
   to: string;
-  fromTime: string;
-  toTime: string;
+  eventTypes: string[];
 }
 
 export interface ActivityFilterProps {
   value: ActivityFilterValue;
-  activeCount: number;
   eventTypeOptions: { value: string; label: string }[];
-  onEventTypesChange: (eventTypes: string[]) => void;
-  onRangeChange: (range: {
-    from: string;
-    to: string;
-    fromTime: string;
-    toTime: string;
-  }) => void;
-  onClear: () => void;
-  // Só para teste: "agora" que define Hoje e Ontem.
-  now?: Date;
+  onChange: (value: ActivityFilterValue) => void;
 }

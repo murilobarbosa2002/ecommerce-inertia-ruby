@@ -2,68 +2,45 @@ import { router } from "@inertiajs/react";
 import { useState } from "react";
 
 import { localTimestamp } from "@/lib/activity/localTimestamp";
-import { type PeriodRange } from "@/lib/activity/periodPreset";
+import { presetRange } from "@/lib/activity/periodPreset";
 
-import { FILTERABLE_EVENT_TYPES } from "./ActivityFeed.constants";
+import { type ActivityFilterValue } from "./activity-filter/ActivityFilter.types";
 
-interface ActivityFilters {
-  eventTypes: string[];
-  from: string;
-  to: string;
-  fromTime: string;
-  toTime: string;
-}
-
-const NO_FILTERS: ActivityFilters = {
-  eventTypes: FILTERABLE_EVENT_TYPES,
+const NO_FILTERS: ActivityFilterValue = {
+  period: null,
   from: "",
   to: "",
-  fromTime: "",
-  toTime: "",
+  eventTypes: [],
 };
 
 export default function useActivityFeed() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [filters, setFilters] = useState<ActivityFilters>(NO_FILTERS);
+  const [filters, setFilters] = useState<ActivityFilterValue>(NO_FILTERS);
 
-  const activeFilterCount =
-    (filters.eventTypes.length < FILTERABLE_EVENT_TYPES.length ? 1 : 0) +
-    (filters.from || filters.to ? 1 : 0);
+  const changeFilters = (next: ActivityFilterValue) => {
+    const range = next.period
+      ? presetRange(next.period, new Date())
+      : { from: next.from, to: next.to };
 
-  const reload = (next: ActivityFilters, page = 1) => {
     setFilters(next);
-    setIsLoading(true);
     router.reload({
       only: ["activity"],
       data: {
-        activity_page: page,
-        activity_event_types: next.eventTypes.join(","),
-        activity_from: localTimestamp(next.from, next.fromTime, "00:00"),
-        activity_to: localTimestamp(next.to, next.toTime, "23:59"),
-      },
-      onFinish: () => {
-        setIsLoading(false);
+        activity_event_types:
+          next.eventTypes.length > 0 ? next.eventTypes.join(",") : undefined,
+        activity_from: localTimestamp(range.from, "", "00:00"),
+        activity_to: localTimestamp(range.to, "", "23:59"),
       },
     });
   };
 
   return {
     filters,
-    isLoading,
-    activeFilterCount,
-    goToPage: (page: number) => {
-      reload(filters, page);
-    },
-    changeEventTypes: (eventTypes: string[]) => {
-      reload({ ...filters, eventTypes });
-    },
-    changeRange: (
-      range: PeriodRange & { fromTime: string; toTime: string },
-    ) => {
-      reload({ ...filters, ...range });
-    },
+    activeCount:
+      (filters.period || filters.from || filters.to ? 1 : 0) +
+      filters.eventTypes.length,
+    changeFilters,
     clearFilters: () => {
-      reload(NO_FILTERS);
+      changeFilters(NO_FILTERS);
     },
   };
 }
