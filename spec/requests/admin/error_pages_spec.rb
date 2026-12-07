@@ -28,7 +28,7 @@ RSpec.describe "Admin: páginas de erro 404 e 403", type: :request do
     it "vale para papel inexistente também" do
       sign_in(admin_with("manage_roles"))
 
-      get edit_admin_role_path(0)
+      patch admin_role_path(0), params: { name: "x", change_reason: "x" }
 
       expect_not_found_page
     end

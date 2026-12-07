@@ -1,4 +1,4 @@
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, router } from "@inertiajs/react";
 import { ShieldCheck, ShieldPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -13,9 +13,9 @@ import EmptyState from "@/components/shared/empty-state/EmptyState";
 import ShortcutKey from "@/components/shared/shortcut-key/ShortcutKey";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import useShortcutSequence from "@/hooks/useShortcutSequence";
-import { new_admin_role_path } from "@/routes";
 
 import RoleDetail from "./components/RoleDetail";
+import RoleEditor from "./components/RoleEditor";
 import RoleList from "./components/RoleList";
 import { type RolesIndexProps } from "./Index.types";
 
@@ -25,6 +25,7 @@ export default function RolesIndex({
   roles,
   counts,
   permissions,
+  creating,
   open_role: openRole,
 }: RolesIndexProps) {
   const { t } = useTranslation();
@@ -35,16 +36,28 @@ export default function RolesIndex({
     paramPrefix: "roles",
   });
 
-  const syncOpenRole = (id: number | null) => {
+  const syncOpenRole = (id: number | "new" | null) => {
     router.reload({
-      only: ["open_role"],
+      only: ["open_role", "creating"],
       data: { roles_open: id ?? "" },
     });
   };
 
-  const detail = openRole ? (
-    <RoleDetail role={openRole} permissions={permissions} />
-  ) : null;
+  let detail = null;
+  if (creating) {
+    detail = <RoleEditor key="new" record={null} permissions={permissions} />;
+  } else if (openRole?.immutable) {
+    detail = <RoleDetail role={openRole} permissions={permissions} />;
+  } else if (openRole) {
+    detail = (
+      <RoleEditor
+        key={openRole.id}
+        record={openRole}
+        permissions={permissions}
+      />
+    );
+  }
+  const drawerOpen = creating || openRole !== null;
 
   return (
     <>
@@ -68,8 +81,11 @@ export default function RolesIndex({
           },
         ]}
         action={
-          <Link
-            href={new_admin_role_path()}
+          <button
+            type="button"
+            onClick={() => {
+              syncOpenRole("new");
+            }}
             className={button({ intent: "primary", size: "sm" })}
           >
             <ShieldPlus className="size-4" aria-hidden="true" />
@@ -77,7 +93,7 @@ export default function RolesIndex({
             {newRoleSequence ? (
               <ShortcutKey>{newRoleSequence}</ShortcutKey>
             ) : null}
-          </Link>
+          </button>
         }
       />
 
@@ -98,7 +114,7 @@ export default function RolesIndex({
           ) : (
             <RoleList
               roles={roles.records}
-              openRoleId={openRole?.id ?? null}
+              openRoleId={creating ? null : (openRole?.id ?? null)}
               isLoading={isLoading}
               onSelect={syncOpenRole}
             />
@@ -133,11 +149,13 @@ export default function RolesIndex({
 
       {!sidePanel && (
         <Drawer
-          open={openRole !== null}
+          open={drawerOpen}
           onOpenChange={(next) => {
             if (!next) syncOpenRole(null);
           }}
-          title={openRole?.name ?? ""}
+          title={
+            creating ? t("admin.roles.editor.newTitle") : (openRole?.name ?? "")
+          }
         >
           {detail}
         </Drawer>

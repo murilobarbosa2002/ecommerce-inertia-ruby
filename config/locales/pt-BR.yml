@@ -62,6 +62,9 @@ pt-BR:
         success: "Papel criado com sucesso"
       update:
         success: "Papel atualizado com sucesso"
+      destroy:
+        success: "Papel excluído com sucesso"
+      owner_immutable: "O papel owner não pode ser alterado nem excluído"
     store_settings:
       update:
         success: "Configurações da loja atualizadas com sucesso"

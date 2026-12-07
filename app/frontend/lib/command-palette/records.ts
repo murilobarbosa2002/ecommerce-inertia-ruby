@@ -2,9 +2,9 @@ import { type LucideIcon, ShieldCheck, Users } from "lucide-react";
 import { z } from "zod";
 
 import {
+  admin_roles_path,
   admin_search_path,
   edit_admin_admin_path,
-  edit_admin_role_path,
 } from "@/routes";
 
 export const MIN_RECORD_QUERY_LENGTH = 2;
@@ -91,7 +91,7 @@ export function recordItems(records: PaletteRecords): PaletteRecordItem[] {
       label: role.name,
       hint: "",
       icon: ShieldCheck,
-      href: edit_admin_role_path(role.id),
+      href: admin_roles_path({ roles_open: role.id }),
     })),
   ];
 }

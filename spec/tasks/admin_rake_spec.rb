@@ -66,8 +66,8 @@ RSpec.describe "admin:create", type: :task do
   context "quando a role \"owner\" não existe (banco sem bin/rails db:seed)" do
     before do
       role = Role.find_by(name: "owner")
-      role&.assign_attributes(change_reason: "Removendo pra teste")
-      role&.destroy!
+      RolePermission.where(role: role).delete_all
+      role&.delete
     end
 
     it "não cria admin nenhum e sai com erro, sem tentar inventar a role" do

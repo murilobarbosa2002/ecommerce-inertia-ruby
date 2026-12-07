@@ -105,7 +105,7 @@ RSpec.describe "Paleta de comandos do painel", type: :system do
     open_palette
     find("[role=option]", text: "Novo papel").click
 
-    expect(page).to have_current_path(new_admin_role_path, wait: 10)
+    expect(page).to have_current_path(admin_roles_path(roles_open: "new"), wait: 10)
   end
 
   it "o item Alternar tema troca o tema" do
@@ -161,13 +161,13 @@ RSpec.describe "Paleta de comandos do painel", type: :system do
       expect(page).to have_current_path(edit_admin_admin_path(marina), wait: 10)
     end
 
-    it "o papel achado abre a edição dele" do
+    it "o papel achado abre no editor da lista de papéis" do
       type_in_palette("marinheiro")
       expect(page).to have_css("[role=option]", text: "Marinheiro", wait: 10)
 
       find("[role=option]", text: "Marinheiro").click
 
-      expect(page).to have_current_path(edit_admin_role_path(marinheiro), wait: 10)
+      expect(page).to have_current_path(admin_roles_path(roles_open: marinheiro.id), wait: 10)
     end
 
     context "só com a permissão de papéis" do

@@ -505,7 +505,6 @@ export const ptBR = {
         permissionsCount_other: "{{count}} permissões",
         adminsCount_one: "{{count}} admin",
         adminsCount_other: "{{count}} admins",
-        editLink: "Editar",
         emptyTitle: "Nenhum papel encontrado",
         emptyDescription: "Tente outra busca ou crie um papel novo.",
       },
@@ -523,27 +522,40 @@ export const ptBR = {
         adminsCountOnly_one: "{{count}} admin tem este papel.",
         adminsCountOnly_other: "{{count}} admins têm este papel.",
       },
-      new: {
-        title: "Novo papel",
-        nameLabel: "Nome",
-        nameRequired: "Informe o nome do papel",
-        permissionsLabel: "Permissões",
-        changeReasonLabel: "Motivo da criação",
-        changeReasonRequired: "Informe o motivo da criação",
-        submit: "Criar papel",
-        submitting: "Criando...",
-        backToList: "Voltar pra lista",
-      },
-      edit: {
-        title: "Editar papel",
+      editor: {
+        newTitle: "Novo papel",
         nameLabel: "Nome",
         nameRequired: "Informe o nome do papel",
         permissionsLabel: "Permissões",
         changeReasonLabel: "Motivo da alteração",
-        changeReasonRequired: "Informe o motivo da alteração",
+        createReasonLabel: "Motivo da criação",
+        changeReasonRequired: "Informe o motivo",
+        saveBarLabel: "Salvar papel",
+        dirtyLabel: "Alterações não salvas",
+        cleanLabel: "Nenhuma alteração pendente",
         submit: "Salvar alterações",
+        submitNew: "Criar papel",
         submitting: "Salvando...",
-        backToList: "Voltar pra lista",
+        discard: "Descartar",
+        leaveConfirm:
+          "Há alterações não salvas neste papel. Sair mesmo assim e perdê-las?",
+      },
+      destroy: {
+        sectionTitle: "Excluir papel",
+        sectionHint:
+          "Exclui o papel de vez. Só é possível quando nenhum admin o tem.",
+        blockedByAdmins_one:
+          "{{count}} admin ainda tem este papel. Troque o papel dele antes de excluir.",
+        blockedByAdmins_other:
+          "{{count}} admins ainda têm este papel. Troque o papel deles antes de excluir.",
+        button: "Excluir papel",
+        dialogTitle: "Excluir o papel {{name}}?",
+        dialogDescription:
+          "Esta ação não pode ser desfeita. Informe o motivo para ficar registrado na auditoria.",
+        changeReasonLabel: "Motivo da exclusão",
+        changeReasonRequired: "Informe o motivo da exclusão",
+        submit: "Excluir papel",
+        submitting: "Excluindo...",
       },
     },
     session: {

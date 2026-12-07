@@ -1,4 +1,8 @@
 class Role < ApplicationRecord
+  # O papel de maior confiança: sempre tem toda permissão existente e não pode
+  # ser alterado nem excluído (docs/adr/0042, docs/adr/0061).
+  OWNER_NAME = "owner".freeze
+
   include ChangeReasonRequired
   tracked_by_change_reason :name
 
@@ -16,6 +20,10 @@ class Role < ApplicationRecord
   # obrigatório (belongs_to padrão do Rails), não há "role vazia" pra cair.
   has_many :admins, dependent: :restrict_with_error
 
+  # prepend: true para rodar antes dos `dependent: :destroy` acima, que apagariam
+  # as permissões do owner antes de a exclusão ser barrada.
+  before_destroy :forbid_owner_destruction, prepend: true
+
   validates :name, presence: true, uniqueness: true, length: { maximum: 100 }
   # tracked_by_change_reason só exige change_reason quando :name muda — mas
   # a parte mais sensível de um Role (quais permissões ele dá, ex.
@@ -24,7 +32,20 @@ class Role < ApplicationRecord
   # mesmo quando só a lista de permissões muda, sem renomear o papel.
   validates :change_reason, presence: true, length: { maximum: ChangeReasonRequired::MAX_LENGTH }, on: :update
 
+  def owner?
+    name == OWNER_NAME
+  end
+
   def permission?(key)
     permissions.exists?(key: key.to_s)
+  end
+
+  private
+
+  def forbid_owner_destruction
+    return unless owner?
+
+    errors.add(:base, I18n.t("admin.roles.owner_immutable"))
+    throw :abort
   end
 end

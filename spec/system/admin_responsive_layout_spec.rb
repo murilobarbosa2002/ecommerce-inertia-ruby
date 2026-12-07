@@ -31,7 +31,7 @@ RSpec.describe "Responsividade do painel", type: :system do
     resize_viewport(320, 900)
     paths = [
       root_path, admin_admins_path, new_admin_admin_path, edit_admin_admin_path(other_admin),
-      admin_roles_path, new_admin_role_path, edit_admin_role_path(long_role),
+      admin_roles_path, admin_roles_path(roles_open: "new"), admin_roles_path(roles_open: long_role.id),
       admin_audit_events_path, admin_profile_path, edit_admin_store_setting_path
     ]
 
