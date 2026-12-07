@@ -4,12 +4,11 @@ import { useTranslation } from "react-i18next";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
 import Reveal from "@/components/motion/Reveal";
-import Card from "@/components/shared/card/Card";
 import Link from "@/components/shared/link/Link";
 import { admin_admins_path } from "@/routes";
 
 import AdminsEditForm from "./components/AdminsEditForm";
-import ResetTwoFactorButton from "./components/ResetTwoFactorButton";
+import AdminSecurity from "./components/AdminSecurity";
 import { type AdminsEditProps } from "./Edit.types";
 
 export default function AdminsEdit({ admin, roles }: AdminsEditProps) {
@@ -22,16 +21,27 @@ export default function AdminsEdit({ admin, roles }: AdminsEditProps) {
       <PageHeader
         variant="form"
         backHref={admin_admins_path()}
-        eyebrow={{ section: t("shared.panelLayout.sections.administration") }}
+        eyebrow={{
+          section: t("shared.panelLayout.sections.administration"),
+          meta: (
+            <span className="truncate font-mono normal-case">
+              {admin.email_address}
+            </span>
+          ),
+        }}
         title={t("admin.admins.edit.title")}
+        description={
+          admin.is_self
+            ? `${admin.first_name} ${admin.last_name} · ${t("admin.admins.edit.selfNote")}`
+            : `${admin.first_name} ${admin.last_name}`
+        }
       />
 
       <Reveal direction="up" duration={0.4}>
-        <Card>
+        <div className="space-y-4">
           <AdminsEditForm admin={admin} roles={roles} />
-
-          <ResetTwoFactorButton adminId={admin.id} />
-        </Card>
+          <AdminSecurity admin={admin} />
+        </div>
       </Reveal>
 
       <p className="mt-6 text-sm">

@@ -364,6 +364,20 @@ export const ptBR = {
         submit: "Criar admin",
         submitting: "Criando...",
         backToList: "Voltar pra lista",
+        description:
+          "Crie o acesso, escolha o papel e defina uma senha inicial. A pessoa pode trocá-la depois.",
+        identityTitle: "Identidade",
+        identityHint: "Como a pessoa aparece no painel e na auditoria.",
+        phoneHint: "DDD + 9 + 8 dígitos, só números. Armazenado criptografado.",
+        accessTitle: "Acesso",
+        accessHint: "O papel define o que a pessoa pode fazer no painel.",
+        reasonTitle: "Motivo",
+        reasonHint:
+          "Obrigatório. Fica registrado na auditoria junto com quem fez a alteração.",
+        saveBarLabel: "Criar admin",
+        dirtyLabel: "Novo admin ainda não criado",
+        cleanLabel: "Todos os campos, exceto celular, são obrigatórios",
+        discard: "Limpar",
       },
       edit: {
         title: "Editar admin",
@@ -387,6 +401,33 @@ export const ptBR = {
         resetTwoFactorConfirm:
           "Isso desativa o 2FA desse admin agora, forçando reconfiguração no próximo login. Continuar?",
         backToList: "Voltar pra lista",
+        selfNote: "esta é a sua conta",
+        identityTitle: "Identidade",
+        identityHint: "Como a pessoa aparece no painel e na auditoria.",
+        phoneHint: "DDD + 9 + 8 dígitos, só números. Armazenado criptografado.",
+        accessTitle: "Acesso",
+        accessHint: "O papel define o que a pessoa pode fazer no painel.",
+        reasonTitle: "Motivo",
+        reasonHint:
+          "Obrigatório. Fica registrado na auditoria junto com quem fez a alteração.",
+        saveBarLabel: "Salvar alterações",
+        dirtyLabel: "Alterações não salvas",
+        cleanLabel: "Nenhuma alteração pendente",
+        discard: "Descartar",
+        securityTitle: "Segurança",
+        securityHint:
+          "Ações sobre o acesso desta pessoa. Todas ficam registradas na auditoria.",
+        resetTwoFactorTitle: "Resetar 2FA",
+        resetTwoFactorHint:
+          "Desativa a verificação em duas etapas para que {{name}} configure de novo.",
+        resetBlockedSelf: "Você não pode resetar o 2FA da própria conta.",
+        resetBlockedPending: "O 2FA desta conta já está pendente.",
+        deleteTitle: "Excluir admin",
+        deleteHint:
+          "Remove o acesso de forma permanente. O histórico de auditoria é mantido.",
+        deleteBlockedSelf: "Você não pode excluir a própria conta.",
+        deleteBlockedLastOwner:
+          "Este é o último owner: o painel não pode ficar sem uma conta owner.",
       },
       destroy: {
         deleteButton: "Excluir",

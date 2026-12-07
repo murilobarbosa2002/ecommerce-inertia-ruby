@@ -107,7 +107,7 @@ export default function PageHeader({
                   />
                   <span
                     data-page-header-meta=""
-                    className="inline-flex items-center gap-1.5"
+                    className="inline-flex min-w-0 items-center gap-1.5"
                   >
                     {eyebrow.meta}
                   </span>

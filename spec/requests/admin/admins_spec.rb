@@ -259,6 +259,49 @@ RSpec.describe "Admin::Admins", type: :request do
 
       expect(response).to have_http_status(:ok)
     end
+
+    context "com as props da seção Segurança" do
+      def edit_props(target)
+        get edit_admin_admin_path(target),
+            headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+        JSON.parse(response.body).fetch("props").fetch("admin")
+      end
+
+      it "informa o 2FA do alvo e que não é a própria conta" do
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+        target = create(:admin, :with_two_factor_enabled, role: role_without_permission)
+
+        props = edit_props(target)
+
+        expect(props).to include("two_factor_enabled" => true, "is_self" => false, "last_owner" => false)
+      end
+
+      it "marca a própria conta" do
+        admin = create(:admin, :with_two_factor_enabled, role: role_with_permission)
+        sign_in(admin)
+
+        expect(edit_props(admin)).to include("is_self" => true)
+      end
+
+      it "marca o último owner e deixa de marcar quando há mais de um" do
+        owner_role = create(:role, name: "owner")
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+        sole_owner = create(:admin, role: owner_role)
+
+        expect(edit_props(sole_owner)).to include("last_owner" => true)
+
+        create(:admin, role: owner_role)
+
+        expect(edit_props(sole_owner)).to include("last_owner" => false)
+      end
+
+      it "mostra 2FA desligado quando o alvo ainda não ativou" do
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+        target = create(:admin, role: role_without_permission)
+
+        expect(edit_props(target)).to include("two_factor_enabled" => false)
+      end
+    end
   end
 
   describe "PATCH /admin/admins/:id" do

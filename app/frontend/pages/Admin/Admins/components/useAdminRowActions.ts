@@ -6,7 +6,7 @@ import { type SharedProps } from "@/types";
 
 import { type AdminRow } from "../Index.types";
 
-// Mesma lógica de permissão/confirmação do ResetTwoFactorButton (tela de
+// Mesma lógica de permissão/confirmação do AdminSecurity (tela de
 // editar) — compartilhada entre AdminRowActionsMenu (tabela) e
 // AdminRowActionsButtons (Drawer), nenhum dos dois repete.
 export default function useAdminRowActions(admin: AdminRow) {

@@ -38,6 +38,9 @@ const admin = {
   last_name: "Editada",
   phone: null,
   role_id: 1,
+  two_factor_enabled: true,
+  is_self: false,
+  last_owner: false,
 };
 
 const defaultPageProps = {
@@ -128,6 +131,7 @@ describe("Admin/Admins/Edit", () => {
     const user = userEvent.setup();
     render(<AdminsEdit admin={admin} roles={roles} />);
 
+    await user.type(screen.getByLabelText("Nome"), "x");
     await user.click(screen.getByRole("button", { name: "Salvar alterações" }));
 
     expect(
@@ -145,7 +149,7 @@ describe("Admin/Admins/Edit", () => {
       ).not.toBeInTheDocument();
     });
 
-    it("não aparece na própria conta, mesmo com a permissão", () => {
+    it("na própria conta fica desabilitado e explica o porquê", () => {
       usePageMock.mockReturnValue({
         ...defaultPageProps,
         props: {
@@ -155,11 +159,38 @@ describe("Admin/Admins/Edit", () => {
         },
       });
 
-      render(<AdminsEdit admin={admin} roles={roles} />);
+      render(<AdminsEdit admin={{ ...admin, is_self: true }} roles={roles} />);
 
       expect(
-        screen.queryByRole("button", { name: "Resetar 2FA" }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("button", { name: "Resetar 2FA" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByText("Você não pode resetar o 2FA da própria conta."),
+      ).toBeInTheDocument();
+    });
+
+    it("com o 2FA já pendente fica desabilitado e explica o porquê", () => {
+      usePageMock.mockReturnValue({
+        ...defaultPageProps,
+        props: {
+          ...defaultPageProps.props,
+          current_admin_permissions: ["manage_admins", "reset_two_factor"],
+        },
+      });
+
+      render(
+        <AdminsEdit
+          admin={{ ...admin, two_factor_enabled: false }}
+          roles={roles}
+        />,
+      );
+
+      expect(
+        screen.getByRole("button", { name: "Resetar 2FA" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByText("O 2FA desta conta já está pendente."),
+      ).toBeInTheDocument();
     });
 
     it("aparece pra outro admin com a permissão reset_two_factor", () => {
@@ -243,5 +274,97 @@ describe("Admin/Admins/Edit", () => {
         expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument(),
       );
     });
+  });
+
+  describe("excluir admin", () => {
+    const withDelete = () => {
+      usePageMock.mockReturnValue({
+        ...defaultPageProps,
+        props: {
+          ...defaultPageProps.props,
+          current_admin_permissions: ["manage_admins", "delete_admin"],
+        },
+      });
+    };
+
+    it("não aparece sem a permissão delete_admin", () => {
+      render(<AdminsEdit admin={admin} roles={roles} />);
+
+      expect(
+        screen.queryByRole("button", { name: "Excluir" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("abre o diálogo que pede senha e motivo", async () => {
+      const user = userEvent.setup();
+      withDelete();
+      render(<AdminsEdit admin={admin} roles={roles} />);
+
+      await user.click(screen.getByRole("button", { name: "Excluir" }));
+
+      expect(
+        await screen.findByLabelText("Sua senha atual"),
+      ).toBeInTheDocument();
+    });
+
+    it("na própria conta fica desabilitado e explica o porquê", () => {
+      withDelete();
+      render(<AdminsEdit admin={{ ...admin, is_self: true }} roles={roles} />);
+
+      expect(screen.getByRole("button", { name: "Excluir" })).toBeDisabled();
+      expect(
+        screen.getByText("Você não pode excluir a própria conta."),
+      ).toBeInTheDocument();
+    });
+
+    it("no último owner fica desabilitado e explica o porquê", () => {
+      withDelete();
+      render(
+        <AdminsEdit admin={{ ...admin, last_owner: true }} roles={roles} />,
+      );
+
+      expect(screen.getByRole("button", { name: "Excluir" })).toBeDisabled();
+      expect(
+        screen.getByText(
+          "Este é o último owner: o painel não pode ficar sem uma conta owner.",
+        ),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("barra de salvar", () => {
+    it("começa sem alteração pendente e com o botão desabilitado", () => {
+      render(<AdminsEdit admin={admin} roles={roles} />);
+
+      expect(
+        screen.getByText("Nenhuma alteração pendente"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Salvar alterações" }),
+      ).toBeDisabled();
+    });
+
+    it("mostra alterações não salvas e descartar volta ao que estava salvo", async () => {
+      const user = userEvent.setup();
+      render(<AdminsEdit admin={admin} roles={roles} />);
+
+      await user.type(screen.getByLabelText("Nome"), "zzz");
+
+      expect(screen.getByText("Alterações não salvas")).toBeInTheDocument();
+
+      await user.click(screen.getByRole("button", { name: "Descartar" }));
+
+      expect(screen.getByLabelText("Nome")).toHaveValue("Carla");
+      expect(
+        await screen.findByText("Nenhuma alteração pendente"),
+      ).toBeInTheDocument();
+    });
+  });
+
+  it("mostra o e-mail e a nota da própria conta no cabeçalho", () => {
+    render(<AdminsEdit admin={{ ...admin, is_self: true }} roles={roles} />);
+
+    expect(screen.getByText("editar@example.com")).toBeInTheDocument();
+    expect(screen.getByText(/esta é a sua conta/)).toBeInTheDocument();
   });
 });
