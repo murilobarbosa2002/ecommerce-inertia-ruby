@@ -68,4 +68,22 @@ RSpec.describe "Helpers de verificação no navegador", type: :system do
 
     expect(page.evaluate_script("matchMedia('(prefers-reduced-motion: reduce)').matches")).to be(true)
   end
+
+  describe "WebGL do navegador" do
+    def webgl2_available?
+      page.evaluate_script("!!document.createElement('canvas').getContext('webgl2')")
+    end
+
+    it "fica desligado por padrão, para o login não depender de shader em software" do
+      visit new_admin_session_path
+
+      expect(webgl2_available?).to be(false)
+    end
+
+    it "liga com webgl: true", webgl: true do
+      visit new_admin_session_path
+
+      expect(webgl2_available?).to be(true)
+    end
+  end
 end

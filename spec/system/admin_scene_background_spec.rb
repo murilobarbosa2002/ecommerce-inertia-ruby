@@ -4,7 +4,7 @@ require "rails_helper"
 # jsdom não tem WebGL2 e cai sempre no fallback em CSS. Aqui o shader precisa
 # compilar de verdade, e a perda e a restauração do contexto (reinício da GPU,
 # aba voltando do segundo plano) precisam levar ao fundo em CSS e de volta.
-RSpec.describe "Fundo do painel (Prisma)", type: :system do
+RSpec.describe "Fundo do painel (Prisma)", type: :system, webgl: true do
   before do
     sign_in_as_admin(permissions: %w[manage_admins])
     visit admin_admins_path

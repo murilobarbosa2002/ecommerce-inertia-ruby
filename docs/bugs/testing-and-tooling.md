@@ -666,3 +666,33 @@ Mesmo assim, o exemplo de CPU 16x do `sign_in_as_admin` falhou no CI do PR (`exp
 ### Verificação
 
 O arquivo passou 3 vezes seguidas (6 exemplos) com a correção; com o helper antigo (2s) o exemplo continua falhando com `Unable to find field "E-mail"`, então ele ainda pega a regressão do prazo.
+
+## System specs do CI estouravam o prazo do login por causa da cena WebGL em software
+
+- **Data:** 2026-12-06
+- **Severidade:** baixa
+- **PR:** #159
+
+### O que aconteceu
+
+Em três rodadas seguidas do CI do PR, o job `test` falhou em system specs sem relação entre si (galeria do design system, navegação por teclado, layout persistente, barra de salvar): depois de enviar o login, a página ficava em `/admin/two-factor` até o prazo de 30s acabar. O job passou de 24 para 36 minutos.
+
+### Causa raiz
+
+O runner do CI não tem GPU: o Chromium renderiza o WebGL2 por software (SwiftShader), e a cena Prisma do painel (e das telas de acesso) deixa a thread principal em poucos quadros por segundo. Cada passo do login (e tudo que vem depois) fica lento e depende da carga do runner; aumentar prazos só adiava a falha.
+
+### Como foi encontrado
+
+Lendo o log das três falhas do CI (`gh run view --log-failed`): sempre a mesma assinatura de login lento, em arquivos diferentes, sem nenhuma asserção do comportamento testado falhando.
+
+### Impacto
+
+CI vermelho de forma intermitente e suíte mais lenta; nenhum comportamento do app afetado.
+
+### Correção
+
+`spec/rails_helper.rb` sobe o Chromium dos system specs com `--disable-3d-apis` por padrão, e a cena cai no fundo em CSS (fallback do ADR 0047). Os exemplos que provam a cena pedem `webgl: true` (`admin_scene_background_spec.rb` e o exemplo do fundo 3D de `admin_auth_screens_spec.rb`), numa sessão do Capybara própria (`:webgl`), porque as flags só valem quando o navegador sobe.
+
+### Verificação
+
+`spec/system/browser_helpers_spec.rb` ganhou dois exemplos: sem a marca, `getContext("webgl2")` é nulo; com `webgl: true`, existe. Com a flag desligada de propósito o primeiro exemplo fica vermelho; restaurada, fica verde. Os specs da cena, das telas de acesso e do cursor passam.
