@@ -98,6 +98,7 @@ Registro completo e detalhado de todo bug real encontrado neste projeto, organiz
 | 2026-12-06 | Testes e ferramentas | Specs de login feito à mão caíam no CI: só o helper `sign_in_as_admin` tinha o prazo largo | Média | #158 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-12-06 | Testes e ferramentas | Exemplo de CPU lenta estourava o timeout de 5s dos comandos do navegador | Baixa | #159 | [testing-and-tooling.md](testing-and-tooling.md) |
 | 2026-12-06 | Testes e ferramentas | System specs do CI estouravam o prazo do login por causa da cena WebGL em software | Baixa | #159 | [testing-and-tooling.md](testing-and-tooling.md) |
+| 2026-12-06 | I18n e validação | Filtro de período da atividade recente interpretava data e hora no fuso do servidor | Baixa | #160 | [i18n-and-data-validation.md](i18n-and-data-validation.md) |
 
 ## Categorias
 

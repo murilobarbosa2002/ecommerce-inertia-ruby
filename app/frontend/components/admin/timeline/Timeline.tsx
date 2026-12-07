@@ -17,6 +17,7 @@ export default function Timeline({
   items,
   emptyTitle,
   emptyDescription,
+  emptyAction,
   headingLevel = 3,
   now = new Date(),
 }: TimelineProps) {
@@ -30,7 +31,9 @@ export default function Timeline({
         titleAs="h3"
         title={emptyTitle}
         description={emptyDescription}
-      />
+      >
+        {emptyAction}
+      </EmptyState>
     );
   }
 
