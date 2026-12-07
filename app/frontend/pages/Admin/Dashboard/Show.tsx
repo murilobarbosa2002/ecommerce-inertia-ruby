@@ -19,7 +19,6 @@ import StaggerGroup from "@/components/motion/StaggerGroup";
 import StaggerItem from "@/components/motion/StaggerItem";
 import { button } from "@/components/shared/button/Button.variants";
 import ShortcutKey from "@/components/shared/shortcut-key/ShortcutKey";
-import Card from "@/components/shared/card/Card";
 import useShortcutSequence from "@/hooks/useShortcutSequence";
 import { formatLongDate, greetingPeriod } from "@/lib/greeting";
 import { new_admin_admin_path } from "@/routes";
@@ -123,11 +122,7 @@ export default function DashboardShow({
       <Reveal direction="up" delay={0.1}>
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
           <div className="order-2 lg:order-0 lg:col-span-2">
-            {activity && (
-              <Card>
-                <ActivityFeed activity={activity} />
-              </Card>
-            )}
+            {activity && <ActivityFeed activity={activity} />}
           </div>
 
           <QuickActions

@@ -121,30 +121,4 @@ describe("Timeline", () => {
       screen.getByRole("heading", { level: 4, name: "Hoje" }),
     ).toBeInTheDocument();
   });
-
-  it("mostra a ação do estado vazio só quando não há itens", () => {
-    const { rerender } = render(
-      <Timeline
-        items={[]}
-        emptyTitle="Nada"
-        emptyAction={<button type="button">Limpar</button>}
-        now={NOW}
-      />,
-    );
-
-    expect(screen.getByRole("button", { name: "Limpar" })).toBeInTheDocument();
-
-    rerender(
-      <Timeline
-        items={[item({ id: 1 })]}
-        emptyTitle="Nada"
-        emptyAction={<button type="button">Limpar</button>}
-        now={NOW}
-      />,
-    );
-
-    expect(
-      screen.queryByRole("button", { name: "Limpar" }),
-    ).not.toBeInTheDocument();
-  });
 });

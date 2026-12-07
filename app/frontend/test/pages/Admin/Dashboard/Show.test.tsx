@@ -212,7 +212,8 @@ describe("Admin/Dashboard/Show", () => {
     );
 
     expect(screen.getByText("Atividade recente")).toBeInTheDocument();
-    expect(screen.getByText("admin@example.com fez login")).toBeInTheDocument();
+    expect(screen.getByText("admin@example.com")).toBeInTheDocument();
+    expect(screen.getByText(/fez login/)).toBeInTheDocument();
   });
 
   it("mostra os atalhos permitidos pelo admin logado quando nenhum foi escolhido ainda", () => {

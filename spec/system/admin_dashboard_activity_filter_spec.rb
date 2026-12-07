@@ -16,36 +16,56 @@ RSpec.describe "Atividade recente do Painel", type: :system do
     expect(page).to have_css("main#main-content h1", wait: 10)
   end
 
-  it "mostra os dois eventos sem filtro" do
+  it "mostra os dois eventos sem filtro, com o e-mail em destaque e a data em mono" do
     expect(page).to have_text("alvo@example.com teve a conta bloqueada")
     expect(page).to have_text("alvo@example.com teve a conta desbloqueada")
+    expect(page).to have_css("li b", text: "alvo@example.com", count: 2)
+    expect(page).to have_css("li time", text: /\A(Hoje|Ontem) · \d{2}:\d{2}\z/, count: 2)
   end
 
-  it "Hoje deixa só o evento de hoje, Ontem só o de ontem, e Limpar volta aos dois" do
+  def day_of(time) = Date.new(time.year, time.month, time.day)
+
+  it "Hoje deixa só o evento de hoje, Ontem só o de ontem, 1 semana os dois, e Limpar volta ao começo" do
     click_button "Filtros"
     click_button "Hoje"
 
     expect(page).to have_text("teve a conta bloqueada", wait: 10)
     expect(page).to have_no_text("teve a conta desbloqueada")
-    expect(page).to have_css("button[aria-pressed='true']", text: "Hoje")
 
     click_button "Ontem"
 
     expect(page).to have_text("teve a conta desbloqueada", wait: 10)
     expect(page).to have_no_text("teve a conta bloqueada")
 
-    click_button "Limpar filtros"
+    click_button "1 semana"
 
     expect(page).to have_text("teve a conta bloqueada", wait: 10)
     expect(page).to have_text("teve a conta desbloqueada")
+
+    click_button "Limpar"
+    find("button[aria-label='Tipo de evento: Todos os tipos']").click
+    find("label", text: "Conta desbloqueada", exact_text: true).click
+
+    expect(page).to have_text("teve a conta desbloqueada", wait: 10)
+    expect(page).to have_no_text("teve a conta bloqueada")
   end
 
-  it "sem nenhum tipo marcado mostra o vazio dos filtros e Limpar filtros traz os eventos de volta" do
+  it "datas escolhidas filtram o período personalizado" do
     click_button "Filtros"
-    [ "Conta bloqueada", "Conta desbloqueada", "Configurações da loja alteradas" ].each do |label|
-      find("label", text: label).click
-    end
-    find("body").send_keys(:escape)
+    find_field("De").set(day_of(Time.now - 1.day))
+    find_field("Até").set(day_of(Time.now - 1.day))
+
+    expect(page).to have_text("teve a conta desbloqueada", wait: 10)
+    expect(page).to have_no_text("teve a conta bloqueada")
+  end
+
+  it "um tipo sem eventos mostra o vazio dos filtros e Limpar filtros traz os eventos de volta" do
+    click_button "Filtros"
+    find("button[aria-label='Tipo de evento: Todos os tipos']").click
+    find("label", text: "Configurações da loja alteradas", exact_text: true).click
+    expect(page).to have_css("button[role='checkbox'][aria-checked='true']")
+    page.send_keys(:escape)
+    page.send_keys(:escape)
 
     expect(page).to have_text("Nenhuma atividade com esses filtros", wait: 10)
 

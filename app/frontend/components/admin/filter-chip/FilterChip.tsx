@@ -3,6 +3,7 @@ import { filterChip, filterChipCount } from "./FilterChip.variants";
 
 export default function FilterChip({
   label,
+  icon: Icon,
   count = 0,
   className,
   ref,
@@ -18,6 +19,9 @@ export default function FilterChip({
       className={filterChip({ active, className })}
       {...props}
     >
+      {!active && Icon ? (
+        <Icon className="size-[13px]" aria-hidden="true" />
+      ) : null}
       {active && (
         <span
           aria-hidden="true"

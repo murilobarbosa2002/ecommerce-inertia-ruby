@@ -11,7 +11,7 @@ module AuditEvents
       store_settings_updated
     ].freeze
 
-    DEFAULT_PER_PAGE = 10
+    DEFAULT_PER_PAGE = 5
 
     Result = Struct.new(:events, :page, :per_page, :total_count, :total_pages, keyword_init: true)
 

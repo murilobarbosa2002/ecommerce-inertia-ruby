@@ -696,3 +696,33 @@ CI vermelho de forma intermitente e suíte mais lenta; nenhum comportamento do a
 ### Verificação
 
 `spec/system/browser_helpers_spec.rb` ganhou dois exemplos: sem a marca, `getContext("webgl2")` é nulo; com `webgl: true`, existe. Com a flag desligada de propósito o primeiro exemplo fica vermelho; restaurada, fica verde. Os specs da cena, das telas de acesso e do cursor passam.
+
+## `find("body").send_keys` clicava no centro da página e desfazia o filtro do teste
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #161
+
+### O que aconteceu
+
+O system spec do filtro da atividade recente fechava o popover com `find("body").send_keys(:escape)` e, com a lista vazia por causa do filtro, a página voltava a mostrar todos os eventos: o chip perdia a contagem e o exemplo esperava um vazio que nunca ficava.
+
+### Causa raiz
+
+O Cuprite clica no elemento antes de enviar as teclas. O centro do `body` caía em um botão da tela (o "Limpar filtros" do vazio), que zerava os filtros. Nos exemplos anteriores o clique caía em área sem ação, e o spec passava por sorte.
+
+### Como foi encontrado
+
+Registrando os eventos de clique e de teclado da página: um `pointerdown` e um `click` num botão aparecem antes do `keydown` de Escape, e uma segunda requisição sem filtros sai logo depois.
+
+### Impacto
+
+Exemplo que falhava conforme a posição dos elementos na tela; nenhum comportamento do app afetado.
+
+### Correção
+
+`page.send_keys(:escape)`, que envia a tecla ao elemento com foco, sem clicar. A convenção está em `docs/contributing/testing.md`.
+
+### Verificação
+
+`spec/system/admin_dashboard_activity_filter_spec.rb` passa em execuções seguidas com o vazio dos filtros; com `find("body").send_keys` de volta, o exemplo do vazio falha.

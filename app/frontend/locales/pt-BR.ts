@@ -175,7 +175,10 @@ export const ptBR = {
             period: "Período",
             today: "Hoje",
             yesterday: "Ontem",
-            customRange: "Intervalo personalizado",
+            week: "1 semana",
+            month: "1 mês",
+            customRange: "Período personalizado",
+            clear: "Limpar",
           },
         },
         quickActions: {
