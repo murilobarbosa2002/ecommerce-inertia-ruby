@@ -81,8 +81,8 @@ export default function RolesIndex({
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <div className="min-w-0">
           <DataTableSearchInput
             value={search}
             onChange={changeSearch}

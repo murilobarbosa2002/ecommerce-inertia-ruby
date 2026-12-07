@@ -885,3 +885,33 @@ Gravação desnecessária a cada rascunho aberto e, em condição de corrida, er
 ### Verificação
 
 Teste "abrir um rascunho não o regrava sozinho": vermelho sem o `baseline`, verde com ele. Teste de unidade do hook com `baseline` igual aos valores.
+
+## Lista de papéis estourava a largura a 320px
+
+- **Data:** 2026-12-07
+- **Severidade:** baixa
+- **PR:** #170
+
+### O que aconteceu
+
+Na nova lista de papéis em mestre-detalhe, a tela ganhava 22px de rolagem horizontal a 320px quando um papel tinha nome comprido ("Suporte ao cliente nível dois").
+
+### Causa raiz
+
+A coluna da lista era um item de `grid` sem `min-w-0`. Um item de grid tem largura mínima igual ao conteúdo (`min-width: auto`), então o nome, mesmo com `truncate`, empurrava a coluna além da tela.
+
+### Como foi encontrado
+
+Pelo spec de responsividade existente (`admin_responsive_layout_spec`), que visita todas as telas a 320px com dados longos; reprovou no `pre-push`.
+
+### Impacto
+
+Rolagem horizontal no celular na tela de papéis (ainda não lançada).
+
+### Correção
+
+`min-w-0` na coluna da lista e `grid-cols-1` explícito no contêiner.
+
+### Verificação
+
+O mesmo spec de responsividade: vermelho sem o `min-w-0` (22px), verde com ele.
