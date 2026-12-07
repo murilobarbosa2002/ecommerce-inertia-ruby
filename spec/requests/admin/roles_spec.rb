@@ -60,6 +60,61 @@ RSpec.describe "Admin::Roles", type: :request do
 
       expect(props.dig("roles", "records").pluck("name")).to eq([ "Suporte" ])
     end
+
+    it "devolve a contagem de admins de cada papel, os totais e todas as permissões" do
+      admin = create(:admin, :with_two_factor_enabled, role: role_with_permission)
+      sign_in(admin)
+      suporte = create(:role, name: "Suporte")
+      create_list(:admin, 2, role: suporte)
+
+      props = inertia_props(roles_search: "Suporte")
+
+      expect(props.dig("roles", "records").first).to include("name" => "Suporte", "admins_count" => 2)
+      expect(props["counts"]).to eq("roles" => Role.count, "permissions" => Permission.count)
+      expect(props["permissions"].pluck("key")).to include("manage_roles")
+      expect(props["open_role"]).to be_nil
+    end
+
+    context "com o detalhe aberto (roles_open)" do
+      let(:suporte) { create(:role, name: "Suporte") }
+
+      before { create(:admin, first_name: "Bia", last_name: "Souza", email_address: "bia@example.com", role: suporte) }
+
+      it "traz as permissões do papel e a contagem de admins" do
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+        suporte.permissions << manage_roles
+
+        open_role = inertia_props(roles_open: suporte.id).fetch("open_role")
+
+        expect(open_role).to include("id" => suporte.id, "admins_count" => 1, "permission_keys" => [ "manage_roles" ])
+      end
+
+      it "lista os admins do papel para quem também tem manage_admins" do
+        manage_admins = create(:permission, key: "manage_admins")
+        role_with_permission.permissions << manage_admins
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+
+        open_role = inertia_props(roles_open: suporte.id).fetch("open_role")
+
+        expect(open_role["admins"]).to eq([ { "id" => suporte.admins.first.id, "name" => "Bia Souza", "email_address" => "bia@example.com" } ])
+      end
+
+      it "sem manage_admins devolve só a contagem, nunca as pessoas" do
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+
+        open_role = inertia_props(roles_open: suporte.id).fetch("open_role")
+
+        expect(open_role["admins"]).to be_nil
+        expect(open_role["admins_count"]).to eq(1)
+        expect(response.body).not_to include("bia@example.com")
+      end
+
+      it "id de papel inexistente abre nada, sem erro" do
+        sign_in(create(:admin, :with_two_factor_enabled, role: role_with_permission))
+
+        expect(inertia_props(roles_open: 0).fetch("open_role")).to be_nil
+      end
+    end
   end
 
   describe "POST /admin/roles" do
