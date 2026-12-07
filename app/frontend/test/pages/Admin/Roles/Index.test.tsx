@@ -54,6 +54,7 @@ const permissions = [
 
 const baseProps: RolesIndexProps = {
   roles: {
+    kind: "roles",
     records: [
       {
         id: 1,
@@ -62,6 +63,7 @@ const baseProps: RolesIndexProps = {
         permission_keys: ["manage_admins", "manage_roles", "view_audit_log"],
         admins_count: 1,
         immutable: true,
+        has_draft: false,
       },
       {
         id: 2,
@@ -70,16 +72,18 @@ const baseProps: RolesIndexProps = {
         permission_keys: ["manage_admins"],
         admins_count: 3,
         immutable: false,
+        has_draft: false,
       },
     ],
     page: 1,
     total_pages: 1,
     total_count: 2,
   },
-  counts: { roles: 2, permissions: 3 },
+  counts: { roles: 2, permissions: 3, drafts: 0 },
   permissions,
   creating: false,
   open_role: null,
+  draft: null,
 };
 
 const suporte: OpenRole = {
@@ -170,7 +174,7 @@ describe("Admin/Roles/Index", () => {
 
     expect(routerReloadMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        only: ["open_role", "creating"],
+        only: ["open_role", "creating", "draft"],
         data: { roles_open: "new" },
       }),
     );
@@ -208,7 +212,7 @@ describe("Admin/Roles/Index", () => {
 
     expect(routerReloadMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        only: ["open_role", "creating"],
+        only: ["open_role", "creating", "draft"],
         data: { roles_open: 2 },
       }),
     );
@@ -491,7 +495,13 @@ describe("Admin/Roles/Index", () => {
 
   it("sem papéis, mostra o estado vazio", () => {
     renderIndex({
-      roles: { records: [], page: 1, total_pages: 1, total_count: 0 },
+      roles: {
+        kind: "roles",
+        records: [],
+        page: 1,
+        total_pages: 1,
+        total_count: 0,
+      },
     });
 
     expect(screen.getByText("Nenhum papel encontrado")).toBeInTheDocument();

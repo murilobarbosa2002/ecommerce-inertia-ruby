@@ -11,18 +11,21 @@ import Label from "@/components/shared/label/Label";
 import Switch from "@/components/shared/switch/Switch";
 import { groupPermissions } from "@/config/permissionGroups";
 
-import { type OpenRole } from "../Index.types";
+import { type OpenRole, type RoleDraft } from "../Index.types";
 import { type PermissionOption } from "../types";
 import useRoleEditor from "../useRoleEditor";
 import DeleteRoleDialog from "./DeleteRoleDialog";
 import RoleAdmins from "./RoleAdmins";
+import RoleDraftBanner from "./RoleDraftBanner";
 
 export default function RoleEditor({
   record,
   permissions,
+  draft,
 }: {
   record: OpenRole | null;
   permissions: PermissionOption[];
+  draft: RoleDraft | null;
 }) {
   const role = record;
   const { t } = useTranslation();
@@ -36,7 +39,8 @@ export default function RoleEditor({
     onSubmit,
     discard,
     withoutGuard,
-  } = useRoleEditor(role);
+    draftStatus,
+  } = useRoleEditor(role, draft);
   const groups = groupPermissions(permissions);
   const mode = role ? "edit" : "new";
   const hasAdmins = role !== null && role.admins_count > 0;
@@ -50,6 +54,8 @@ export default function RoleEditor({
       noValidate
       data-role-editor={mode}
     >
+      {draft && <RoleDraftBanner draft={draft} onDiscard={discard} />}
+
       <header>
         <h2 className="text-lg font-semibold text-fg">
           {role ? role.name : t("admin.roles.editor.newTitle")}
@@ -144,7 +150,13 @@ export default function RoleEditor({
         label={t("admin.roles.editor.saveBarLabel")}
         dirty={isDirty}
         saving={isSubmitting}
-        dirtyLabel={t("admin.roles.editor.dirtyLabel")}
+        dirtyLabel={
+          draftStatus === "saving"
+            ? t("admin.roles.draft.saving")
+            : draftStatus === "saved"
+              ? t("admin.roles.draft.saved")
+              : t("admin.roles.editor.dirtyLabel")
+        }
         cleanLabel={t("admin.roles.editor.cleanLabel")}
         submitLabel={
           role

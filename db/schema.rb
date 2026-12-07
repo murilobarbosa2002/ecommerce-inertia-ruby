@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -121,6 +121,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.index [ "key" ], name: "index_permissions_on_key", unique: true
   end
 
+  create_table "role_drafts", force: :cascade do |t|
+    t.bigint "role_id"
+    t.bigint "author_id"
+    t.string "name"
+    t.bigint "permission_ids", array: true
+    t.string "change_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index [ "author_id" ], name: "index_role_drafts_on_author_id_new_unique", unique: true, where: "(role_id IS NULL)"
+    t.index [ "role_id" ], name: "index_role_drafts_on_role_id_unique", unique: true, where: "(role_id IS NOT NULL)"
+  end
+
   create_table "role_permissions", force: :cascade do |t|
     t.bigint "role_id", null: false
     t.bigint "permission_id", null: false
@@ -168,6 +180,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   add_foreign_key "admins", "roles"
   add_foreign_key "audit_events", "admins", column: "performed_by_admin_id", on_delete: :nullify
   add_foreign_key "audit_events", "admins", on_delete: :nullify
+  add_foreign_key "role_drafts", "admins", column: "author_id", on_delete: :nullify
+  add_foreign_key "role_drafts", "roles", on_delete: :cascade
   add_foreign_key "role_permissions", "permissions"
   add_foreign_key "role_permissions", "roles"
 end

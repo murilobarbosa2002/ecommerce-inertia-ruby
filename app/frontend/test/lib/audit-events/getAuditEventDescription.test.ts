@@ -178,6 +178,54 @@ describe("getAuditEventDescription", () => {
     },
   );
 
+  it.each([
+    [
+      "role_draft_created",
+      "new",
+      "owner@example.com começou um rascunho de papel novo (gerente)",
+    ],
+    [
+      "role_draft_created",
+      "edit",
+      "owner@example.com começou um rascunho de edição do papel gerente",
+    ],
+    [
+      "role_draft_discarded",
+      "new",
+      "owner@example.com descartou um rascunho de papel novo (gerente)",
+    ],
+    [
+      "role_draft_discarded",
+      "edit",
+      "owner@example.com descartou o rascunho de edição do papel gerente",
+    ],
+    [
+      "role_draft_published",
+      "new",
+      "owner@example.com salvou um rascunho como papel novo (gerente)",
+    ],
+    [
+      "role_draft_published",
+      "edit",
+      "owner@example.com salvou o rascunho de edição do papel gerente",
+    ],
+  ])(
+    "%s (%s) descreve quem fez e o papel do rascunho",
+    (type, kind, expected) => {
+      expect(
+        getAuditEventDescription(
+          event({
+            event_type: type,
+            admin_email: null,
+            performed_by_admin_email: "owner@example.com",
+            metadata: { kind, role_name: "gerente" },
+          }),
+          t,
+        ),
+      ).toBe(expected);
+    },
+  );
+
   it("devolve a chave crua pra um tipo desconhecido", () => {
     expect(
       getAuditEventDescription(event({ event_type: "tipo_que_nao_existe" }), t),

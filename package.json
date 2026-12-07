@@ -1,6 +1,6 @@
 {
   "private": true,
-  "version": "0.32.0-preview",
+  "version": "0.33.0-preview",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "devDependencies": {

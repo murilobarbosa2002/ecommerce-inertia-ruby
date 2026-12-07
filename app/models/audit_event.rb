@@ -58,7 +58,12 @@ class AuditEvent < ApplicationRecord
     # não gera evento. metadata guarda draft_id e se era "new" ou "edit".
     admin_draft_created: 18,
     admin_draft_discarded: 19,
-    admin_draft_published: 20
+    admin_draft_published: 20,
+    # Rascunho de papel (docs/adr/0062): mesmas regras do rascunho de admin.
+    # metadata guarda draft_id, "new" ou "edit" e o nome do papel.
+    role_draft_created: 21,
+    role_draft_discarded: 22,
+    role_draft_published: 23
   }
 
   validates :event_type, presence: true
