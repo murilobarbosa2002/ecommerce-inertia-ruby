@@ -1,8 +1,10 @@
-import { render, screen, within, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { type AuditEntryDetail } from "@/lib/audit-events/auditEvent.types";
 import AuditEventsIndex from "@/pages/Admin/AuditEvents/Index";
+import { type AuditEventsIndexProps } from "@/pages/Admin/AuditEvents/Index.types";
 
 const { routerReloadMock } = vi.hoisted(() => ({
   routerReloadMock: vi.fn(),
@@ -21,187 +23,191 @@ vi.mock("@inertiajs/react", () => ({
   }),
 }));
 
-function desktopTable() {
-  return screen.getByRole("table");
+function setDesktop(matches: boolean) {
+  window.matchMedia = ((query: string) => ({
+    matches,
+    media: query,
+    onchange: null,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
+
+const baseEntry = {
+  source: "event" as const,
+  record: null,
+  metadata: {},
+  admin_email: null,
+  performed_by_admin_email: null,
+};
+
+const entries = {
+  records: [
+    {
+      ...baseEntry,
+      key: "event-1",
+      id: 1,
+      event_type: "login_succeeded",
+      happened_at: "2026-11-24T10:00:00Z",
+      admin_email: "ana@example.com",
+      performed_by_admin_email: "ana@example.com",
+    },
+    {
+      ...baseEntry,
+      key: "change-7",
+      id: 7,
+      source: "change" as const,
+      event_type: "record_updated",
+      happened_at: "2026-11-24T11:00:00Z",
+      performed_by_admin_email: "owner@example.com",
+      record: {
+        entity: "role" as const,
+        action: "updated" as const,
+        label: "Suporte",
+        secondary: null,
+        change_reason: "Ajuste",
+      },
+    },
+  ],
+  page: 1,
+  total_pages: 1,
+  total_count: 2,
+};
+
+const actors = [{ id: 1, email_address: "ana@example.com" }];
+
+const roleDetail: AuditEntryDetail = {
+  ...entries.records[1],
+  user_agent: null,
+  changes: [
+    {
+      field: "name",
+      masked: false,
+      change: "changed",
+      before: "Suporte",
+      after: "Suporte N2",
+    },
+    {
+      field: "phone",
+      masked: true,
+      change: "changed",
+      before: null,
+      after: null,
+    },
+  ],
+};
+
+function renderIndex(overrides: Partial<AuditEventsIndexProps> = {}) {
+  return render(
+    <AuditEventsIndex
+      entries={entries}
+      actors={actors}
+      open_entry={null}
+      {...overrides}
+    />,
+  );
 }
 
 describe("Admin/AuditEvents/Index", () => {
-  const auditEvents = {
-    records: [
-      {
-        id: 1,
-        event_type: "login_succeeded",
-        happened_at: "2026-11-24T10:00:00Z",
-        admin_email: "ana@example.com",
-        performed_by_admin_email: "ana@example.com",
-        metadata: {},
-      },
-      {
-        id: 2,
-        event_type: "store_settings_updated",
-        happened_at: "2026-11-24T11:00:00Z",
-        admin_email: null,
-        performed_by_admin_email: "owner@example.com",
-        performed_by_admin_role_name: "Proprietário",
-        metadata: {},
-      },
-      {
-        id: 3,
-        event_type: "login_failed",
-        happened_at: "2026-11-24T12:00:00Z",
-        admin_email: null,
-        performed_by_admin_email: null,
-        ip_address: "::1",
-        metadata: { email_address: "desconhecido@example.com" },
-      },
-    ],
-    page: 1,
-    total_pages: 1,
-    total_count: 3,
-  };
+  const originalMatchMedia = window.matchMedia.bind(window);
 
-  const actors = [{ id: 1, email_address: "ana@example.com" }];
+  beforeEach(() => {
+    routerReloadMock.mockReset();
+    setDesktop(true);
+  });
 
-  it("lista os eventos com tipo, descrição, ator e quando aconteceu", () => {
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+  });
 
-    const table = within(desktopTable());
-    expect(table.getByText("Login bem-sucedido")).toBeInTheDocument();
-    expect(table.getByText("ana@example.com fez login")).toBeInTheDocument();
+  it("lista eventos e mudanças de registro na mesma linha do tempo", () => {
+    renderIndex();
+
+    expect(screen.getByText("ana@example.com fez login")).toBeInTheDocument();
+    expect(screen.getByText("Registro alterado")).toBeInTheDocument();
+  });
+
+  it("mostra quantos registros existem no total", () => {
+    renderIndex();
+
+    expect(screen.getByText("2 eventos no total")).toBeInTheDocument();
+  });
+
+  it("clicar numa linha abre o detalhe pela URL (audit_open)", async () => {
+    const user = userEvent.setup();
+    renderIndex();
+
+    await user.click(
+      screen.getByRole("button", { name: /ana@example.com fez login/ }),
+    );
+
+    expect(routerReloadMock).toHaveBeenCalledWith({
+      only: ["open_entry"],
+      data: { audit_open: "event-1" },
+    });
+  });
+
+  it("no desktop o detalhe aparece no painel ao lado, com o diff", () => {
+    renderIndex({ open_entry: roleDetail });
+
+    const panel = screen.getByRole("complementary", {
+      name: "Detalhe do registro",
+    });
+    expect(within(panel).getByText("Suporte N2")).toBeInTheDocument();
+    expect(within(panel).getByText("Ajuste")).toBeInTheDocument();
     expect(
-      table.getByText("owner@example.com alterou as configurações da loja"),
+      within(panel).getByText("Alterado (o valor fica oculto)"),
     ).toBeInTheDocument();
   });
 
-  it("mostra quantos eventos existem no total na descrição", () => {
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
+  it("sem registro aberto o painel orienta a escolher um", () => {
+    renderIndex();
 
-    expect(screen.getByText("3 eventos no total")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Escolha um registro para ver o detalhe/),
+    ).toBeInTheDocument();
   });
 
-  it("trunca a descrição numa linha só, mostrando o texto completo num tooltip ao passar o mouse", async () => {
+  it("no celular o detalhe abre num Drawer e fechar limpa audit_open", async () => {
+    setDesktop(false);
     const user = userEvent.setup();
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
+    renderIndex({ open_entry: roleDetail });
 
-    const description = within(desktopTable()).getByText(
-      "ana@example.com fez login",
-    );
-    expect(description).toHaveClass("truncate");
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("Suporte N2")).toBeInTheDocument();
 
-    await user.hover(description);
+    await user.keyboard("{Escape}");
 
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "ana@example.com fez login",
-    );
+    expect(routerReloadMock).toHaveBeenCalledWith({
+      only: ["open_entry"],
+      data: { audit_open: "" },
+    });
   });
 
-  it("mostra o papel do usuário abaixo do e-mail, e o IP (como 'localhost') quando não há usuário identificado", () => {
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
-
-    const table = within(desktopTable());
-    expect(table.getByText("owner@example.com")).toBeInTheDocument();
-    expect(table.getByText("Proprietário")).toBeInTheDocument();
-    expect(table.getByText("localhost")).toBeInTheDocument();
-  });
-
-  it("mostra '127.0.0.1' também como 'localhost', e um IP normal sem alteração", () => {
-    render(
-      <AuditEventsIndex
-        audit_events={{
-          records: [
-            {
-              id: 10,
-              event_type: "login_failed",
-              happened_at: "2026-11-24T12:00:00Z",
-              admin_email: null,
-              performed_by_admin_email: null,
-              ip_address: "127.0.0.1",
-              metadata: {},
-            },
-            {
-              id: 11,
-              event_type: "login_failed",
-              happened_at: "2026-11-24T12:05:00Z",
-              admin_email: null,
-              performed_by_admin_email: null,
-              ip_address: "203.0.113.5",
-              metadata: {},
-            },
-          ],
-          page: 1,
-          total_pages: 1,
-          total_count: 2,
-        }}
-        actors={actors}
-      />,
-    );
-
-    const table = within(desktopTable());
-    expect(table.getByText("localhost")).toBeInTheDocument();
-    expect(table.getByText("203.0.113.5")).toBeInTheDocument();
-  });
-
-  it("busca dispara um reload com a prop audit_events e o termo digitado", async () => {
+  it("busca dispara reload com entries/open_entry e o termo digitado", async () => {
     const user = userEvent.setup();
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
+    renderIndex();
 
     await user.type(screen.getByPlaceholderText("Buscar por e-mail..."), "ana");
 
     await waitFor(() => {
       expect(routerReloadMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          only: ["audit_events"],
+          only: ["entries", "open_entry"],
           data: expect.objectContaining({
             audit_events_search: "ana",
           }) as Record<string, unknown>,
         }),
       );
     });
-    expect(routerReloadMock).toHaveBeenCalledTimes(1);
   });
 
-  it("clicar no cabeçalho 'Quando' ordena por happened_at", async () => {
-    const user = userEvent.setup();
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
-
-    await user.click(
-      within(desktopTable()).getByRole("button", { name: "Quando" }),
-    );
-
-    expect(routerReloadMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: expect.objectContaining({
-          audit_events_sort: "happened_at",
-        }) as Record<string, unknown>,
-      }),
-    );
-  });
-
-  it("mostra o EmptyState quando não há eventos", () => {
-    render(
-      <AuditEventsIndex
-        audit_events={{ ...auditEvents, records: [], total_count: 0 }}
-        actors={actors}
-      />,
-    );
+  it("mostra o EmptyState quando não há registros", () => {
+    renderIndex({ entries: { ...entries, records: [], total_count: 0 } });
 
     expect(
       screen.getByRole("heading", { name: "Nenhum evento encontrado" }),
     ).toBeInTheDocument();
-  });
-
-  it("no detalhe da linha a descrição aparece inteira, em várias linhas, sem truncar", async () => {
-    const user = userEvent.setup();
-    render(<AuditEventsIndex audit_events={auditEvents} actors={actors} />);
-
-    await user.click(
-      within(desktopTable()).getByText("ana@example.com fez login"),
-    );
-
-    const drawer = await screen.findByRole("dialog");
-    const description = within(drawer).getByText("ana@example.com fez login");
-    expect(description).toHaveClass("wrap-break-word");
-    expect(description).not.toHaveClass("truncate");
-    expect(description).not.toHaveClass("max-w-xs");
   });
 });

@@ -21,7 +21,7 @@ describe("isAuditEventType", () => {
 });
 
 describe("getAuditEventIcon/getAuditEventTone", () => {
-  it("tem ícone e tom pra todos os 24 tipos reais", () => {
+  it("tem ícone e tom pra todos os 27 tipos", () => {
     AUDIT_EVENT_TYPES.forEach((eventType) => {
       expect(getAuditEventIcon(eventType)).toBeDefined();
       expect(getAuditEventTone(eventType)).toMatch(/^bg-/);
@@ -48,6 +48,9 @@ describe("getAuditEventBadgeTone", () => {
     ["role_draft_created", "info"],
     ["role_draft_discarded", "warning"],
     ["role_draft_published", "success"],
+    ["record_created", "success"],
+    ["record_updated", "info"],
+    ["record_destroyed", "danger"],
     ["logout", "neutral"],
   ])("deriva o tone do Badge pra %s", (eventType, expected) => {
     expect(getAuditEventBadgeTone(eventType)).toBe(expected);
@@ -63,7 +66,7 @@ describe("getAuditEventBadgeTone", () => {
 // chave devolve a própria chave crua, só percebido ao olhar a tela de
 // auditoria rodando (docs/bugs/i18n-and-data-validation.md).
 describe("tradução admin.auditEvents.types", () => {
-  it("tem rótulo traduzido (não a chave crua) pra todos os 24 tipos reais", () => {
+  it("tem rótulo traduzido (não a chave crua) pra todos os 27 tipos", () => {
     AUDIT_EVENT_TYPES.forEach((eventType) => {
       const key = `admin.auditEvents.types.${eventType}`;
       expect(i18n.t(key as ParseKeys)).not.toBe(key);

@@ -41,6 +41,12 @@ RSpec.describe "Admin::AuditEvents", type: :request do
       JSON.parse(response.body).fetch("props")
     end
 
+    # As fixtures de admin e papel também geram mudanças de registro na lista;
+    # os casos de evento olham só os eventos.
+    def event_records(props)
+      props.dig("entries", "records").select { |record| record["source"] == "event" }
+    end
+
     it "lista os eventos existentes" do
       admin = create(:admin, :with_two_factor_enabled, role: role_with_permission)
       sign_in(admin)
@@ -48,7 +54,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props
 
-      event_types = props.dig("audit_events", "records").pluck("event_type")
+      event_types = event_records(props).pluck("event_type")
       expect(event_types).to include("logout")
     end
 
@@ -71,7 +77,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_search: "alvo-da-busca")
 
-      expect(props.dig("audit_events", "records").pluck("admin_email")).to eq(
+      expect(event_records(props).pluck("admin_email")).to eq(
         [ "alvo-da-busca@example.com" ],
       )
     end
@@ -83,7 +89,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_event_types: "login_succeeded")
 
-      expect(props.dig("audit_events", "records").pluck("event_type")).not_to include("logout")
+      expect(event_records(props).pluck("event_type")).not_to include("logout")
     end
 
     it "filtra por usuário" do
@@ -94,7 +100,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_actor_ids: ator.id.to_s)
 
-      expect(props.dig("audit_events", "records").pluck("performed_by_admin_email")).to eq(
+      expect(event_records(props).pluck("performed_by_admin_email")).to eq(
         [ ator.email_address ],
       )
     end
@@ -109,7 +115,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_actor_ids: "#{ator1.id},#{ator2.id}")
 
-      expect(props.dig("audit_events", "records").pluck("performed_by_admin_email")).to contain_exactly(
+      expect(event_records(props).pluck("performed_by_admin_email")).to contain_exactly(
         ator1.email_address, ator2.email_address,
       )
     end
@@ -122,7 +128,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_actor_ids: ator.id.to_s)
 
-      expect(props.dig("audit_events", "records").pluck("performed_by_admin_role_name")).to eq(
+      expect(event_records(props).pluck("performed_by_admin_role_name")).to eq(
         [ role_without_permission.name ],
       )
     end
@@ -134,7 +140,7 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_event_types: "login_failed")
 
-      record = props.dig("audit_events", "records").find { |r| r["event_type"] == "login_failed" }
+      record = event_records(props).find { |r| r["event_type"] == "login_failed" }
       expect(record["ip_address"]).to eq("203.0.113.5")
     end
 
@@ -145,11 +151,72 @@ RSpec.describe "Admin::AuditEvents", type: :request do
 
       props = inertia_props(audit_events_page: 1)
 
-      expect(props.dig("audit_events", "page")).to eq(1)
+      expect(props.dig("entries", "page")).to eq(1)
       # >= 3 (não um número exato): o próprio login do admin acima, via
       # fluxo real de autenticação, já gera eventos de auditoria
       # (password_verified/login_succeeded) além dos 3 criados direto.
-      expect(props.dig("audit_events", "total_count")).to be >= 3
+      expect(props.dig("entries", "total_count")).to be >= 3
+    end
+
+    describe "mudanças de registro e detalhe" do
+      let(:viewer) { create(:admin, :with_two_factor_enabled, role: role_with_permission) }
+
+      before { sign_in(viewer) }
+
+      it "lista as mudanças de registro junto com os eventos, com o resumo do registro" do
+        create(:role, name: "suporte-auditado", change_reason: "Papel novo")
+
+        props = inertia_props(audit_events_event_types: "record_created")
+
+        record = props.dig("entries", "records").find { |r| r.dig("record", "label") == "suporte-auditado" }
+        expect(record).to include("source" => "change", "event_type" => "record_created")
+        expect(record["record"]).to include("entity" => "role", "action" => "created", "change_reason" => "Papel novo")
+        expect(record["key"]).to start_with("change-")
+      end
+
+      it "sem audit_open não há detalhe" do
+        expect(inertia_props["open_entry"]).to be_nil
+      end
+
+      it "audit_open de uma mudança abre o detalhe com o diff antes/depois" do
+        papel = create(:role, name: "antes", change_reason: "Criação")
+        papel.update!(name: "depois", change_reason: "Ajuste")
+        version = PaperTrail::Version.where(item_type: "Role", item_id: papel.id, event: "update").last
+
+        entry = inertia_props(audit_open: "change-#{version.id}")["open_entry"]
+
+        expect(entry["changes"]).to eq(
+          [ { "field" => "name", "masked" => false, "change" => "changed", "before" => "antes", "after" => "depois" } ]
+        )
+        expect(entry["record"]).to include("label" => "depois", "change_reason" => "Ajuste")
+      end
+
+      it "audit_open de um evento traz o IP e o navegador" do
+        evento = create(:audit_event, event_type: :logout, ip_address: "203.0.113.9", user_agent: "Firefox")
+
+        entry = inertia_props(audit_open: "event-#{evento.id}")["open_entry"]
+
+        expect(entry).to include("ip_address" => "203.0.113.9", "user_agent" => "Firefox", "changes" => nil)
+      end
+
+      it "audit_open inválido, de outra tabela ou inexistente não abre nada" do
+        outra = PaperTrail::Version.create!(item_type: "Permission", item_id: 1, event: "create")
+
+        expect(inertia_props(audit_open: "change-#{outra.id}")["open_entry"]).to be_nil
+        expect(inertia_props(audit_open: "event-0")["open_entry"]).to be_nil
+        expect(inertia_props(audit_open: "qualquer-coisa")["open_entry"]).to be_nil
+        expect(inertia_props(audit_open: "")["open_entry"]).to be_nil
+      end
+
+      it "o celular nunca vai para a tela de auditoria" do
+        admin = create(:admin, phone: "11999998888")
+        admin.update!(phone: "11977776666", change_reason: "Troca")
+
+        get admin_audit_events_path(audit_open: "change-#{PaperTrail::Version.where(item_type: 'Admin', item_id: admin.id, event: 'update').last.id}"),
+            headers: { "X-Inertia" => "true", "X-Inertia-Version" => InertiaRails.configuration.version.to_s }
+
+        expect(response.body).not_to include("11999998888", "11977776666")
+      end
     end
   end
 end

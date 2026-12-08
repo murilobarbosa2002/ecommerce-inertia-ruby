@@ -1,39 +1,64 @@
+import { Head, router } from "@inertiajs/react";
+import { type ParseKeys } from "i18next";
 import { History } from "lucide-react";
-import { Head } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
 import Pagination from "@/components/admin/pagination/Pagination";
 import PageHeader from "@/components/admin/page-header/PageHeader";
 import withPanelLayout from "@/components/admin/panel-layout/withPanelLayout";
+import Timeline from "@/components/admin/timeline/Timeline";
 import Reveal from "@/components/motion/Reveal";
-import DataTable from "@/components/shared/data-table/DataTable";
+import Badge from "@/components/shared/badge/Badge";
 import DataTableSearchInput from "@/components/shared/data-table/data-table-search-input/DataTableSearchInput";
 import useDataTable from "@/components/shared/data-table/useDataTable";
+import Drawer from "@/components/shared/drawer/Drawer";
+import useMediaQuery from "@/hooks/useMediaQuery";
+import {
+  getAuditEventBadgeTone,
+  getAuditEventIcon,
+  getAuditEventTone,
+} from "@/lib/audit-events/auditEventTypes";
+import getAuditEventDescription from "@/lib/audit-events/getAuditEventDescription";
 
-import getAuditEventColumns from "./auditEventColumns";
+import AuditEntryDetail from "./components/AuditEntryDetail";
 import AuditEventFilters from "./components/AuditEventFilters";
 import { type AuditEventsIndexProps } from "./Index.types";
 
+const SIDE_PANEL_QUERY = "(min-width: 1024px)";
+
 export default function AuditEventsIndex({
-  audit_events: auditEvents,
+  entries,
   actors,
+  open_entry: openEntry,
 }: AuditEventsIndexProps) {
   const { t } = useTranslation();
-  const {
-    search,
-    sort,
-    isLoading,
-    changeSearch,
-    changeSort,
-    changePage,
-    reload,
-  } = useDataTable({
-    only: ["audit_events"],
+  const sidePanel = useMediaQuery(SIDE_PANEL_QUERY);
+  const { search, isLoading, changeSearch, changePage, reload } = useDataTable({
+    only: ["entries", "open_entry"],
     paramPrefix: "audit_events",
-    defaultSort: { column: "happened_at", direction: "desc" },
   });
 
-  const columns = getAuditEventColumns(t);
+  const syncOpenEntry = (key: string | number | null) => {
+    router.reload({
+      only: ["open_entry"],
+      data: { audit_open: key ?? "" },
+    });
+  };
+
+  const items = entries.records.map((entry) => ({
+    id: entry.key,
+    icon: getAuditEventIcon(entry.event_type),
+    tone: getAuditEventTone(entry.event_type),
+    content: getAuditEventDescription(entry, t),
+    badge: (
+      <Badge tone={getAuditEventBadgeTone(entry.event_type)} size="sm">
+        {t(`admin.auditEvents.types.${entry.event_type}` as ParseKeys)}
+      </Badge>
+    ),
+    happenedAt: entry.happened_at,
+  }));
+
+  const detail = openEntry ? <AuditEntryDetail entry={openEntry} /> : null;
 
   return (
     <>
@@ -49,7 +74,7 @@ export default function AuditEventsIndex({
         }}
         title={t("admin.auditEvents.index.title")}
         description={t("admin.auditEvents.index.description", {
-          count: auditEvents.total_count,
+          count: entries.total_count,
         })}
       />
 
@@ -65,28 +90,55 @@ export default function AuditEventsIndex({
         </div>
       </Reveal>
 
-      <DataTable
-        columns={columns}
-        rows={auditEvents.records}
-        getRowKey={(event) => event.id}
-        sort={sort}
-        onSortChange={changeSort}
-        isLoading={isLoading}
-        emptyTitle={t("admin.auditEvents.index.emptyTitle")}
-        emptyDescription={t("admin.auditEvents.index.emptyDescription")}
-      />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+        <div className="min-w-0" aria-busy={isLoading}>
+          <Timeline
+            items={items}
+            headingLevel={3}
+            emptyTitle={t("admin.auditEvents.index.emptyTitle")}
+            emptyDescription={t("admin.auditEvents.index.emptyDescription")}
+            onSelect={syncOpenEntry}
+            selectedId={openEntry?.key ?? null}
+          />
 
-      <Pagination
-        page={auditEvents.page}
-        totalPages={auditEvents.total_pages}
-        disabled={isLoading}
-        onPrevious={() => {
-          changePage(auditEvents.page - 1);
-        }}
-        onNext={() => {
-          changePage(auditEvents.page + 1);
-        }}
-      />
+          <Pagination
+            page={entries.page}
+            totalPages={entries.total_pages}
+            disabled={isLoading}
+            onPrevious={() => {
+              changePage(entries.page - 1);
+            }}
+            onNext={() => {
+              changePage(entries.page + 1);
+            }}
+          />
+        </div>
+
+        {sidePanel && (
+          <aside
+            aria-label={t("admin.auditEvents.detail.panelLabel")}
+            className="h-fit rounded-card border border-line glass-surface p-5 lg:sticky lg:top-4"
+          >
+            {detail ?? (
+              <p className="text-sm text-fg-muted">
+                {t("admin.auditEvents.detail.selectHint")}
+              </p>
+            )}
+          </aside>
+        )}
+      </div>
+
+      {!sidePanel && (
+        <Drawer
+          open={openEntry !== null}
+          onOpenChange={(next) => {
+            if (!next) syncOpenEntry(null);
+          }}
+          title={t("admin.auditEvents.detail.panelLabel")}
+        >
+          {detail}
+        </Drawer>
+      )}
     </>
   );
 }

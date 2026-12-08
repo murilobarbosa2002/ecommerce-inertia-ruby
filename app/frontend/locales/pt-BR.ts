@@ -219,6 +219,40 @@ export const ptBR = {
       // Compartilhado entre o feed resumido do dashboard e a tela de
       // auditoria completa — nenhum dos dois duplica tradução de tipo de
       // evento (lib/audit-events/).
+      detail: {
+        panelLabel: "Detalhe do registro",
+        selectHint: "Escolha um registro para ver o detalhe e o que mudou.",
+        when: "Quando",
+        actor: "Quem fez",
+        noActor: "O sistema (sem uma conta logada)",
+        subject: "Conta afetada",
+        reason: "Motivo",
+        ip: "Endereço IP",
+        userAgent: "Navegador",
+        unknown: "Não informado",
+        changesTitle: "O que mudou",
+        noChanges: "Nenhum campo mudou.",
+        metadataTitle: "Dados do evento",
+      },
+      diff: {
+        before: "Antes",
+        after: "Depois",
+        empty: "vazio",
+        masked: {
+          added: "Adicionado (o valor fica oculto)",
+          changed: "Alterado (o valor fica oculto)",
+          removed: "Removido (o valor fica oculto)",
+        },
+      },
+      fields: {
+        email_address: "E-mail",
+        first_name: "Nome",
+        last_name: "Sobrenome",
+        phone: "Celular",
+        role: "Papel",
+        permission: "Permissão",
+        name: "Nome",
+      },
       filters: {
         trigger: "Filtros",
         searchPlaceholder: "Buscar tipo...",
@@ -260,6 +294,9 @@ export const ptBR = {
         role_draft_created: "Rascunho de papel criado",
         role_draft_discarded: "Rascunho de papel descartado",
         role_draft_published: "Rascunho de papel publicado",
+        record_created: "Registro criado",
+        record_updated: "Registro alterado",
+        record_destroyed: "Registro excluído",
       },
       descriptions: {
         loginSucceeded: "{{email}} fez login",
@@ -307,6 +344,32 @@ export const ptBR = {
           "{{actorEmail}} salvou um rascunho como papel novo ({{role}})",
         roleDraftPublishedEdit:
           "{{actorEmail}} salvou o rascunho de edição do papel {{role}}",
+        systemActor: "O sistema",
+        record: {
+          admin: {
+            created: "{{actor}} criou o admin {{label}}",
+            updated: "{{actor}} alterou o admin {{label}}",
+            deleted: "{{actor}} excluiu o admin {{label}}",
+          },
+          role: {
+            created: "{{actor}} criou o papel {{label}}",
+            updated: "{{actor}} alterou o papel {{label}}",
+            deleted: "{{actor}} excluiu o papel {{label}}",
+          },
+          role_permission: {
+            created:
+              "{{actor}} concedeu a permissão {{label}} ao papel {{secondary}}",
+            updated:
+              "{{actor}} alterou a permissão {{label}} do papel {{secondary}}",
+            deleted:
+              "{{actor}} revogou a permissão {{label}} do papel {{secondary}}",
+          },
+          store_setting: {
+            created: "{{actor}} criou as configurações da loja ({{label}})",
+            updated: "{{actor}} alterou as configurações da loja ({{label}})",
+            deleted: "{{actor}} excluiu as configurações da loja ({{label}})",
+          },
+        },
       },
       index: {
         title: "Log de auditoria",

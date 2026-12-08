@@ -20,6 +20,10 @@ export interface TimelineProps {
   // Nível do título de cada dia: 3 por padrão (sob um h2 da tela); 4 quando
   // a linha do tempo fica dentro de um bloco que já tem um h3.
   headingLevel?: 3 | 4;
+  // Com isso, cada evento vira um botão que abre o detalhe (docs/adr/0063);
+  // sem, é só leitura (dashboard, galeria).
+  onSelect?: (id: string | number) => void;
+  selectedId?: string | number | null;
   // Só para teste: "agora" que define Hoje e Ontem.
   now?: Date;
 }

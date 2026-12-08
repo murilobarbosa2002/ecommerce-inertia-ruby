@@ -1,5 +1,8 @@
 import {
   CheckCircle2,
+  CirclePlus,
+  Pencil,
+  Trash2,
   KeyRound,
   Lock,
   LogIn,
@@ -18,7 +21,7 @@ import {
 } from "lucide-react";
 
 // Mesma ordem do enum AuditEvent#event_type (app/models/audit_event.rb) —
-// os 24 tipos reais que existem hoje. Reusado pelo ActivityFeed (dashboard,
+// os 24 tipos de AuditEvent mais os 3 tipos de mudança de registro (docs/adr/0063) que existem hoje. Reusado pelo ActivityFeed (dashboard,
 // que só mostra um subconjunto curado) e pela tela de auditoria completa,
 // pra não duplicar ícone/tom/tradução em dois lugares.
 export const AUDIT_EVENT_TYPES = [
@@ -46,6 +49,9 @@ export const AUDIT_EVENT_TYPES = [
   "role_draft_created",
   "role_draft_discarded",
   "role_draft_published",
+  "record_created",
+  "record_updated",
+  "record_destroyed",
 ] as const;
 
 export type AuditEventType = (typeof AUDIT_EVENT_TYPES)[number];
@@ -75,6 +81,9 @@ export const AUDIT_EVENT_ICONS: Record<AuditEventType, LucideIcon> = {
   role_draft_created: FilePen,
   role_draft_discarded: FileX,
   role_draft_published: FileCheck,
+  record_created: CirclePlus,
+  record_updated: Pencil,
+  record_destroyed: Trash2,
 };
 
 export const AUDIT_EVENT_TONES: Record<AuditEventType, string> = {
@@ -102,6 +111,9 @@ export const AUDIT_EVENT_TONES: Record<AuditEventType, string> = {
   role_draft_created: "bg-info-soft text-info-text",
   role_draft_discarded: "bg-warning-soft text-warning-text",
   role_draft_published: "bg-success-soft text-success-text",
+  record_created: "bg-success-soft text-success-text",
+  record_updated: "bg-info-soft text-info-text",
+  record_destroyed: "bg-danger-soft text-danger-text",
 };
 
 export function isAuditEventType(value: string): value is AuditEventType {

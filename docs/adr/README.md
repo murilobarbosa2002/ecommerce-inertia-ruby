@@ -45,7 +45,7 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0035](0035-react-day-picker-exception-for-calendar.md) | react-day-picker como exceção ao primitivo-sempre-radix-ui pro calendário | Aceito |
 | [0036](0036-admin-first-name-last-name-and-phone-fields.md) | Nome, sobrenome e celular na conta de admin | Aceito |
 | [0037](0037-data-table-responsive-as-cards-and-drawer-on-mobile.md) | DataTable responsiva: tabela no desktop, cartões + Drawer no mobile | Aceito; a parte do desktop foi substituída pelo 0051 |
-| [0038](0038-audit-events-screen-shared-event-type-module.md) | Tela de auditoria completa e módulo compartilhado de tipo de evento | Aceito |
+| [0038](0038-audit-events-screen-shared-event-type-module.md) | Tela de auditoria completa e módulo compartilhado de tipo de evento | Aceito (evoluído pelo [0063](0063-unified-audit-timeline-with-record-changes.md)) |
 | [0039](0039-admin-session-expiration-and-remember-me.md) | Expiração de sessão do admin e "lembrar de mim" | Aceito |
 | [0040](0040-require-two-factor-blocks-viewing-not-just-mutation.md) | Obrigatoriedade do 2FA passa a bloquear também visualização | Aceito; substitui parte do 0023 |
 | [0041](0041-admin-account-deletion.md) | Exclusão de conta de admin | Aceito |
@@ -70,3 +70,4 @@ Registro das decisões de arquitetura e produto do projeto e do porquê de cada 
 | [0060](0060-admin-drafts-stored-on-server.md) | Rascunhos de admin guardados no servidor, sem a senha | Aceito |
 | [0061](0061-roles-inline-editor-and-immutable-owner-on-server.md) | Editor de papel dentro da lista e `owner` imutável no servidor | Aceito |
 | [0062](0062-role-drafts-stored-on-server.md) | Rascunhos de papel guardados no servidor | Aceito |
+| [0063](0063-unified-audit-timeline-with-record-changes.md) | Auditoria em linha do tempo unificada com as mudanças de registro | Aceito |
