@@ -130,6 +130,7 @@ describe("onde o vidro é aplicado", () => {
     "components/admin/auth-layout/AuthLayout.variants.ts",
     "components/admin/error-page/ErrorPage.variants.ts",
     "pages/Admin/Roles/Index.tsx",
+    "pages/Admin/AuditEvents/Index.tsx",
   ];
 
   it("só nos contêineres principais, nunca em item de lista (custo de desempenho)", () => {

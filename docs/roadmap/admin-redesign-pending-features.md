@@ -80,7 +80,7 @@ Legenda da coluna **Hoje**:
 | Item | Onde aparece | Hoje | O que falta |
 | --- | --- | --- | --- |
 | Drawer de detalhe ao clicar na linha | Admins e auditoria | Não existe | Substitui a navegação para a página de edição; precisa de foco preso, Esc, retorno de foco e URL sincronizada. |
-| Detalhe de evento de auditoria (navegador, IP, diff) | Auditoria | Dado existe | `user_agent`, `ip_address` e `metadata` já existem. O "diff" antes/depois só existirá se o evento gravar os valores em `metadata`; hoje isso não é garantido para todos os tipos. |
+| Detalhe de evento de auditoria (navegador, IP, diff) | Auditoria | Existe | Implementado (`docs/adr/0063`): painel ao lado e Drawer, `?audit_open=`, diff das mudanças de registro vindo do PaperTrail; celular só como "alterado". Evento de negócio mostra IP, navegador e `metadata`. |
 | Cabeçalho condensado ao rolar | Todas as telas | Não existe | Ação principal migra para a barra superior; observador de interseção, sem quebrar o foco. |
 | Barra de salvar fixa | Formulários | Não existe | Não pode cobrir o último campo; reservar espaço no fim da página. |
 | Abas com indicador deslizante | Cabeçalho das listas | Não existe | Padrão de abas acessível (`Tabs` já existe em `components/shared/`). |

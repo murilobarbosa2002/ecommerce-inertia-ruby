@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito
+Aceito. A consulta `AuditEvents::Search` e a tabela foram substituídas pela linha do tempo unificada do `docs/adr/0063` (`AuditTimeline::Search`); o módulo compartilhado de tipo de evento segue valendo.
 
 ## Contexto
 

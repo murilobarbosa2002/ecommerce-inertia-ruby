@@ -1,4 +1,4 @@
-import { type TFunction } from "i18next";
+import { type ParseKeys, type TFunction } from "i18next";
 
 import { type AuditEventRecord } from "./auditEvent.types";
 
@@ -11,7 +11,7 @@ function emailOrFallback(value: unknown): string {
 }
 
 // Reusado pelo ActivityFeed (dashboard) e pela tela de auditoria completa —
-// cobre os 24 tipos reais de AuditEvent#event_type, não só o subconjunto
+// cobre os 27 tipos de AuditEvent#event_type, não só o subconjunto
 // curado que o dashboard mostra.
 export default function getAuditEventDescription(
   event: AuditEventRecord,
@@ -132,6 +132,23 @@ export default function getAuditEventDescription(
       return isEdit
         ? t("admin.auditEvents.descriptions.roleDraftPublishedEdit", params)
         : t("admin.auditEvents.descriptions.roleDraftPublishedNew", params);
+    }
+    case "record_created":
+    case "record_updated":
+    case "record_destroyed": {
+      const record = event.record;
+      if (!record) return event.event_type;
+      return t(
+        `admin.auditEvents.descriptions.record.${record.entity}.${record.action}` as ParseKeys,
+        {
+          actor:
+            actorEmail === ""
+              ? t("admin.auditEvents.descriptions.systemActor")
+              : actorEmail,
+          label: record.label ?? "—",
+          secondary: record.secondary ?? "—",
+        },
+      );
     }
     default:
       return event.event_type;
