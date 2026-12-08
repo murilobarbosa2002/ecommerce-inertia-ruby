@@ -47,13 +47,12 @@ module AuditTimeline
     end
 
     def call
-      union = "(#{events_sql}) UNION ALL (#{changes_sql})"
-      total_count = connection.select_value("SELECT COUNT(*) FROM (#{union}) AS entries").to_i
-      rows = connection.select_rows(
-        "SELECT source, entry_id FROM (#{union}) AS entries " \
-        "ORDER BY happened_at #{@direction}, source #{@direction}, entry_id #{@direction} " \
-        "LIMIT #{@per_page.to_i} OFFSET #{(@page - 1) * @per_page}"
-      )
+      entries = Arel::Table.new(:entries)
+      source = events_scope.arel.union(:all, changes_scope.arel).as("entries")
+      total_count = connection.select_value(
+        Arel::SelectManager.new.from(source).project(Arel.star.count)
+      ).to_i
+      rows = connection.select_rows(ordered_page(source, entries))
 
       Result.new(
         entries: load_entries(rows),
@@ -66,28 +65,37 @@ module AuditTimeline
 
     private
 
+    def ordered_page(source, entries)
+      order = ->(column) { @direction == "ASC" ? column.asc : column.desc }
+      Arel::SelectManager.new.from(source)
+        .project(entries[:source], entries[:entry_id])
+        .order(order.call(entries[:happened_at]), order.call(entries[:source]), order.call(entries[:entry_id]))
+        .take(@per_page.to_i)
+        .skip((@page - 1) * @per_page)
+    end
+
     def connection
       ActiveRecord::Base.connection
     end
 
-    def events_sql
+    def events_scope
       types = @types & AuditEvent.event_types.keys
       scope = AuditEvent.where(event_type: types)
       scope = scope.where(performed_by_admin_id: @performed_by_admin_ids) if @performed_by_admin_ids
       scope = scope.where(created_at: @from..) if @from
       scope = scope.where(created_at: ..@to) if @to
       scope = scope.where(id: events_matching_query) if @query
-      scope.select("'event' AS source, audit_events.id AS entry_id, audit_events.created_at AS happened_at").to_sql
+      scope.select("'event' AS source, audit_events.id AS entry_id, audit_events.created_at AS happened_at")
     end
 
-    def changes_sql
+    def changes_scope
       events = RECORD_TYPES.values_at(*(@types & RECORD_TYPES.keys))
       scope = PaperTrail::Version.where(item_type: TRACKED_ITEM_TYPES, event: events)
       scope = scope.where(whodunnit: @performed_by_admin_ids.map(&:to_s)) if @performed_by_admin_ids
       scope = scope.where(created_at: @from..) if @from
       scope = scope.where(created_at: ..@to) if @to
       scope = scope.where(id: changes_matching_query) if @query
-      scope.select("'change' AS source, versions.id AS entry_id, versions.created_at AS happened_at").to_sql
+      scope.select("'change' AS source, versions.id AS entry_id, versions.created_at AS happened_at")
     end
 
     def events_matching_query
